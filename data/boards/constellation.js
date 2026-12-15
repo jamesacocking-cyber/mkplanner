@@ -60,7 +60,7 @@ export default {
   case: {
     windows: [{ clusters: ['main', 'nav'], fromX: 0, toX: 16 }],
     typingAngleDeg: 7,
-    // From AEBoards' render CAD (models/constellation.glb): 323.6 × 120.1 mm footprint,
+    // From AEBoards' render CAD (models/constellation.json): 323.6 × 120.1 mm footprint,
     // ~9.4 mm side bezels, ~12.4 mm front and back, case top 7.8 mm above the plate.
     dimensionsMm: { width: 323.6, depth: 120.1 },
     materials: {

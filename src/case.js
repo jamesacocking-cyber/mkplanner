@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // Case models.
@@ -9,7 +8,7 @@ import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 // typing angle afterwards.
 //
 // Two kinds of case:
-//  - "model": a mesh converted from the manufacturer's CAD (models/*.glb), already in deck
+//  - "model": a mesh converted from the manufacturer's CAD (models/*.json), already in deck
 //    coordinates, with named parts mapped to materials.
 //  - "loft": a procedural case. Each part is lofted through a list of rings that follow
 //    the case outline; each ring is inset from the outline and placed either a fixed
@@ -169,22 +168,36 @@ function internals(windows, material = internalsMat) {
 }
 
 // ---------------------------------------------------------------- CAD models
-const loader = new GLTFLoader();
 const modelCache = new Map();
 
+function decode(b64, Type) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Type(bytes.buffer);
+}
+
+// models/*.json: { positionScale, parts: { name: { positions: base64 int16, indices: base64 uint16 } } }
 function loadModel(url) {
   if (!modelCache.has(url)) {
-    modelCache.set(url, new Promise((resolve, reject) => {
-      loader.load(url, (gltf) => {
+    modelCache.set(url, fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`Could not load ${url} (${r.status})`);
+      return r.json();
+    }).then((data) => {
+      const parts = {};
+      for (const [name, p] of Object.entries(data.parts)) {
+        const q = decode(p.positions, Int16Array);
+        const pos = new Float32Array(q.length);
+        for (let i = 0; i < q.length; i++) pos[i] = q[i] * data.positionScale;
+        let g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        g.setIndex(new THREE.BufferAttribute(decode(p.indices, Uint16Array), 1));
         // Creased normals: flat faces stay crisp, fillets stay smooth
-        gltf.scene.traverse((o) => {
-          if (o.isMesh) {
-            o.geometry = toCreasedNormals(o.geometry, THREE.MathUtils.degToRad(30));
-            o.geometry.userData.cached = true;
-          }
-        });
-        resolve(gltf.scene);
-      }, undefined, reject);
+        g = toCreasedNormals(g, THREE.MathUtils.degToRad(30));
+        g.userData.cached = true;
+        parts[name] = g;
+      }
+      return parts;
     }));
   }
   return modelCache.get(url);
@@ -192,17 +205,16 @@ function loadModel(url) {
 
 /** Load a CAD case and assign materials by part name. */
 export async function buildModelCase(model, materials) {
-  const scene = await loadModel(model.url);
+  const parts = await loadModel(model.url);
   const group = new THREE.Group();
-  scene.traverse((o) => {
-    if (!o.isMesh) return;
-    const mat = materials[model.parts[o.name.toLowerCase()]];
-    if (!mat) return;
-    const m = new THREE.Mesh(o.geometry, mat);
+  for (const [name, geometry] of Object.entries(parts)) {
+    const mat = materials[model.parts[name]];
+    if (!mat) continue;
+    const m = new THREE.Mesh(geometry, mat);
     m.castShadow = true;
     m.receiveShadow = true;
     group.add(m);
-  });
+  }
   if (model.internals) group.add(internals([model.internals]));
   return group;
 }

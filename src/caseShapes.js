@@ -8,7 +8,7 @@ import * as THREE from 'three';
 //   with a machine-path steel weight on the underside.
 // Neo65: from Qwertykeys' product renders and copy: ultra-slim side bezels, an
 //   inward-sloping lower edge, unibody black anodised aluminium.
-// Constellation: AEBoards' own CAD (render STEP files) converted to models/constellation.glb.
+// Constellation: AEBoards' own CAD (render STEP files) converted to models/constellation.json.
 
 const metal = (color, roughness, extra = {}) => new THREE.MeshStandardMaterial({ color, metalness: 1, roughness, ...extra });
 const anodised = (color, roughness = 0.45) => new THREE.MeshStandardMaterial({ color, metalness: 0.75, roughness });
@@ -104,7 +104,7 @@ export function caseDesign(board) {
       return {
         kind: 'model',
         model: {
-          url: 'models/constellation.glb',
+          url: 'models/constellation.json',
           parts: { top: 'pc', bottom: 'pc', accents: 'brass', weight: 'brass', plate: 'plate' },
           internals: { x0: -154.9, x1: 154.9, z0: -50.1, z1: 50.1 }, // plate outline from the CAD
         },

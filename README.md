@@ -29,7 +29,7 @@ Run `npm test` to check every layout for every option combination (no overlaps, 
 | Neo65 layout | Official hotswap layout diagram, measured in pixels | High |
 | Constellation layout | QMK firmware definition + AEBoards photos | High |
 | Case angles, Neo65 footprint, Pangea front height | Vendor spec pages | High |
-| Constellation case | AEBoards' own CAD (render STEP files), converted to `models/constellation.glb` | High |
+| Constellation case | AEBoards' own CAD (render STEP files), converted to `models/constellation.json` | High |
 | Pangea Glacier case | Owner's reference photos (top, ¾, side, bottom) + Bowl renders | Medium |
 | Neo65 case | Official footprint + Qwertykeys renders of the side profile | Medium-high |
 | GMK Cherry profile | KeyV2 model based on a GMK set | Good |
