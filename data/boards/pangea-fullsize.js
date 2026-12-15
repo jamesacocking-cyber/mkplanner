@@ -95,6 +95,16 @@ export default {
   keys,
   // Numpad on the left (owner's build): the numpad moves to x = 0 and everything else shifts right.
   southpaw: { always: true, cluster: 'numpad', fromX: NP, toX: 0, shiftOthers: 4.25 },
+  // The aluminium base can be Cerakote coated in any H-Series colour. The frosted top case,
+  // the polished top frame and the etched stainless weight underneath keep their finish.
+  finishes: {
+    base: {
+      label: 'Base colour',
+      palette: 'cerakote',
+      stock: { label: 'Stock silver anodised', swatch: '#c6c9cc' },
+      default: 'stock',
+    },
+  },
   case: {
     // Two key windows: TKL frame and numpad frame (separate parts on the Pangea).
     windows: [

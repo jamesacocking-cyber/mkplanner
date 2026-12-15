@@ -15,6 +15,7 @@ import { keyCategory, readableLegend } from './styles.js';
 import { loadLegendFont, buildLegendAtlas, SCRIPTS } from './legends.js';
 import { lightingPresets, DEFAULT_LIGHTING, buildEnvironment, keyLight, keyIndex, luminance } from './lighting.js';
 import { scenes, DEFAULT_SCENE, deskmats, buildScene, buildDeskmat, DESKMAT } from './scenes.js';
+import { palettes } from '../data/finishes/cerakote.js';
 
 const deg = (d) => (d * Math.PI) / 180;
 const DEFAULT_SET = 'olivia';
@@ -585,9 +586,88 @@ function fillSelect(sel, items, value) {
   sel.value = value;
 }
 
+// A finish's choices: its own list, or its stock finish plus a coating palette's colours
+function finishChoices(f) {
+  if (f.choices) return f.choices;
+  const p = palettes[f.palette];
+  return { stock: f.stock.label, ...Object.fromEntries(p.colours.map((c) => [c.code, `${c.code} ${c.name}`])) };
+}
+
+// Swatch grid for a coating palette (in the palette's own spectrum order), after the board's
+// stock finish. One tab stop: arrow keys move through the colours.
+function paletteUI(f, values, group, onChange) {
+  const p = palettes[f.palette];
+  const wrap = document.createElement('div');
+  wrap.className = 'palette';
+  const head = document.createElement('div');
+  head.className = 'palette-head';
+  head.id = `palette-${group}-label`;
+  head.textContent = f.label;
+  const chosen = document.createElement('div');
+  chosen.className = 'palette-chosen';
+  const grid = document.createElement('div');
+  grid.className = 'palette-grid';
+  grid.setAttribute('role', 'radiogroup');
+  grid.setAttribute('aria-labelledby', head.id);
+  const items = [
+    { id: 'stock', label: f.stock.label, hex: f.stock.swatch, metallic: true, stock: true },
+    ...p.colours.map((c) => ({ id: c.code, label: `${c.code} ${c.name}`, hex: c.hex, metallic: c.metallic })),
+  ];
+  const buttons = items.map((it) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `swatch${it.metallic ? ' metallic' : ''}${it.stock ? ' stock' : ''}`;
+    b.style.setProperty('--c', it.hex);
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-label', it.label);
+    b.title = it.label;
+    b.dataset.id = it.id;
+    if (it.stock) b.textContent = 'Stock';
+    b.addEventListener('click', () => pick(it.id, true));
+    return b;
+  });
+  const stockRow = document.createElement('div');
+  stockRow.className = 'palette-stock';
+  stockRow.appendChild(buttons[0]);
+  stockRow.appendChild(chosen);
+  grid.append(stockRow, ...buttons.slice(1));
+  function pick(id, fromUser, focus = false) {
+    values[group] = id;
+    buttons.forEach((b) => {
+      const on = b.dataset.id === id;
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
+    const it = items.find((i) => i.id === id);
+    chosen.textContent = it.label;
+    if (fromUser) onChange();
+  }
+  grid.addEventListener('keydown', (e) => {
+    const i = buttons.findIndex((b) => b.dataset.id === values[group]);
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    // the stock chip sits on its own row above the swatches
+    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: i === 0 ? 1 : cols, ArrowUp: i <= cols ? -i : -cols, Home: -i, End: buttons.length - 1 - i }[e.key];
+    if (step === undefined) return;
+    e.preventDefault();
+    const j = Math.min(buttons.length - 1, Math.max(0, i + step));
+    if (j !== i) pick(buttons[j].dataset.id, true, true);
+  });
+  pick(values[group], false);
+  const note = document.createElement('p');
+  note.className = 'note';
+  note.textContent = `${p.name} ceramic coating, satin.${p.estimated ? ' Colours are close estimates.' : ''}`;
+  wrap.append(head, grid, note);
+  return wrap;
+}
+
 function choiceUI(box, spec, values, onChange) {
   box.innerHTML = '';
   for (const [group, o] of Object.entries(spec ?? {})) {
+    if (o.palette) {
+      box.appendChild(paletteUI(o, values, group, onChange));
+      continue;
+    }
     const label = document.createElement('label');
     label.textContent = o.label;
     const sel = document.createElement('select');
@@ -605,7 +685,7 @@ function buildBoardUI() {
   state.finish = {};
   for (const [group, f] of Object.entries(board.finishes ?? {})) {
     const fromUrl = params.get(group);
-    state.finish[group] = fromUrl && f.choices[fromUrl] ? fromUrl : f.default;
+    state.finish[group] = fromUrl && finishChoices(f)[fromUrl] ? fromUrl : f.default;
   }
   choiceUI($('options'), board.options, state.options, build);
   choiceUI($('finishes'), board.finishes, state.finish, build);

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { palettes } from '../data/finishes/cerakote.js';
 
 // How each board's case is built and finished.
 //
@@ -39,6 +40,18 @@ export const frostedPC = (color, roughness = 0.45, transmission = 0.7, glow = 0.
   return m;
 };
 const rubber = () => new THREE.MeshPhysicalMaterial({ color: 0x0e0e0f, roughness: 0.9, metalness: 0 });
+// Cerakote: a satin ceramic coat with a soft, wide highlight and no metal reflection, except
+// in the metallic shades, whose flake gives a muted metal sheen. Gloss Black is glossy.
+export const cerakoteCoat = ({ hex, metallic, gloss }) => new THREE.MeshPhysicalMaterial({
+  color: new THREE.Color(hex),
+  metalness: metallic ? 0.55 : 0,
+  roughness: gloss ? 0.18 : metallic ? 0.42 : 0.55,
+});
+// A board finish picked from a coating palette, or the board's stock finish
+function paletteFinish(paletteId, choice, stock) {
+  const c = palettes[paletteId]?.colours.find((p) => p.code === choice);
+  return c ? cerakoteCoat(c) : stock();
+}
 
 export const anodisedColours = {
   black: 0x1b1c1f,
@@ -303,7 +316,8 @@ export function caseDesign(board, finish = {}) {
         ],
         materials: {
           topCase: frostedPC(0xf0f4f7),
-          bottomCase: anodised(anodisedColours.silver, 0.4),
+          // the base: stock silver anodised, or Cerakote coated
+          bottomCase: paletteFinish('cerakote', finish.base, () => anodised(anodisedColours.silver, 0.4)),
           topFrame: metal(0xdfe2e6, 0.035), // mirror-polished stainless
           plate: anodised(anodisedColours.black, 0.5),
           rubber: rubber(),
