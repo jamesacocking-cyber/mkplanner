@@ -480,18 +480,47 @@ function photoLoop() {
   requestAnimationFrame(step);
 }
 
-function saveImage() {
+// Inside the claude.ai viewer the page may not start a download itself: saves go through the
+// platform's `downloads` capability, which asks the viewer to confirm. Opened anywhere else
+// (a local server, plain hosting) there is no window.claude and a normal download link works.
+const downloadsReady = window.claude?.use ? window.claude.use('downloads').catch(() => null) : null;
+downloadsReady?.then((dl) => { if (!dl) $('save').hidden = true; });
+const SAVE_UNAVAILABLE = new Set(['unavailable', 'host_unavailable', 'not_granted', 'capability_disabled', 'capability_removed']);
+
+async function saveImage() {
   if (!photo.active) renderNow();
   const board = currentBoard(), set = currentSet(), profile = currentProfile();
   const name = `${board.id}-${set.id}-${profile.id}${photo.active ? '-photo' : ''}.png`;
-  canvas.toBlob((blob) => {
-    if (!blob) return;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  }, 'image/png');
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) return;
+  const btn = $('save');
+  const flash = (text) => { btn.textContent = text; setTimeout(() => { btn.textContent = 'Save image'; }, 2500); };
+  if (downloadsReady) {
+    const dl = await downloadsReady;
+    if (!dl) { btn.hidden = true; return; }
+    try {
+      await dl.save({ filename: name, data: blob });
+      flash('Saved');
+    } catch (e) {
+      const code = e?.code;
+      if (code === 'declined') return;
+      if (code === 'rate_limited') { flash('Try again'); return; }
+      if (SAVE_UNAVAILABLE.has(code) || !code) {
+        btn.hidden = true;
+        setPhotoStatus(code === 'host_unavailable'
+          ? 'Saving images isn\u2019t available in this app. Open the page in a browser or on a computer to save one.'
+          : 'Saving images isn\u2019t available here.');
+        return;
+      }
+      flash('Not saved');
+    }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
 // ---------------------------------------------------------------- UI
@@ -579,17 +608,37 @@ function updateCapsTable(board, profile, keys) {
   $('profile-notes').textContent = `${profile.manufacturer} · ${profile.material}. ${profile.confidence}`;
 }
 
-// Light / dark page theme. A studio backdrop follows the theme, so the whole screen matches.
-function applyTheme(theme, { persist = true } = {}) {
-  document.documentElement.dataset.theme = theme;
+// Light / dark page theme. The claude.ai viewer may set data-theme on the root to match the
+// app; a choice made with the in-page toggle wins over that. A studio backdrop follows the
+// theme, so the whole screen matches.
+const root = document.documentElement;
+let chosenTheme = (() => { try { return localStorage.getItem('mkplanner-theme'); } catch { return null; } })();
+function syncTheme() {
+  const theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
   $('theme').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
-  if (persist) { try { localStorage.setItem('mkplanner-theme', theme); } catch { /* private mode */ } }
   const studio = theme === 'dark' ? 'studioDark' : 'studio';
   if ((state.lighting === 'studio' || state.lighting === 'studioDark') && state.lighting !== studio) {
     state.lighting = studio;
     $('lighting').value = studio;
     if (light.live) applyLighting();
   }
+}
+function setTheme(theme) {
+  chosenTheme = theme;
+  try { localStorage.setItem('mkplanner-theme', theme); } catch { /* storage unavailable */ }
+  if (root.dataset.theme !== theme) root.dataset.theme = theme; // the observer syncs the rest
+  else syncTheme();
+}
+function watchTheme() {
+  new MutationObserver(() => {
+    const t = root.dataset.theme;
+    if (chosenTheme && t !== chosenTheme) { root.dataset.theme = chosenTheme; return; }
+    if (t !== 'dark' && t !== 'light') {
+      root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      return;
+    }
+    syncTheme();
+  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 }
 
 function initUI() {
@@ -614,14 +663,11 @@ function initUI() {
   for (const btn of document.querySelectorAll('[data-view]')) btn.addEventListener('click', () => setView(btn.dataset.view));
   $('photo').addEventListener('click', () => setPhoto(!photo.active));
   $('save').addEventListener('click', saveImage);
-  $('theme').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
-  // explicit ?light= wins over the theme's studio choice
-  const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-  if (params.get('light')) {
-    $('theme').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
-  } else {
-    applyTheme(theme, { persist: false });
-  }
+  $('theme').addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+  // explicit ?light= wins over the theme's studio choice at startup
+  if (params.get('light')) $('theme').textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
+  else syncTheme();
+  watchTheme();
   buildBoardUI();
 }
 

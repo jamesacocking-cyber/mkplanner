@@ -73,7 +73,9 @@ button.theme-toggle { padding: 4px 10px; font-size: 12px; }
 button.theme-toggle:hover, .views button:hover, .photo-row button:hover { background: var(--button-hover); }
 .views { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 16px; }
 .views button { padding: 6px 0; font-size: 12px; }
-.photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; }
+.photo-row { display: flex; gap: 4px; margin-top: 8px; }
+.photo-row button { flex: 1 1 0; }
+[hidden] { display: none !important; }
 .photo-row button { padding: 7px 0; font-size: 13px; font-weight: 600; }
 .photo-row button.active { background: var(--button-active); color: var(--button-active-text); border-color: var(--button-active); }
 
