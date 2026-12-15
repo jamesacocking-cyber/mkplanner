@@ -18,7 +18,8 @@ export default {
   bottom: { widthMm: 18.16, depthMm: 18.16 },
   top: { widthMm: 11.85, depthMm: 14.64, skewBackMm: 2 },
   dish: { type: 'cylindrical', depthMm: 0.65 },
-  cornerRadiusMm: 0.5,
+  cornerRadiusMm: { bottom: 0.9, top: 1.6 },
+  sideBulgeMm: 0,
   rows: {
     R1: { heightMm: 9.2, topTiltDeg: 0 },
     R2: { heightMm: 6.85, topTiltDeg: 2.5 },

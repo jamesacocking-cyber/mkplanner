@@ -7,9 +7,13 @@
 // - Home row (R3) angle is 4° (MT3 is 7°, SA is 0°); other rows are "less steep than Cherry".
 // - Footprint ~0.1 mm smaller than MT3; walls ~1.5-1.6 mm.
 // - Deep-dish homing keys.
-// Values below are ESTIMATES built from those notes, scaling KeyV2's MT3 angles by 4/6 and
-// taking heights slightly above GMK Cherry. Tune them in the viewer (step 2) against
-// matt3o.com/mtnu-pre-order-phase-starts-now/images/Profile_Comparison.png.
+// Heights and tilts below were MEASURED from Matt3o's side-by-side render
+// (matt3o.com/mtnu-pre-order-phase-starts-now/images/Profile_Comparison.png), which shows
+// Cherry and MTNU R1-R4 at the same scale. The render's Cherry silhouettes fit the KeyV2
+// Cherry heights exactly with one linear scale + offset (8.6 px/mm), and that same fit was
+// applied to the MTNU silhouettes. Tilts were scaled by the ratio between KeyV2's Cherry
+// tilts and the Cherry tilts read off the render. Home-row tilt matches the designer's 4°.
+// Footprint, top size and corner radii are still estimates.
 //
 // topTiltDeg: KeyV2 convention, positive = front edge higher (top faces away from you).
 
@@ -22,15 +26,15 @@ export default {
   bottom: { widthMm: 18.25, depthMm: 18.5 },
   top: { widthMm: 13.4, depthMm: 13.6, skewBackMm: 0.5 },
   dish: { type: 'spherical', depthMm: 1.0, homingDepthMm: 1.6 },
-  cornerRadiusMm: 1.2,
-  sideSculpting: 'rounded',
+  cornerRadiusMm: { bottom: 1.6, top: 3.6 },
+  sideBulgeMm: 0.7, // rounded, slightly convex sides
   rows: {
-    R1: { heightMm: 10.0, topTiltDeg: -4 },
-    R2: { heightMm: 8.2, topTiltDeg: -4 },
-    R3: { heightMm: 7.6, topTiltDeg: 4 },
-    R4: { heightMm: 8.2, topTiltDeg: 8 },
+    R1: { heightMm: 8.5, topTiltDeg: -4 },
+    R2: { heightMm: 6.5, topTiltDeg: -5 },
+    R3: { heightMm: 6.0, topTiltDeg: 4 },
+    R4: { heightMm: 6.4, topTiltDeg: 9.5 },
   },
-  confidence: 'Estimated: shape notes from the designer, numbers to be tuned visually.',
+  confidence: 'Row heights and angles measured from the designer\'s comparison render; footprint estimated.',
   sources: [
     'https://matt3o.com/a-new-keycap-profile-is-in-the-work/',
     'https://matt3o.com/mtnu-september-update/',

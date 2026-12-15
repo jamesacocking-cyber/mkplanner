@@ -6,6 +6,7 @@ import { row } from '../lib/layout.js';
 //
 // 65% with Esc in the number row, 4-key right column (Del, PgUp, PgDn, End),
 // 1.75u right shift, and a 1.25u-modifier bottom row with a 0.5u gap before the arrows.
+// Owner's board uses the wired hotswap PCB, so this is the full layout they need.
 // The tri-mode and solder PCBs also offer ISO and a 7u bottom row; those are not
 // modelled yet because the diagram is too low-resolution to read exact sizes.
 

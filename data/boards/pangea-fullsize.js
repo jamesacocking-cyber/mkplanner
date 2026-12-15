@@ -113,9 +113,9 @@ export default {
     frame: {
       label: 'Case frame',
       choices: { wk: 'WK (all bottom-row keys)', wkl: 'WKL (Winkeyless)', hhkb: 'HHKB' },
-      default: 'wkl', // the Glacier product render is the WKL version — confirm with owner
+      default: 'wk', // owner's board (confirmed 2026-12-15)
     },
-    numpadSide: { label: 'Numpad side', choices: { right: 'Right', left: 'Left (southpaw)' }, default: 'right' },
+    numpadSide: { label: 'Numpad side', choices: { right: 'Right', left: 'Left (southpaw)' }, default: 'left' },
     backspace: { label: 'Backspace', choices: { full: '2u', split: 'Split (2 × 1u)' }, default: 'full' },
     enter: { label: 'Enter', choices: { ansi: 'ANSI', iso: 'ISO (solder PCB only)' }, default: 'ansi' },
     capsLock: { label: 'Caps Lock', choices: { normal: '1.75u', stepped: '1.75u stepped' }, default: 'normal' },

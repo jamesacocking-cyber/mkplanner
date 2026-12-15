@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Profile check</title>
+<script type="importmap">{ "imports": { "three": "../vendor/three/three.module.js", "three/addons/": "../vendor/three/addons/" } }</script>
+<style>body{margin:0;background:#222}canvas{display:block}</style></head>
+<body><canvas id="c" width="1000" height="760"></canvas>
+<script type="module">
+// Side-on comparison of R4..R1 caps for each profile (layout mirrors Matt3o's comparison image).
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+import { buildKeycapGeometry } from '../src/keycap.js';
+import { profiles } from '../data/profiles/index.js';
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x222222);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const l = new THREE.DirectionalLight(0xffffff, 1.5); l.position.set(30, 60, 80); scene.add(l);
+const colours = [0xd23b2a, 0xe0b020];
+const view = new URLSearchParams(location.search).get('view') ?? 'side';
+profiles.forEach((p, pi) => {
+  ['R4', 'R3', 'R2', 'R1'].forEach((r, ri) => {
+    const m = new THREE.Mesh(buildKeycapGeometry(p, r, 1, 1), new THREE.MeshStandardMaterial({ color: colours[pi], roughness: 0.5 }));
+    m.position.set(ri * 24 - 36, -pi * 22 + 8, 0);
+    // looking from the right side: typist (+z) is to the left, so R4 (nearest row) is on the left
+    if (view === 'side') m.rotation.y = -Math.PI / 2;
+    scene.add(m);
+  });
+});
+const cam = new THREE.OrthographicCamera(-50, 50, 38, -38, -500, 500);
+if (view === 'side') cam.position.set(0, 0, 100); else { cam.position.set(0, 60, 100); cam.lookAt(0, 0, 0); }
+renderer.render(scene, cam);
+window.done = true;
+</script></body></html>
