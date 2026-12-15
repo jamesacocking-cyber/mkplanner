@@ -1,48 +1,4 @@
-import * as THREE from 'three';
-
-// Case looks per board (stylised from the product photos and colourway descriptions in
-// data/boards/*.js), and placeholder keycap colourways until real sets come in (step 3).
-
-const anodised = (color, roughness = 0.42) =>
-  new THREE.MeshStandardMaterial({ color, metalness: 0.85, roughness });
-const plate = new THREE.MeshStandardMaterial({ color: 0x2a2b2e, metalness: 0.6, roughness: 0.55 });
-
-export function caseStyle(board) {
-  const m = board.case.materials;
-  switch (board.id) {
-    case 'pangea-fullsize':
-      // Glacier: frosted PC top case, silver anodised bottom case and frames, steel top frame
-      return {
-        bezel: anodised(m.tklAndNumpadFrames.colour, 0.38),
-        upper: new THREE.MeshPhysicalMaterial({
-          color: m.topCase.colour, roughness: 0.55, metalness: 0, transmission: 0.55, thickness: 6, ior: 1.58,
-        }),
-        lower: anodised(m.bottomCase.colour, 0.45),
-        plate,
-        split: 8, // world height (mm) of the joint between top and bottom case
-      };
-    case 'constellation':
-      return {
-        bezel: new THREE.MeshPhysicalMaterial({
-          color: m.case.colour, roughness: 0.35, metalness: 0, transmission: 0.6, thickness: 8, ior: 1.58,
-        }),
-        upper: new THREE.MeshPhysicalMaterial({
-          color: m.case.colour, roughness: 0.35, metalness: 0, transmission: 0.6, thickness: 8, ior: 1.58,
-        }),
-        lower: null,
-        plate,
-        split: null,
-      };
-    default:
-      return {
-        bezel: anodised(m.case?.colour ?? 0x222222, 0.5),
-        upper: anodised(m.case?.colour ?? 0x222222, 0.5),
-        lower: null,
-        plate,
-        split: null,
-      };
-  }
-}
+// Placeholder keycap colourways until real sets come in (step 3).
 
 // ---- Placeholder colourways
 

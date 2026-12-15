@@ -60,8 +60,9 @@ export default {
   case: {
     windows: [{ clusters: ['main', 'nav'], fromX: 0, toX: 16 }],
     typingAngleDeg: 7,
-    // Not published. Photos show thin, even bezels and a gold side stripe on metal cases.
-    estimated: { bezelSideMm: 9, bezelTopMm: 9, bezelBottomMm: 9, frontHeightMm: 18 },
+    // From AEBoards' render CAD (models/constellation.glb): 323.6 × 120.1 mm footprint,
+    // ~9.4 mm side bezels, ~12.4 mm front and back, case top 7.8 mm above the plate.
+    dimensionsMm: { width: 323.6, depth: 120.1 },
     materials: {
       case: { material: 'polycarbonate', finish: 'clear / frosted', colour: '#eef2f4', opacity: 0.45 },
     },
@@ -70,5 +71,6 @@ export default {
     'https://raw.githubusercontent.com/qmk/qmk_firmware/master/keyboards/aeboards/constellation/rev3/keyboard.json',
     'https://aeboards.com (Constellation page, product photos)',
     'https://milktooth.com/catalog/item/aeboards-constellation-0291-polycarbonate',
+    'AEBoards resources page: CONSTELLATION_RENDER_FILES.rar (STEP files for top, bottom, weight, accents, plate)',
   ],
 };

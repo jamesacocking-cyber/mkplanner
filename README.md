@@ -16,6 +16,7 @@ A personal web page for previewing new GMK keycap sets on my own keyboards in 3D
 
 - `data/boards/*.js` – one file per keyboard: every key's position and size in units (1u = 19.05 mm), its row, layout options (split backspace, frame type, etc.), case angle, height and materials, and the sources used.
 - `data/profiles/*.js` – keycap profile shapes: row heights, top tilt, top size and dish.
+- `src/caseShapes.js` – how each case is built: a CAD model, or a procedural "loft" through rings that describe its side profile (chamfers, slabs, recessed bases), plus frame windows and materials.
 - `data/lib/layout.js` – helpers to resolve a board's keys for a set of options and describe the cap each key needs (e.g. `1.75u R4`).
 
 Run `npm test` to check every layout for every option combination (no overlaps, keys inside the board, rows mapped in every profile). `npm run preview` also prints an ASCII picture of each board and the caps it needs.
@@ -28,7 +29,9 @@ Run `npm test` to check every layout for every option combination (no overlaps, 
 | Neo65 layout | Official hotswap layout diagram, measured in pixels | High |
 | Constellation layout | QMK firmware definition + AEBoards photos | High |
 | Case angles, Neo65 footprint, Pangea front height | Vendor spec pages | High |
-| Pangea and Constellation case footprints / bezels | Estimated from photos | Medium |
+| Constellation case | AEBoards' own CAD (render STEP files), converted to `models/constellation.glb` | High |
+| Pangea Glacier case | Owner's reference photos (top, ¾, side, bottom) + Bowl renders | Medium |
+| Neo65 case | Official footprint + Qwertykeys renders of the side profile | Medium-high |
 | GMK Cherry profile | KeyV2 model based on a GMK set | Good |
 | MTNU profile | Designer's notes, numbers estimated | Estimate, tune visually |
 

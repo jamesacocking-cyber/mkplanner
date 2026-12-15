@@ -5,8 +5,9 @@ import { boards } from '../data/boards/index.js';
 import { profiles } from '../data/profiles/index.js';
 import { UNIT_MM, resolveKeys, defaultOptions, capSpec } from '../data/lib/layout.js';
 import { keycapGeometry } from './keycap.js';
-import { buildCase, CAP_BOTTOM_Y } from './case.js';
-import { caseStyle, colourways, keyCategory } from './styles.js';
+import { buildLoftCase, buildModelCase, CAP_BOTTOM_Y } from './case.js';
+import { caseDesign } from './caseShapes.js';
+import { colourways, keyCategory } from './styles.js';
 
 const deg = (d) => (d * Math.PI) / 180;
 
@@ -93,62 +94,64 @@ function disposeGroup(group) {
   });
 }
 
-function build() {
+let buildSeq = 0;
+async function build() {
+  const seq = ++buildSeq;
   const board = currentBoard();
   const profile = currentProfile();
-  const keys = resolveKeys(board, state.options);
+  const opts = { ...defaultOptions(board), ...state.options };
+  const keys = resolveKeys(board, opts);
   const scheme = colourways[state.colourway] ?? colourways.beige;
+  const design = caseDesign(board);
 
-  if (boardGroup) {
-    scene.remove(boardGroup);
-    disposeGroup(boardGroup);
-  }
-  boardGroup = new THREE.Group();
+  const group = new THREE.Group();
 
-  // Key area bounds in units -> deck mm (centred)
+  // Key area bounds in units -> deck mm (centred on the key area)
   const ux0 = Math.min(...keys.map((k) => k.x)), ux1 = Math.max(...keys.map((k) => k.x + k.w));
   const uy0 = Math.min(...keys.map((k) => k.y)), uy1 = Math.max(...keys.map((k) => k.y + k.h));
   const offX = ((ux0 + ux1) / 2) * UNIT_MM, offZ = ((uy0 + uy1) / 2) * UNIT_MM;
   const toDeck = (ux, uy) => ({ x: ux * UNIT_MM - offX, z: uy * UNIT_MM - offZ });
 
-  const est = board.case.estimated ?? {};
-  const side = est.bezelSideMm ?? 8, top = est.bezelTopMm ?? 8, bottom = est.bezelBottomMm ?? 8;
-  const a = toDeck(ux0, uy0), b = toDeck(ux1, uy1);
-  const bounds = { x0: a.x - side, x1: b.x + side, z0: a.z - top, z1: b.z + bottom };
-
-  // Windows: bounding box of the keys in each window's clusters (handles southpaw numpads)
-  const windows = board.case.windows.map((w) => {
-    const ks = keys.filter((k) => w.clusters.includes(k.cluster));
-    const p = toDeck(Math.min(...ks.map((k) => k.x)), Math.min(...ks.map((k) => k.y)));
-    const q = toDeck(Math.max(...ks.map((k) => k.x + k.w)), Math.max(...ks.map((k) => k.y + k.h)));
-    return { x0: p.x - 0.5, z0: p.z - 0.5, x1: q.x + 0.5, z1: q.z + 0.5 };
-  });
-
-  // Deck frame: tilted by the typing angle, front-top edge at the case's front height
   const angle = deg(board.case.typingAngleDeg);
-  const frontH = board.case.frontHeightMm ?? est.frontHeightMm ?? 18;
-  const deckY = frontH + bounds.z1 * Math.sin(angle);
-  const deck = {
-    deckYForWorldY: (worldY, z) => (worldY - deckY + z * Math.sin(angle)) / Math.cos(angle),
-  };
   const deckGroup = new THREE.Group();
   deckGroup.rotation.x = angle;
-  deckGroup.position.y = deckY;
-  boardGroup.add(deckGroup);
+  group.add(deckGroup);
 
-  deckGroup.add(buildCase(bounds, windows, caseStyle(board), deck));
+  if (design.kind === 'loft') {
+    const a = toDeck(ux0, uy0), b = toDeck(ux1, uy1);
+    const bz = design.bezel;
+    const outline = { x0: a.x - bz.side, x1: b.x + bz.side, z0: a.z - bz.back, z1: b.z + bz.front, radius: design.radius };
+    // Windows follow the keys when the numpad moves to the left
+    const sp = board.southpaw;
+    const moved = sp && opts[sp.option] === sp.choice;
+    const shiftX = (r) => !moved ? r.x : r.cluster === sp.cluster ? r.x - sp.fromX + sp.toX : r.x + sp.shiftOthers;
+    const toRect = (r, m) => {
+      const p = toDeck(shiftX(r), r.y), q = toDeck(shiftX(r) + r.w, r.y + r.h);
+      return { x0: p.x - m, z0: p.z - m, x1: q.x + m, z1: q.z + m };
+    };
+    const windows = design.windows.map((r) => toRect(r, 0.6));
+    const fillers = (design.fillers ?? []).map((r) => toRect(r, 0.7));
+    // World height of the deck origin so the case's top front edge sits at its front height
+    const topY = design.shape.topY;
+    const Y0 = design.frontHeightMm - topY * Math.cos(angle) + outline.z1 * Math.sin(angle);
+    const deck = {
+      ringY: (ring, z) => ring.desk !== undefined
+        ? (ring.desk - Y0 + z * Math.sin(angle)) / Math.cos(angle)
+        : topY - ring.top,
+    };
+    deckGroup.add(buildLoftCase(design.shape, outline, windows, fillers, design.materials, deck));
+  } else {
+    deckGroup.add(await buildModelCase(design.model, design.materials));
+    if (seq !== buildSeq) return; // a newer build started while the model loaded
+  }
 
   // Keycaps
   const isPBT = /PBT/.test(profile.material);
   for (const k of keys) {
     if (k.blocked) {
-      // a blocker: flat piece of bezel over the key position
       const p = toDeck(k.x, k.y);
-      const blk = new THREE.Mesh(
-        new THREE.BoxGeometry(k.w * UNIT_MM + 1, 1.2, k.h * UNIT_MM + 1),
-        caseStyle(board).bezel,
-      );
-      blk.position.set(p.x + (k.w * UNIT_MM) / 2, -0.6, p.z + (k.h * UNIT_MM) / 2);
+      const blk = new THREE.Mesh(new THREE.BoxGeometry(k.w * UNIT_MM + 1, 1.2, k.h * UNIT_MM + 1), design.materials.plate);
+      blk.position.set(p.x + (k.w * UNIT_MM) / 2, 7, p.z + (k.h * UNIT_MM) / 2);
       deckGroup.add(blk);
       continue;
     }
@@ -169,15 +172,26 @@ function build() {
     deckGroup.add(mesh);
   }
 
+  // Rest the board on the desk and centre it
+  group.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(group);
+  group.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
+
+  if (boardGroup) {
+    scene.remove(boardGroup);
+    disposeGroup(boardGroup);
+  }
+  boardGroup = group;
   scene.add(boardGroup);
   updateCapsTable(board, profile, keys);
   render();
+  window.__mkBuilt = seq;
 }
 
 // ---------------------------------------------------------------- camera presets
 // Directions from the target; the distance is fitted so the whole board is in view.
 const views = {
-  angled: { dir: [0, 0.68, 0.73], target: [0, 10, 8] },
+  angled: { dir: [-0.38, 0.55, 0.75], target: [0, 10, 8] },
   top: { dir: [0, 1, 0.001], target: [0, 0, 0] },
   side: { dir: [1, 0.12, 0], target: [0, 15, 0] },
   front: { dir: [0, 0.17, 1], target: [0, 15, 0] },

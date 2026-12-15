@@ -24,7 +24,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 for (const q of queries.length ? queries : ['']) {
   await page.goto(`http://localhost:${port}/index.html?${q}`);
-  await page.waitForFunction(() => window.__mk, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__mk && window.__mkBuilt, null, { timeout: 120000 });
   await page.evaluate(() => window.__mk.renderNow());
   const name = (q || 'default').replace(/[^a-z0-9=&-]/gi, '_');
   await page.screenshot({ path: `${outDir}/${name}.png` });

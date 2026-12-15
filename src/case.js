@@ -1,106 +1,208 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
-// Stylised case model.
+// Case models.
 //
-// The board is built in a "deck" frame that is tilted by the typing angle: x right,
-// y up out of the top surface, z towards the typist. The deck's y = 0 is the top of the
-// bezel. Key windows are cut through the bezel; the plate sits inside them.
+// Everything is built in the "deck" frame: x right, y up from the top of the plate,
+// z towards the typist, origin at the centre of the key area. The deck is tilted by the
+// typing angle afterwards.
+//
+// Two kinds of case:
+//  - "model": a mesh converted from the manufacturer's CAD (models/*.glb), already in deck
+//    coordinates, with named parts mapped to materials.
+//  - "loft": a procedural case. Each part is lofted through a list of rings that follow
+//    the case outline; each ring is inset from the outline and placed either a fixed
+//    distance below the case top (parallel to it) or a fixed height above the desk. That
+//    is enough to describe chamfers, inward-sloping edges, slabs and recessed bases.
+//    A top frame with key windows sits inside the outline.
 
-export const BEZEL_DEPTH = 8;      // mm from bezel top down to the plate
-export const CAP_BOTTOM_Y = -1.2;  // keycap bottoms, relative to bezel top (unpressed switch)
+export const CAP_BOTTOM_Y = 6.8; // keycap bottom edge above the plate top (unpressed MX switch)
 
-function roundedRectShape(x0, z0, x1, z1, r) {
-  const s = new THREE.Shape();
-  // Shape is drawn in the XY plane; we map shape-y to -z when rotating into place.
-  s.moveTo(x0 + r, z0);
-  s.lineTo(x1 - r, z0);
-  s.quadraticCurveTo(x1, z0, x1, z0 + r);
-  s.lineTo(x1, z1 - r);
-  s.quadraticCurveTo(x1, z1, x1 - r, z1);
-  s.lineTo(x0 + r, z1);
-  s.quadraticCurveTo(x0, z1, x0, z1 - r);
-  s.lineTo(x0, z0 + r);
-  s.quadraticCurveTo(x0, z0, x0 + r, z0);
-  return s;
-}
+const CORNER_PTS = 8;
+const EDGE_PTS = 6;
 
-function rectPath(x0, z0, x1, z1, r) {
-  const p = new THREE.Path();
-  p.moveTo(x0 + r, z0);
-  p.lineTo(x1 - r, z0);
-  p.quadraticCurveTo(x1, z0, x1, z0 + r);
-  p.lineTo(x1, z1 - r);
-  p.quadraticCurveTo(x1, z1, x1 - r, z1);
-  p.lineTo(x0 + r, z1);
-  p.quadraticCurveTo(x0, z1, x0, z1 - r);
-  p.lineTo(x0, z0 + r);
-  p.quadraticCurveTo(x0, z0, x0 + r, z0);
-  return p;
-}
-
-/** A box whose top and bottom follow functions of deck z (in deck coordinates). */
-function slab(x0, x1, z0, z1, topY, bottomY, material) {
-  const g = new THREE.BoxGeometry(x1 - x0, 1, z1 - z0);
-  g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
-  const pos = g.attributes.position;
-  for (let i = 0; i < pos.count; i++) {
-    const z = pos.getZ(i);
-    pos.setY(i, pos.getY(i) > 0 ? topY(z) : bottomY(z));
+function ringPoints(x0, z0, x1, z1, r) {
+  const hw = (x1 - x0) / 2, hd = (z1 - z0) / 2;
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  r = Math.max(0.2, Math.min(r, hw - 0.1, hd - 0.1));
+  const corners = [
+    { x: hw - r, z: -(hd - r), a0: 0 },
+    { x: -(hw - r), z: -(hd - r), a0: Math.PI / 2 },
+    { x: -(hw - r), z: hd - r, a0: Math.PI },
+    { x: hw - r, z: hd - r, a0: (3 * Math.PI) / 2 },
+  ];
+  const pts = [];
+  for (let c = 0; c < 4; c++) {
+    const k = corners[c];
+    for (let i = 0; i < CORNER_PTS; i++) {
+      const a = k.a0 + (i / (CORNER_PTS - 1)) * (Math.PI / 2);
+      pts.push([cx + k.x + r * Math.cos(a), cz + k.z - r * Math.sin(a)]);
+    }
+    const n = corners[(c + 1) % 4];
+    const end = pts[pts.length - 1];
+    const start = [cx + n.x + r * Math.cos(n.a0), cz + n.z - r * Math.sin(n.a0)];
+    for (let i = 1; i <= EDGE_PTS; i++) {
+      const t = i / (EDGE_PTS + 1);
+      pts.push([end[0] + (start[0] - end[0]) * t, end[1] + (start[1] - end[1]) * t]);
+    }
   }
-  g.computeVertexNormals();
-  const m = new THREE.Mesh(g, material);
-  m.castShadow = true;
-  m.receiveShadow = true;
-  return m;
+  return pts;
+}
+
+/** Inset may be a number or { side, back, front }. */
+function insets(inset) {
+  if (typeof inset === 'number') return { side: inset, back: inset, front: inset };
+  return { side: inset.side ?? 0, back: inset.back ?? 0, front: inset.front ?? 0 };
+}
+
+function loftPart(spec, outline, deck) {
+  const rings = spec.rings.map((ring) => {
+    const i = insets(ring.inset ?? 0);
+    const r = Math.max(0.3, outline.radius - Math.min(i.side, i.back, i.front));
+    const pts = ringPoints(outline.x0 + i.side, outline.z0 + i.back, outline.x1 - i.side, outline.z1 - i.front, r);
+    return pts.map(([x, z]) => [x, deck.ringY(ring, z), z]);
+  });
+  const N = rings[0].length;
+  const pos = [];
+  for (const ring of rings) for (const p of ring) pos.push(...p);
+  const idx = [];
+  for (let s = 0; s < rings.length - 1; s++) {
+    const a = s * N, b = (s + 1) * N;
+    for (let i = 0; i < N; i++) {
+      const j = (i + 1) % N;
+      idx.push(a + i, b + i, b + j, a + i, b + j, a + j);
+    }
+  }
+  if (spec.closeBottom) {
+    const last = rings[rings.length - 1];
+    const c = last.reduce((acc, p) => [acc[0] + p[0] / N, acc[1] + p[1] / N, acc[2] + p[2] / N], [0, 0, 0]);
+    const ci = pos.length / 3;
+    pos.push(...c);
+    const a = (rings.length - 1) * N;
+    for (let i = 0; i < N; i++) idx.push(a + i, ci, a + ((i + 1) % N));
+  }
+  let g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g = toCreasedNormals(g, THREE.MathUtils.degToRad(35));
+  return g;
+}
+
+function roundedRectPath(path, x0, z0, x1, z1, r) {
+  r = Math.max(0.01, Math.min(r, (x1 - x0) / 2, (z1 - z0) / 2));
+  path.moveTo(x0 + r, z0);
+  path.lineTo(x1 - r, z0);
+  path.quadraticCurveTo(x1, z0, x1, z0 + r);
+  path.lineTo(x1, z1 - r);
+  path.quadraticCurveTo(x1, z1, x1 - r, z1);
+  path.lineTo(x0 + r, z1);
+  path.quadraticCurveTo(x0, z1, x0, z1 - r);
+  path.lineTo(x0, z0 + r);
+  path.quadraticCurveTo(x0, z0, x0 + r, z0);
+  return path;
 }
 
 /**
- * Build the case.
- * @param bounds {x0,x1,z0,z1} outer footprint in deck mm
- * @param windows [{x0,x1,z0,z1}] key windows in deck mm
- * @param style  { bezel, upper, lower, plate, ring? } materials; split = world height of the
- *               parting line between upper and lower case (null = one piece)
- * @param deck   helper with deckYForWorldY(worldY, z)
+ * Procedural loft case.
+ * @param shape   case shape spec (src/caseShapes.js)
+ * @param outline { x0, x1, z0, z1, radius } outer footprint in deck mm
+ * @param windows [{ x0, x1, z0, z1 }] key windows in deck mm
+ * @param fillers [{ x0, x1, z0, z1 }] solid areas inside windows, flush with the frame
+ * @param materials named materials
+ * @param deck    { ringY(ring, z) } converts a ring's height rule to deck y
  */
-export function buildCase(bounds, windows, style, deck) {
+export function buildLoftCase(shape, outline, windows, fillers, materials, deck) {
   const group = new THREE.Group();
-  const { x0, x1, z0, z1 } = bounds;
-  const W = x1 - x0, D = z1 - z0;
-  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-
-  // Bezel with window holes. Extrude along +z of the shape, then rotate so it goes down.
-  const bv = 0.6; // bevel grows the outline, so draw it that much smaller
-  const shape = roundedRectShape(x0 + bv, z0 + bv, x1 - bv, z1 - bv, 2);
-  for (const w of windows) shape.holes.push(rectPath(w.x0, w.z0, w.x1, w.z1, 1));
-  const bezelGeo = new THREE.ExtrudeGeometry(shape, { depth: BEZEL_DEPTH, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.6, bevelSegments: 3, curveSegments: 6 });
-  // Shape XY -> deck XZ, extrusion +z -> deck -y
-  bezelGeo.rotateX(Math.PI / 2);
-  const bezel = new THREE.Mesh(bezelGeo, style.bezel);
-  bezel.position.y = -0.6; // keep the bevel's top at y = 0
-  bezel.castShadow = true;
-  bezel.receiveShadow = true;
-  group.add(bezel);
-
-  // Plate inside the windows
-  for (const w of windows) {
-    const plate = new THREE.Mesh(new THREE.BoxGeometry(w.x1 - w.x0, 1.5, w.z1 - w.z0), style.plate);
-    plate.position.set((w.x0 + w.x1) / 2, -BEZEL_DEPTH + 0.75, (w.z0 + w.z1) / 2);
-    plate.receiveShadow = true;
-    group.add(plate);
+  for (const part of shape.parts) {
+    const mesh = new THREE.Mesh(loftPart(part, outline, deck), materials[part.material]);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    group.add(mesh);
   }
 
-  // Body below the bezel down to the desk
-  const inset = 0.3;
-  const bx0 = x0 + inset, bx1 = x1 - inset, bz0 = z0 + inset, bz1 = z1 - inset;
-  const bodyTop = () => -BEZEL_DEPTH - 0.6;
-  const desk = (z) => deck.deckYForWorldY(0, z);
-  if (style.split != null) {
-    const parting = (z) => deck.deckYForWorldY(style.split, z);
-    group.add(slab(bx0, bx1, bz0, bz1, bodyTop, parting, style.upper));
-    group.add(slab(bx0, bx1, bz0, bz1, parting, desk, style.lower));
-  } else {
-    group.add(slab(bx0, bx1, bz0, bz1, bodyTop, desk, style.upper));
+  // Top frame: a plate with the key windows cut out, from the frame top down to the plate.
+  const f = shape.frame;
+  const fi = f.inset;
+  const top = shape.topY - (f.drop ?? 0);
+  const s = roundedRectPath(new THREE.Shape(), outline.x0 + fi, outline.z0 + fi, outline.x1 - fi, outline.z1 - fi, Math.max(0.5, outline.radius - fi));
+  for (const w of windows) s.holes.push(roundedRectPath(new THREE.Path(), w.x0, w.z0, w.x1, w.z1, f.windowRadius ?? 0.8));
+  const frameGeo = new THREE.ExtrudeGeometry(s, { depth: top, bevelEnabled: false, curveSegments: 6 });
+  frameGeo.rotateX(Math.PI / 2); // shape XY -> deck XZ, extrusion goes down
+  const frame = new THREE.Mesh(frameGeo, materials[f.material]);
+  frame.position.y = top;
+  frame.castShadow = true;
+  frame.receiveShadow = true;
+  group.add(frame);
+
+  for (const b of fillers) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(b.x1 - b.x0, top, b.z1 - b.z0), materials[f.fillerMaterial ?? f.material]);
+    m.position.set((b.x0 + b.x1) / 2, top / 2, (b.z0 + b.z1) / 2);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    group.add(m);
+  }
+
+  group.add(internals(windows, materials.internals));
+
+  // Plate visible through the windows
+  for (const w of windows) {
+    const p = new THREE.Mesh(new THREE.BoxGeometry(w.x1 - w.x0, 1.5, w.z1 - w.z0), materials.plate);
+    p.position.set((w.x0 + w.x1) / 2, -0.75, (w.z0 + w.z1) / 2);
+    p.visible = false; // hidden by the switches block; kept for boards without one
+    p.receiveShadow = true;
+    group.add(p);
   }
   return group;
 }
 
+// PCB, switch bottoms and foam below the plate: a dark block that shows through
+// translucent cases the way the real internals do.
+const internalsMat = new THREE.MeshStandardMaterial({ color: 0x18191b, roughness: 0.8 });
+function internals(windows, material = internalsMat) {
+  const x0 = Math.min(...windows.map((w) => w.x0)), x1 = Math.max(...windows.map((w) => w.x1));
+  const z0 = Math.min(...windows.map((w) => w.z0)), z1 = Math.max(...windows.map((w) => w.z1));
+  // from below the PCB up to the switch housings (between the caps it reads as switches)
+  const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 9, z1 - z0), material);
+  m.position.set((x0 + x1) / 2, -6 + 4.5, (z0 + z1) / 2);
+  return m;
+}
+
+// ---------------------------------------------------------------- CAD models
+const loader = new GLTFLoader();
+const modelCache = new Map();
+
+function loadModel(url) {
+  if (!modelCache.has(url)) {
+    modelCache.set(url, new Promise((resolve, reject) => {
+      loader.load(url, (gltf) => {
+        // Creased normals: flat faces stay crisp, fillets stay smooth
+        gltf.scene.traverse((o) => {
+          if (o.isMesh) {
+            o.geometry = toCreasedNormals(o.geometry, THREE.MathUtils.degToRad(30));
+            o.geometry.userData.cached = true;
+          }
+        });
+        resolve(gltf.scene);
+      }, undefined, reject);
+    }));
+  }
+  return modelCache.get(url);
+}
+
+/** Load a CAD case and assign materials by part name. */
+export async function buildModelCase(model, materials) {
+  const scene = await loadModel(model.url);
+  const group = new THREE.Group();
+  scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const mat = materials[model.parts[o.name.toLowerCase()]];
+    if (!mat) return;
+    const m = new THREE.Mesh(o.geometry, mat);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    group.add(m);
+  });
+  if (model.internals) group.add(internals([model.internals]));
+  return group;
+}
