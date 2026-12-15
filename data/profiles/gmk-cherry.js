@@ -19,6 +19,7 @@ export default {
   top: { widthMm: 11.85, depthMm: 14.64, skewBackMm: 2 },
   dish: { type: 'cylindrical', depthMm: 0.65 },
   cornerRadiusMm: { bottom: 0.9, top: 1.6 },
+  topEdgeRadiusMm: 0.6, // roll where the wall meets the top
   sideBulgeMm: 0,
   rows: {
     R1: { heightMm: 9.2, topTiltDeg: 0 },

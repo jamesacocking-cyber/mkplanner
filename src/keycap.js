@@ -7,26 +7,35 @@ import { UNIT_MM } from '../data/lib/layout.js';
 // cap's footprint at its bottom edge. Units are millimetres.
 //
 // The cap is built from rings that share the same number of points:
-//   - side rings lofted from the bottom outline up to the top edge
-//   - concentric rings shrinking across the top surface to a centre point
-// The geometry has two groups: 0 = sides, 1 = top (with UVs for legends).
+//   - side rings lofted from the bottom outline up the wall
+//   - fillet rings that round the wall over into the top surface (real caps have no
+//     knife edge there; the highlight along this roll is a big part of what makes a
+//     render read as a keycap)
+//   - concentric rings shrinking across the dished top surface to a centre point
+// The geometry has two groups: 0 = sides (including the fillet), 1 = top (legend UVs).
+//
+// UVs: the top's UVs run 0..1 across the top surface (its sharp-edge extents tw x td),
+// and are remapped per key into the legend atlas. Side UVs are in units of 100 mm along
+// the perimeter and up the wall, so a tiling texture (PBT grain) has the same scale on
+// every cap.
 
 const CORNER_PTS = 6;
 const EDGE_PTS = 8;
-const SIDE_RINGS = 7;
-const TOP_RINGS = 8;
+const SIDE_RINGS = 6;
+const FILLET_RINGS = 4;
+const TOP_RINGS = 9;
+export const SIDE_UV_MM = 100;
 
 const deg = (d) => (d * Math.PI) / 180;
 
 /** Points around a rounded rectangle, counter-clockwise seen from above. */
 function roundedRectRing(hw, hd, r, cx, cz) {
-  r = Math.max(0.01, Math.min(r, hw - 0.01, hd - 0.01));
+  r = Math.max(0.05, Math.min(r, hw - 0.01, hd - 0.01));
   const pts = [];
-  // corners in CCW order seen from +y (x right, z towards viewer => use -z as "up" on paper)
   const corners = [
-    { x: hw - r, z: -(hd - r), a0: 0 },            // back-right
+    { x: hw - r, z: -(hd - r), a0: 0 }, // back-right
     { x: -(hw - r), z: -(hd - r), a0: Math.PI / 2 }, // back-left
-    { x: -(hw - r), z: hd - r, a0: Math.PI },        // front-left
+    { x: -(hw - r), z: hd - r, a0: Math.PI }, // front-left
     { x: hw - r, z: hd - r, a0: (3 * Math.PI) / 2 }, // front-right
   ];
   for (let c = 0; c < 4; c++) {
@@ -37,8 +46,7 @@ function roundedRectRing(hw, hd, r, cx, cz) {
     }
     const next = corners[(c + 1) % 4];
     const end = pts[pts.length - 1];
-    const na = next.a0;
-    const start = { x: cx + next.x + r * Math.cos(na), z: cz + next.z - r * Math.sin(na) };
+    const start = { x: cx + next.x + r * Math.cos(next.a0), z: cz + next.z - r * Math.sin(next.a0) };
     for (let i = 1; i <= EDGE_PTS; i++) {
       const t = i / (EDGE_PTS + 1);
       pts.push({ x: end.x + (start.x - end.x) * t, z: end.z + (start.z - end.z) * t });
@@ -50,7 +58,7 @@ function roundedRectRing(hw, hd, r, cx, cz) {
 /**
  * Build a keycap BufferGeometry.
  * @param profile  profile data (data/profiles/*.js)
- * @param sculptRow  'R1'..'R4'
+ * @param sculptRow  row id in profile.rows
  * @param wU, hU  size in units
  */
 export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
@@ -68,12 +76,13 @@ export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
   const dishDepth = profile.dish.depthMm;
   const spherical = profile.dish.type !== 'cylindrical';
   const longCap = wU >= 4; // space bars: cylindrical dish runs along the length
+  const f = Math.min(profile.topEdgeRadiusMm ?? 0.6, tw / 4, td / 4);
 
   // Height of the top surface (before dish) at a point: plane tilted about the top centre.
   // Positive tilt = front edge higher.
   const plane = (z) => H + (z - topCz) * Math.tan(tilt);
 
-  // Dish offset (negative = lower). s = ring scale (1 at edge, 0 at centre).
+  // Dish offset (negative = lower). s = radial position (1 at the top edge, 0 at the centre).
   const dish = (x, z, s) => {
     if (spherical) return -dishDepth * (1 - s * s);
     if (longCap) {
@@ -83,39 +92,63 @@ export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
     const u = Math.max(-1, Math.min(1, x / (tw / 2)));
     return -dishDepth * (1 - u * u);
   };
+  const surfaceY = (x, z, s) => plane(z) + dish(x, z, s);
 
   const bottomRing = roundedRectRing(bw / 2, bd / 2, profile.cornerRadiusMm.bottom, 0, 0);
-  const topRing = roundedRectRing(tw / 2, td / 2, profile.cornerRadiusMm.top, 0, topCz);
+  const edgeRing = roundedRectRing(tw / 2, td / 2, profile.cornerRadiusMm.top, 0, topCz); // sharp top edge
+  const innerRing = roundedRectRing(tw / 2 - f, td / 2 - f, profile.cornerRadiusMm.top - f, 0, topCz); // where the fillet meets the top
   const N = bottomRing.length;
-  const topEdgeY = topRing.map((p) => plane(p.z) + dish(p.x, p.z, 1));
+
+  const E = edgeRing.map((p) => new THREE.Vector3(p.x, surfaceY(p.x, p.z, 1), p.z));
+  const sInner = innerRing.map((p, i) => Math.hypot(p.x, p.z - topCz) / Math.max(1e-6, Math.hypot(edgeRing[i].x, edgeRing[i].z - topCz)));
+  const B = innerRing.map((p, i) => new THREE.Vector3(p.x, surfaceY(p.x, p.z, sInner[i]), p.z));
+  const bottom = bottomRing.map((p) => new THREE.Vector3(p.x, 0, p.z));
+  // A: on the wall, a fillet radius below the sharp edge
+  const A = E.map((e, i) => {
+    const d = new THREE.Vector3().subVectors(bottom[i], e);
+    return e.clone().addScaledVector(d, f / d.length());
+  });
 
   const positions = [];
   const uvs = [];
   const indices = [];
   const bulge = profile.sideBulgeMm ?? 0;
 
-  // ---- sides
+  // perimeter coordinate for side UVs
+  const perim = [0];
+  for (let i = 1; i < N; i++) perim.push(perim[i - 1] + Math.hypot(bottomRing[i].x - bottomRing[i - 1].x, bottomRing[i].z - bottomRing[i - 1].z));
+
+  // ---- sides: bottom -> A
+  const p = new THREE.Vector3();
+  const wallLen = [];
   for (let s = 0; s <= SIDE_RINGS; s++) {
     const t = s / SIDE_RINGS;
-    // ease so the side is slightly convex and rounds into the top
     for (let i = 0; i < N; i++) {
-      const b = bottomRing[i], p = topRing[i];
-      let x = b.x + (p.x - b.x) * t;
-      let z = b.z + (p.z - b.z) * t;
-      const y = topEdgeY[i] * t;
+      p.lerpVectors(bottom[i], A[i], t);
       if (bulge) {
-        const nx = b.x, nz = b.z;
-        const len = Math.hypot(nx, nz) || 1;
+        const len = Math.hypot(bottom[i].x, bottom[i].z) || 1;
         const k = bulge * Math.sin(Math.PI * t);
-        x += (nx / len) * k;
-        z += (nz / len) * k;
+        p.x += (bottom[i].x / len) * k;
+        p.z += (bottom[i].z / len) * k;
       }
-      positions.push(x, y, z);
-      uvs.push(0, 0);
+      positions.push(p.x, p.y, p.z);
+      if (s === 0) wallLen[i] = 0;
+      uvs.push(perim[i] / SIDE_UV_MM, (A[i].distanceTo(bottom[i]) * t) / SIDE_UV_MM);
     }
   }
-  const sideCount = SIDE_RINGS + 1;
-  for (let s = 0; s < SIDE_RINGS; s++) {
+  // ---- fillet: quadratic curve A -> (E) -> B
+  for (let s = 1; s <= FILLET_RINGS; s++) {
+    const u = s / FILLET_RINGS;
+    for (let i = 0; i < N; i++) {
+      const a = A[i], e = E[i], b = B[i];
+      const w0 = (1 - u) * (1 - u), w1 = 2 * u * (1 - u), w2 = u * u;
+      p.set(a.x * w0 + e.x * w1 + b.x * w2, a.y * w0 + e.y * w1 + b.y * w2, a.z * w0 + e.z * w1 + b.z * w2);
+      positions.push(p.x, p.y, p.z);
+      uvs.push(perim[i] / SIDE_UV_MM, (A[i].distanceTo(bottom[i]) + 1.4 * f * u) / SIDE_UV_MM);
+    }
+  }
+  const sideRingCount = SIDE_RINGS + 1 + FILLET_RINGS;
+  for (let s = 0; s < sideRingCount - 1; s++) {
     const a = s * N, b = (s + 1) * N;
     for (let i = 0; i < N; i++) {
       const j = (i + 1) % N;
@@ -123,22 +156,22 @@ export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
     }
   }
   const sideIndexCount = indices.length;
+  const filletEnd = (sideRingCount - 1) * N; // first vertex of the last fillet ring (== B)
 
-  // ---- top (concentric rings, duplicated edge so the rim keeps a crisp edge)
-  const topStart = sideCount * N;
+  // ---- top: concentric rings from B to the centre (B duplicated so the top has its own UVs)
+  const topStart = sideRingCount * N;
   const uv = (x, z) => [(x + tw / 2) / tw, 1 - (z - (topCz - td / 2)) / td];
   for (let k = 0; k < TOP_RINGS; k++) {
-    const s = 1 - k / TOP_RINGS;
+    const m = 1 - k / TOP_RINGS;
     for (let i = 0; i < N; i++) {
-      const p = topRing[i];
-      const x = p.x * s;
-      const z = topCz + (p.z - topCz) * s;
-      positions.push(x, plane(z) + dish(x, z, s), z);
+      const x = B[i].x * m;
+      const z = topCz + (B[i].z - topCz) * m;
+      positions.push(x, surfaceY(x, z, sInner[i] * m), z);
       uvs.push(...uv(x, z));
     }
   }
   const centreIndex = topStart + TOP_RINGS * N;
-  positions.push(0, plane(topCz) + dish(0, topCz, 0), topCz);
+  positions.push(0, surfaceY(0, topCz, 0), topCz);
   uvs.push(...uv(0, topCz));
   for (let k = 0; k < TOP_RINGS - 1; k++) {
     const a = topStart + k * N, b = topStart + (k + 1) * N;
@@ -156,18 +189,23 @@ export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
   geo.setIndex(indices);
   geo.addGroup(0, sideIndexCount, 0);
   geo.addGroup(sideIndexCount, indices.length - sideIndexCount, 1);
-  fixWinding(geo, centreIndex);
+  fixWinding(geo);
   geo.computeVertexNormals();
-  geo.userData = { bw, bd, tw, td, H };
+  // The fillet ends tangent to the top: give its last ring the top's normals so the seam
+  // between the two groups is invisible.
+  const nrm = geo.attributes.normal;
+  for (let i = 0; i < N; i++) {
+    nrm.setXYZ(filletEnd + i, nrm.getX(topStart + i), nrm.getY(topStart + i), nrm.getZ(topStart + i));
+  }
+  geo.userData = { bw, bd, tw, td, H, topStart, topCount: TOP_RINGS * N + 1 };
   return geo;
 }
 
 // Make sure the top faces point up (so normals and back-face culling are right).
-function fixWinding(geo, centreIndex) {
+function fixWinding(geo) {
   const idx = geo.index.array;
   const pos = geo.attributes.position;
-  // the last triangle touches the centre point of the top
-  const n = idx.length;
+  const n = idx.length; // the last triangle touches the centre point of the top
   const a = new THREE.Vector3().fromBufferAttribute(pos, idx[n - 3]);
   const b = new THREE.Vector3().fromBufferAttribute(pos, idx[n - 2]);
   const c = new THREE.Vector3().fromBufferAttribute(pos, idx[n - 1]);
@@ -181,10 +219,104 @@ function fixWinding(geo, centreIndex) {
   }
 }
 
+/**
+ * Stepped Caps Lock: a full-height cap over the left 1.25u and a low flat step over the
+ * rest of the 1.75u footprint. The step is the cap's own wall cut off flat at about 45% of
+ * the cap height (estimated from photos), set a hair inside the upper part so the two never
+ * show the same surface. The step uses the side material; the legend sits on the upper top.
+ */
+export function buildSteppedKeycapGeometry(profile, sculptRow, wU = 1.75, upperU = 1.25) {
+  const upper = buildKeycapGeometry(profile, sculptRow, upperU, 1);
+  upper.translate((-(wU - upperU) / 2) * UNIT_MM, 0, 0);
+  const H = upper.userData.H;
+  const stepH = Math.max(2.5, 0.45 * H);
+  const k = stepH / H; // fraction of the way up the wall
+  const lerp = (a, b) => a + (b - a) * k;
+  const inside = 0.2; // mm narrower overall, so the step stays inside the upper part's walls
+  const stepProfile = {
+    ...profile,
+    id: `${profile.id}-step`,
+    bottom: { widthMm: profile.bottom.widthMm - inside, depthMm: profile.bottom.depthMm - inside },
+    top: {
+      widthMm: lerp(profile.bottom.widthMm, profile.top.widthMm) - inside,
+      depthMm: lerp(profile.bottom.depthMm, profile.top.depthMm) - inside,
+      skewBackMm: (profile.top.skewBackMm ?? 0) * k,
+    },
+    dish: { type: 'cylindrical', depthMm: 0 },
+    cornerRadiusMm: { bottom: profile.cornerRadiusMm.bottom, top: lerp(profile.cornerRadiusMm.bottom, profile.cornerRadiusMm.top) },
+    topEdgeRadiusMm: 0.5,
+    sideBulgeMm: 0,
+    rows: { S: { heightMm: stepH, topTiltDeg: 0 } },
+  };
+  const step = buildKeycapGeometry(stepProfile, 'S', wU, 1);
+
+  // merge: upper part first (its top keeps its vertex range for the legend), then the step
+  const nU = upper.attributes.position.count;
+  const cat = (name) => {
+    const a = upper.attributes[name].array, b = step.attributes[name].array;
+    const out = new Float32Array(a.length + b.length);
+    out.set(a, 0);
+    out.set(b, a.length);
+    return new THREE.BufferAttribute(out, upper.attributes[name].itemSize);
+  };
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', cat('position'));
+  geo.setAttribute('normal', cat('normal'));
+  geo.setAttribute('uv', cat('uv'));
+  const iu = upper.index.array, is = step.index.array;
+  const idx = new Uint32Array(iu.length + is.length);
+  idx.set(iu, 0);
+  for (let i = 0; i < is.length; i++) idx[iu.length + i] = is[i] + nU;
+  geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  for (const g of upper.groups) geo.addGroup(g.start, g.count, g.materialIndex);
+  geo.addGroup(iu.length, is.length, 0);
+  geo.computeBoundingBox();
+  geo.computeBoundingSphere();
+  geo.userData = { ...upper.userData, bw: step.userData.bw, bd: step.userData.bd, stepped: true, stepH };
+  return geo;
+}
+
 const cache = new Map();
-/** Cached geometry per profile / row / size. */
-export function keycapGeometry(profile, sculptRow, wU, hU) {
-  const key = `${profile.id}|${sculptRow}|${wU}|${hU}`;
-  if (!cache.has(key)) cache.set(key, buildKeycapGeometry(profile, sculptRow, wU, hU));
+/** Cached geometry per profile / row / size (and stepped Caps Lock). */
+export function keycapGeometry(profile, sculptRow, wU, hU, stepped = false) {
+  const key = `${profile.id}|${sculptRow}|${wU}|${hU}|${stepped ? 's' : ''}`;
+  if (!cache.has(key)) {
+    cache.set(key, stepped ? buildSteppedKeycapGeometry(profile, sculptRow, wU) : buildKeycapGeometry(profile, sculptRow, wU, hU));
+  }
   return cache.get(key);
+}
+
+/**
+ * A per-key geometry that shares the cached cap's positions, normals and index but has its
+ * own UVs: the top maps into its rectangle of the legend atlas, and every other vertex (walls,
+ * edge roll, Caps Lock step) samples one plain spot of that rectangle, so the whole cap uses
+ * a single material. (Single-material meshes also keep the path tracer's material lookup right.)
+ * @param rect { u0, v0, du, dv } in atlas UV space
+ */
+export function keycapWithAtlasUV(base, rect) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', base.attributes.position);
+  g.setAttribute('normal', base.attributes.normal);
+  g.setIndex(base.index);
+  const src = base.attributes.uv.array;
+  const n = base.attributes.position.count;
+  const uvs = new Float32Array(n * 2);
+  // bottom-right of the top surface: legends never reach it
+  const plainU = rect.u0 + 0.9 * rect.du, plainV = rect.v0 + 0.1 * rect.dv;
+  for (let i = 0; i < n; i++) {
+    uvs[i * 2] = plainU;
+    uvs[i * 2 + 1] = plainV;
+  }
+  const { topStart, topCount } = base.userData;
+  for (let i = topStart; i < topStart + topCount; i++) {
+    uvs[i * 2] = rect.u0 + src[i * 2] * rect.du;
+    uvs[i * 2 + 1] = rect.v0 + src[i * 2 + 1] * rect.dv;
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  if (!base.boundingSphere) base.computeBoundingSphere();
+  if (!base.boundingBox) base.computeBoundingBox();
+  g.boundingSphere = base.boundingSphere;
+  g.boundingBox = base.boundingBox;
+  g.userData = { ...base.userData, atlas: true };
+  return g;
 }

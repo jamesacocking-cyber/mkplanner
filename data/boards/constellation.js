@@ -16,9 +16,7 @@ const keys = [
     ['esc', 'Esc'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', '6'],
     ['7', '7'], ['8', '8'], ['9', '9'], ['0', '0'], ['minus', '-'], ['equal', '='],
   ], m),
-  { id: 'bksp', label: 'Backspace', x: 13, y: N, w: 2, h: 1, row: 'N', cluster: 'main', when: { backspace: ['full'] } },
-  { id: 'bksp_split_l', label: '\\', x: 13, y: N, w: 1, h: 1, row: 'N', cluster: 'main', when: { backspace: ['split'] } },
-  { id: 'bksp_split_r', label: '~', x: 14, y: N, w: 1, h: 1, row: 'N', cluster: 'main', when: { backspace: ['split'] } },
+  { id: 'bksp', label: 'Backspace', x: 13, y: N, w: 2, h: 1, row: 'N', cluster: 'main' },
   { id: 'home', label: 'Home', x: 15, y: N, w: 1, h: 1, row: 'N', cluster: 'nav' },
 
   ...row('Q', Q, 0, [
@@ -54,8 +52,19 @@ export default {
   colourway: 'Polycarbonate',
   size: { widthU: 16, heightU: 5 },
   keys,
-  options: {
-    backspace: { label: 'Backspace', choices: { full: '2u', split: 'Split (2 × 1u)' }, default: 'full' },
+  // Finish choices (owner's request, 2026-12-15): the accent piece and the plate can be
+  // brass or anodised in these colours. Plates default to black on every board.
+  finishes: {
+    accent: {
+      label: 'Accent colour',
+      choices: { brass: 'Brass', red: 'Red', blue: 'Blue', green: 'Green', lilac: 'Lilac' },
+      default: 'brass',
+    },
+    plate: {
+      label: 'Plate colour',
+      choices: { black: 'Black', red: 'Red', blue: 'Blue', green: 'Green', lilac: 'Lilac' },
+      default: 'black',
+    },
   },
   case: {
     windows: [{ clusters: ['main', 'nav'], fromX: 0, toX: 16 }],

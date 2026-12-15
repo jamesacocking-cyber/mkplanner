@@ -1,108 +1,234 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { boards } from '../data/boards/index.js';
 import { profiles } from '../data/profiles/index.js';
-import { UNIT_MM, resolveKeys, defaultOptions, capSpec } from '../data/lib/layout.js';
-import { keycapGeometry } from './keycap.js';
-import { buildLoftCase, buildModelCase, CAP_BOTTOM_Y } from './case.js';
+import { gmkSets } from '../data/sets/gmk.js';
+import { UNIT_MM, resolveKeys, defaultOptions, capSpec, southpawActive } from '../data/lib/layout.js';
+import { keycapGeometry, keycapWithAtlasUV } from './keycap.js';
+import { buildLoftCase, buildModelCase, buildUnderside, CAP_BOTTOM_Y } from './case.js';
 import { caseDesign } from './caseShapes.js';
-import { colourways, keyCategory } from './styles.js';
+import { keyCategory, readableLegend } from './styles.js';
+import { loadLegendFont, buildLegendAtlas } from './legends.js';
+import { lightingPresets, DEFAULT_LIGHTING, buildEnvironment, keyLight, keyIndex, luminance } from './lighting.js';
+import { scenes, DEFAULT_SCENE, deskmats, buildScene, buildDeskmat, DESKMAT } from './scenes.js';
 
 const deg = (d) => (d * Math.PI) / 180;
+const DEFAULT_SET = 'olivia';
+const PHOTO_MAX_SAMPLES = 1000;
+const PHOTO_MAX_PIXELS = 2.6e6; // path-traced pixels per frame; keeps retina screens responsive
 
 // ---------------------------------------------------------------- state
 const params = new URLSearchParams(location.search);
 const state = {
   boardId: params.get('board') ?? boards[0].id,
   profileId: params.get('profile') ?? profiles[0].id,
-  colourway: params.get('colourway') ?? 'beige',
+  setId: params.get('set') ?? DEFAULT_SET,
   legends: params.get('legends') !== '0',
+  lighting: lightingPresets[params.get('light')] ? params.get('light') : DEFAULT_LIGHTING,
+  scene: scenes[params.get('scene')] ? params.get('scene') : DEFAULT_SCENE,
+  deskmat: deskmats[params.get('mat')] ? params.get('mat') : 'none',
   options: {},
+  finish: {},
+  flipped: false, // the Bottom view turns the board over
 };
 
 // ---------------------------------------------------------------- renderer
 const canvas = document.getElementById('view');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.type = THREE.VSMShadowMap;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xdedfe2);
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-
-const camera = new THREE.PerspectiveCamera(30, 1, 5, 5000);
+const camera = new THREE.PerspectiveCamera(30, 1, 5, 8000);
 const controls = new OrbitControls(camera, canvas);
-controls.addEventListener('change', render);
+controls.addEventListener('change', onCameraChange);
 
-const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-sun.position.set(-150, 420, 260);
+// Key light: the brightest source of the lighting preset, so the live view has shadows.
+// (Image-based lighting from the preset's HDR room does the rest.) Not used in Photo mode,
+// where the path tracer lights the scene from the HDR room alone.
+const sun = new THREE.DirectionalLight(0xffffff, 1);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -320, right: 320, top: 200, bottom: -200, near: 10, far: 1200 });
-sun.shadow.radius = 4;
-scene.add(sun);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9590, 0.35));
+Object.assign(sun.shadow.camera, { left: -340, right: 340, top: 340, bottom: -340, near: 10, far: 2400 });
+sun.shadow.bias = -0.0005;
+sun.shadow.blurSamples = 16;
+scene.add(sun, sun.target);
 
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.18 }));
+// Desk: a matte surface whose far edge blends into the background (see updateBackground)
+const groundMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 1, metalness: 0, specularIntensity: 0 });
+const ground = new THREE.Mesh(new THREE.CircleGeometry(5000, 96), groundMat);
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
 
-let boardGroup = null;
+// Live view post-processing: MSAA HDR target, ground-truth ambient occlusion, tone mapping
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
+composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, 1, 1);
+gtao.blendIntensity = 0.9;
+gtao.updateGtaoMaterial({ radius: 7, distanceExponent: 1.4, thickness: 2.5, distanceFallOff: 1, scale: 1, samples: 16, screenSpaceRadius: false });
+gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, radiusExponent: 1, rings: 2, samples: 16 });
+composer.addPass(gtao);
+composer.addPass(new OutputPass());
 
-// ---------------------------------------------------------------- legends
-function legendTexture(text, colours, wU, hU, category) {
-  const px = 96;
-  const c = document.createElement('canvas');
-  c.width = Math.round(px * wU);
-  c.height = Math.round(px * hU);
-  const g = c.getContext('2d');
-  g.fillStyle = colours.cap;
-  g.fillRect(0, 0, c.width, c.height);
-  if (text && state.legends) {
-    g.fillStyle = colours.legend;
-    const big = category === 'alpha' && text.length <= 2;
-    g.font = `${big ? 34 : 19}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
-    g.textBaseline = 'top';
-    if (big) g.fillText(text.toUpperCase(), 22, 18);
-    else g.fillText(text, 18, 20);
+let boardGroup = null;
+let sceneGroup = null; // office scene (desk, wall, objects); null for the studio backdrop
+let deskmatGroup = null;
+
+// ---------------------------------------------------------------- lookups
+const currentBoard = () => boards.find((b) => b.id === state.boardId) ?? boards[0];
+const currentProfile = () => profiles.find((p) => p.id === state.profileId) ?? profiles[0];
+const currentSet = () => gmkSets.find((s) => s.id === state.setId) ?? gmkSets.find((s) => s.id === DEFAULT_SET) ?? gmkSets[0];
+const currentLighting = () => lightingPresets[state.lighting] ?? lightingPresets[DEFAULT_LIGHTING];
+
+// ---------------------------------------------------------------- lighting
+// live: environment with part of the key light taken out (the shadow-casting sun has it)
+// full: the whole room, for Photo mode (built when first needed)
+const light = { preset: null, share: 0, live: null, full: null, fullUp: [1, 1, 1] };
+
+function applyLighting() {
+  const preset = currentLighting();
+  const share = keyIndex(preset) >= 0 ? (preset.key.share ?? 0.7) : 0;
+  for (const t of new Set([light.live, light.full])) t?.dispose();
+  const live = buildEnvironment(preset, 1024, { keyShare: share });
+  const u = live.userData;
+  Object.assign(light, {
+    preset, share, live, full: share > 0 ? null : live,
+    // what an upward-facing surface receives from the whole room
+    fullUp: u.upIrradiance.map((v, i) => v + share * u.keyUpIrradiance[i]),
+  });
+
+  const k = keyLight(preset);
+  sun.color.copy(k.color);
+  if (share > 0) {
+    // the share of the key light's irradiance (per unit of its colour) moves into the sun
+    const ki = u.keyIrradiance;
+    sun.intensity = (share * Math.max(...ki)) / Math.max(k.color.r, k.color.g, k.color.b);
+  } else {
+    sun.intensity = preset.key.intensity;
   }
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
+  sun.position.copy(k.dir).multiplyScalar(1500);
+  sun.shadow.radius = Math.max(2, preset.key.shadowRadius);
+  groundMat.color.set(preset.ground);
+  // automatic exposure: a white card facing up comes out white (times the preset's mood)
+  renderer.toneMappingExposure = ((preset.exposure ?? 1) * Math.PI) / Math.max(1e-4, luminance(light.fullUp));
+  applyEnvironment();
+  if (photo.active && photo.tracer && !photo.needsScene) {
+    photo.tracer.updateMaterials();
+    photo.tracer.updateEnvironment();
+    photoLoop();
+  }
+  render();
+}
+
+function applyEnvironment() {
+  if (photo.active) {
+    light.full ??= buildEnvironment(light.preset, 1024, { keyShare: 0 });
+    scene.environment = light.full;
+  } else {
+    scene.environment = light.live;
+  }
+  sun.visible = !photo.active; // in Photo mode the room's own key light does it all
+  updateBackground();
+}
+
+// The background is the colour a matte surface (the studio desk, or the office wall) has
+// under the room's light, so the studio desk's far edge disappears at the horizon.
+function updateBackground() {
+  const albedo = sceneGroup ? new THREE.Color(sceneGroup.userData.wall) : groundMat.color; // linear
+  const E = light.fullUp.slice();
+  if (!photo.active && light.share > 0) {
+    // live: the sun stands in for its share of the key light
+    const k = keyLight(light.preset);
+    const sunUp = sun.intensity * Math.max(0, k.dir.y);
+    const keyUp = light.live.userData.keyUpIrradiance;
+    E[0] += sunUp * k.color.r - light.share * keyUp[0];
+    E[1] += sunUp * k.color.g - light.share * keyUp[1];
+    E[2] += sunUp * k.color.b - light.share * keyUp[2];
+  }
+  scene.background = new THREE.Color((albedo.r * E[0]) / Math.PI, (albedo.g * E[1]) / Math.PI, (albedo.b * E[2]) / Math.PI);
+}
+
+// ---------------------------------------------------------------- scene and desk mat
+function applyScene({ suggestLighting = true } = {}) {
+  if (sceneGroup) {
+    scene.remove(sceneGroup);
+    disposeGroup(sceneGroup);
+  }
+  sceneGroup = buildScene(state.scene);
+  if (sceneGroup) scene.add(sceneGroup);
+  ground.visible = !sceneGroup; // the studio's seamless floor
+  // shadows: tight around the board in the studio, the whole desk in an office
+  const r = sceneGroup ? 900 : 340;
+  Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r });
+  sun.shadow.camera.updateProjectionMatrix();
+  // stay above the desk in an office (the Bottom view turns the board over instead)
+  controls.maxPolarAngle = sceneGroup ? deg(86) : Math.PI;
+  controls.maxDistance = sceneGroup ? 2600 : 6000;
+  const suggested = scenes[state.scene]?.lighting;
+  if (suggestLighting && suggested && suggested !== state.lighting) {
+    state.lighting = suggested;
+    $('lighting').value = suggested;
+    applyLighting();
+  } else if (light.live) {
+    updateBackground();
+  }
+  if (photo.active) { photo.needsScene = true; photoLoop(); }
+  render();
+}
+
+function applyDeskmat() {
+  if (deskmatGroup) {
+    scene.remove(deskmatGroup);
+    disposeGroup(deskmatGroup);
+  }
+  deskmatGroup = buildDeskmat(state.deskmat);
+  if (deskmatGroup) scene.add(deskmatGroup);
+  placeBoard();
+  if (photo.active) { photo.needsScene = true; photoLoop(); }
+  render();
+}
+
+// ---------------------------------------------------------------- keycap materials
+function capMaterial(profile, atlasTexture) {
+  const pbt = /PBT/.test(profile.material);
+  // ABS doubleshot (GMK, SP): smooth satin; PBT: drier, more matte
+  const finish = pbt ? { roughness: 0.6, ior: 1.57 } : { roughness: 0.3, ior: 1.53 };
+  // one material for every cap: colours and legends both come from the atlas
+  return new THREE.MeshPhysicalMaterial({ ...finish, color: 0xffffff, map: atlasTexture });
 }
 
 // ---------------------------------------------------------------- build
-function currentBoard() { return boards.find((b) => b.id === state.boardId) ?? boards[0]; }
-function currentProfile() { return profiles.find((p) => p.id === state.profileId) ?? profiles[0]; }
-
 function disposeGroup(group) {
+  const mats = new Set();
   group.traverse((o) => {
-    if (o.material) {
-      for (const m of [].concat(o.material)) {
-        if (m.map) m.map.dispose();
-        m.dispose();
-      }
-    }
+    if (o.material) for (const m of [].concat(o.material)) mats.add(m);
     if (o.geometry && !o.geometry.userData.cached) o.geometry.dispose();
   });
+  for (const m of mats) {
+    if (m.userData.keep) continue;
+    for (const key of ['map', 'roughnessMap', 'normalMap']) if (m[key]) m[key].dispose();
+    m.dispose();
+  }
 }
 
 let buildSeq = 0;
 async function build() {
   const seq = ++buildSeq;
+  await loadLegendFont();
   const board = currentBoard();
   const profile = currentProfile();
+  const set = currentSet();
   const opts = { ...defaultOptions(board), ...state.options };
   const keys = resolveKeys(board, opts);
-  const scheme = colourways[state.colourway] ?? colourways.beige;
-  const design = caseDesign(board);
+  const design = caseDesign(board, state.finish);
 
   const group = new THREE.Group();
 
@@ -117,13 +243,15 @@ async function build() {
   deckGroup.rotation.x = angle;
   group.add(deckGroup);
 
+  let caseObj;
+  let deskY = null; // desk height in the board group's frame, when the case defines it
   if (design.kind === 'loft') {
     const a = toDeck(ux0, uy0), b = toDeck(ux1, uy1);
     const bz = design.bezel;
     const outline = { x0: a.x - bz.side, x1: b.x + bz.side, z0: a.z - bz.back, z1: b.z + bz.front, radius: design.radius };
-    // Windows follow the keys when the numpad moves to the left
+    // Windows follow the keys when the numpad sits on the left
     const sp = board.southpaw;
-    const moved = sp && opts[sp.option] === sp.choice;
+    const moved = southpawActive(board, opts);
     const shiftX = (r) => !moved ? r.x : r.cluster === sp.cluster ? r.x - sp.fromX + sp.toX : r.x + sp.shiftOthers;
     const toRect = (r, m) => {
       const p = toDeck(shiftX(r), r.y), q = toDeck(shiftX(r) + r.w, r.y + r.h);
@@ -139,14 +267,25 @@ async function build() {
         ? (ring.desk - Y0 + z * Math.sin(angle)) / Math.cos(angle)
         : topY - ring.top,
     };
-    deckGroup.add(buildLoftCase(design.shape, outline, windows, fillers, design.materials, deck));
+    caseObj = buildLoftCase(design.shape, outline, windows, fillers, design.materials, deck);
+    deckGroup.add(caseObj);
+    deskY = -Y0;
   } else {
-    deckGroup.add(await buildModelCase(design.model, design.materials));
+    caseObj = await buildModelCase(design.model, design.materials);
     if (seq !== buildSeq) return; // a newer build started while the model loaded
+    deckGroup.add(caseObj);
   }
 
-  // Keycaps
-  const isPBT = /PBT/.test(profile.material);
+  // Underside details (Neo65: chroma weight and feet), placed on the case's plan outline
+  if (design.underside) {
+    group.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(caseObj, true);
+    const footprint = { x0: box.min.x, x1: box.max.x, z0: box.min.z, z1: box.max.z };
+    group.add(buildUnderside(design.underside, footprint, deskY ?? box.min.y, design.materials));
+  }
+
+  // Keycaps: one atlas holds every cap's colour and legends, so all caps share one material
+  const caps = [];
   for (const k of keys) {
     if (k.blocked) {
       const p = toDeck(k.x, k.y);
@@ -156,14 +295,15 @@ async function build() {
       continue;
     }
     const sculpt = profile.rowAssignment[k.row];
-    const geo = keycapGeometry(profile, sculpt, k.w, k.h);
-    geo.userData.cached = true;
-    const cat = keyCategory(k);
-    const colours = scheme[cat];
-    const base = { roughness: isPBT ? 0.72 : 0.38, metalness: 0 };
-    const sideMat = new THREE.MeshStandardMaterial({ ...base, color: colours.cap });
-    const topMat = new THREE.MeshStandardMaterial({ ...base, map: legendTexture(k.label, colours, k.w, k.h, cat) });
-    const mesh = new THREE.Mesh(geo, [sideMat, topMat]);
+    const geo = keycapGeometry(profile, sculpt, k.w, k.h, Boolean(k.stepped));
+    const c = set[keyCategory(k)];
+    caps.push({ key: k, geo, tw: geo.userData.tw, td: geo.userData.td, colours: { cap: c.cap, legend: readableLegend(c.cap, c.legend) } });
+  }
+  const atlas = buildLegendAtlas(caps, { showLegends: state.legends });
+  const capMat = capMaterial(profile, atlas.texture);
+  for (const cap of caps) {
+    const k = cap.key;
+    const mesh = new THREE.Mesh(keycapWithAtlasUV(cap.geo, atlas.rects.get(k.id)), capMat);
     const p = toDeck(k.x + k.w / 2, k.y + k.h / 2);
     mesh.position.set(p.x, CAP_BOTTOM_Y, p.z);
     mesh.castShadow = true;
@@ -171,11 +311,7 @@ async function build() {
     mesh.userData.key = k;
     deckGroup.add(mesh);
   }
-
-  // Rest the board on the desk and centre it
-  group.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(group);
-  group.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
+  if (seq !== buildSeq) { disposeGroup(group); return; }
 
   if (boardGroup) {
     scene.remove(boardGroup);
@@ -183,9 +319,24 @@ async function build() {
   }
   boardGroup = group;
   scene.add(boardGroup);
+  placeBoard();
   updateCapsTable(board, profile, keys);
+  if (photo.active) { photo.needsScene = true; photoLoop(); }
   render();
   window.__mkBuilt = seq;
+}
+
+// Rest the board on the desk, centred. Turned over (on its keycaps) for the Bottom view,
+// like a product photo of the underside: back edge at the top of the picture.
+function placeBoard() {
+  if (!boardGroup) return;
+  boardGroup.position.set(0, 0, 0);
+  boardGroup.rotation.set(0, 0, state.flipped ? Math.PI : 0);
+  boardGroup.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(boardGroup, true);
+  const onMat = deskmatGroup ? DESKMAT.thickness : 0;
+  boardGroup.position.set(-(box.min.x + box.max.x) / 2, onMat - box.min.y, -(box.min.z + box.max.z) / 2);
+  boardGroup.updateMatrixWorld(true);
 }
 
 // ---------------------------------------------------------------- camera presets
@@ -195,10 +346,17 @@ const views = {
   top: { dir: [0, 1, 0.001], target: [0, 0, 0] },
   side: { dir: [1, 0.12, 0], target: [0, 15, 0] },
   front: { dir: [0, 0.17, 1], target: [0, 15, 0] },
+  bottom: { dir: [0, 1, 0.001], target: [0, 0, 0], flipped: true },
 };
 function setView(name) {
   const board = currentBoard();
   const v = views[name] ?? views.angled;
+  const flip = Boolean(v.flipped);
+  if (flip !== state.flipped) {
+    state.flipped = flip;
+    placeBoard();
+    if (photo.active) photo.needsScene = true;
+  }
   resize();
   const boardW = board.size.widthU * UNIT_MM + 30;
   const boardD = board.size.heightU * UNIT_MM + 30;
@@ -211,12 +369,132 @@ function setView(name) {
   controls.target.set(...v.target);
   camera.position.copy(controls.target).add(d);
   controls.update();
+  if (photo.active) photoLoop();
   render();
 }
 
-// ---------------------------------------------------------------- UI
-const $ = (id) => document.getElementById(id);
+function onCameraChange() {
+  if (photo.active && photo.tracer && !photo.needsScene) {
+    photo.tracer.updateCamera();
+    photoLoop();
+  }
+  render();
+}
 
+// ---------------------------------------------------------------- Photo mode (path tracing)
+// three-gpu-pathtracer, loaded on first use. It renders progressively into the canvas:
+// a low-resolution preview while the camera moves, then full-resolution samples that
+// converge to soft shadows, glossy reflections and light through the polycarbonate.
+const photo = { active: false, module: null, tracer: null, needsScene: true, looping: false, error: null };
+const $ = (id) => document.getElementById(id);
+const setPhotoStatus = (text) => { $('photo-status').textContent = text; };
+
+async function setPhoto(on) {
+  if (on === photo.active) return;
+  photo.active = on;
+  $('photo').classList.toggle('active', on);
+  $('photo').textContent = on ? 'Live view' : 'Photo mode';
+  if (!on) {
+    applyEnvironment();
+    setPhotoStatus('Photo mode path-traces the scene for realistic light, reflections and shadows.');
+    render();
+    return;
+  }
+  setPhotoStatus('Loading the path tracer…');
+  try {
+    photo.module ??= await import('three-gpu-pathtracer');
+  } catch (e) {
+    console.error(e);
+    photo.active = false;
+    $('photo').classList.remove('active');
+    $('photo').textContent = 'Photo mode';
+    setPhotoStatus('Photo mode could not load in this browser.');
+    return;
+  }
+  if (!photo.active) return;
+  if (!photo.tracer) {
+    const t = new photo.module.WebGLPathTracer(renderer);
+    t.tiles.set(2, 2);
+    t.textureSize.set(2048, 2048); // legend atlas detail survives
+    t.bounces = 6;
+    t.transmissiveBounces = 10; // polycarbonate cases need several refraction steps
+    t.filterGlossyFactor = 0.5;
+    t.dynamicLowRes = true;
+    t.lowResScale = 0.25;
+    t.minSamples = 2;
+    t.renderDelay = 0;
+    t.fadeDuration = 250;
+    photo.tracer = t;
+  }
+  photo.needsScene = true;
+  photoLoop();
+}
+
+function preparePhotoScene() {
+  applyEnvironment(); // whole room, no sun
+  ground.visible = !sceneGroup && camera.position.y > 0;
+  photo.tracer.setScene(scene, camera);
+  photo.needsScene = false;
+}
+
+function photoRenderScale() {
+  const px = canvas.width * canvas.height;
+  return Math.min(1, Math.sqrt(PHOTO_MAX_PIXELS / Math.max(1, px)));
+}
+
+function photoLoop() {
+  if (!photo.active || photo.looping) return;
+  photo.looping = true;
+  const step = () => {
+    if (!photo.active || !photo.tracer) { photo.looping = false; return; }
+    if (photo.needsScene) {
+      setPhotoStatus('Preparing the scene…');
+      // let the status paint before the (synchronous) scene build
+      setTimeout(() => {
+        if (photo.active) {
+          try {
+            preparePhotoScene();
+          } catch (e) {
+            console.error(e);
+            photo.looping = false;
+            setPhotoStatus(`Photo mode failed: ${e.message}`);
+            return;
+          }
+        }
+        requestAnimationFrame(step);
+      }, 30);
+      return;
+    }
+    resize();
+    const t = photo.tracer;
+    t.renderScale = photoRenderScale();
+    if (t.samples < PHOTO_MAX_SAMPLES) {
+      t.renderSample();
+      setPhotoStatus(t.isCompiling ? 'Compiling the path tracer (first time only)…' : `Rendering: ${Math.floor(t.samples)} of ${PHOTO_MAX_SAMPLES} samples. Move the view to re-render.`);
+      requestAnimationFrame(step);
+    } else {
+      setPhotoStatus(`Done: ${PHOTO_MAX_SAMPLES} samples. Save image to keep it.`);
+      photo.looping = false;
+    }
+  };
+  requestAnimationFrame(step);
+}
+
+function saveImage() {
+  if (!photo.active) renderNow();
+  const board = currentBoard(), set = currentSet(), profile = currentProfile();
+  const name = `${board.id}-${set.id}-${profile.id}${photo.active ? '-photo' : ''}.png`;
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }, 'image/png');
+}
+
+// ---------------------------------------------------------------- UI
 function fillSelect(sel, items, value) {
   sel.innerHTML = '';
   for (const [v, label] of items) {
@@ -228,23 +506,61 @@ function fillSelect(sel, items, value) {
   sel.value = value;
 }
 
-function buildOptionsUI() {
-  const board = currentBoard();
-  state.options = { ...defaultOptions(board) };
-  const box = $('options');
+function choiceUI(box, spec, values, onChange) {
   box.innerHTML = '';
-  for (const [group, o] of Object.entries(board.options ?? {})) {
+  for (const [group, o] of Object.entries(spec ?? {})) {
     const label = document.createElement('label');
     label.textContent = o.label;
     const sel = document.createElement('select');
-    fillSelect(sel, Object.entries(o.choices), state.options[group]);
-    sel.addEventListener('change', () => { state.options[group] = sel.value; build(); });
+    fillSelect(sel, Object.entries(o.choices), values[group]);
+    sel.addEventListener('change', () => { values[group] = sel.value; onChange(); });
     label.appendChild(sel);
     box.appendChild(label);
   }
-  $('board-notes').textContent =
-    `${board.colourway} · ${board.case.typingAngleDeg}° typing angle`;
+  box.hidden = !box.childElementCount;
 }
+
+function buildBoardUI() {
+  const board = currentBoard();
+  state.options = { ...defaultOptions(board) };
+  state.finish = {};
+  for (const [group, f] of Object.entries(board.finishes ?? {})) {
+    const fromUrl = params.get(group);
+    state.finish[group] = fromUrl && f.choices[fromUrl] ? fromUrl : f.default;
+  }
+  choiceUI($('options'), board.options, state.options, build);
+  choiceUI($('finishes'), board.finishes, state.finish, build);
+  $('board-notes').textContent = `${board.colourway} · ${board.case.typingAngleDeg}° typing angle`;
+}
+
+const setLabel = (s) => `${s.name}${s.year ? ` (${s.year})` : ''}`;
+function fillSetList() {
+  const q = $('set-search').value.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  const match = (s) => {
+    const hay = `${s.name} ${s.designer ?? ''} ${s.year ?? ''}`.toLowerCase();
+    return words.every((w) => hay.includes(w));
+  };
+  const list = gmkSets.filter(match);
+  fillSelect($('set'), list.map((s) => [s.id, setLabel(s)]), state.setId);
+  if (!list.some((s) => s.id === state.setId)) $('set').selectedIndex = -1;
+}
+
+function updateSetNotes() {
+  const s = currentSet();
+  const sw = (c, letter) => `<span style="background:${c.cap};color:${c.legend}">${letter}</span>`;
+  const source = s.colourSource === 'codes'
+    ? 'Colours from the set\'s published colour codes.'
+    : s.colourSource === 'kit image'
+      ? 'Colours sampled from the base kit picture.'
+      : 'Rough colours: estimated from the kit picture, check the set page.';
+  const links = [s.page && `<a href="${s.page}" target="_blank" rel="noopener">Set page</a>`, s.gb && `<a href="${s.gb}" target="_blank" rel="noopener">Group buy</a>`].filter(Boolean).join('');
+  $('set-notes').innerHTML =
+    `<div><span class="swatches">${sw(s.alpha, 'A')}${sw(s.mod, 'M')}${sw(s.accent, 'E')}</span>${escapeHtml(setLabel(s))}${s.designer ? ` · ${escapeHtml(s.designer)}` : ''}</div>` +
+    `<div>${source}</div>` +
+    (links ? `<div class="set-links">${links}</div>` : '');
+}
+const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function updateCapsTable(board, profile, keys) {
   const counts = new Map();
@@ -253,39 +569,79 @@ function updateCapsTable(board, profile, keys) {
     const s = capSpec(k, profile);
     counts.set(s, (counts.get(s) ?? 0) + 1);
   }
-  const rows = [...counts.entries()].sort((a, b) => {
-    const [wa, ra] = [parseFloat(a[0]), a[0].split(' ').find((p) => p.startsWith('R'))];
-    const [wb, rb] = [parseFloat(b[0]), b[0].split(' ').find((p) => p.startsWith('R'))];
-    return ra.localeCompare(rb) || wa - wb;
-  });
+  // order rows the way the profile's sculpt rows run from the top of the board down
+  const rowOrder = [...new Set(['F', 'N', 'Q', 'A', 'Z', 'B'].map((r) => profile.rowAssignment[r]))];
+  const rowOf = (spec) => rowOrder.indexOf(spec.split(' ').find((t) => rowOrder.includes(t)));
+  const rows = [...counts.entries()].sort((a, b) => rowOf(a[0]) - rowOf(b[0]) || parseFloat(a[0]) - parseFloat(b[0]) || a[0].localeCompare(b[0]));
   $('caps').innerHTML =
     `<div class="caps-total">${keys.filter((k) => !k.blocked).length} caps</div>` +
     rows.map(([s, n]) => `<div><span>${s.replace(' x', ' × ').replace('x2u', '2u tall')}</span><b>${n}</b></div>`).join('');
-  $('profile-notes').textContent = profile.confidence;
+  $('profile-notes').textContent = `${profile.manufacturer} · ${profile.material}. ${profile.confidence}`;
+}
+
+// Light / dark page theme. A studio backdrop follows the theme, so the whole screen matches.
+function applyTheme(theme, { persist = true } = {}) {
+  document.documentElement.dataset.theme = theme;
+  $('theme').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  if (persist) { try { localStorage.setItem('mkplanner-theme', theme); } catch { /* private mode */ } }
+  const studio = theme === 'dark' ? 'studioDark' : 'studio';
+  if ((state.lighting === 'studio' || state.lighting === 'studioDark') && state.lighting !== studio) {
+    state.lighting = studio;
+    $('lighting').value = studio;
+    if (light.live) applyLighting();
+  }
 }
 
 function initUI() {
   fillSelect($('board'), boards.map((b) => [b.id, b.name]), state.boardId);
   fillSelect($('profile'), profiles.map((p) => [p.id, p.name]), state.profileId);
-  fillSelect($('colourway'), Object.entries(colourways).map(([id, c]) => [id, c.name]), state.colourway);
+  fillSelect($('lighting'), Object.entries(lightingPresets).map(([id, p]) => [id, p.name]), state.lighting);
+  fillSelect($('scene'), Object.entries(scenes).map(([id, sc]) => [id, sc.name]), state.scene);
+  fillSelect($('deskmat'), Object.entries(deskmats).map(([id, m]) => [id, m.name]), state.deskmat);
+  $('set-search').placeholder = `Search ${gmkSets.length} sets, designers or years`;
+  fillSetList();
+  updateSetNotes();
   $('legends').checked = state.legends;
 
-  $('board').addEventListener('change', (e) => { state.boardId = e.target.value; buildOptionsUI(); build(); setView('angled'); });
+  $('board').addEventListener('change', (e) => { state.boardId = e.target.value; buildBoardUI(); build(); setView('angled'); });
   $('profile').addEventListener('change', (e) => { state.profileId = e.target.value; build(); });
-  $('colourway').addEventListener('change', (e) => { state.colourway = e.target.value; build(); });
+  $('set-search').addEventListener('input', fillSetList);
+  $('set').addEventListener('change', (e) => { if (!e.target.value) return; state.setId = e.target.value; updateSetNotes(); build(); });
   $('legends').addEventListener('change', (e) => { state.legends = e.target.checked; build(); });
+  $('lighting').addEventListener('change', (e) => { state.lighting = e.target.value; applyLighting(); });
+  $('scene').addEventListener('change', (e) => { state.scene = e.target.value; applyScene(); });
+  $('deskmat').addEventListener('change', (e) => { state.deskmat = e.target.value; applyDeskmat(); });
   for (const btn of document.querySelectorAll('[data-view]')) btn.addEventListener('click', () => setView(btn.dataset.view));
-  buildOptionsUI();
+  $('photo').addEventListener('click', () => setPhoto(!photo.active));
+  $('save').addEventListener('click', saveImage);
+  $('theme').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+  // explicit ?light= wins over the theme's studio choice
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  if (params.get('light')) {
+    $('theme').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  } else {
+    applyTheme(theme, { persist: false });
+  }
+  buildBoardUI();
 }
 
-// ---------------------------------------------------------------- render loop (on demand)
+// ---------------------------------------------------------------- rendering (on demand)
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
-  if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) {
+  const pr = renderer.getPixelRatio();
+  if (canvas.width !== Math.round(w * pr) || canvas.height !== Math.round(h * pr)) {
     renderer.setSize(w, h, false);
+    composer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (photo.active && photo.tracer && !photo.needsScene) photo.tracer.updateCamera();
   }
+}
+function renderNow() {
+  resize();
+  if (photo.active) return; // the photo loop owns the canvas
+  ground.visible = !sceneGroup && camera.position.y > 0;
+  composer.render();
 }
 let pending = false;
 function render() {
@@ -293,13 +649,15 @@ function render() {
   pending = true;
   requestAnimationFrame(() => {
     pending = false;
-    resize();
-    renderer.render(scene, camera);
+    renderNow();
   });
 }
-window.addEventListener('resize', render);
+window.addEventListener('resize', () => { render(); if (photo.active) photoLoop(); });
 
 initUI();
+applyLighting();
+applyScene({ suggestLighting: !params.get('light') });
+applyDeskmat();
 build();
 setView(params.get('view') ?? 'angled');
 if (params.get('cam')) {
@@ -308,6 +666,7 @@ if (params.get('cam')) {
   controls.target.set(c[3] ?? 0, c[4] ?? 0, c[5] ?? 0);
   controls.update();
 }
+if (params.get('photo') === '1') setPhoto(true);
 
 // For automated checks
-window.__mk = { state, build, setView, renderNow: () => { resize(); renderer.render(scene, camera); }, scene, camera };
+window.__mk = { state, build, setView, setPhoto, photo, renderNow, scene, camera, applyLighting, applyScene, applyDeskmat, light, renderer };

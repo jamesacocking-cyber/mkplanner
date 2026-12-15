@@ -27,6 +27,7 @@ export default {
   top: { widthMm: 13.4, depthMm: 13.6, skewBackMm: 0.5 },
   dish: { type: 'spherical', depthMm: 1.0, homingDepthMm: 1.6 },
   cornerRadiusMm: { bottom: 1.6, top: 3.6 },
+  topEdgeRadiusMm: 1.0,
   sideBulgeMm: 0.7, // rounded, slightly convex sides
   rows: {
     R1: { heightMm: 8.5, topTiltDeg: -4 },

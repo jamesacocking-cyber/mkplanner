@@ -66,8 +66,11 @@ function loftPart(spec, outline, deck) {
   const pos = [];
   for (const ring of rings) for (const p of ring) pos.push(...p);
   const idx = [];
-  for (let s = 0; s < rings.length - 1; s++) {
-    const a = s * N, b = (s + 1) * N;
+  // closeLoop: join the last ring back to the first, so a slab-like part is a closed solid
+  // (needed for refraction in Photo mode)
+  const segs = spec.closeLoop ? rings.length : rings.length - 1;
+  for (let s = 0; s < segs; s++) {
+    const a = s * N, b = ((s + 1) % rings.length) * N;
     for (let i = 0; i < N; i++) {
       const j = (i + 1) % N;
       idx.push(a + i, b + i, b + j, a + i, b + j, a + j);
@@ -124,12 +127,18 @@ export function buildLoftCase(shape, outline, windows, fillers, materials, deck)
   const f = shape.frame;
   const fi = f.inset;
   const top = shape.topY - (f.drop ?? 0);
-  const s = roundedRectPath(new THREE.Shape(), outline.x0 + fi, outline.z0 + fi, outline.x1 - fi, outline.z1 - fi, Math.max(0.5, outline.radius - fi));
-  for (const w of windows) s.holes.push(roundedRectPath(new THREE.Path(), w.x0, w.z0, w.x1, w.z1, f.windowRadius ?? 0.8));
-  const frameGeo = new THREE.ExtrudeGeometry(s, { depth: top, bevelEnabled: false, curveSegments: 6 });
+  const b0 = f.bevel ?? 0;
+  const s = roundedRectPath(new THREE.Shape(), outline.x0 + fi + b0, outline.z0 + fi + b0, outline.x1 - fi - b0, outline.z1 - fi - b0, Math.max(0.5, outline.radius - fi - b0));
+  for (const w of windows) s.holes.push(roundedRectPath(new THREE.Path(), w.x0 - b0, w.z0 - b0, w.x1 + b0, w.z1 + b0, (f.windowRadius ?? 0.8) + b0));
+  // A small bevel catches the light along every edge, which is what makes polished metal
+  // read as polished.
+  const bv = f.bevel ?? 0;
+  const frameGeo = new THREE.ExtrudeGeometry(s, {
+    depth: top - 2 * bv, bevelEnabled: bv > 0, bevelThickness: bv, bevelSize: bv, bevelSegments: 3, curveSegments: 8,
+  });
   frameGeo.rotateX(Math.PI / 2); // shape XY -> deck XZ, extrusion goes down
   const frame = new THREE.Mesh(frameGeo, materials[f.material]);
-  frame.position.y = top;
+  frame.position.y = top - bv;
   frame.castShadow = true;
   frame.receiveShadow = true;
   group.add(frame);
@@ -216,5 +225,42 @@ export async function buildModelCase(model, materials) {
     group.add(m);
   }
   if (model.internals) group.add(internals([model.internals]));
+  return group;
+}
+
+// ---------------------------------------------------------------- underside
+/**
+ * Bottom weight and rubber feet, placed from measurements taken off a bottom-view photo.
+ * Built in the board group's frame (before grounding), where the desk is at y = deskY and
+ * the case's plan outline is `footprint` { x0, x1, z0, z1 } (back = z0).
+ */
+export function buildUnderside(spec, footprint, deskY, materials) {
+  const group = new THREE.Group();
+  const fh = spec.feetHeightMm ?? 1.6;
+  const w = spec.weight;
+  if (w) {
+    const x0 = footprint.x0 + w.fromSideMm, x1 = footprint.x1 - w.fromSideMm;
+    const z0 = footprint.z0 + w.fromBackMm, z1 = z0 + w.depthMm;
+    const y = deskY - 0.25; // a hair proud of the case bottom
+    // Face, seen from below with the back edge at the top: texture left = keyboard right.
+    const face = new THREE.BufferGeometry();
+    face.setAttribute('position', new THREE.Float32BufferAttribute([x1, y, z0, x0, y, z0, x1, y, z1, x0, y, z1], 3));
+    face.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0, 0, 1, 0], 2));
+    face.setAttribute('normal', new THREE.Float32BufferAttribute([0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0], 3));
+    face.setIndex([0, 2, 1, 1, 2, 3]);
+    const faceMesh = new THREE.Mesh(face, materials.weightFace);
+    faceMesh.receiveShadow = true;
+    group.add(faceMesh);
+  }
+  for (const foot of spec.feet ?? []) {
+    const r = foot.radiusMm;
+    const zs = foot.fromBackMm !== undefined ? footprint.z0 + foot.fromBackMm : footprint.z1 - foot.fromFrontMm;
+    for (const x of [footprint.x0 + foot.fromSideMm, footprint.x1 - foot.fromSideMm]) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, fh, 24), materials.rubber);
+      m.position.set(x, deskY - fh / 2, zs);
+      m.castShadow = true;
+      group.add(m);
+    }
+  }
   return group;
 }

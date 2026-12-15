@@ -1,0 +1,224 @@
+import * as THREE from 'three';
+
+// Lighting presets.
+//
+// Each preset describes a room: a soft gradient for the walls, ceiling and floor, plus
+// rectangular area lights (softboxes, windows, lamps, bounce scrims) placed by direction.
+// It is baked into an HDR equirectangular environment. In Photo mode that environment is
+// the only light source and the path tracer turns it into soft shadows and real reflections.
+//
+// The live view cannot shadow image-based light, so it splits the key light: `share` of
+// it becomes a shadow-casting directional light and the rest stays in the environment,
+// which keeps the light's shape visible in reflections.
+//
+// Exposure is automatic: a white card facing up renders white, times the preset's
+// `exposure` (below 1 for a darker mood).
+//
+// Directions: azimuth 0 = towards the typist (front), 90 = right, -90 = left, 180 = behind.
+// Elevation 0 = level with the desk, 90 = straight above. Sizes are angular, in degrees.
+// Radiances are linear.
+
+export const lightingPresets = {
+  studio: {
+    name: 'Studio softboxes',
+    room: { ceiling: [0.34, 0.34, 0.35], horizon: [0.26, 0.26, 0.27], floor: [0.1, 0.1, 0.1] },
+    lights: [
+      { az: -35, el: 52, w: 58, h: 42, radiance: 5, color: [1, 0.98, 0.95] }, // key, overhead front-left
+      { az: 180, el: 38, w: 150, h: 62, radiance: 1.15, color: [1, 1, 1] }, // white sweep and scrim behind
+      { az: 75, el: 22, w: 16, h: 48, radiance: 2.2, color: [1, 1, 1] }, // strip, right
+      { az: -120, el: 18, w: 40, h: 30, radiance: 0.8, color: [1, 1, 1] }, // bounce card, back left
+    ],
+    key: { light: 0, share: 0.8, shadowRadius: 12 },
+    ground: '#d2d3d6',
+    exposure: 1,
+  },
+  studioDark: {
+    name: 'Studio, dark backdrop',
+    room: { ceiling: [0.035, 0.035, 0.037], horizon: [0.025, 0.025, 0.027], floor: [0.012, 0.012, 0.012] },
+    lights: [
+      { az: -35, el: 52, w: 58, h: 42, radiance: 5, color: [1, 0.98, 0.95] }, // key, overhead front-left
+      { az: 180, el: 34, w: 110, h: 14, radiance: 2.4, color: [1, 1, 1] }, // long strip behind (rim, frame highlight)
+      { az: 75, el: 22, w: 16, h: 48, radiance: 2.4, color: [1, 1, 1] }, // strip, right
+    ],
+    key: { light: 0, share: 0.7, shadowRadius: 12 },
+    ground: '#3a3b3f',
+    exposure: 0.9,
+  },
+  daylight: {
+    name: 'Daylight window',
+    room: { ceiling: [0.42, 0.42, 0.42], horizon: [0.3, 0.29, 0.27], floor: [0.2, 0.16, 0.12] },
+    lights: [
+      { az: -82, el: 22, w: 72, h: 52, radiance: 6.5, color: [0.9, 0.96, 1.06] }, // window, left
+      { az: -60, el: 55, w: 40, h: 30, radiance: 1.6, color: [0.85, 0.92, 1.05] }, // sky through the window top
+      { az: 95, el: 12, w: 90, h: 50, radiance: 0.5, color: [1, 0.93, 0.84] }, // warm wall bounce, right
+    ],
+    key: { light: 0, share: 0.65, shadowRadius: 16 },
+    ground: '#b9a58c',
+    exposure: 1,
+  },
+  lamp: {
+    name: 'Warm desk lamp',
+    room: { ceiling: [0.03, 0.028, 0.026], horizon: [0.045, 0.038, 0.032], floor: [0.025, 0.02, 0.016] },
+    lights: [
+      { az: 38, el: 58, w: 16, h: 16, radiance: 60, color: [1, 0.74, 0.44] }, // lamp head, above right
+      { az: -125, el: 18, w: 60, h: 40, radiance: 0.22, color: [0.6, 0.72, 1] }, // cool spill from a window
+    ],
+    key: { light: 0, share: 0.85, shadowRadius: 5 },
+    ground: '#4a3a2e',
+    exposure: 0.75,
+  },
+  soft: {
+    name: 'Soft white (overcast)',
+    room: { ceiling: [1.05, 1.05, 1.07], horizon: [0.82, 0.82, 0.83], floor: [0.42, 0.42, 0.42] },
+    lights: [
+      { az: 0, el: 82, w: 110, h: 110, radiance: 0.9, color: [1, 1, 1] }, // overhead diffuser
+    ],
+    key: { dir: [0, 80], intensity: 0.35, shadowRadius: 24 },
+    ground: '#e4e4e4',
+    exposure: 1,
+  },
+  night: {
+    name: 'Night, RGB accents',
+    room: { ceiling: [0.012, 0.012, 0.016], horizon: [0.016, 0.014, 0.02], floor: [0.008, 0.008, 0.01] },
+    lights: [
+      { az: -48, el: 46, w: 12, h: 58, radiance: 7.5, color: [0.92, 0.96, 1.05] }, // tall strip, front-left
+      { az: 150, el: 14, w: 85, h: 9, radiance: 3.2, color: [1, 0.25, 0.78] }, // magenta LED bar, behind right
+      { az: -155, el: 10, w: 70, h: 9, radiance: 2.6, color: [0.15, 0.68, 1] }, // cyan LED bar, behind left
+    ],
+    key: { light: 0, share: 0.6, shadowRadius: 8 },
+    ground: '#1b1b20',
+    exposure: 0.55,
+  },
+  golden: {
+    name: 'Golden hour sun',
+    room: { ceiling: [0.2, 0.26, 0.42], horizon: [0.42, 0.3, 0.22], floor: [0.14, 0.1, 0.07] },
+    lights: [
+      { az: -105, el: 13, w: 5, h: 5, radiance: 900, color: [1, 0.6, 0.3] }, // low sun, left
+      { az: 80, el: 35, w: 100, h: 60, radiance: 0.35, color: [0.55, 0.68, 1] }, // blue sky fill, right
+    ],
+    key: { light: 0, share: 0.9, shadowRadius: 3 },
+    ground: '#b9987a',
+    exposure: 0.9,
+  },
+};
+
+export const DEFAULT_LIGHTING = 'studio';
+
+const rad = (d) => (d * Math.PI) / 180;
+export function dirFromAzEl(az, el) {
+  const a = rad(az), e = rad(el);
+  return new THREE.Vector3(Math.cos(e) * Math.sin(a), Math.sin(e), Math.cos(e) * Math.cos(a));
+}
+
+function smooth(t) {
+  t = Math.min(1, Math.max(0, t));
+  return t * t * (3 - 2 * t);
+}
+
+function prepareLight(l, scale = 1) {
+  const c = dirFromAzEl(l.az, l.el);
+  const up = Math.abs(c.y) > 0.98 ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0);
+  const r = new THREE.Vector3().crossVectors(up, c).normalize();
+  const u = new THREE.Vector3().crossVectors(c, r).normalize();
+  return {
+    c, r, u,
+    hx: Math.tan(rad(l.w / 2)), hy: Math.tan(rad(l.h / 2)),
+    soft: l.soft ?? 0.12,
+    full: l.color.map((v) => v * l.radiance),
+    rgb: l.color.map((v) => v * l.radiance * scale),
+  };
+}
+
+/** The preset's key light index, or -1 when its key is a separate direction. */
+export function keyIndex(preset) {
+  return preset.key.light ?? -1;
+}
+
+/**
+ * Bake a preset into an HDR equirectangular texture (half float, three's equirect layout:
+ * u = atan(z, x) / 2pi + 0.5, v = asin(y) / pi + 0.5, row 0 at the bottom).
+ * keyShare: fraction of the key light left out (the live view draws it as a directional light).
+ *
+ * userData:
+ *   upIrradiance    irradiance on an upward-facing surface from this texture
+ *   keyUpIrradiance the full key light's part of that (before keyShare)
+ *   keyIrradiance   irradiance from the full key light on a surface facing it
+ */
+export function buildEnvironment(preset, width = 1024, { keyShare = 0 } = {}) {
+  const W = width, H = width / 2;
+  const out = new Uint16Array(W * H * 4);
+  const ki = keyIndex(preset);
+  const lights = preset.lights.map((l, i) => prepareLight(l, i === ki ? 1 - keyShare : 1));
+  const { ceiling, horizon, floor } = preset.room;
+  const toHalf = THREE.DataUtils.toHalfFloat;
+  const rgb = [0, 0, 0];
+  const upIrradiance = [0, 0, 0], keyUpIrradiance = [0, 0, 0], keyIrradiance = [0, 0, 0];
+  const dOmega = ((2 * Math.PI) / W) * (Math.PI / H);
+  for (let j = 0; j < H; j++) {
+    const el = ((j + 0.5) / H - 0.5) * Math.PI;
+    const y = Math.sin(el), cy = Math.cos(el);
+    const wPix = cy * dOmega; // solid angle of a pixel in this row
+    // room: floor below the horizon, walls blending to the ceiling above
+    let base;
+    if (y < 0) {
+      const t = smooth(-y * 6);
+      base = horizon.map((h, k) => h + (floor[k] - h) * t);
+    } else {
+      const t = smooth(y * 1.4);
+      base = horizon.map((h, k) => h + (ceiling[k] - h) * t);
+    }
+    for (let i = 0; i < W; i++) {
+      const phi = ((i + 0.5) / W - 0.5) * 2 * Math.PI;
+      const dx = cy * Math.cos(phi), dz = cy * Math.sin(phi);
+      rgb[0] = base[0]; rgb[1] = base[1]; rgb[2] = base[2];
+      for (let n = 0; n < lights.length; n++) {
+        const L = lights[n];
+        const cosA = dx * L.c.x + y * L.c.y + dz * L.c.z;
+        if (cosA <= 0.05) continue;
+        const px = (dx * L.r.x + y * L.r.y + dz * L.r.z) / cosA;
+        const py = (dx * L.u.x + y * L.u.y + dz * L.u.z) / cosA;
+        const ax = Math.abs(px) / L.hx, ay = Math.abs(py) / L.hy;
+        if (ax >= 1 || ay >= 1) continue;
+        // soft edge, slightly brighter centre like a diffused softbox
+        const m = smooth((1 - ax) / L.soft) * smooth((1 - ay) / L.soft) * (0.88 + 0.12 * (1 - ax * ax) * (1 - ay * ay));
+        rgb[0] += L.rgb[0] * m; rgb[1] += L.rgb[1] * m; rgb[2] += L.rgb[2] * m;
+        if (n === ki) {
+          const wk = m * cosA * wPix;
+          keyIrradiance[0] += L.full[0] * wk; keyIrradiance[1] += L.full[1] * wk; keyIrradiance[2] += L.full[2] * wk;
+          if (y > 0) {
+            const wu = m * y * wPix;
+            keyUpIrradiance[0] += L.full[0] * wu; keyUpIrradiance[1] += L.full[1] * wu; keyUpIrradiance[2] += L.full[2] * wu;
+          }
+        }
+      }
+      if (y > 0) {
+        const wgt = y * wPix;
+        upIrradiance[0] += rgb[0] * wgt; upIrradiance[1] += rgb[1] * wgt; upIrradiance[2] += rgb[2] * wgt;
+      }
+      const o = (j * W + i) * 4;
+      out[o] = toHalf(rgb[0]);
+      out[o + 1] = toHalf(rgb[1]);
+      out[o + 2] = toHalf(rgb[2]);
+      out[o + 3] = toHalf(1);
+    }
+  }
+  const tex = new THREE.DataTexture(out, W, H, THREE.RGBAFormat, THREE.HalfFloatType);
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  tex.colorSpace = THREE.LinearSRGBColorSpace;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearFilter;
+  tex.generateMipmaps = false;
+  tex.needsUpdate = true;
+  tex.userData = { upIrradiance, keyUpIrradiance, keyIrradiance, keyShare };
+  return tex;
+}
+
+/** Direction (unit vector, pointing at the light) and colour of the preset's key light. */
+export function keyLight(preset) {
+  const k = preset.key;
+  if (k.dir) return { dir: dirFromAzEl(k.dir[0], k.dir[1]), color: new THREE.Color(1, 1, 1) };
+  const l = preset.lights[k.light];
+  return { dir: dirFromAzEl(l.az, l.el), color: new THREE.Color(...l.color) };
+}
+
+export const luminance = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];

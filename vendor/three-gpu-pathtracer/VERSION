@@ -1,0 +1,1 @@
+three-gpu-pathtracer 0.0.28 (npm build/index.module.js, MIT). Last release with the WebGL path tracer; 0.0.29+ is WebGPU only.

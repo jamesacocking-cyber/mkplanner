@@ -75,14 +75,20 @@ export function resolveKeys(board, options = defaultOptions(board)) {
     const isBlocked = key.blocked ? matches(key.blocked, opts) : false;
     out.push({ ...key, blocked: isBlocked, when: undefined });
   }
-  const sp = board.southpaw;
-  if (sp && opts[sp.option] === sp.choice) {
+  if (southpawActive(board, opts)) {
+    const sp = board.southpaw;
     for (const k of out) {
       if (k.cluster === sp.cluster) k.x = k.x - sp.fromX + sp.toX;
       else k.x += sp.shiftOthers;
     }
   }
   return out;
+}
+
+/** True when the board's numpad is moved to the left (fixed, or chosen by an option). */
+export function southpawActive(board, options = defaultOptions(board)) {
+  const sp = board.southpaw;
+  return Boolean(sp && (sp.always || options[sp.option] === sp.choice));
 }
 
 /** Every combination of option choices for a board. */

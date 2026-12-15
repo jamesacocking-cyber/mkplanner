@@ -9,9 +9,12 @@ import { row } from '../lib/layout.js';
 // - F row sits 0.25u above the number row.
 // - Nav cluster is 3 columns (0.25u gap from main), numpad is 4 columns (0.25u gap from nav),
 //   and the numpad has an extra row of 4 keys level with the F row.
-// - Bottom row is 1.5 / 1 / 1.5 / 7u / 1.5 / 1 / 1.5. The case frame decides which keys show:
-//   WK shows all, WKL blocks the two 1u keys, HHKB blocks the two outer 1.5u keys.
+// - Bottom row is 1.5 / 1 / 1.5 / 7u / 1.5 / 1 / 1.5 (WK frame, so every position is capped).
 // - The numpad can be moved to the left (southpaw) without extra parts.
+//
+// Only the owner's build is modelled (confirmed 2026-12-15): WK frame, numpad on the left,
+// 2u Backspace, ANSI Enter, stepped Caps Lock, 2.75u right Shift, 2u vertical numpad + and
+// Enter, 2u numpad 0. The PCB's other options (split keys, ISO, WKL, HHKB) are left out.
 
 const F = 0, N = 1.25, Q = 2.25, A = 3.25, Z = 4.25, B = 5.25;
 const NAV = 15.25, NP = 18.5;
@@ -37,9 +40,7 @@ const keys = [
     ['grave', '`'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', '6'],
     ['7', '7'], ['8', '8'], ['9', '9'], ['0', '0'], ['minus', '-'], ['equal', '='],
   ], main),
-  { id: 'bksp', label: 'Backspace', x: 13, y: N, w: 2, h: 1, row: 'N', cluster: 'main', when: { backspace: ['full'] } },
-  { id: 'bksp_split_l', label: '\\', x: 13, y: N, w: 1, h: 1, row: 'N', cluster: 'main', when: { backspace: ['split'] } },
-  { id: 'bksp_split_r', label: 'Bksp', x: 14, y: N, w: 1, h: 1, row: 'N', cluster: 'main', when: { backspace: ['split'] } },
+  { id: 'bksp', label: 'Backspace', x: 13, y: N, w: 2, h: 1, row: 'N', cluster: 'main' },
   ...row('N', N, NAV, [['ins', 'Ins'], ['home', 'Home'], ['pgup', 'PgUp']], nav),
   ...row('N', N, NP, [['numlock', 'Num'], ['kp_slash', '/'], ['kp_star', '*'], ['kp_minus', '-']], np),
 
@@ -48,58 +49,41 @@ const keys = [
     ['tab', 'Tab', 1.5], ['q', 'Q'], ['w', 'W'], ['e', 'E'], ['r', 'R'], ['t', 'T'], ['y', 'Y'],
     ['u', 'U'], ['i', 'I'], ['o', 'O'], ['p', 'P'], ['lbracket', '['], ['rbracket', ']'],
   ], main),
-  { id: 'backslash', label: '\\', x: 13.5, y: Q, w: 1.5, h: 1, row: 'Q', cluster: 'main', when: { enter: ['ansi'] } },
-  { id: 'enter_iso', label: 'Enter', x: 13.5, y: Q, w: 1.5, h: 2, row: 'Q', shape: 'iso_enter', cluster: 'main', when: { enter: ['iso'] } },
+  { id: 'backslash', label: '\\', x: 13.5, y: Q, w: 1.5, h: 1, row: 'Q', cluster: 'main' },
   ...row('Q', Q, NAV, [['del', 'Del'], ['end', 'End'], ['pgdn', 'PgDn']], nav),
   ...row('Q', Q, NP, [['kp7', '7'], ['kp8', '8'], ['kp9', '9']], np),
-  { id: 'kp_plus', label: '+', x: NP + 3, y: Q, w: 1, h: 2, row: 'Q', cluster: 'numpad', when: { numpadPlus: ['full'] } },
-  { id: 'kp_plus_split_t', label: '+', x: NP + 3, y: Q, row: 'Q', w: 1, h: 1, cluster: 'numpad', when: { numpadPlus: ['split'] } },
-  { id: 'kp_plus_split_b', label: '', x: NP + 3, y: A, row: 'A', w: 1, h: 1, cluster: 'numpad', when: { numpadPlus: ['split'] } },
+  { id: 'kp_plus', label: '+', x: NP + 3, y: Q, w: 1, h: 2, row: 'Q', cluster: 'numpad' },
 
   // ---- A (home) row
-  { id: 'caps', label: 'Caps', x: 0, y: A, w: 1.75, h: 1, row: 'A', cluster: 'main', when: { capsLock: ['normal'] } },
-  { id: 'caps_stepped', label: 'Caps', x: 0, y: A, w: 1.75, h: 1, row: 'A', stepped: true, cluster: 'main', when: { capsLock: ['stepped'] } },
+  { id: 'caps', label: 'Caps', x: 0, y: A, w: 1.75, h: 1, row: 'A', stepped: true, cluster: 'main' },
   ...row('A', A, 1.75, [
     ['a', 'A'], ['s', 'S'], ['d', 'D'], ['f', 'F'], ['g', 'G'], ['h', 'H'], ['j', 'J'],
     ['k', 'K'], ['l', 'L'], ['semicolon', ';'], ['quote', "'"],
   ], main),
-  { id: 'enter', label: 'Enter', x: 12.75, y: A, w: 2.25, h: 1, row: 'A', cluster: 'main', when: { enter: ['ansi'] } },
-  { id: 'iso_hash', label: '#', x: 12.75, y: A, w: 1, h: 1, row: 'A', cluster: 'main', when: { enter: ['iso'] } },
+  { id: 'enter', label: 'Enter', x: 12.75, y: A, w: 2.25, h: 1, row: 'A', cluster: 'main' },
   ...row('A', A, NP, [['kp4', '4'], ['kp5', '5'], ['kp6', '6']], np),
 
   // ---- Z row
-  { id: 'lshift', label: 'Shift', x: 0, y: Z, w: 2.25, h: 1, row: 'Z', cluster: 'main', when: { enter: ['ansi'] } },
-  { id: 'lshift_iso', label: 'Shift', x: 0, y: Z, w: 1.25, h: 1, row: 'Z', cluster: 'main', when: { enter: ['iso'] } },
-  { id: 'iso_backslash', label: '\\', x: 1.25, y: Z, w: 1, h: 1, row: 'Z', cluster: 'main', when: { enter: ['iso'] } },
+  { id: 'lshift', label: 'Shift', x: 0, y: Z, w: 2.25, h: 1, row: 'Z', cluster: 'main' },
   ...row('Z', Z, 2.25, [
     ['z', 'Z'], ['x', 'X'], ['c', 'C'], ['v', 'V'], ['b', 'B'], ['n', 'N'], ['m', 'M'],
     ['comma', ','], ['period', '.'], ['slash', '/'],
   ], main),
-  { id: 'rshift', label: 'Shift', x: 12.25, y: Z, w: 2.75, h: 1, row: 'Z', cluster: 'main', when: { rightShift: ['full'] } },
-  { id: 'rshift_split', label: 'Shift', x: 12.25, y: Z, w: 1.75, h: 1, row: 'Z', cluster: 'main', when: { rightShift: ['split'] } },
-  { id: 'rshift_fn', label: 'Fn', x: 14, y: Z, w: 1, h: 1, row: 'Z', cluster: 'main', when: { rightShift: ['split'] } },
+  { id: 'rshift', label: 'Shift', x: 12.25, y: Z, w: 2.75, h: 1, row: 'Z', cluster: 'main' },
   { id: 'up', label: '↑', x: NAV + 1, y: Z, w: 1, h: 1, row: 'Z', cluster: 'nav' },
   ...row('Z', Z, NP, [['kp1', '1'], ['kp2', '2'], ['kp3', '3']], np),
-  { id: 'kp_enter', label: 'Enter', x: NP + 3, y: Z, w: 1, h: 2, row: 'Z', cluster: 'numpad', when: { numpadEnter: ['full'] } },
-  { id: 'kp_enter_split_t', label: '', x: NP + 3, y: Z, w: 1, h: 1, row: 'Z', cluster: 'numpad', when: { numpadEnter: ['split'] } },
-  { id: 'kp_enter_split_b', label: 'Enter', x: NP + 3, y: B, w: 1, h: 1, row: 'B', cluster: 'numpad', when: { numpadEnter: ['split'] } },
+  { id: 'kp_enter', label: 'Enter', x: NP + 3, y: Z, w: 1, h: 2, row: 'Z', cluster: 'numpad' },
 
-  // ---- Bottom row (frame decides which positions are capped)
-  { id: 'lctrl', label: 'Ctrl', x: 0, y: B, w: 1.5, h: 1, row: 'B', cluster: 'main', blocked: { frame: ['hhkb'] } },
-  { id: 'lwin', label: 'Win', x: 1.5, y: B, w: 1, h: 1, row: 'B', cluster: 'main', when: { frame: ['wk', 'wkl'] }, blocked: { frame: ['wkl'] } },
-  { id: 'lalt_hhkb', label: 'Alt', x: 1.5, y: B, w: 1, h: 1, row: 'B', cluster: 'main', when: { frame: ['hhkb'] } },
-  { id: 'lalt', label: 'Alt', x: 2.5, y: B, w: 1.5, h: 1, row: 'B', cluster: 'main', when: { frame: ['wk', 'wkl'] } },
-  { id: 'lwin_hhkb', label: 'Win', x: 2.5, y: B, w: 1.5, h: 1, row: 'B', cluster: 'main', when: { frame: ['hhkb'] } },
+  // ---- Bottom row (WK)
+  { id: 'lctrl', label: 'Ctrl', x: 0, y: B, w: 1.5, h: 1, row: 'B', cluster: 'main' },
+  { id: 'lwin', label: 'Win', x: 1.5, y: B, w: 1, h: 1, row: 'B', cluster: 'main' },
+  { id: 'lalt', label: 'Alt', x: 2.5, y: B, w: 1.5, h: 1, row: 'B', cluster: 'main' },
   { id: 'space', label: '', x: 4, y: B, w: 7, h: 1, row: 'B', cluster: 'main' },
-  { id: 'ralt', label: 'Alt', x: 11, y: B, w: 1.5, h: 1, row: 'B', cluster: 'main', when: { frame: ['wk', 'wkl'] } },
-  { id: 'rwin_hhkb', label: 'Win', x: 11, y: B, w: 1.5, h: 1, row: 'B', cluster: 'main', when: { frame: ['hhkb'] } },
-  { id: 'rwin', label: 'Win', x: 12.5, y: B, w: 1, h: 1, row: 'B', cluster: 'main', when: { frame: ['wk', 'wkl'] }, blocked: { frame: ['wkl'] } },
-  { id: 'ralt_hhkb', label: 'Alt', x: 12.5, y: B, w: 1, h: 1, row: 'B', cluster: 'main', when: { frame: ['hhkb'] } },
-  { id: 'rctrl', label: 'Ctrl', x: 13.5, y: B, w: 1.5, h: 1, row: 'B', cluster: 'main', blocked: { frame: ['hhkb'] } },
+  { id: 'ralt', label: 'Alt', x: 11, y: B, w: 1.5, h: 1, row: 'B', cluster: 'main' },
+  { id: 'rwin', label: 'Win', x: 12.5, y: B, w: 1, h: 1, row: 'B', cluster: 'main' },
+  { id: 'rctrl', label: 'Ctrl', x: 13.5, y: B, w: 1.5, h: 1, row: 'B', cluster: 'main' },
   ...row('B', B, NAV, [['left', '←'], ['down', '↓'], ['right', '→']], nav),
-  { id: 'kp0', label: '0', x: NP, y: B, w: 2, h: 1, row: 'B', cluster: 'numpad', when: { numpadZero: ['full'] } },
-  { id: 'kp0_split_l', label: '0', x: NP, y: B, w: 1, h: 1, row: 'B', cluster: 'numpad', when: { numpadZero: ['split'] } },
-  { id: 'kp00', label: '00', x: NP + 1, y: B, w: 1, h: 1, row: 'B', cluster: 'numpad', when: { numpadZero: ['split'] } },
+  { id: 'kp0', label: '0', x: NP, y: B, w: 2, h: 1, row: 'B', cluster: 'numpad' },
   { id: 'kp_dot', label: '.', x: NP + 2, y: B, w: 1, h: 1, row: 'B', cluster: 'numpad' },
 ];
 
@@ -109,22 +93,8 @@ export default {
   colourway: 'Glacier',
   size: { widthU: 22.5, heightU: 6.25 },
   keys,
-  options: {
-    frame: {
-      label: 'Case frame',
-      choices: { wk: 'WK (all bottom-row keys)', wkl: 'WKL (Winkeyless)', hhkb: 'HHKB' },
-      default: 'wk', // owner's board (confirmed 2026-12-15)
-    },
-    numpadSide: { label: 'Numpad side', choices: { right: 'Right', left: 'Left (southpaw)' }, default: 'left' },
-    backspace: { label: 'Backspace', choices: { full: '2u', split: 'Split (2 × 1u)' }, default: 'full' },
-    enter: { label: 'Enter', choices: { ansi: 'ANSI', iso: 'ISO (solder PCB only)' }, default: 'ansi' },
-    capsLock: { label: 'Caps Lock', choices: { normal: '1.75u', stepped: '1.75u stepped' }, default: 'normal' },
-    rightShift: { label: 'Right Shift', choices: { full: '2.75u', split: '1.75u + 1u' }, default: 'full' },
-    numpadPlus: { label: 'Numpad +', choices: { full: '2u vertical', split: '2 × 1u' }, default: 'full' },
-    numpadEnter: { label: 'Numpad Enter', choices: { full: '2u vertical', split: '2 × 1u' }, default: 'full' },
-    numpadZero: { label: 'Numpad 0', choices: { full: '2u', split: '2 × 1u' }, default: 'full' },
-  },
-  southpaw: { option: 'numpadSide', choice: 'left', cluster: 'numpad', fromX: NP, toX: 0, shiftOthers: 4.25 },
+  // Numpad on the left (owner's build): the numpad moves to x = 0 and everything else shifts right.
+  southpaw: { always: true, cluster: 'numpad', fromX: NP, toX: 0, shiftOthers: 4.25 },
   case: {
     // Two key windows: TKL frame and numpad frame (separate parts on the Pangea).
     windows: [
