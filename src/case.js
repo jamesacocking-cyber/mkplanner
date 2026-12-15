@@ -21,7 +21,7 @@ export const CAP_BOTTOM_Y = 6.8; // keycap bottom edge above the plate top (unpr
 const CORNER_PTS = 8;
 const EDGE_PTS = 6;
 
-function ringPoints(x0, z0, x1, z1, r) {
+function ringPoints(x0, z0, x1, z1, r, sidePts = EDGE_PTS) {
   const hw = (x1 - x0) / 2, hd = (z1 - z0) / 2;
   const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
   r = Math.max(0.2, Math.min(r, hw - 0.1, hd - 0.1));
@@ -41,8 +41,10 @@ function ringPoints(x0, z0, x1, z1, r) {
     const n = corners[(c + 1) % 4];
     const end = pts[pts.length - 1];
     const start = [cx + n.x + r * Math.cos(n.a0), cz + n.z - r * Math.sin(n.a0)];
-    for (let i = 1; i <= EDGE_PTS; i++) {
-      const t = i / (EDGE_PTS + 1);
+    // after corners 1 and 3 come the sides, which run front to back
+    const m = c % 2 ? sidePts : EDGE_PTS;
+    for (let i = 1; i <= m; i++) {
+      const t = i / (m + 1);
       pts.push([end[0] + (start[0] - end[0]) * t, end[1] + (start[1] - end[1]) * t]);
     }
   }
@@ -58,8 +60,8 @@ function insets(inset) {
 function loftPart(spec, outline, deck) {
   const rings = spec.rings.map((ring) => {
     const i = insets(ring.inset ?? 0);
-    const r = Math.max(0.3, outline.radius - Math.min(i.side, i.back, i.front));
-    const pts = ringPoints(outline.x0 + i.side, outline.z0 + i.back, outline.x1 - i.side, outline.z1 - i.front, r);
+    const r = ring.radius ?? Math.max(0.3, outline.radius - Math.min(i.side, i.back, i.front));
+    const pts = ringPoints(outline.x0 + i.side, outline.z0 + i.back, outline.x1 - i.side, outline.z1 - i.front, r, deck.sidePoints);
     return pts.map(([x, z]) => [x, deck.ringY(ring, z), z]);
   });
   const N = rings[0].length;
@@ -75,6 +77,13 @@ function loftPart(spec, outline, deck) {
       const j = (i + 1) % N;
       idx.push(a + i, b + i, b + j, a + i, b + j, a + j);
     }
+  }
+  if (spec.closeTop) {
+    const first = rings[0];
+    const c = first.reduce((acc, p) => [acc[0] + p[0] / N, acc[1] + p[1] / N, acc[2] + p[2] / N], [0, 0, 0]);
+    const ci = pos.length / 3;
+    pos.push(...c);
+    for (let i = 0; i < N; i++) idx.push(i, (i + 1) % N, ci);
   }
   if (spec.closeBottom) {
     const last = rings[rings.length - 1];
@@ -253,10 +262,21 @@ export function buildUnderside(spec, footprint, deskY, materials) {
     group.add(faceMesh);
   }
   for (const foot of spec.feet ?? []) {
-    const r = foot.radiusMm;
     const zs = foot.fromBackMm !== undefined ? footprint.z0 + foot.fromBackMm : footprint.z1 - foot.fromFrontMm;
+    let geo;
+    if (foot.lengthMm) {
+      // long pad, rounded ends, running along the case
+      const L = foot.lengthMm, W = foot.widthMm, r = W / 2;
+      const s = roundedRectPath(new THREE.Shape(), -L / 2, -W / 2, L / 2, W / 2, r);
+      geo = new THREE.ExtrudeGeometry(s, { depth: fh, bevelEnabled: false, curveSegments: 8 });
+      geo.rotateX(Math.PI / 2); // shape XY -> XZ, extrusion goes down
+      geo.translate(0, fh / 2, 0);
+    } else {
+      geo = new THREE.CylinderGeometry(foot.radiusMm, foot.radiusMm, fh, 24);
+    }
+    // fromSideMm is to the pad's centre
     for (const x of [footprint.x0 + foot.fromSideMm, footprint.x1 - foot.fromSideMm]) {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, fh, 24), materials.rubber);
+      const m = new THREE.Mesh(geo, materials.rubber);
       m.position.set(x, deskY - fh / 2, zs);
       m.castShadow = true;
       group.add(m);

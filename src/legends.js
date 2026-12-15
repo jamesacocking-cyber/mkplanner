@@ -27,6 +27,82 @@ const SHIFTED = {
   semicolon: [':', ';'], quote: ['"', "'"], comma: ['<', ','], period: ['>', '.'], slash: ['?', '/'],
   iso_backslash: ['|', '\\'], iso_hash: ['~', '#'], bksp_split_l: ['|', '\\'], bksp_split_r: ['~', '`'],
 };
+// ---------------------------------------------------------------- sub-legends
+// Second-script legends on the alphas, number row and punctuation, per key id:
+// [legend, shifted legend]. Placed as GMK prints them: bottom right (the shifted one top
+// right), beside the Latin legends; a "mono" kit prints the script alone on the letters.
+//
+// Kana: the JIS kana layout on ANSI caps as GMK prints it on the owner's GMK Dualshot R2
+// katakana kit (JIS-only keys' kana moved onto = [ ] \ and ').
+const HIRAGANA = {
+  1: ['ぬ'], 2: ['ふ'], 3: ['あ', 'ぁ'], 4: ['う', 'ぅ'], 5: ['え', 'ぇ'], 6: ['お', 'ぉ'], 7: ['や', 'ゃ'], 8: ['ゆ', 'ゅ'],
+  9: ['よ', 'ょ'], 0: ['わ', 'を'], minus: ['ほ'], equal: ['゜', '「'], lbracket: ['゛', '」'], rbracket: ['む', 'ー'],
+  backslash: ['へ', '¥'],
+  q: ['た'], w: ['て'], e: ['い', 'ぃ'], r: ['す'], t: ['か'], y: ['ん'], u: ['な'], i: ['に'], o: ['ら'], p: ['せ'],
+  a: ['ち'], s: ['と'], d: ['し'], f: ['は'], g: ['き'], h: ['く'], j: ['ま'], k: ['の'], l: ['り'], semicolon: ['れ'],
+  quote: ['け', 'ろ'],
+  z: ['つ', 'っ'], x: ['さ'], c: ['そ'], v: ['ひ'], b: ['こ'], n: ['み'], m: ['も'], comma: ['ね', '、'], period: ['る', '。'],
+  slash: ['め', '・'],
+};
+const toKatakana = (t) => t.replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+const KATAKANA = Object.fromEntries(Object.entries(HIRAGANA).map(([k, v]) => [k, v.map(toKatakana)]));
+// Korean 2-set (Dubeolsik), with the tensed consonants and ㅒ ㅖ on shift
+const HANGUL = {
+  q: ['ㅂ', 'ㅃ'], w: ['ㅈ', 'ㅉ'], e: ['ㄷ', 'ㄸ'], r: ['ㄱ', 'ㄲ'], t: ['ㅅ', 'ㅆ'], y: ['ㅛ'], u: ['ㅕ'], i: ['ㅑ'], o: ['ㅐ', 'ㅒ'],
+  p: ['ㅔ', 'ㅖ'], a: ['ㅁ'], s: ['ㄴ'], d: ['ㅇ'], f: ['ㄹ'], g: ['ㅎ'], h: ['ㅗ'], j: ['ㅓ'], k: ['ㅏ'], l: ['ㅣ'],
+  z: ['ㅋ'], x: ['ㅌ'], c: ['ㅊ'], v: ['ㅍ'], b: ['ㅠ'], n: ['ㅜ'], m: ['ㅡ'],
+};
+// Russian ЙЦУКЕН
+const CYRILLIC = {
+  grave: ['Ё'], q: ['Й'], w: ['Ц'], e: ['У'], r: ['К'], t: ['Е'], y: ['Н'], u: ['Г'], i: ['Ш'], o: ['Щ'], p: ['З'],
+  lbracket: ['Х'], rbracket: ['Ъ'], a: ['Ф'], s: ['Ы'], d: ['В'], f: ['А'], g: ['П'], h: ['Р'], j: ['О'], k: ['Л'],
+  l: ['Д'], semicolon: ['Ж'], quote: ['Э'], z: ['Я'], x: ['Ч'], c: ['С'], v: ['М'], b: ['И'], n: ['Т'], m: ['Ь'],
+  comma: ['Б'], period: ['Ю'],
+};
+// Greek (standard layout; Q carries ; and : there, so it is left Latin)
+const GREEK = {
+  w: ['ς'], e: ['Ε'], r: ['Ρ'], t: ['Τ'], y: ['Υ'], u: ['Θ'], i: ['Ι'], o: ['Ο'], p: ['Π'], a: ['Α'], s: ['Σ'], d: ['Δ'],
+  f: ['Φ'], g: ['Γ'], h: ['Η'], j: ['Ξ'], k: ['Κ'], l: ['Λ'], z: ['Ζ'], x: ['Χ'], c: ['Ψ'], v: ['Ω'], b: ['Β'], n: ['Ν'],
+  m: ['Μ'],
+};
+// Arabic 101, with Eastern Arabic numerals on the number row
+const ARABIC = {
+  grave: ['ذ'], 1: ['١'], 2: ['٢'], 3: ['٣'], 4: ['٤'], 5: ['٥'], 6: ['٦'], 7: ['٧'], 8: ['٨'], 9: ['٩'], 0: ['٠'],
+  q: ['ض'], w: ['ص'], e: ['ث'], r: ['ق'], t: ['ف'], y: ['غ'], u: ['ع'], i: ['ه'], o: ['خ'], p: ['ح'], lbracket: ['ج'],
+  rbracket: ['د'], a: ['ش'], s: ['س'], d: ['ي'], f: ['ب'], g: ['ل'], h: ['ا'], j: ['ت'], k: ['ن'], l: ['م'],
+  semicolon: ['ك'], quote: ['ط'], z: ['ئ'], x: ['ء'], c: ['ؤ'], v: ['ر'], b: ['لا'], n: ['ى'], m: ['ة'], comma: ['و'],
+  period: ['ز'], slash: ['ظ'],
+};
+// Cangjie radicals (Traditional Chinese input)
+const CANGJIE = Object.fromEntries(Object.entries({
+  a: '日', b: '月', c: '金', d: '木', e: '水', f: '火', g: '土', h: '竹', i: '戈', j: '十', k: '大', l: '中', m: '一',
+  n: '弓', o: '人', p: '心', q: '手', r: '口', s: '尸', t: '廿', u: '山', v: '女', w: '田', x: '難', y: '卜', z: '重',
+}).map(([k, v]) => [k, [v]]));
+// Zhuyin (Bopomofo), the standard Taiwanese layout
+const ZHUYIN = Object.fromEntries(Object.entries({
+  1: 'ㄅ', 2: 'ㄉ', 3: 'ˇ', 4: 'ˋ', 5: 'ㄓ', 6: 'ˊ', 7: '˙', 8: 'ㄚ', 9: 'ㄞ', 0: 'ㄢ', minus: 'ㄦ',
+  q: 'ㄆ', w: 'ㄊ', e: 'ㄍ', r: 'ㄐ', t: 'ㄔ', y: 'ㄗ', u: 'ㄧ', i: 'ㄛ', o: 'ㄟ', p: 'ㄣ',
+  a: 'ㄇ', s: 'ㄋ', d: 'ㄎ', f: 'ㄑ', g: 'ㄕ', h: 'ㄘ', j: 'ㄨ', k: 'ㄜ', l: 'ㄠ', semicolon: 'ㄤ',
+  z: 'ㄈ', x: 'ㄌ', c: 'ㄏ', v: 'ㄒ', b: 'ㄖ', n: 'ㄙ', m: 'ㄩ', comma: 'ㄝ', period: 'ㄡ', slash: 'ㄥ',
+}).map(([k, v]) => [k, [v]]));
+
+// OpenCherry is Latin only: other scripts come from the system's own fonts (a gothic/sans
+// face, as GMK uses). size: font size in mm (an em for CJK and Hangul faces, sized so
+// Cyrillic and Greek capitals match GMK's sub-legend height).
+const CJK_JP = '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, "Noto Sans JP", "Noto Sans CJK JP", Meiryo, IPAGothic, sans-serif';
+const CJK_TC = '"PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Heiti TC", sans-serif';
+const SANS = `${FONT}, "Helvetica Neue", Helvetica, Arial, sans-serif`;
+export const SCRIPTS = {
+  hiragana: { name: 'Hiragana', map: HIRAGANA, font: CJK_JP, size: 3.6 },
+  katakana: { name: 'Katakana', map: KATAKANA, font: CJK_JP, size: 3.6 },
+  hangul: { name: 'Hangul', map: HANGUL, font: '"Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif', size: 3.6 },
+  cyrillic: { name: 'Cyrillic', map: CYRILLIC, font: SANS, size: 2.9 / 0.72 },
+  greek: { name: 'Greek', map: GREEK, font: SANS, size: 2.9 / 0.72 },
+  arabic: { name: 'Arabic', map: ARABIC, font: '"Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif', size: 3.9 },
+  cangjie: { name: 'Cangjie', map: CANGJIE, font: CJK_TC, size: 3.6 },
+  zhuyin: { name: 'Zhuyin', map: ZHUYIN, font: CJK_TC, size: 3.6 },
+};
+
 const TEXT = { caps: 'Caps Lock', caps_stepped: 'Caps Lock', numlock: 'Num Lock', bksp: 'Backspace', kp_enter: 'Enter', kp_enter_split_b: 'Enter' };
 const ARROWS = { '↑': 'up', '↓': 'down', '←': 'left', '→': 'right' };
 
@@ -93,10 +169,16 @@ function drawArrow(g, x, y, size, dir) {
  * @param colours { cap, legend }
  * @param showLegends
  */
-function drawCap(g, cell, pad, pxPerMm, legend, colours, showLegends) {
+function drawCap(g, cell, pad, pxPerMm, legend, colours, showLegends, sub = null) {
   g.fillStyle = colours.cap;
   g.fillRect(cell.x - pad, cell.y - pad, cell.w + 2 * pad, cell.h + 2 * pad);
   if (!showLegends || legend.kind === 'none') return;
+  const subText = sub ? SCRIPTS[sub.script]?.map[sub.id] : null;
+  if (subText && sub.mono && legend.kind === 'alpha') {
+    // mono kit: the script replaces the Latin letter, at the alpha legend's size
+    drawSub(g, cell, pxPerMm, colours, sub.script, subText, { mono: true });
+    return;
+  }
   g.fillStyle = colours.legend;
   g.strokeStyle = colours.legend;
   const left = cell.x + MARGIN.left * pxPerMm;
@@ -130,14 +212,55 @@ function drawCap(g, cell, pad, pxPerMm, legend, colours, showLegends) {
     default:
       text(legend.text, SIZE.text, top + SIZE.text * pxPerMm);
   }
+  if (subText && (legend.kind === 'alpha' || legend.kind === 'dual')) {
+    // on number and punctuation keys the sub-legends line up with the two Latin legends
+    const dual = legend.kind === 'dual';
+    drawSub(g, cell, pxPerMm, colours, sub.script, subText, {
+      bottom: dual ? top + (2 * SIZE.dual + MARGIN.dualGap) * pxPerMm : null,
+      top: dual ? top + SIZE.dual * pxPerMm : null,
+    });
+  }
+}
+
+/**
+ * Second-script legends: the legend bottom right, its shifted form top right; or, for a mono
+ * kit, the legend alone top left in place of the Latin letter.
+ */
+function drawSub(g, cell, ppm, colours, script, [main, shifted], { mono = false, bottom = null, top = null } = {}) {
+  const sc = SCRIPTS[script];
+  g.save();
+  g.fillStyle = colours.legend;
+  g.textBaseline = 'alphabetic';
+  const setSize = (mm) => { g.font = `${mm * ppm}px ${sc.font}`; };
+  if (mono) {
+    // as big as the Latin alpha legend (its capital height), top left
+    setSize(sc.size * (SIZE.alpha / 2.9));
+    g.textAlign = 'left';
+    const m = g.measureText(main);
+    g.fillText(main, cell.x + MARGIN.left * ppm, cell.y + MARGIN.top * ppm + m.actualBoundingBoxAscent);
+    g.restore();
+    return;
+  }
+  setSize(sc.size);
+  g.textAlign = 'right';
+  const right = cell.x + cell.w - MARGIN.left * ppm;
+  // keys with one Latin legend: the sub-legend sits on the bottom margin
+  const base = bottom ?? cell.y + cell.h - MARGIN.top * ppm - 0.15 * sc.size * ppm;
+  g.fillText(main, right, base);
+  if (shifted) {
+    const m = g.measureText(shifted);
+    g.fillText(shifted, right, top ?? cell.y + MARGIN.top * ppm + m.actualBoundingBoxAscent);
+  }
+  g.restore();
 }
 
 /**
  * Pack every cap top into one atlas.
  * @param caps [{ key, tw, td, colours }] (tw, td = top surface size in mm)
+ * @param sub  { script, mono } second-script legends to add (see SCRIPTS), or null
  * @returns { texture, rects: Map(key.id -> { u0, v0, du, dv }) }
  */
-export function buildLegendAtlas(caps, { showLegends = true, size = 2048, maxPxPerMm = 12, minPxPerMm = 5 } = {}) {
+export function buildLegendAtlas(caps, { showLegends = true, sub = null, size = 2048, maxPxPerMm = 12, minPxPerMm = 5 } = {}) {
   const pad = 6;
   let layout = null;
   for (let ppm = maxPxPerMm; ppm >= minPxPerMm && !layout; ppm -= 1) layout = pack(caps, ppm, pad, size);
@@ -149,7 +272,8 @@ export function buildLegendAtlas(caps, { showLegends = true, size = 2048, maxPxP
   const g = c.getContext('2d');
   const rects = new Map();
   for (const p of placed) {
-    drawCap(g, p.cell, pad, ppm, legendFor(p.cap.key), p.cap.colours, showLegends);
+    const key = p.cap.key;
+    drawCap(g, p.cell, pad, ppm, legendFor(key), p.cap.colours, showLegends, sub && { ...sub, id: key.id });
     rects.set(p.cap.key.id, {
       u0: p.cell.x / width,
       v0: 1 - (p.cell.y + p.cell.h) / height, // flipY: canvas top is v = 1

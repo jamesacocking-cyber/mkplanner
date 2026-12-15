@@ -120,6 +120,11 @@ function parseSet(slug, md) {
     const img = m[2].match(/'(assets\/images\/[^']+)'/)?.[1] ?? null;
     kits.push({ name: m[1].trim(), image: img });
   }
+  // some pages list their kits only in the price table
+  if (!kits.length) {
+    const priceSection = md.split(/^## Price/m)[1]?.split(/^## /m)[0] ?? '';
+    for (const m of priceSection.matchAll(/^\|\s*\[([^\]]+)\]\(#[^)]*\)/gm)) kits.push({ name: m[1].trim(), image: null });
+  }
   const renders = [...(md.split(/^## Pictures/m)[1] ?? '').matchAll(/'(assets\/images\/[^']+)'/g)].map((m) => m[1]);
 
   // colour table: the one with Base and Legend columns
@@ -134,8 +139,27 @@ function parseSet(slug, md) {
   return { slug, name, title, designer: info('Designer'), gb: info('GB Time'), profile: info('Profile'), links, kits, renders, colourRows };
 }
 
+// A few pages put a colour code in the unlabelled first column and leave the legend column
+// empty. Where every row shares that first code, it is the cap colour and the base column
+// lists the legend colour, then the accent caps (Dualshot R2: 2B caps with N9 legends, as
+// in the owner's photos). Other tables of that shape are ambiguous and keep the base column
+// as the cap colour.
+function unshiftColumns(rows) {
+  if (!rows.every((r) => !r.legend && resolveColour(r.label) && resolveColour(r.base))) return rows;
+  if (rows.length >= 3 && rows.every((r) => r.label === rows[0].label)) {
+    const cap = rows[0].label, legend = rows[0].base;
+    return [
+      { label: 'Alphas', base: cap, legend },
+      { label: 'Modifiers', base: cap, legend },
+      ...rows.slice(1).map((r) => ({ label: 'Accents', base: r.base, legend })),
+    ];
+  }
+  return rows;
+}
+
 function roles(rows) {
   if (!rows || !rows.length) return null;
+  rows = unshiftColumns(rows);
   const usable = rows.filter((r) => resolveColour(r.base));
   if (!usable.length) return null;
   const find = (re) => usable.find((r) => re.test(r.label));
@@ -167,6 +191,37 @@ function contrast(hex) {
   const n = parseInt(hex.slice(1), 16);
   const l = 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
   return l > 140 ? '#1a1a1b' : '#f4f4f2';
+}
+
+// ---------------------------------------------------------------- sub-legends
+// Sets whose page references a second script, by a kit name ("Hiragana Alphas", "Hangul",
+// "Katakana Base", "Mono Greek") or by the set's own name (GMK Cyrillic, WoB Hiragana).
+// mono: the kit replaces the Latin legends (Pure Hiragana, Hangul Mono); base: the base kit
+// itself carries them.
+const SCRIPTS = [
+  ['katakana', /\bkatakana\b/i],
+  ['hiragana', /\b(hiragana|japanese)\b/i],
+  ['hangul', /\b(hangul|hangeul|korean)\b/i],
+  ['cyrillic', /\b(cyrillics?|russian)\b/i],
+  ['greek', /\bgreek\b/i],
+  ['arabic', /\barabic\b/i],
+  ['cangjie', /\bcangjie\b/i],
+  ['zhuyin', /\b(zhuyin|bopomofo)\b/i],
+];
+const scriptOf = (text) => SCRIPTS.find(([, re]) => re.test(text))?.[0] ?? null;
+function sublegends(s) {
+  const out = [];
+  for (const k of s.kits) {
+    const script = scriptOf(k.name);
+    if (!script) continue;
+    out.push({ kit: k.name, script, mono: /\b(mono|pure|monolegend)\b/i.test(k.name), base: /\b(base|core)\b/i.test(k.name) });
+  }
+  const own = scriptOf(s.name);
+  if (own && !out.some((o) => o.script === own)) {
+    const baseKit = s.kits.find((k) => /\bbase\b/i.test(k.name))?.name ?? s.kits[0]?.name ?? 'Base';
+    out.unshift({ kit: baseKit, script: own, mono: false, base: true });
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------- run
@@ -205,6 +260,7 @@ for (const f of files) {
     colourSource,
     codes: colours.codes ?? null,
     kits: s.kits.map((k) => k.name),
+    ...(sublegends(s).length ? { sublegends: sublegends(s) } : {}),
     page: `https://matrixzj.github.io/docs/gmk-keycaps/${encodeURIComponent(slug)}/`,
     gb: s.links.find((l) => /geekhack/.test(l.url))?.url ?? s.links[0]?.url ?? null,
   });
@@ -215,6 +271,7 @@ const header = `// GMK keycap sets (all GMK CYL / Cherry profile), imported by t
 // Keycaps Info From Matrix (https://matrixzj.github.io/docs/gmk-keycaps/).
 // alpha / mod / accent: base kit cap and legend colours. colourSource says whether they come
 // from the set's published colour codes or were sampled from its base kit picture.
+// sublegends: kits that add a second script (kana, Hangul, Cyrillic ...), see the importer.
 // Generated file: re-run the importer rather than editing by hand.
 `;
 fs.mkdirSync('data/sets', { recursive: true });

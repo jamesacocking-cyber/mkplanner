@@ -149,12 +149,13 @@ export function buildEnvironment(preset, width = 1024, { keyShare = 0 } = {}) {
   const out = new Uint16Array(W * H * 4);
   const ki = keyIndex(preset);
   const lights = preset.lights.map((l, i) => prepareLight(l, i === ki ? 1 - keyShare : 1));
-  const { ceiling, horizon, floor } = preset.room;
+  const room = preset.room;
+  const { ceiling, horizon } = room;
   const toHalf = THREE.DataUtils.toHalfFloat;
   const rgb = [0, 0, 0];
   const upIrradiance = [0, 0, 0], keyUpIrradiance = [0, 0, 0], keyIrradiance = [0, 0, 0];
   const dOmega = ((2 * Math.PI) / W) * (Math.PI / H);
-  for (let j = 0; j < H; j++) {
+  const row = (j, floor) => {
     const el = ((j + 0.5) / H - 0.5) * Math.PI;
     const y = Math.sin(el), cy = Math.cos(el);
     const wPix = cy * dOmega; // solid angle of a pixel in this row
@@ -201,7 +202,20 @@ export function buildEnvironment(preset, width = 1024, { keyShare = 0 } = {}) {
       out[o + 2] = toHalf(rgb[2]);
       out[o + 3] = toHalf(1);
     }
+  };
+  // The sky and walls first: what they shine on the ground sets how bright the floor is.
+  for (let j = H / 2; j < H; j++) row(j, room.floor);
+  // The floor is the ground the board stands on, lit by the whole room (the live view's sun
+  // included): its albedo times that light, over pi, a little less for the board's own
+  // shadow. So undersides, the shaded sides of a case and metal reflecting the desk get the
+  // bounce light a real room gives them, not a dark void.
+  const floor = room.floor.slice();
+  if (preset.ground) {
+    const g = new THREE.Color(preset.ground);
+    const fullUp = upIrradiance.map((v, k) => v + keyShare * keyUpIrradiance[k]);
+    [g.r, g.g, g.b].forEach((a, k) => { floor[k] = Math.max(floor[k], (0.85 * a * fullUp[k]) / Math.PI); });
   }
+  for (let j = 0; j < H / 2; j++) row(j, floor);
   const tex = new THREE.DataTexture(out, W, H, THREE.RGBAFormat, THREE.HalfFloatType);
   tex.mapping = THREE.EquirectangularReflectionMapping;
   tex.colorSpace = THREE.LinearSRGBColorSpace;

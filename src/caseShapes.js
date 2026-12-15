@@ -19,12 +19,25 @@ import * as THREE from 'three';
 export const anodised = (color, roughness = 0.42) => new THREE.MeshPhysicalMaterial({ color, metalness: 0.85, roughness });
 // Polished or brushed metal.
 export const metal = (color, roughness) => new THREE.MeshPhysicalMaterial({ color, metalness: 1, roughness });
-// Frosted polycarbonate: a rough, partly transmissive solid. The frosting scatters most of
-// the light, so the case reads milky white and the dark internals only show as a soft shadow.
-export const frostedPC = (color, roughness = 0.42, transmission = 0.55) => new THREE.MeshPhysicalMaterial({
-  color, metalness: 0, roughness, transmission, thickness: 8, ior: 1.585,
-  attenuationColor: new THREE.Color(color), attenuationDistance: 60, specularIntensity: 1,
-});
+// Frosted polycarbonate: a rough, partly transmissive solid with a soft inner glow. Real
+// frosted PC scatters light inside itself and carries it from its lit top to its sides,
+// so it reads milky white and lit from within, with the internals showing through as a
+// soft shadow. Neither renderer scatters light inside a solid: with plain transmission the
+// case shows the dark interior behind it and reads smoky grey. So the case also glows
+// (`userData.pcGlow`, a share of what a white card facing up reflects, set by the viewer
+// for the room's light), less in Photo mode, where it also transmits less
+// (`userData.transmission`) because the path tracer's own light through it adds the rest.
+// (With much less transmission and no glow it reads as bead-blasted aluminium.)
+export const frostedPC = (color, roughness = 0.45, transmission = 0.7, glow = 0.3) => {
+  const m = new THREE.MeshPhysicalMaterial({
+    color, metalness: 0, roughness, transmission, thickness: 12, ior: 1.585,
+    attenuationColor: new THREE.Color(color), attenuationDistance: 80, specularIntensity: 1,
+    emissive: new THREE.Color(color), emissiveIntensity: 0,
+  });
+  m.userData.pcGlow = { live: glow, photo: glow * 0.6 };
+  m.userData.transmission = { live: transmission, photo: Math.min(transmission, 0.5) };
+  return m;
+};
 const rubber = () => new THREE.MeshPhysicalMaterial({ color: 0x0e0e0f, roughness: 0.9, metalness: 0 });
 
 export const anodisedColours = {
@@ -130,6 +143,73 @@ function chromaWeightTextures(wMm, hMm) {
   return { map, roughnessMap };
 }
 
+// ---------------------------------------------------------------- Pangea weight
+// The through-weight seen from below on the Glacier (owner's bottom photo, Bowl's renders):
+// satin champagne silver with diagonal woven bands and thin contour lines (the Pangea map).
+function pangeaWeightTextures(wMm, hMm) {
+  const ppm = 5;
+  const W = Math.round(wMm * ppm), H = Math.round(hMm * ppm);
+  const colour = document.createElement('canvas');
+  colour.width = W; colour.height = H;
+  const g = colour.getContext('2d');
+  const rough = document.createElement('canvas');
+  rough.width = W; rough.height = H;
+  const r = rough.getContext('2d');
+  g.fillStyle = '#c6c0b6';
+  g.fillRect(0, 0, W, H);
+  r.fillStyle = '#6a6a6a';
+  r.fillRect(0, 0, W, H);
+  // diagonal bands of fine hatching
+  const slant = Math.tan((35 * Math.PI) / 180);
+  const band = 9 * ppm, fine = 0.75 * ppm;
+  for (let x0 = -H * slant - band; x0 < W + band; x0 += fine) {
+    const inBand = ((x0 % band) + band) % band < band * 0.55;
+    g.strokeStyle = inBand ? 'rgba(240,236,229,0.55)' : 'rgba(150,143,132,0.35)';
+    g.lineWidth = fine * 0.45;
+    g.beginPath();
+    g.moveTo(x0, H);
+    g.lineTo(x0 + H * slant, 0);
+    g.stroke();
+    if (inBand) {
+      r.strokeStyle = 'rgba(40,40,40,0.5)';
+      r.lineWidth = fine * 0.45;
+      r.beginPath();
+      r.moveTo(x0, H);
+      r.lineTo(x0 + H * slant, 0);
+      r.stroke();
+    }
+  }
+  // contour lines: a few smooth closed loops, seeded so every build matches
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  g.strokeStyle = 'rgba(250,248,244,0.85)';
+  g.lineWidth = 0.35 * ppm;
+  for (let k = 0; k < 7; k++) {
+    const cx = (0.06 + 0.88 * rnd()) * W, cy = (0.15 + 0.7 * rnd()) * H;
+    const rx = (14 + 30 * rnd()) * ppm, ry = (8 + 14 * rnd()) * ppm;
+    const wob = [rnd(), rnd(), rnd(), rnd()].map((v) => v * Math.PI * 2);
+    g.beginPath();
+    for (let i = 0; i <= 96; i++) {
+      const a = (i / 96) * Math.PI * 2;
+      const f = 1 + 0.22 * Math.sin(2 * a + wob[0]) + 0.14 * Math.sin(3 * a + wob[1]) + 0.08 * Math.sin(5 * a + wob[2]);
+      const x = cx + rx * f * Math.cos(a), y = cy + ry * f * Math.sin(a + 0.2 * Math.sin(a + wob[3]));
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  const map = new THREE.CanvasTexture(colour);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 8;
+  const roughnessMap = new THREE.CanvasTexture(rough);
+  roughnessMap.anisotropy = 8;
+  return { map, roughnessMap };
+}
+
+function pangeaWeight(spec) {
+  const { map, roughnessMap } = pangeaWeightTextures(spec.widthMm, spec.depthMm);
+  return new THREE.MeshPhysicalMaterial({ color: 0xffffff, map, roughnessMap, roughness: 1, metalness: 1 });
+}
+
 function chromaWeight(spec) {
   const { map, roughnessMap } = chromaWeightTextures(spec.widthMm, spec.depthMm);
   return {
@@ -149,6 +229,13 @@ export function caseDesign(board, finish = {}) {
         radius: 5,
         shape: {
           topY: 8,
+          // Side and bottom profile, measured from the owner's Glacier photos: the frosted top
+          // case's walls come down to the desk for the front 35 mm (the foot), step up 4.8 mm
+          // through an S-curve over the next 15 mm, then their lower edge rises in a straight
+          // line to 10.6 mm at the back. The silver bottom case fills the case from below, flat
+          // on the desk: hidden behind the top case's walls at the foot, showing below them
+          // further back, and set in 10.6 mm from the back, where it slopes away under the slab.
+          underside: { footMm: 35, stepMm: 15, stepRiseMm: 4.8, backMm: 10.6 },
           parts: [
             {
               material: 'topCase',
@@ -157,21 +244,47 @@ export function caseDesign(board, finish = {}) {
                 { inset: 3.4, top: 0 },
                 { inset: 0.9, top: 0 },
                 { inset: 0, top: 0.9 },
-                { inset: 0, top: 11.5 },
-                { inset: 3, top: 11.5 },
+                { inset: 0, under: 0.6 },
+                { inset: 0.6, under: 0 },
+                // the slab's lower face: 4 mm walls at the ends, a 10.5 mm lip at the back
+                { inset: { side: 4, back: 10.5, front: 3.6 }, under: 0.5, radius: 2 },
+                // inside: the lip thickens into the back wall, which rises straight to the top
+                { inset: { side: 3.6, back: 3.4, front: 3.4 }, under: 2.5, radius: 1.6 },
               ],
             },
             {
               material: 'bottomCase',
+              closeTop: true,
               closeBottom: true,
+              // Starts just under the top case, slopes down to the desk at the back (a 53 degree
+              // face with a rounded foot), straight sides with a 1.6 mm round into the flat base.
+              // `max` keeps each ring under the one above where the top case comes down (foot).
               rings: [
-                { inset: { side: 3, back: 3, front: 5 }, top: 11.5 },
-                { inset: { side: 3, back: 3, front: 5 }, desk: 3 },
-                { inset: { side: 5, back: 5, front: 9 }, desk: 0 },
+                { inset: { side: 4.1, back: 10.6, front: 3.7 }, under: 0.5, radius: 2 },
+                { inset: { side: 4.1, back: 12.05, front: 3.7 }, desk: 8.45, max: 0.45, radius: 2 },
+                { inset: { side: 4.1, back: 13.5, front: 3.7 }, desk: 6.5, max: 0.4, radius: 2 },
+                { inset: { side: 4.1, back: 14.95, front: 3.7 }, desk: 4.55, max: 0.35, radius: 2 },
+                { inset: { side: 4.1, back: 16.4, front: 3.7 }, desk: 2.6, max: 0.3, radius: 2 },
+                { inset: { side: 4.11, back: 17.4, front: 3.71 }, desk: 1.35, max: 0.25, radius: 2 },
+                { inset: { side: 4.49, back: 18.2, front: 4.09 }, desk: 0.55, max: 0.18, radius: 2 },
+                { inset: { side: 5.09, back: 18.8, front: 4.69 }, desk: 0.12, max: 0.1, radius: 2 },
+                { inset: { side: 5.7, back: 19.1, front: 5.3 }, desk: 0, radius: 2 },
+                // a flat margin, so the base (one fan to the middle) shades flat
+                { inset: { side: 7, back: 20.5, front: 6.6 }, desk: 0, radius: 1 },
               ],
             },
           ],
           frame: { inset: 3.2, drop: 0.35, material: 'topFrame', bevel: 0.45 },
+        },
+        // Underside, measured from the owner's bottom photo (mm from the outer edges): the
+        // through-weight window and four long rubber pads on the bottom case.
+        underside: {
+          weight: { kind: 'pangea', fromSideMm: 33, fromBackMm: 47, depthMm: 54 },
+          feet: [
+            { fromSideMm: 24.5, fromBackMm: 27.5, lengthMm: 16, widthMm: 5.5 },
+            { fromSideMm: 14, fromFrontMm: 9.5, lengthMm: 15.5, widthMm: 5.2 },
+          ],
+          feetHeightMm: 1.2,
         },
         // Separate windows per key group, as on the real frames (units, before southpaw)
         windows: [
@@ -189,10 +302,12 @@ export function caseDesign(board, finish = {}) {
           { x: 18.5, y: 1.25, w: 4, h: 5, cluster: 'numpad' },
         ],
         materials: {
-          topCase: frostedPC(0xf0f4f7, 0.4),
+          topCase: frostedPC(0xf0f4f7),
           bottomCase: anodised(anodisedColours.silver, 0.4),
           topFrame: metal(0xdfe2e6, 0.035), // mirror-polished stainless
           plate: anodised(anodisedColours.black, 0.5),
+          rubber: rubber(),
+          weightFace: pangeaWeight({ widthMm: 380, depthMm: 54 }),
         },
       };
     case 'neo65':
@@ -244,7 +359,7 @@ export function caseDesign(board, finish = {}) {
           internals: { x0: -154.9, x1: 154.9, z0: -50.1, z1: 50.1 }, // plate outline from the CAD
         },
         materials: {
-          pc: frostedPC(0xf3f6f8, 0.36, 0.6),
+          pc: frostedPC(0xf3f6f8),
           brass: metal(BRASS, 0.26),
           accent: finishMaterial(finish.accent ?? 'brass', 0.36),
           plate: finishMaterial(finish.plate ?? 'black', 0.45),

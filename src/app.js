@@ -12,7 +12,7 @@ import { keycapGeometry, keycapWithAtlasUV } from './keycap.js';
 import { buildLoftCase, buildModelCase, buildUnderside, CAP_BOTTOM_Y } from './case.js';
 import { caseDesign } from './caseShapes.js';
 import { keyCategory, readableLegend } from './styles.js';
-import { loadLegendFont, buildLegendAtlas } from './legends.js';
+import { loadLegendFont, buildLegendAtlas, SCRIPTS } from './legends.js';
 import { lightingPresets, DEFAULT_LIGHTING, buildEnvironment, keyLight, keyIndex, luminance } from './lighting.js';
 import { scenes, DEFAULT_SCENE, deskmats, buildScene, buildDeskmat, DESKMAT } from './scenes.js';
 
@@ -28,6 +28,8 @@ const state = {
   profileId: params.get('profile') ?? profiles[0].id,
   setId: params.get('set') ?? DEFAULT_SET,
   legends: params.get('legends') !== '0',
+  // which of the set's sub-legend kits to show: an index into set.sublegends, or 'none'
+  sub: params.get('sub'),
   lighting: lightingPresets[params.get('light')] ? params.get('light') : DEFAULT_LIGHTING,
   scene: scenes[params.get('scene')] ? params.get('scene') : DEFAULT_SCENE,
   deskmat: deskmats[params.get('mat')] ? params.get('mat') : 'none',
@@ -86,6 +88,13 @@ let deskmatGroup = null;
 const currentBoard = () => boards.find((b) => b.id === state.boardId) ?? boards[0];
 const currentProfile = () => profiles.find((p) => p.id === state.profileId) ?? profiles[0];
 const currentSet = () => gmkSets.find((s) => s.id === state.setId) ?? gmkSets.find((s) => s.id === DEFAULT_SET) ?? gmkSets[0];
+// The sub-legend kit shown: the chosen one, else the set's first kit that keeps the Latin
+// legends (else its first), since a set that lists one is usually seen with it.
+function currentSub() {
+  const list = currentSet().sublegends ?? [];
+  if (!list.length || state.sub === 'none') return null;
+  return (state.sub != null && list[Number(state.sub)]) || list.find((s) => !s.mono) || list[0];
+}
 const currentLighting = () => lightingPresets[state.lighting] ?? lightingPresets[DEFAULT_LIGHTING];
 
 // ---------------------------------------------------------------- lighting
@@ -136,7 +145,21 @@ function applyEnvironment() {
     scene.environment = light.live;
   }
   sun.visible = !photo.active; // in Photo mode the room's own key light does it all
+  updatePCGlow();
   updateBackground();
+}
+
+// Frosted polycarbonate (see frostedPC): its glow is a share of what a white card facing up
+// reflects, so it follows the lighting preset; Photo mode has its own glow and transmission.
+function updatePCGlow() {
+  const mode = photo.active ? 'photo' : 'live';
+  const level = luminance(light.fullUp) / Math.PI;
+  boardGroup?.traverse((o) => {
+    const m = o.material;
+    if (!m?.userData?.pcGlow) return;
+    m.emissiveIntensity = m.userData.pcGlow[mode] * level;
+    m.transmission = m.userData.transmission[mode];
+  });
 }
 
 // The background is the colour a matte surface (the studio desk, or the office wall) has
@@ -262,10 +285,35 @@ async function build() {
     // World height of the deck origin so the case's top front edge sits at its front height
     const topY = design.shape.topY;
     const Y0 = design.frontHeightMm - topY * Math.cos(angle) + outline.z1 * Math.sin(angle);
+    // Underside profile (Pangea): height of the case's lower edge above the desk along the
+    // depth. Flat on the desk for the front foot, an S-shaped step up behind it (a concave
+    // fillet off the foot, then a rounded shoulder), then a straight rise to the back.
+    const us = design.shape.underside;
+    const depth = outline.z1 - outline.z0;
+    const underside = !us ? () => 0 : (z) => {
+      const d = outline.z1 - z; // from the front edge
+      if (d <= us.footMm) return 0;
+      const slope = (us.backMm - us.stepRiseMm) / (depth - us.footMm - us.stepMm);
+      if (d <= us.footMm + us.stepMm) {
+        // cubic Hermite: flat at the foot, meeting the rise behind with the same slope
+        const t = (d - us.footMm) / us.stepMm;
+        return us.stepRiseMm * (3 * t * t - 2 * t ** 3) + slope * us.stepMm * (t ** 3 - t * t);
+      }
+      return us.stepRiseMm + slope * (d - us.footMm - us.stepMm);
+    };
+    const heightToDeckY = (h, z) => (h - Y0 + z * Math.sin(angle)) / Math.cos(angle);
     const deck = {
-      ringY: (ring, z) => ring.desk !== undefined
-        ? (ring.desk - Y0 + z * Math.sin(angle)) / Math.cos(angle)
-        : topY - ring.top,
+      // A ring sits a fixed distance below the case top (top), a fixed height above the desk
+      // (desk), or relative to the underside profile (under); max caps it that far above the
+      // profile, so a ring of a base tucked under the case never rises above it.
+      ringY: (ring, z) => {
+        if (ring.desk === undefined && ring.under === undefined) return topY - ring.top;
+        let h = ring.under !== undefined ? underside(z) + ring.under : ring.desk;
+        if (ring.max !== undefined) h = Math.min(h, underside(z) + ring.max);
+        return heightToDeckY(Math.max(0, h), z);
+      },
+      // the profile changes along the depth, so sample the case's sides finely (every ~1.5 mm)
+      sidePoints: us ? Math.ceil(depth / 1.5) : undefined,
     };
     caseObj = buildLoftCase(design.shape, outline, windows, fillers, design.materials, deck);
     deckGroup.add(caseObj);
@@ -299,7 +347,8 @@ async function build() {
     const c = set[keyCategory(k)];
     caps.push({ key: k, geo, tw: geo.userData.tw, td: geo.userData.td, colours: { cap: c.cap, legend: readableLegend(c.cap, c.legend) } });
   }
-  const atlas = buildLegendAtlas(caps, { showLegends: state.legends });
+  const sub = currentSub();
+  const atlas = buildLegendAtlas(caps, { showLegends: state.legends, sub: sub && { script: sub.script, mono: sub.mono } });
   const capMat = capMaterial(profile, atlas.texture);
   for (const cap of caps) {
     const k = cap.key;
@@ -319,6 +368,7 @@ async function build() {
   }
   boardGroup = group;
   scene.add(boardGroup);
+  updatePCGlow();
   placeBoard();
   updateCapsTable(board, profile, keys);
   if (photo.active) { photo.needsScene = true; photoLoop(); }
@@ -589,6 +639,19 @@ function updateSetNotes() {
     `<div>${source}</div>` +
     (links ? `<div class="set-links">${links}</div>` : '');
 }
+// Sub-legend picker: only for sets whose page lists a kit with a second script
+function updateSubUI() {
+  const list = currentSet().sublegends ?? [];
+  $('sub-row').hidden = !list.length;
+  if (!list.length) return;
+  const label = (s) => {
+    const script = SCRIPTS[s.script]?.name ?? s.script;
+    const name = s.kit.toLowerCase().includes(script.toLowerCase()) ? s.kit : `${s.kit} (${script})`;
+    return s.mono ? `${name}, replaces letters` : name;
+  };
+  const chosen = currentSub();
+  fillSelect($('sub'), [...list.map((s, i) => [String(i), label(s)]), ['none', 'None']], chosen ? String(list.indexOf(chosen)) : 'none');
+}
 const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function updateCapsTable(board, profile, keys) {
@@ -650,13 +713,22 @@ function initUI() {
   $('set-search').placeholder = `Search ${gmkSets.length} sets, designers or years`;
   fillSetList();
   updateSetNotes();
+  updateSubUI();
   $('legends').checked = state.legends;
 
   $('board').addEventListener('change', (e) => { state.boardId = e.target.value; buildBoardUI(); build(); setView('angled'); });
   $('profile').addEventListener('change', (e) => { state.profileId = e.target.value; build(); });
   $('set-search').addEventListener('input', fillSetList);
-  $('set').addEventListener('change', (e) => { if (!e.target.value) return; state.setId = e.target.value; updateSetNotes(); build(); });
+  $('set').addEventListener('change', (e) => {
+    if (!e.target.value) return;
+    state.setId = e.target.value;
+    state.sub = null; // the new set's own default
+    updateSetNotes();
+    updateSubUI();
+    build();
+  });
   $('legends').addEventListener('change', (e) => { state.legends = e.target.checked; build(); });
+  $('sub').addEventListener('change', (e) => { state.sub = e.target.value; build(); });
   $('lighting').addEventListener('change', (e) => { state.lighting = e.target.value; applyLighting(); });
   $('scene').addEventListener('change', (e) => { state.scene = e.target.value; applyScene(); });
   $('deskmat').addEventListener('change', (e) => { state.deskmat = e.target.value; applyDeskmat(); });
