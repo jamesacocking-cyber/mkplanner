@@ -51,13 +51,20 @@ async function get(url, accept = 'text/html') {
 }
 
 // Ratings live only on the product pages. A page that fails keeps yesterday's rating.
+// The "Review Video" tab is filled from the product page, not the description, so videos are
+// read here too.
 async function fetchRatings(items) {
   const ratings = new Map();
+  const videos = new Map();
   for (const item of items) {
-    try { ratings.set(item.id, parseRating(await get(item.url))); } catch (e) { console.warn(`  rating: ${e.message}`); }
+    try {
+      const html = await get(item.url);
+      ratings.set(item.id, parseRating(html));
+      videos.set(item.id, parseVideos(html));
+    } catch (e) { console.warn(`  page: ${e.message}`); }
     await new Promise((r) => setTimeout(r, 300));
   }
-  return ratings;
+  return { ratings, videos };
 }
 
 async function fetchPosts() {
@@ -226,6 +233,7 @@ export function toItem(p) {
 // YouTube videos embedded or linked in a listing, labelled with the text just before them
 // (UniKeys puts "Full Review & Back-to-Back Sound Test, tested by …" above each embed).
 export function parseVideos(html = '') {
+  html = html.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, ' ');
   const out = [];
   const re = /(?:youtube(?:-nocookie)?\.com\/(?:embed\/|watch\?v=|shorts\/)|youtu\.be\/)([\w-]{11})/g;
   let last = 0;
@@ -275,10 +283,10 @@ const keyWords = (s) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/
 
 // The blog post that reviews this switch: every distinctive word of its name (not the maker,
 // not "light"/"v2"…) must appear in the post title.
-export function matchWriteup(item, posts) {
-  const maker = new Set(keyWords(item.vendor));
-  const words = keyWords(item.name).filter((w) => !maker.has(w) && !GENERIC.has(w) && w.length > 1);
-  if (!words.length) return null;
+export function matchWriteup(item, posts, brands = new Set()) {
+  const maker = new Set([...keyWords(item.vendor), ...brands]);
+  const words = keyWords(item.name).filter((w) => !maker.has(w) && !GENERIC.has(w));
+  if (!words.some((w) => w.length > 2)) return null;
   const hit = posts.find((p) => { const t = new Set(keyWords(p.title)); return words.every((w) => t.has(w)); });
   return hit ? { title: hit.title, url: hit.url } : null;
 }
@@ -292,14 +300,27 @@ export function merge(previous, products, now = new Date(), extras = {}) {
   const seen = new Map();
   for (const p of products) if (isTactileSwitch(p) && !seen.has(p.id)) seen.set(p.id, toItem(p));
 
+  // makers and collab partners ("Gateron x Siliworks …"), so post matching looks at the switch's own name
+  const brands = new Set();
+  for (const p of products) {
+    keyWords(p.vendor ?? '').forEach((w) => brands.add(w));
+    const t = keyWords(cleanName(p.title));
+    t.forEach((w, k) => { if (w === 'x') { if (t[k - 1]) brands.add(t[k - 1]); if (t[k + 1]) brands.add(t[k + 1]); } });
+  }
+  for (const post of extras.posts ?? []) {
+    const t = keyWords(post.title);
+    t.forEach((w, k) => { if (w === 'x') { if (t[k - 1]) brands.add(t[k - 1]); if (t[k + 1]) brands.add(t[k + 1]); } });
+  }
   const items = [];
   const added = [];
   for (const [id, item] of seen) {
     const old = before.get(id);
     if (!old) added.push(item.name);
     const rating = extras.ratings?.has(id) ? extras.ratings.get(id) : old?.rating ?? null;
-    const writeup = extras.posts ? matchWriteup(item, extras.posts) : old?.writeup ?? null;
-    items.push({ ...item, rating, writeup, firstSeen: old?.firstSeen ?? today });
+    const pageVideos = extras.videos?.has(id) ? extras.videos.get(id) : old?.pageVideos ?? [];
+    const videos = [...item.videos, ...pageVideos.filter((v) => !item.videos.some((w) => w.id === v.id))];
+    const writeup = extras.posts ? matchWriteup(item, extras.posts, brands) : old?.writeup ?? null;
+    items.push({ ...item, videos, pageVideos, rating, writeup, firstSeen: old?.firstSeen ?? today });
   }
   const listed = new Set(products.map((p) => p.id));
   for (const [id, old] of before) {
@@ -341,13 +362,18 @@ async function main() {
   if (fromArg < 0) {
     const live = new Map();
     for (const p of products) if (isTactileSwitch(p)) live.set(p.id, toItem(p));
-    const [ratings, posts, fx] = [await fetchRatings([...live.values()]), await fetchPosts(), await fetchFx()];
+    const [{ ratings, videos }, posts, fx] = [await fetchRatings([...live.values()]), await fetchPosts(), await fetchFx()];
     // keep yesterday's rate unless it moved by more than 0.5%, so the data doesn't change every day
     const prev = previous?.fx;
     const keepFx = fx && prev && Math.abs(fx.AUD / prev.AUD - 1) < 0.005;
-    extras = { ratings, posts, fx: keepFx ? prev : fx ?? prev ?? null };
+    // a video on many pages is site furniture (a banner, a channel trailer), not this switch's
+    const seenOn = {};
+    for (const list of videos.values()) for (const v of list) seenOn[v.id] = (seenOn[v.id] ?? 0) + 1;
+    for (const [id, list] of videos) videos.set(id, list.filter((v) => seenOn[v.id] <= 3));
+    extras = { ratings, videos, posts, fx: keepFx ? prev : fx ?? prev ?? null };
     const rated = [...ratings.values()].filter(Boolean).length;
-    console.log(`${rated} switches have star ratings; ${posts?.length ?? 0} UniKeys review posts; 1 USD = ${extras.fx?.AUD ?? '?'} AUD.`);
+    const filmed = [...videos.values()].filter((v) => v.length).length;
+    console.log(`${rated} switches have star ratings, ${filmed} have videos on their page; ${posts?.length ?? 0} UniKeys review posts; 1 USD = ${extras.fx?.AUD ?? '?'} AUD.`);
   }
   const { data, added } = merge(previous, products, new Date(), extras);
   // Only rewrite when something other than the timestamp changed, so the daily job doesn't
