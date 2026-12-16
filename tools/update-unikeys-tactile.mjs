@@ -49,7 +49,7 @@ export function isTactileSwitch(p) {
   const all = words(p);
   if (!/switch/i.test(all)) return false;
   // not keycaps, testers, pullers, lube, films …
-  if (/\b(tester|puller|opener|lube|film|spring(s)? only|keycap|sample pack)\b/i.test(p.title)) return false;
+  if (/\b(tester|puller|opener|lube|film|spring(s)? only|keycap|sample pack|bundles?)\b/i.test(p.title)) return false;
   if (/tactile/i.test(p.title)) return true;
   // fall back to the shop's own tags when the title doesn't say
   if (/linear|clicky|silent linear/i.test(p.title)) return false;
@@ -59,8 +59,13 @@ export function isTactileSwitch(p) {
 
 // ---------- description parsing ----------
 
+const stripTags = (h) => h.replace(/<[^>]+>/g, ' ');
+
 export function htmlToLines(html = '') {
   return html
+    // a table row becomes "label: value", whatever markup sits inside its cells
+    .replace(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi, (_, row) =>
+      '\n' + [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((c) => stripTags(c[1]).trim()).filter(Boolean).join(': ') + '\n')
     .replace(/<\s*(br|\/p|\/li|\/div|\/h\d|\/tr)\s*\/?>/gi, '\n')
     .replace(/<\/t[dh]>/gi, ': ')
     .replace(/<[^>]+>/g, '')
@@ -192,8 +197,10 @@ export function merge(previous, products, now = new Date()) {
     if (!old) added.push(item.name);
     items.push({ ...item, firstSeen: old?.firstSeen ?? today });
   }
+  const listed = new Set(products.map((p) => p.id));
   for (const [id, old] of before) {
-    if (seen.has(id)) continue;
+    // still listed but no longer counted as a tactile switch (rules changed): drop it
+    if (seen.has(id) || listed.has(id)) continue;
     items.push({ ...old, available: false, gone: true, goneSince: old.goneSince ?? today });
   }
   items.sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)) || a.name.localeCompare(b.name));
