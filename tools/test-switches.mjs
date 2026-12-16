@@ -61,6 +61,10 @@ const posts = parseBlogFeed('<feed><entry><title>Wingtree Nezuko Light Tactile S
 assert.equal(posts.length, 2);
 assert.equal(matchWriteup({ name: 'Wingtree Nezuko Light', vendor: 'WingTree' }, posts)?.url, 'https://unikeyboards.com/blogs/unikeys-switch-reviews/nezuko');
 assert.equal(matchWriteup({ name: 'HMX White Meteor', vendor: 'HMX' }, posts), null, 'every distinctive word must match');
+const typeR = parseBlogFeed('<feed><entry><title>Gateron x Siliworks Type R Tactile: Review by Vere</title><link rel="alternate" href="https://unikeyboards.com/blogs/unikeys-switch-reviews/type-r"/></entry></feed>');
+assert.equal(matchWriteup({ name: 'SILLYWORKS X GATERON Type R', vendor: 'Gateron' }, typeR, new Set(['sillyworks', 'gateron', 'siliworks']))?.url,
+  'https://unikeyboards.com/blogs/unikeys-switch-reviews/type-r', 'collab brands are ignored, even misspelt');
+assert.deepEqual(parseVideos('<script>var x = "https://www.youtube.com/embed/AAAAAAAAAAA";</script><p>Sound Test</p><iframe src="https://www.youtube.com/embed/BBBBBBBBBBB"></iframe>').map((v) => v.id), ['BBBBBBBBBBB'], 'ignores scripts');
 
 // Milktooth-style weight tiers
 assert.deepEqual(forces('48/52/58±2g'), [48, 52, 58]);
@@ -75,13 +79,15 @@ assert.deepEqual(tiersFor({}), []);
 
 // ratings and write-ups carry through merge; a failed rating fetch keeps yesterday's
 const withExtras = merge(null, products, new Date('2026-12-01T00:00:00Z'), {
-  ratings: new Map([[12721900781886, { value: 4.7, count: 3 }]]), posts, fx: { AUD: 1.55, date: '2026-12-01', source: 'test' } });
+  ratings: new Map([[12721900781886, { value: 4.7, count: 3 }]]), videos: new Map([[12721900781886, [{ id: 'CCCCCCCCCCC', label: 'Sound test', kind: 'sound' }]]]), posts, fx: { AUD: 1.55, date: '2026-12-01', source: 'test' } });
 const meteorX = withExtras.data.items.find((i) => i.id === 12721900781886);
 assert.deepEqual(meteorX.rating, { value: 4.7, count: 3 });
+assert.deepEqual(meteorX.videos.map((v) => v.id), ['CCCCCCCCCCC'], 'videos from the product page');
 assert.equal(withExtras.data.items.find((i) => i.id === 3).writeup.title, 'Wingtree Nezuko Light Tactile Switch Review');
 assert.equal(withExtras.data.fx.AUD, 1.55);
 const kept = merge(withExtras.data, products, new Date('2026-12-02T00:00:00Z'), { ratings: new Map() });
 assert.deepEqual(kept.data.items.find((i) => i.id === 12721900781886).rating, { value: 4.7, count: 3 });
+assert.equal(kept.data.items.find((i) => i.id === 12721900781886).videos.length, 1, 'page videos kept when the page fails');
 assert.equal(kept.data.fx.AUD, 1.55);
 
 console.log('✓ UniKeys tactile switch curation');
