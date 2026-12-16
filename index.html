@@ -3,70 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1a1a1d" media="(prefers-color-scheme: dark)">
-  <title>mkplanner – keycap set visualiser</title>
-  <meta name="claude:search" content="An interactive 3D keyboard viewer for previewing GMK keycap sets on three mechanical keyboards (Bowl Pangea, Qwertykeys Neo65, AEBoards Constellation). Pick a keyboard, keycap profile (GMK Cherry, MTNU, PBS or DCS), one of 528 GMK sets, case finishes, lighting, a home office desk scene and a pastel desk mat, then rotate the model or render a path-traced photo. A sidebar of controls sits beside the 3D view, in light or dark mode. Also called a keycap previewer or keyboard configurator.">
-  <script>
-    // Apply the saved or system theme before the page paints
-    (() => {
-      const q = new URLSearchParams(location.search).get('theme');
-      let t = q === 'dark' || q === 'light' ? q : null;
-      try { t = t ?? localStorage.getItem('mkplanner-theme'); } catch {}
-      t = t ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.dataset.theme = t;
-    })();
-  </script>
-  <link rel="stylesheet" href="src/style.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./vendor/three/three.module.js",
-        "three/addons/": "./vendor/three/addons/",
-        "three/examples/jsm/": "./vendor/three/addons/",
-        "three-mesh-bvh": "./vendor/three-mesh-bvh/index.module.js",
-        "three-gpu-pathtracer": "./vendor/three-gpu-pathtracer/index.module.js"
-      }
-    }
-  </script>
+  <title>mkplanner – keyboard tools</title>
+  <meta name="claude:search" content="A home page for personal mechanical keyboard tools: a 3D keycap set viewer for three keyboards, and a tracker of new tactile switches listed at the UniKeys shop with specs, prices and links.">
+  <script src="src/theme-init.js"></script>
+  <link rel="stylesheet" href="src/hub.css">
 </head>
 <body>
-  <aside>
-    <header>
+  <div class="wrap">
+    <div class="top">
       <h1>mkplanner</h1>
       <button id="theme" class="theme-toggle" type="button"></button>
-    </header>
-    <label>Keyboard <select id="board"></select></label>
-    <p class="note" id="board-notes"></p>
-    <div id="options"></div>
-    <div id="finishes"></div>
-    <label>Keycap profile <select id="profile"></select></label>
-    <p class="note" id="profile-notes"></p>
-    <label for="set-search">GMK set</label>
-    <input id="set-search" type="search" placeholder="Search sets, designers or years" autocomplete="off" spellcheck="false">
-    <select id="set" size="9" aria-label="GMK set"></select>
-    <div class="note" id="set-notes"></div>
-    <label class="check"><input type="checkbox" id="legends"> Legends</label>
-    <label id="sub-row" hidden>Sub-legends <select id="sub"></select></label>
-    <label>Scene <select id="scene"></select></label>
-    <label>Desk mat (900 × 450 mm) <select id="deskmat"></select></label>
-    <label>Lighting <select id="lighting"></select></label>
-    <div class="views">
-      <button type="button" data-view="angled">Angled</button>
-      <button type="button" data-view="top">Top</button>
-      <button type="button" data-view="front">Front</button>
-      <button type="button" data-view="side">Side</button>
-      <button type="button" data-view="bottom">Bottom</button>
     </div>
-    <div class="photo-row">
-      <button type="button" id="photo">Photo mode</button>
-      <button type="button" id="save">Save image</button>
-    </div>
-    <p class="note" id="photo-status">Photo mode path-traces the scene for realistic light, reflections and shadows.</p>
-    <h2>Caps this board needs</h2>
-    <div id="caps"></div>
-  </aside>
-  <main><canvas id="view"></canvas></main>
-  <script type="module" src="src/app.js"></script>
+    <nav class="tools">
+      <a class="tool" href="viewer.html">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted)">
+            <path d="M20 80 L40 30 H200 L220 80 Z" fill="var(--card)"/>
+            <path d="M20 80 V92 H220 V80"/>
+            <g fill="var(--chip)">
+              <path d="M50 38h16l-2 9H47z"/><path d="M71 38h16l-1 9H69z"/><path d="M92 38h16v9H91z"/><path d="M113 38h16v9h-16z"/><path d="M134 38h16l1 9h-17z"/><path d="M155 38h16l2 9h-17z"/><path d="M176 38h14l3 9h-16z"/>
+              <path d="M45 52h18l-2 10H41z"/><path d="M68 52h18l-1 10H65z"/><path d="M91 52h18v10H89z"/><path d="M114 52h18v10h-18z"/><path d="M137 52h18l1 10h-19z"/><path d="M160 52h33l4 10h-36z"/>
+              <path d="M39 67h28l-2 10H35z"/><path d="M72 67h80v10H70z"/><path d="M157 67h42l4 10h-46z"/>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h2>3D keycap viewer</h2>
+          <p>Preview 528 GMK sets on the Pangea, Neo65 and Constellation in GMK, MTNU, PBS or DCS profile, in a studio or home office scene, with a path-traced photo mode.</p>
+        </div>
+      </a>
+      <a class="tool" href="switches.html">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted)">
+            <rect x="85" y="10" width="20" height="18" rx="2" fill="var(--chip)"/>
+            <path d="M89 19h12M95 13v12"/>
+            <path d="M60 28h70l8 26H52z" fill="var(--card)"/>
+            <path d="M52 54h86v30H52z" fill="var(--chip)"/>
+            <path d="M80 84v14M110 84v14M95 84v8"/>
+            <path d="M160 85 C172 85 172 40 186 40 C200 40 196 70 222 70" stroke="var(--link)" stroke-width="3"/>
+            <path d="M160 92h64M160 92V30" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h2>New tactile switches at UniKeys</h2>
+          <p>Checked every morning: every tactile switch UniKeys lists, newest first, with a short overview of its feel and build and a link to the shop.</p>
+          <div class="latest" id="latest"></div>
+        </div>
+      </a>
+    </nav>
+    <footer>Source on <a href="https://github.com/jamesacocking-cyber/mkplanner">GitHub</a>.</footer>
+  </div>
+  <script src="src/theme.js"></script>
+  <script type="module">
+    // A peek at the newest tactile switches on the tracker's card.
+    try {
+      const data = await (await fetch('data/switches/unikeys-tactile.json', { cache: 'no-cache' })).json();
+      const live = data.items.filter((i) => !i.gone);
+      const box = document.getElementById('latest');
+      const ul = document.createElement('ul');
+      for (const i of live.slice(0, 3)) {
+        const li = document.createElement('li');
+        li.textContent = i.name + (i.publishedAt ? ` · ${new Date(i.publishedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` : '');
+        ul.append(li);
+      }
+      box.textContent = `${live.length} listed. Newest:`;
+      box.append(ul);
+    } catch { /* not fetched yet */ }
+  </script>
 </body>
 </html>

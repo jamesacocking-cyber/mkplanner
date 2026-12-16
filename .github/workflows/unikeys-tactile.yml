@@ -1,0 +1,67 @@
+# Keeps data/switches/unikeys-tactile.json up to date with the tactile switches UniKeys sells,
+# then (if GitHub Pages is set to "GitHub Actions") publishes the site so the hub is current.
+name: UniKeys tactile switches
+
+on:
+  schedule:
+    - cron: '17 20 * * *'   # daily, 20:17 UTC = 7:17 am Sydney (summer)
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-2xk1gy]
+    paths-ignore: ['data/switches/**']
+
+concurrency:
+  group: unikeys-tactile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the curation logic
+        run: node tools/test-switches.mjs
+      - name: Fetch UniKeys tactile switches
+        run: node tools/update-unikeys-tactile.mjs
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- data/switches; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/switches
+          git commit -m "UniKeys tactile switches: $(date -u +%F)"
+          git push
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - name: Is GitHub Pages set to deploy from Actions?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kind=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo none)
+          echo "build_type=$kind" >> "$GITHUB_OUTPUT"
+          [ "$kind" = workflow ] || echo "::notice::GitHub Pages isn't set to 'GitHub Actions', so the site wasn't published. The data was still updated."
+      - uses: actions/checkout@v4
+        if: steps.pages.outputs.build_type == 'workflow'
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.build_type == 'workflow'
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
+        if: steps.pages.outputs.build_type == 'workflow'
