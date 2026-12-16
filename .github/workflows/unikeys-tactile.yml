@@ -30,7 +30,8 @@ jobs:
         run: node tools/update-unikeys-tactile.mjs
       - name: Commit changes
         run: |
-          if git diff --quiet -- data/switches; then echo "Nothing new."; exit 0; fi
+          # --porcelain also sees the file the very first run creates (git diff ignores untracked files)
+          if [ -z "$(git status --porcelain -- data/switches)" ]; then echo "Nothing new."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git add data/switches
