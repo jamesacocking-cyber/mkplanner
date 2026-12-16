@@ -71,7 +71,9 @@ ES modules need a web server: from the repo folder run e.g. `python3 -m http.ser
 
 ## Switch tracker
 
-`tools/update-unikeys-tactile.mjs` reads UniKeys' Shopify JSON feeds (`/collections/tactile-switches/products.json`, plus `keyboard-switches` filtered to tactiles), pulls specs out of each description (forces, travel, stem, housings, spring, pins), writes a short overview and saves `data/switches/unikeys-tactile.json`. It keeps the date it first saw each switch and marks delisted ones instead of dropping them. "New" on the page means UniKeys published the listing in the last 45 days.
+`tools/update-unikeys-tactile.mjs` reads UniKeys' Shopify JSON feeds (`/collections/tactile-switches/products.json`, plus `keyboard-switches` filtered to tactiles), pulls specs out of each description (forces, travel, stem, housings, spring, pins), writes a short overview and saves `data/switches/unikeys-tactile.json`. It keeps the date it first saw each switch and marks delisted ones instead of dropping them. It also reads each product page's star rating (UniKeys customer reviews), the YouTube reviews and sound tests embedded in each listing, matching posts from UniKeys' own switch review blog, and a USD → AUD rate (ECB via frankfurter.dev, kept until it moves 0.5%) so the page shows Australian dollars.
+
+The page groups bottom-out forces into Milktooth-style weight tiers (`src/weights.js`) and shows medium, medium-heavy and heavy by default. "New" on the page means UniKeys published the listing in the last 45 days.
 
 `.github/workflows/unikeys-tactile.yml` runs it every day at 20:17 UTC (7:17 am Sydney in summer), on every push to the default branch, and on demand (Actions → UniKeys tactile switches → Run workflow). It commits the data when something changed and, if GitHub Pages is set to deploy from GitHub Actions, publishes the site.
 
