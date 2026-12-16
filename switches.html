@@ -15,7 +15,8 @@
       <button id="theme" class="theme-toggle" type="button"></button>
     </div>
     <p class="summary" id="summary">Loading…</p>
-    <div class="controls" id="controls" hidden>
+    <div id="controls" hidden>
+    <div class="controls">
       <input id="q" type="search" placeholder="Search name, maker, stem, spring…" autocomplete="off" spellcheck="false">
       <div class="seg" role="group" aria-label="Show">
         <button type="button" data-show="new" aria-pressed="true">New</button>
@@ -25,16 +26,24 @@
         <option value="new">Newest listed</option>
         <option value="price">Price per switch</option>
         <option value="force">Bottom-out force</option>
+        <option value="rating">Star rating</option>
         <option value="name">Name</option>
       </select>
       <label><input type="checkbox" id="stock"> In stock only</label>
       <label><input type="checkbox" id="gone"> Show delisted</label>
     </div>
+    <div class="weightbar" id="weightbar">
+      <span class="lab">Bottom-out weight</span>
+      <div class="wbtns" id="weights" role="group" aria-label="Bottom-out weight"></div>
+    </div>
+    </div>
     <div class="grid" id="grid"></div>
     <footer>
       Data from <a href="https://unikeyboards.com/collections/tactile-switches">UniKeys' tactile switch collection</a>, read once a day by
       <a href="https://github.com/jamesacocking-cyber/mkplanner/actions/workflows/unikeys-tactile.yml">a GitHub Action</a>.
-      Overviews are built from each listing's specs and description. Prices in USD.
+      Overviews are built from each listing's specs and description; star ratings are UniKeys customer reviews, and videos are the ones on each listing.
+      Weight tiers follow <a href="https://milktooth.com">Milktooth</a>'s wording: under 48 g ultra light, 48–51 light, 52–54 medium-light, 55–62 medium, 62.5–69 medium-heavy, 70–79 heavy, 80 g and up extra heavy (bottom-out force).
+      <span id="fx"></span>
     </footer>
   </div>
   <script src="src/theme.js"></script>

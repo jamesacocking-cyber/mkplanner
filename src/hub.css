@@ -86,3 +86,26 @@ footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
 /* the chomping mascot beside the hub title (20% of its old 240px banner size) */
 .top h1.brand { display: flex; align-items: center; gap: 8px; }
 .top h1 .mascot { width: 48px; height: auto; }
+
+/* bottom-out weight tiers (Milktooth wording) */
+.weightbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -6px 0 18px; }
+.weightbar .lab { font-size: 13px; color: var(--muted); }
+.wbtns { display: flex; flex-wrap: wrap; gap: 6px; }
+.wbtns button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer;
+  background: var(--button); border: 1px solid var(--field-border); border-radius: 999px;
+}
+.wbtns button .n { font-size: 11px; color: var(--muted); }
+.wbtns button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.wbtns button[aria-pressed=true] .n { color: inherit; opacity: .7; }
+.weights { display: flex; flex-wrap: wrap; gap: 4px; margin-top: -2px; }
+.weight { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+.weight.pref { background: var(--pref-bg); color: var(--pref); }
+:root { --pref: #8a4b00; --pref-bg: #fdecd2; --star: #e0a100; }
+:root[data-theme="dark"] { --pref: #ffc979; --pref-bg: #3a2a14; --star: #ffcf4d; }
+.rating { color: inherit; text-decoration: none; }
+.rating .stars { color: var(--star); letter-spacing: 1px; }
+.media { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; }
+.media a { text-decoration: none; }
+.media a:hover { text-decoration: underline; }
+.media a.search { color: var(--muted); }
