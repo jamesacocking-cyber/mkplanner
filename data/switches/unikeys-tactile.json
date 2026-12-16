@@ -1,11 +1,11 @@
 {
  "source": "https://unikeyboards.com/collections/tactile-switches",
- "checkedAt": "2026-12-16T09:25:09.531Z",
+ "checkedAt": "2026-12-16T20:51:32.800Z",
  "seededOn": "2026-12-16",
  "count": 50,
  "fx": {
-  "AUD": 1.5523,
-  "date": "2026-12-15",
+  "AUD": 1.5623,
+  "date": "2026-12-16",
   "source": "European Central Bank via frankfurter.dev"
  },
  "items": [
@@ -267,7 +267,7 @@
    ],
    "rating": {
     "value": 5,
-    "count": 6
+    "count": 7
    },
    "writeup": null,
    "firstSeen": "2026-12-16"
