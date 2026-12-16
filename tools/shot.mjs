@@ -26,7 +26,7 @@ const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 for (const q of queries.length ? queries : ['']) {
-  await page.goto(`http://localhost:${port}/index.html?${q}`);
+  await page.goto(`http://localhost:${port}/viewer.html?${q}`);
   await page.waitForFunction(() => window.__mk && window.__mkBuilt, null, { timeout: 120000 });
   if (process.env.SHOT_EVAL) await page.evaluate(process.env.SHOT_EVAL);
   await page.evaluate(() => window.__mk.renderNow());

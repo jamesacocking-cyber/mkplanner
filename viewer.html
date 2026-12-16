@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1a1d" media="(prefers-color-scheme: dark)">
+  <title>mkplanner – keycap set visualiser</title>
+  <meta name="claude:search" content="An interactive 3D keyboard viewer for previewing GMK keycap sets on three mechanical keyboards (Bowl Pangea, Qwertykeys Neo65, AEBoards Constellation). Pick a keyboard, keycap profile (GMK Cherry, MTNU, PBS or DCS), one of 528 GMK sets, case finishes, lighting, a home office desk scene and a pastel desk mat, then rotate the model or render a path-traced photo. A sidebar of controls sits beside the 3D view, in light or dark mode. Also called a keycap previewer or keyboard configurator.">
+  <script>
+    // Apply the saved or system theme before the page paints
+    (() => {
+      const q = new URLSearchParams(location.search).get('theme');
+      let t = q === 'dark' || q === 'light' ? q : null;
+      try { t = t ?? localStorage.getItem('mkplanner-theme'); } catch {}
+      t = t ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="src/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/",
+        "three/examples/jsm/": "./vendor/three/addons/",
+        "three-mesh-bvh": "./vendor/three-mesh-bvh/index.module.js",
+        "three-gpu-pathtracer": "./vendor/three-gpu-pathtracer/index.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <aside>
+    <header>
+      <h1><a class="home" href="index.html" title="All keyboard tools">mkplanner</a></h1>
+      <button id="theme" class="theme-toggle" type="button"></button>
+    </header>
+    <label>Keyboard <select id="board"></select></label>
+    <p class="note" id="board-notes"></p>
+    <div id="options"></div>
+    <div id="finishes"></div>
+    <label>Keycap profile <select id="profile"></select></label>
+    <p class="note" id="profile-notes"></p>
+    <label for="set-search">GMK set</label>
+    <input id="set-search" type="search" placeholder="Search sets, designers or years" autocomplete="off" spellcheck="false">
+    <select id="set" size="9" aria-label="GMK set"></select>
+    <div class="note" id="set-notes"></div>
+    <label class="check"><input type="checkbox" id="legends"> Legends</label>
+    <label id="sub-row" hidden>Sub-legends <select id="sub"></select></label>
+    <label>Scene <select id="scene"></select></label>
+    <label>Desk mat (900 × 450 mm) <select id="deskmat"></select></label>
+    <label>Lighting <select id="lighting"></select></label>
+    <div class="views">
+      <button type="button" data-view="angled">Angled</button>
+      <button type="button" data-view="top">Top</button>
+      <button type="button" data-view="front">Front</button>
+      <button type="button" data-view="side">Side</button>
+      <button type="button" data-view="bottom">Bottom</button>
+    </div>
+    <div class="photo-row">
+      <button type="button" id="photo">Photo mode</button>
+      <button type="button" id="save">Save image</button>
+    </div>
+    <p class="note" id="photo-status">Photo mode path-traces the scene for realistic light, reflections and shadows.</p>
+    <h2>Caps this board needs</h2>
+    <div id="caps"></div>
+  </aside>
+  <main><canvas id="view"></canvas></main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
