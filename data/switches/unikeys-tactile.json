@@ -1,6 +1,6 @@
 {
  "source": "https://unikeyboards.com/collections/tactile-switches",
- "checkedAt": "2026-12-16T09:21:54.116Z",
+ "checkedAt": "2026-12-16T09:25:09.531Z",
  "seededOn": "2026-12-16",
  "count": 50,
  "fx": {
@@ -35,6 +35,7 @@
    },
    "overview": "38 gf (53 gf bottom-out) / 45 gf (58 gf bottom-out) / 50 gf (62 gf bottom-out) actuation, 53 gf / 58 gf / 62 gf bottom-out, 2.4 ± 0.3 mm pre-travel, 4.0 ± 0.2 mm total travel. POM stem, PA66 nylon with micro fiberglass housing, 16 mm single-stage spring. Factory lubed. Designed by Xida and manufactured by Wingtree, Nezuko is a factory-lubed light tactile switch with a gentle bump and a fine, scratchy texture. The first part of the keystroke is smooth, with the bump arriving later in the press. Its 4.0 mm total travel leaves…",
    "videos": [],
+   "pageVideos": [],
    "rating": null,
    "writeup": null,
    "firstSeen": "2026-12-16"
@@ -64,6 +65,7 @@
    },
    "overview": "37 gf actuation, 42 gf bottom-out, 2.3 ± 0.2 mm pre-travel, 3.3 ± 0.2 mm total travel. LY stem, PC top / PA66 nylon bottom housing. Factory lubed. Designed by Bust Down and manufactured by WingTree, Amiya is a factory-lubed tactile switch with a clear bump early in the keystroke. It combines light 37 gf actuation with a 48 gf tactile peak and a 42 gf bottom-out, making it a good starting point for…",
    "videos": [],
+   "pageVideos": [],
    "rating": null,
    "writeup": null,
    "firstSeen": "2026-12-16"
@@ -90,7 +92,30 @@
     "totalTravel": "3.10 mm"
    },
    "overview": "3.10 mm total travel. POM blend; hollow tip stem, Polycarbonate (PC) top / Nylon bottom housing, Double-stage spring. Factory lubed. Manufactured by BSUN, the Hollow Tip tactile switch combines a POM blend stem with a hollow tip, a polycarbonate top housing, and a nylon bottom housing. Its bright pink top housing and black stem give the switch a distinctive look. The Hollow Tip features a…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "2MhDG3q8hzw",
+     "label": "High Pitched",
+     "kind": "review"
+    },
+    {
+     "id": "ygDrNafZrkk",
+     "label": "● Unfoamed Switch Sound Test (Neo65 Alu / No Foam)",
+     "kind": "sound"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "2MhDG3q8hzw",
+     "label": "High Pitched",
+     "kind": "review"
+    },
+    {
+     "id": "ygDrNafZrkk",
+     "label": "● Unfoamed Switch Sound Test (Neo65 Alu / No Foam)",
+     "kind": "sound"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 1
@@ -121,7 +146,60 @@
     "lube": "Yes"
    },
    "overview": "45 ± 5 gf actuation, 50 ± 5 gf bottom-out, 2.50 ± 0.5 mm pre-travel, 2.90 ± 0.3 mm total travel. Modified POM stem, Modified PA12 top / N3+ bottom housing. Factory lubed. Designed by Yihuai, the White Meteor is a factory-lubed tactile switch with an early, rounded big bump and a short linear portion of travel. Its feedback is crisp and lively, with a relatively snappy, springy feel. The White Meteor tactile switch comes with a…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "RMvEtmTtvv0",
+     "label": "● Unfoamed Switch Sound Test (Neo65 Alu / No Foam)",
+     "kind": "sound"
+    },
+    {
+     "id": "sZsziLqPFWA",
+     "label": "Tested by shylocutus",
+     "kind": "review"
+    },
+    {
+     "id": "mEidH7KLJXk",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "PVf2va1Xo5g",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "o5h2CJuSyQE",
+     "label": "● Full Review & Back-to-Back Sound Test (Neo65 Alu / No Foam)",
+     "kind": "sound"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "RMvEtmTtvv0",
+     "label": "● Unfoamed Switch Sound Test (Neo65 Alu / No Foam)",
+     "kind": "sound"
+    },
+    {
+     "id": "sZsziLqPFWA",
+     "label": "Tested by shylocutus",
+     "kind": "review"
+    },
+    {
+     "id": "mEidH7KLJXk",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "PVf2va1Xo5g",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "o5h2CJuSyQE",
+     "label": "● Full Review & Back-to-Back Sound Test (Neo65 Alu / No Foam)",
+     "kind": "sound"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 2
@@ -153,7 +231,40 @@
     "lube": "Yes"
    },
    "overview": "42 gf (48 gf bottom-out option) / 48 gf (53 gf bottom-out option) actuation, 55 gf / 60 gf bottom-out, 3.0 ± 0.2 mm pre-travel, 3.6 ± 0.2 mm total travel. Strengthened POM (Same as YG Purple Tea) stem, Modified PA66 housing, 19 mm single-stage KOS wire spring. Factory lubed. Designed by Yowzers, this factory-lubed, five-pin tactile switch pairs a modified POM stem with modified PA66 top and bottom housings. Such a material combo gives them a scratchy but smooth travel. In the meantime, the switches sound super clean, crispy, and…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "9Ip3Xc1Eso4",
+     "label": "● Standardized Sound Test (Neo65 Alu / No Foam)",
+     "kind": "sound"
+    },
+    {
+     "id": "qcQMROpAP1U",
+     "label": "● Full Review & Back-to-Back Sound Test (Neo65 Alu / No Foam)",
+     "kind": "sound"
+    },
+    {
+     "id": "YSLbt_fp8Pg",
+     "label": "Tested by shylocutus",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "9Ip3Xc1Eso4",
+     "label": "● Standardized Sound Test (Neo65 Alu / No Foam)",
+     "kind": "sound"
+    },
+    {
+     "id": "qcQMROpAP1U",
+     "label": "● Full Review & Back-to-Back Sound Test (Neo65 Alu / No Foam)",
+     "kind": "sound"
+    },
+    {
+     "id": "YSLbt_fp8Pg",
+     "label": "Tested by shylocutus",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 6
@@ -185,7 +296,30 @@
     "lube": "Yes"
    },
    "overview": "45 ± 3 gf actuation, 53 ± 3 gf bottom-out, 2.6 ± 0.2 mm pre-travel, 4.0 ± 0.2 mm total travel. POM stem, PA66 with micro glass fiber housing, 19 mm single-stage KOS wire spring. Factory lubed. Designed by Unikeys, the Watermelon is a factory-lubed, five-pin tactile switch with a POM stem and PA66 housings reinforced with micro glass fiber. Similar to Camellia and Nezuko, the Watermelon switches are clacky and scratchy.",
-   "videos": [],
+   "videos": [
+    {
+     "id": "RJLhLFqsOYQ",
+     "label": "● Unfoamed Switch Sound Test (Neo65 Alu / No Foam)",
+     "kind": "sound"
+    },
+    {
+     "id": "4rT7zdQoT3k",
+     "label": "YouTube",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "RJLhLFqsOYQ",
+     "label": "● Unfoamed Switch Sound Test (Neo65 Alu / No Foam)",
+     "kind": "sound"
+    },
+    {
+     "id": "4rT7zdQoT3k",
+     "label": "YouTube",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 2
@@ -216,7 +350,40 @@
     "lube": "Yes! Lubed leaf, spring, spring-position, and top-housing rebound point."
    },
    "overview": "2.4mm ± 0.2mm pre-travel, 4.0mm ± 0.2mm total travel. Modified POM stem, PA66 housing, 16mm single-stage spring. Factory lubed. Wingtree Camellia is a light tactile switch built around a modified POM MX-cross stem, tuned to deliver a sandy tactile texture and a flat bottom-out. Its factory lubrication is designed to preserve a crisp tactile event and dry, clean linear travel while…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "opzuns3Z-ks",
+     "label": "Pleasant",
+     "kind": "review"
+    },
+    {
+     "id": "qodaW71I4sY",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "B52yGaG5x9w",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "opzuns3Z-ks",
+     "label": "Pleasant",
+     "kind": "review"
+    },
+    {
+     "id": "qodaW71I4sY",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "B52yGaG5x9w",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 2
@@ -249,7 +416,20 @@
     "lube": "Yes! Lubed on all stem sides, contact leaf, bottom-housing rails, and stem suppo"
    },
    "overview": "48g ± 5g actuation, 52g ± 5g bottom-out, 2.5mm ± 0.5mm pre-travel, 2.9mm ± 0.3mm total travel. Modified POM stem, PA12 nylon top / PA2 nylon bottom housing, 20mm KOS single-stage spring. Factory lubed. HMX Saru V2 brings back Saru’s signature full tactile character with a medium-light feel. The first Saru released in 2022 with little pre- or post-bump travel; this V2 reworks the concept with HMX for a full tactile switch that feels smooth and close to…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "ksVnHyyKOjs",
+     "label": "Clean",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "ksVnHyyKOjs",
+     "label": "Clean",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 3
@@ -282,7 +462,30 @@
     "spring": "22mm single-stage extended KOS fine-wire spring"
    },
    "overview": "55g ± 5gf tactile peak, 45g ± 5gf actuation, 50g ± 5gf bottom-out, 2.50mm ± 0.5mm pre-travel, 3.50mm ± 0.3mm total travel. H2 large spherical stem tip stem, PA22 top / P4 bottom housing, 22mm single-stage extended KOS fine-wire spring spring. Factory lubed. The HMX Puppy is an early, large-bump tactile switch tuned for an exceptionally thocky sound profile. To push the pitch lower, it pairs a lower-fiberglass P4 bottom housing with a softer H2 stem and a large spherical stem tip, reducing the sharpness of the…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "C8lvcEd99pU",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    },
+    {
+     "id": "4sC0MN8qStg",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "C8lvcEd99pU",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    },
+    {
+     "id": "4sC0MN8qStg",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 2
@@ -315,7 +518,20 @@
     "lube": "Yes! HMX’s latest factory-lubing process lubricates the stem’s eight rails, smal"
    },
    "overview": "42g / 48g ± 5gf actuation, 49g / 53g ± 5gf bottom-out, 2.0mm ± 0.3mm pre-travel, 3.9mm ± 0.2mm total travel. H2 small spherical bottom stem stem, PA66 housing, 22mm single-stage extended KOS fine-wire spring spring. Factory lubed. The HMX Cream Tea Light Tactile Switch is a thocky, light tactile switch built around HMX’s H2 spherical-bottom stem. Unlike conventional flat-bottom tactile stems that create a strong bottom-out impact, its smaller contact area disperses the impact to soften…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "gui_WOu8emM",
+     "label": "Unique stem design, medium spring weight, and 3.7mm travel for all typing duties",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "gui_WOu8emM",
+     "label": "Unique stem design, medium spring weight, and 3.7mm travel for all typing duties",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 2
@@ -346,7 +562,30 @@
     "totalTravel": "3.3±0.2mm"
    },
    "overview": "37g / 45±2g, variant dependent actuation, 45g / 53±2g, variant dependent bottom-out, 2.5mm pre-travel, 3.3±0.2mm total travel. POM blend stem, PC top / N1 thickened nylon bottom housing. Factory lubed. HMX K2 is a factory-lubed tactile switch from QN Studio, manufactured by HMX OEM. Its tactile event was refined through repeated iterations of the stem-leg and leaf pairing to deliver a strong, clean bump that feels decisive without becoming abrupt. The…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "pyd8nvE_LHs",
+     "label": "Poppy",
+     "kind": "review"
+    },
+    {
+     "id": "qga8_oGakYA",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "pyd8nvE_LHs",
+     "label": "Poppy",
+     "kind": "review"
+    },
+    {
+     "id": "qga8_oGakYA",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 5
@@ -378,7 +617,50 @@
     "spring": "19mm"
    },
    "overview": "37g / 50±2g, variant dependent actuation, 45g / 55±2g, variant dependent bottom-out, 2.0mm pre-travel, 3.8±0.2mm total travel. POM blend stem, PA66 blend housing, 19mm spring. Factory lubed. Wingtree Matcha Cream is a factory-lubed tactile switch designed by Zuoce. It keeps the distinctive texture and sound character of an OG scratchy-feel switch while using a deliberately restrained lubrication approach to control unwanted noise and retain a…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "tWbKyVSghls",
+     "label": "Pleasant",
+     "kind": "review"
+    },
+    {
+     "id": "GQR3TnbYsiU",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "ebBmWx_TCsU",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "9JzyAlILGgg",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "tWbKyVSghls",
+     "label": "Pleasant",
+     "kind": "review"
+    },
+    {
+     "id": "GQR3TnbYsiU",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "ebBmWx_TCsU",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "9JzyAlILGgg",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 4
@@ -410,7 +692,40 @@
     "spring": "18mm KOS single-stage extended"
    },
    "overview": "45±2g actuation, 53±2g bottom-out, 2.0mm pre-travel, 3.8±0.2mm total travel. POM stem, PA12 top / PA66 bottom housing, 18mm KOS single-stage extended spring. Factory lubed. HMX TT Red S is a light tactile switch designed by TT Lab and manufactured by HMX. Built around a small bump tactile character, it delivers a crisp, responsive bump with a clean, controlled sound profile. The new molding and refined factory lubrication help…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "N6xo4pMdVEw",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    },
+    {
+     "id": "AxxMnNOStuc",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "bGAAOHt1vcw",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "N6xo4pMdVEw",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    },
+    {
+     "id": "AxxMnNOStuc",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "bGAAOHt1vcw",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 6
@@ -445,6 +760,7 @@
    },
    "overview": "45±3gf actuation, 52±3gf bottom-out, 2.4±0.2mm pre-travel, 3.6±0.2mm total travel. POM stem, PC top / Nylon bottom housing, 16mm KOS single-stage spring, 5-Pin, dustproof stem wall-pin. Factory lubed. WINGTREE Pumpkin Silent HP Tactile Switch (Quiet and Punchy) The Pumpkin Silent HP Tactile is Wingtree's take on an HP-style large tactile bump, built in a warm orange and cream housing on a teal base with a jack-o'-lantern print on the top. Silicone…",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 5,
     "count": 1
@@ -479,8 +795,12 @@
    },
    "overview": "40±3gf actuation, 55±3gf bottom-out, 2.5±0.2mm pre-travel, 3.6±0.2mm total travel. POM stem, PC top / Nylon bottom housing, 16mm KOS single-stage spring, 5-Pin, dustproof stem wall-pin. Factory lubed. WINGTREE Orange Silent Light Tactile Switch (Quiet and Gentle) The Orange Silent Light Tactile is a soft-bumped silent tactile from Wingtree, built in a full orange housing with a translucent amber window in the top. Silicone dampening absorbs the bottom-out…",
    "videos": [],
+   "pageVideos": [],
    "rating": null,
-   "writeup": null,
+   "writeup": {
+    "title": "KTT x 80 Retros 1989 Orange: Review by Vere",
+    "url": "https://unikeyboards.com/blogs/unikeys-switch-reviews/ktt-x-80-retros-1989-orange-review-by-vere"
+   },
    "firstSeen": "2026-12-16"
   },
   {
@@ -509,6 +829,7 @@
    },
    "overview": "45g actuation, 53g bottom-out, 2.0mm pre-travel, 3.8±0.2mm total travel. POM stem, PC top / PA66 bottom housing, 22mm KOS single-stage extended spring. Factory lubed. Wingtree X Lichicx Taro Silent Tactile Switch (Quiet and Muted) The Taro Silent Tactile Switch is a silent tactile designed by XLLAB and manufactured by Wingtree in collaboration with Lichicx. It pairs a refined tactile bump with silicone dampening, so you…",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 4.7,
     "count": 3
@@ -541,7 +862,30 @@
     "lube": "Yes! The top housing contact points, spring, and leaf are lubed. Precise lubing "
    },
    "overview": "42±2g actuation, 50±2g bottom-out, 1.8mm pre-travel, 4mm ±0.3mm total travel. Proprietary POM stem, Proprietary PA66 housing, 20mm KOS single-stage extended spring. Factory lubed. The Torrero light Tactile Switch is a tactile switch designed by Toro Studio and manufactured by Wingtree. They feature a specially designed tactile stem mold and special material blends to achieve a different sound profile and typing feel from previously…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "5loejVgkh5k",
+     "label": "Pleasant",
+     "kind": "review"
+    },
+    {
+     "id": "qqqvPjFu22Y",
+     "label": "https://",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "5loejVgkh5k",
+     "label": "Pleasant",
+     "kind": "review"
+    },
+    {
+     "id": "qqqvPjFu22Y",
+     "label": "https://",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 4.8,
     "count": 26
@@ -574,7 +918,40 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "42±2g actuation, 50±2g bottom-out, 1.8mm pre-travel, 3.8±0.2 mm total travel. POM stem, PA66 housing, 20mm KOS single-stage extended spring. Factory lubed. The WingTree Yuying V2 Tactile Switch is a tactile switch designed and manufactured by Wingtree. Like its linear counterpart, Yuying V2 utilizes a traditional PA66 housing and POM stem construction without additional reinforcement materials. This results in a…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "BqL_879ykM8",
+     "label": "Pleasant",
+     "kind": "review"
+    },
+    {
+     "id": "Lc5BUIpF0Ps",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "E6LDIW79wUI",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "BqL_879ykM8",
+     "label": "Pleasant",
+     "kind": "review"
+    },
+    {
+     "id": "Lc5BUIpF0Ps",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "E6LDIW79wUI",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 4,
     "count": 1
@@ -607,7 +984,20 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "35±2g/45±2g/50±2g actuation, 45±2g/50±2g/55±2g bottom-out, 2.0mm pre-travel, 3.5 ±0.2 mm total travel. H2 stem, PA12 top / P4 (PA66 +25% Fiber glass) bottom housing, 20mm KOS single-stage extended spring. Factory lubed. HMX Reze Tactile Switch (Thocky and Creamy Sounding) The HMX Reze Tactile switch is a thocky, creamy-sounding tactile switch featuring top-notch factory lubing and precise molding.",
-   "videos": [],
+   "videos": [
+    {
+     "id": "aaXZduhzjtI",
+     "label": "Creamy",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "aaXZduhzjtI",
+     "label": "Creamy",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 4.4,
     "count": 14
@@ -641,6 +1031,7 @@
    },
    "overview": "37 ±2g/45±2g actuation, 43±2g/53±2g bottom-out, 2.5mm pre-travel, 3.3 ±0.2 mm total travel. POM+PTFE stem, PA66 housing, 22mm KOS single-stage extended spring. Factory lubed. 3.3mm Short Travel: Raised bottom housing design reduces total travel to 3.3mm. A firmer silicone dampener provides a more defined bottom-out feel and shorter post-tactile travel. HMX Dual-Shot Silent Stem: POM + TPE dual-shot stem delivers a solid bottom-out…",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 5,
     "count": 10
@@ -673,7 +1064,30 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "45 ±2g actuation, 58 ±2g bottom-out, 2.0mm pre-travel, 3.6 ±0.2 mm total travel. MF Melamine formaldehyde stem, LCP Liquid Crystal Polymer housing, 21.5mm/18mm KOS single-stage extended spring. Factory lubed. The Kailh Xuan Tactile Switch is a light tactile switch designed for enthusiasts who enjoy a clean, clacky, and satisfying typing experience. As the tactile counterpart to the popular Calligraphy linear switch, the Xuan combines a comfortable tactile bump…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "KLY5oh7XYEM",
+     "label": "Clean",
+     "kind": "review"
+    },
+    {
+     "id": "kxU68TYLBLY",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "KLY5oh7XYEM",
+     "label": "Clean",
+     "kind": "review"
+    },
+    {
+     "id": "kxU68TYLBLY",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 4,
     "count": 3
@@ -705,7 +1119,20 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "45 ±2g actuation, 53 ±2g bottom-out, 2.0mm pre-travel, 3.3 ±0.2 mm total travel. LY stem, PC top / PEI bottom housing. Factory lubed. The Golden Apple V2 switch is the successor to the BSUN Golden Apple tactile switch. This time, they are manufactured by Wingtree - the tactile switch expert. Similar to V1, the V2 also comes with a PEI bottom housing. It gives the switch a vibrant golden…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "zf6telBPnt8",
+     "label": "Medium Pitched",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "zf6telBPnt8",
+     "label": "Medium Pitched",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 4.9,
     "count": 17
@@ -738,7 +1165,30 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "42±2g actuation, 55±2g bottom-out, 2.0mm pre-travel, 3.8 ±0.2 mm total travel. POM stem, PC top / PA66 bottom housing, 22mm KOS single-stage extended spring. Factory lubed. The Waverider V2 tactile switch is the successor to the classic KTT Waverider tactile switch that was released back in 2023. The new Waverider V2 tactile switch is now manufactured by HMX using their super-popular tactile designs. They come with a P tactile…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "ebfQDNxb_Ck",
+     "label": "Poppy",
+     "kind": "review"
+    },
+    {
+     "id": "TvMuU2DOr3o",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "ebfQDNxb_Ck",
+     "label": "Poppy",
+     "kind": "review"
+    },
+    {
+     "id": "TvMuU2DOr3o",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 4.9,
     "count": 11
@@ -772,6 +1222,7 @@
    },
    "overview": "35g/45g actuation, 42g/53g bottom-out, 2.0mm pre-travel, 3.8mm±0.2 total travel. POM + silicone silencer stem, PC top / Modified PA66 bottom housing, 18mm KOS single stage spring (35g-42g) 16mm KOS single stage spring (45g-53g) spring. Factory lubed. The Lichicx Yamatake silent tactile switch is designed by XLLAB and manufactured by Wingtree/Lichicx. They were made using the same Lichicx classic silent tactile molding designs, and comes with a small tactile bump. Overall, the Yamatake silent tactile…",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 5,
     "count": 3
@@ -805,6 +1256,7 @@
    },
    "overview": "45±2g actuation, 55±2g bottom-out, 2.4mm pre-travel, 3.3±0.2mm total travel. UPE stem, PC housing, 21mm spring. Factory lubed. The Qingyan tactile switch is designed by Ruben Studio and manufactured by Wingtree. The PC housing and UPE stem give them a super smooth travel. Sound-wise, these lean toward the thocky spectrum.",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 4.6,
     "count": 5
@@ -837,7 +1289,20 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "35g actuation, 48g bottom-out, 2.5mm pre-travel, 3.0±0.2mm total travel. POM stem, PA12 top / P3 bottom housing, KOS single-stage extended spring. Factory lubed. The Black Cat tactile switch is a clacky-sounding long-pole tactile switch manufactured by HMX. Unlike most short travel HMX tactile switches, the Black Cat tactiles have a PA12 top housing instead of a PC one. The PA12 material is better for calming down the…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "qU9n3Pz07lI",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "qU9n3Pz07lI",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 8
@@ -869,7 +1334,40 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "37/42/48±2g actuation, 48/52/58±2g bottom-out, 2.4mm pre-travel, 4.0±0.2mm total travel. POM stem, PA66+10% FG top / PA66+30% FG bottom housing. Factory lubed. The Puer Tea light tactile switch is Wingtree's first customized light tactile switch. Unlike the Yuying Brown tactile switches, Puer Tea is made of brand-new molds and materials. It has a POM stem and Nylon housing with fiberglass added. They have a slightly…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "AwumtTjd5XA",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    },
+    {
+     "id": "OmomrjzUoTI",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "6wOXIbHu1Pk",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "AwumtTjd5XA",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    },
+    {
+     "id": "OmomrjzUoTI",
+     "label": "",
+     "kind": "review"
+    },
+    {
+     "id": "6wOXIbHu1Pk",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 6
@@ -903,6 +1401,7 @@
    },
    "overview": "45±2g actuation, 53±2g bottom-out, 2.0mm pre-travel, 3.7±0.2mm total travel. POM + TPE Double-Shot stem stem, PC top / PA66 bottom housing, 22mm KOS single-stage extended spring. Factory lubed. HMX Moksae Silent Tactile switch uses HMX's most advanced silencing mechanism, making them quiet without being mushy. The Moksae silent tactile switch is the tactile version of the widely welcomed Moksae silent linear switch.",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 4.9,
     "count": 12
@@ -934,7 +1433,30 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "42±2g actuation, 62±2g bottom-out, 2.4mm pre-travel, 3.3±0.2mm total travel. Modified UPE stem, PC top / PA66 bottom housing. Factory lubed. The BM10 tactile switch, also known as the golden stem tactile switch, comes with a short travel, a P tactile bump, and a thocky bottom out sound. Unlike the Wingtree linear switches, they like to use a rounded stem tip with their long pole tactiles. Such a…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "0qRpte4H8Yw",
+     "label": "Making your keyboard sound fuller and more pleasant",
+     "kind": "sound"
+    },
+    {
+     "id": "X35DAsyE6tw",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "0qRpte4H8Yw",
+     "label": "Making your keyboard sound fuller and more pleasant",
+     "kind": "sound"
+    },
+    {
+     "id": "X35DAsyE6tw",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 5
@@ -967,7 +1489,30 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "42±2g/50±2g actuation, 50±2g/58±2g bottom-out, 2.3mm pre-travel, 3.1±0.2mm total travel. POM stem, PC top / P2 bottom housing, KOS single-stage extended spring. Factory lubed. The HMX Hydra tactile switch is designed by XLLAB and features a big almost D-shaped tactile bump similar to Retro J. It is an attempt to replicate the classic Gateron Type R's D-shaped bump, but with a touch of the signature HMX clacky sound profile and…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "C8lvcEd99pU",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    },
+    {
+     "id": "4sC0MN8qStg",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "C8lvcEd99pU",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    },
+    {
+     "id": "4sC0MN8qStg",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 4.9,
     "count": 16
@@ -999,7 +1544,30 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "50±2g actuation, 56±2g bottom-out, 2.2mm pre-travel, 2.9±0.2mm total travel. Modified UPE stem, PC top / PC + Fiberglass bottom housing. Factory lubed. The BM11 tactile switch, also known as the High-Tune tactile switch, features a super short travel distance, a P-shaped tactile bump, and a thocky sound profile. Compared to BM10 tactile switch, the BM11 has a bottom housing made of PC plus fiberglass rather…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "MFqRP9uvv6w",
+     "label": "Making your keyboard sound fuller and more pleasant",
+     "kind": "sound"
+    },
+    {
+     "id": "ANF5yZtSg3w",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "MFqRP9uvv6w",
+     "label": "Making your keyboard sound fuller and more pleasant",
+     "kind": "sound"
+    },
+    {
+     "id": "ANF5yZtSg3w",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 4.5,
     "count": 4
@@ -1021,6 +1589,7 @@
    "specs": {},
    "overview": "Factory lubed.",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 5,
     "count": 1
@@ -1042,6 +1611,7 @@
    "specs": {},
    "overview": "Factory lubed.",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 5,
     "count": 2
@@ -1063,6 +1633,7 @@
    "specs": {},
    "overview": "Unikeys team provides in-house hand lube switches. Our lubing team is very professional and offers consistent lubing and switch modding services. CHERRY MX FALCON. POWER YOU CAN FEEL. Born from a passion for keyboards and inspired by retro design and the…",
    "videos": [],
+   "pageVideos": [],
    "rating": null,
    "writeup": null,
    "firstSeen": "2026-12-16"
@@ -1081,6 +1652,7 @@
    "specs": {},
    "overview": "Unikeys team provides in-house hand lube switches. Our lubing team is very professional and offers consistent lubing and switch modding services. CHERRY MX PETAL. A SMOOTHER TACTILE TYPING FEEL. MX Petal reimagines tactility as softer, more graceful, more…",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 3,
     "count": 1
@@ -1114,6 +1686,7 @@
    },
    "overview": "48g actuation, 53g bottom-out, 2.0mm pre-travel, 3.6 ±0.2 mm total travel. POM + PTFE stem, PA12 top / Modified PA66 bottom housing, 22mm KOS single stage spring spring. Factory lubed. The Volume 0 T switch is the newest MX-style silent tactile switch made by HMX. They feature a pronounced and satisfying tactile bump while maintaining a super quiet sound profile, given the name \"Volume 0 T\". These switches are perfect for daily typing…",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 4.5,
     "count": 11
@@ -1145,7 +1718,30 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "45±2g actuation, 58±2g bottom-out, 2.4mm pre-travel, 3.7±0.2mm total travel. POM stem, PA66 housing. Factory lubed. The Yuying tactile switch is a classic, durable, and unique light tactile switch from WingTree. It features a relatively smaller tactile bump similar to MX Brown switches. The long pole stem it has creates an overall clacky sound profile.",
-   "videos": [],
+   "videos": [
+    {
+     "id": "brO5BZqMhrs",
+     "label": "Making your keyboard sound fuller and more pleasant",
+     "kind": "sound"
+    },
+    {
+     "id": "q53yBidlsRc",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "brO5BZqMhrs",
+     "label": "Making your keyboard sound fuller and more pleasant",
+     "kind": "sound"
+    },
+    {
+     "id": "q53yBidlsRc",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 4.5,
     "count": 4
@@ -1178,7 +1774,20 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "36±2g actuation, 55±2g bottom-out, 2.5mm pre-travel, 3.0±0.2mm total travel. POM stem, PC top / PA66 bottom housing, KOS single-stage extended spring. Factory lubed. The HMX Retro J Tactile switch features a loud and clacky sound profile. They are manufactured using HMX's newest tactile switch mold, which differentiates them from HMX's previous tactile switches such as Cilantro or Frog tactile switches. The Retro J…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "RBZpTluGEHY",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "RBZpTluGEHY",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 5,
     "count": 15
@@ -1210,7 +1819,30 @@
     "lube": "Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0. The "
    },
    "overview": "50±2g/57g±2g actuation, 60±2g/63.5±2g bottom-out, 2.2mm pre-travel, 3.2±0.2mm total travel. UPE stem, PC housing. Factory lubed. The Yunie Tactile switch features a large P-sized tactile bump. The tactile bump takes up about 3/4 of the travel, and each keystroke ends with a super short linear travel. The tactile feedback overall is rounded and pleasant. Material-wise, the Yunie tactile…",
-   "videos": [],
+   "videos": [
+    {
+     "id": "brO5BZqMhrs",
+     "label": "Making your keyboard sound fuller and more pleasant",
+     "kind": "sound"
+    },
+    {
+     "id": "xbDeFl0CPy4",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "brO5BZqMhrs",
+     "label": "Making your keyboard sound fuller and more pleasant",
+     "kind": "sound"
+    },
+    {
+     "id": "xbDeFl0CPy4",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 4.8,
     "count": 6
@@ -1247,6 +1879,33 @@
     {
      "id": "SP4gIB_2KQU",
      "label": "Factory Lubed: Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0.",
+     "kind": "review"
+    },
+    {
+     "id": "xT1hREYUtf8",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    },
+    {
+     "id": "PP47aq86LVE",
+     "label": "",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "SP4gIB_2KQU",
+     "label": "Factory Lubed: Yes! Stem legs and stem sliders are covered with a very thin coat of 205g0.",
+     "kind": "review"
+    },
+    {
+     "id": "xT1hREYUtf8",
+     "label": "Medium-heavy spring for most work duties",
+     "kind": "review"
+    },
+    {
+     "id": "PP47aq86LVE",
+     "label": "",
      "kind": "review"
     }
    ],
@@ -1286,6 +1945,23 @@
     {
      "id": "qBOLv_wCwJo",
      "label": "Factory Lubed: Yes! mixed GPL105&GPL205 on leaf spring, stem feet, and bottom housing rail",
+     "kind": "review"
+    },
+    {
+     "id": "qITsK1zidGk",
+     "label": "Strong typing feedback",
+     "kind": "review"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "qBOLv_wCwJo",
+     "label": "Factory Lubed: Yes! mixed GPL105&GPL205 on leaf spring, stem feet, and bottom housing rail",
+     "kind": "review"
+    },
+    {
+     "id": "qITsK1zidGk",
+     "label": "Strong typing feedback",
      "kind": "review"
     }
    ],
@@ -1333,11 +2009,26 @@
      "kind": "review"
     }
    ],
+   "pageVideos": [
+    {
+     "id": "LfMzO5N7IoQ",
+     "label": "Factory Lubed: Yes! mixed GPL105&GPL205 on leaf spring, stem feet, and bottom housing rail",
+     "kind": "review"
+    },
+    {
+     "id": "bJaYL2Rblxs",
+     "label": "",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 4.9,
     "count": 109
    },
-   "writeup": null,
+   "writeup": {
+    "title": "Gateron x Siliworks Type R Tactile: Review by Vere",
+    "url": "https://unikeyboards.com/blogs/unikeys-switch-reviews/gateron-x-siliworks-type-r-tactile-review-by-vere"
+   },
    "firstSeen": "2026-12-16"
   },
   {
@@ -1363,6 +2054,7 @@
    },
    "overview": "53g actuation, 2.0mm pre-travel, 3.1mm total travel. POM+PTFE stem, PC top / Modified PA66 bottom housing. Factory lubed. The MMD Princess V3 Tactile switch comes with a dust-proof stem for better keystroke stability. They are a D-shaped tactile switch which means the tactile bump starts with the initial keypress and ends with the bottom-out. There is no linear travel during the…",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 5,
     "count": 1
@@ -1393,6 +2085,7 @@
    },
    "overview": "53g actuation, 2.0mm pre-travel, 3.6mm total travel. LY stem, PC housing. Factory lubed. The MMD Princess V4 tactile switch is the newest iteration of the MMD Princess tactile series. The current version has improved by adding a light diffuser to the top housing for a better RGB shine-through experience. The Princess V4 tactile switches are also…",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 3,
     "count": 1
@@ -1424,6 +2117,7 @@
    },
    "overview": "45g actuation, 60g bottom-out, 2.2mm pre-travel, 3.2mm total travel. POM stem, PC top / Nylon bottom housing. Factory lubed. When compared to the Drop Holy Panda switches, the MMD Holy Panda V3 switches are improved in the following aspects 2. They have an improved switch pin structure for more precise actuation",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 4.8,
     "count": 6
@@ -1453,6 +2147,7 @@
    },
    "overview": "55g actuation, 60g bottom-out, 2.0mm pre-travel, 4.0mm total travel. 20.5mm spring. Factory lubed. Compared to the G Pro 2.0 version, the 3.0 version switches are upgraded in a few aspects. The first thing is that Gatron upgraded its metal pins to 3-layer strengthened pins. This solves the issue that exists on the 2,0 version which is that the pins are too…",
    "videos": [],
+   "pageVideos": [],
    "rating": null,
    "writeup": null,
    "firstSeen": "2026-12-16"
@@ -1481,6 +2176,7 @@
    },
    "overview": "50g actuation, 60g bottom-out, 2.0mm pre-travel, 3.1mm total travel. POM+PTFE stem, Modified PC top / PA66 bottom housing. Factory lubed. The MMD Princess tactile switch is a great switch with a lot of thoughts from MMD. The materials used to manufacture this switch were well-thought and modified to reach the ultimate performance. The POM+PTFE stem, for example, has the same sound signature as…",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 4.7,
     "count": 7
@@ -1516,6 +2212,13 @@
      "kind": "review"
     }
    ],
+   "pageVideos": [
+    {
+     "id": "TBuzRBdE0r4",
+     "label": "Total Travel: 3.3mm",
+     "kind": "review"
+    }
+   ],
    "rating": {
     "value": 4.7,
     "count": 14
@@ -1544,6 +2247,7 @@
    },
    "overview": "59g actuation, 3.4mm total travel. Modified POM stem, PC top / PA66 bottom housing. The Gateron Baby Kangaroo switch is another member of the Gateron tactile switch series. Along with the Azure Dragon switch, it has become one of the most popular tactile switches.",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 5,
     "count": 2
@@ -1573,6 +2277,7 @@
    },
    "overview": "55g actuation, 2.0mm pre-travel, 4.0mm total travel. POM stem, Nylon housing. HG browns are a quite controversial switch. Some people accuse them of being too \"linear\" as a tactile switch and question their existence, but no one can say the hg browns are not unique in their own ways!",
    "videos": [],
+   "pageVideos": [],
    "rating": {
     "value": 5,
     "count": 4
