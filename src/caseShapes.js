@@ -12,6 +12,7 @@ import { palettes } from '../data/finishes/cerakote.js';
 //   Chroma PVD weight (Qwertykeys' bottom-view render, measured at 289 x 57 mm, 11 mm in
 //   from the back and sides) and four rubber feet.
 // Constellation: AEBoards' own CAD (render STEP files) converted to models/constellation.json.
+//   Semi-frosted polycarbonate case: the plate, brass weight and accents show through it.
 //
 // Plates default to black anodised aluminium on every board.
 
@@ -29,16 +30,27 @@ export const metal = (color, roughness) => new THREE.MeshPhysicalMaterial({ colo
 // for the room's light), less in Photo mode, where it also transmits less
 // (`userData.transmission`) because the path tracer's own light through it adds the rest.
 // (With much less transmission and no glow it reads as bead-blasted aluminium.)
-export const frostedPC = (color, roughness = 0.45, transmission = 0.7, glow = 0.3) => {
+// `thickness` is how deep the light travels through it (mm), for the refraction.
+export const frostedPC = (color, {
+  roughness = 0.45, transmission = 0.7, glow = 0.3, thickness = 12,
+  photo = { transmission: Math.min(transmission, 0.5), glow: glow * 0.6 },
+} = {}) => {
   const m = new THREE.MeshPhysicalMaterial({
-    color, metalness: 0, roughness, transmission, thickness: 12, ior: 1.585,
+    color, metalness: 0, roughness, transmission, thickness, ior: 1.585,
     attenuationColor: new THREE.Color(color), attenuationDistance: 80, specularIntensity: 1,
     emissive: new THREE.Color(color), emissiveIntensity: 0,
   });
-  m.userData.pcGlow = { live: glow, photo: glow * 0.6 };
-  m.userData.transmission = { live: transmission, photo: Math.min(transmission, 0.5) };
+  m.userData.pcGlow = { live: glow, photo: photo.glow };
+  m.userData.transmission = { live: transmission, photo: photo.transmission };
   return m;
 };
+// Semi-frosted polycarbonate (Constellation): clear PC with a light bead-blast. It softens
+// what is inside without hiding it, so the plate, the brass weight and the accents show
+// through, blurred, under a faint milky sheen. Its walls are a few millimetres thick.
+export const semiFrostedPC = (color) => frostedPC(color, {
+  roughness: 0.32, transmission: 0.97, glow: 0.1, thickness: 4,
+  photo: { transmission: 1, glow: 0.03 },
+});
 const rubber = () => new THREE.MeshPhysicalMaterial({ color: 0x0e0e0f, roughness: 0.9, metalness: 0 });
 // Cerakote: a satin ceramic coat with a soft, wide highlight and no metal reflection, except
 // in the metallic shades, whose flake gives a muted metal sheen. Gloss Black is glossy.
@@ -373,7 +385,7 @@ export function caseDesign(board, finish = {}) {
           internals: { x0: -154.9, x1: 154.9, z0: -50.1, z1: 50.1 }, // plate outline from the CAD
         },
         materials: {
-          pc: frostedPC(0xf3f6f8),
+          pc: semiFrostedPC(0xf3f6f8),
           brass: metal(BRASS, 0.26),
           accent: finishMaterial(finish.accent ?? 'brass', 0.36),
           plate: finishMaterial(finish.plate ?? 'black', 0.45),
