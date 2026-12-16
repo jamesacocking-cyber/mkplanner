@@ -49,7 +49,8 @@ export const frostedPC = (color, {
 // through, blurred, under a faint milky sheen. Its walls are a few millimetres thick.
 export const semiFrostedPC = (color) => frostedPC(color, {
   roughness: 0.32, transmission: 0.97, glow: 0.1, thickness: 4,
-  photo: { transmission: 1, glow: 0.03 },
+  // the path tracer refracts for real: fully clear it reads smoky, so it transmits less
+  photo: { transmission: 0.8, glow: 0.1 },
 });
 const rubber = () => new THREE.MeshPhysicalMaterial({ color: 0x0e0e0f, roughness: 0.9, metalness: 0 });
 // Cerakote: a satin ceramic coat with a soft, wide highlight and no metal reflection, except

@@ -535,6 +535,8 @@ function photoLoop() {
 // platform's `downloads` capability, which asks the viewer to confirm. Opened anywhere else
 // (a local server, plain hosting) there is no window.claude and a normal download link works.
 const downloadsReady = window.claude?.use ? window.claude.use('downloads').catch(() => null) : null;
+// The claude.ai copy is the viewer on its own, with no tools hub to go back to
+if (window.claude) document.querySelector('h1 a.home')?.replaceWith('mkplanner');
 downloadsReady?.then((dl) => { if (!dl) $('save').hidden = true; });
 const SAVE_UNAVAILABLE = new Set(['unavailable', 'host_unavailable', 'not_granted', 'capability_disabled', 'capability_removed']);
 
