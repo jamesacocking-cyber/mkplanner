@@ -1,11 +1,11 @@
 {
  "source": "https://unikeyboards.com/collections/tactile-switches",
- "checkedAt": "2026-12-16T20:51:32.800Z",
+ "checkedAt": "2026-12-17T20:50:42.125Z",
  "seededOn": "2026-12-16",
  "count": 50,
  "fx": {
-  "AUD": 1.5623,
-  "date": "2026-12-16",
+  "AUD": 1.5527,
+  "date": "2026-12-17",
   "source": "European Central Bank via frankfurter.dev"
  },
  "items": [
@@ -446,7 +446,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/hmx-puppy-tactile-1.jpg?v=1786991918",
    "price": 3.5,
    "pack": 10,
-   "available": false,
+   "available": true,
    "publishedAt": "2026-08-17T14:37:13-04:00",
    "specs": {
     "type": "Early Large-Bump Tactile (Muted)",
@@ -534,7 +534,7 @@
    ],
    "rating": {
     "value": 5,
-    "count": 2
+    "count": 3
    },
    "writeup": null,
    "firstSeen": "2026-12-16"
@@ -1844,8 +1844,8 @@
     }
    ],
    "rating": {
-    "value": 4.8,
-    "count": 6
+    "value": 4.9,
+    "count": 7
    },
    "writeup": null,
    "firstSeen": "2026-12-16"
