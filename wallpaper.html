@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallpaper creator – mkplanner</title>
+  <meta name="claude:search" content="Make desktop and phone wallpapers from photos of your keyboards: ultrawide, 4K and phone sizes, styles such as full bleed, floating print, collage, scattered prints, keycap mosaic, halftone and palette card, with colour grades, text and PNG export.">
+  <script src="src/theme-init.js"></script>
+  <link rel="stylesheet" href="src/hub.css">
+  <link rel="stylesheet" href="src/wallpaper.css">
+</head>
+<body class="wp">
+  <div class="wrap wide">
+    <div class="top">
+      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Wallpapers</span></h1>
+      <button id="theme" class="theme-toggle" type="button"></button>
+    </div>
+
+    <div class="studio">
+      <section class="stage" id="stage">
+        <div class="canvas-box" id="canvasBox">
+          <canvas id="view" aria-label="Wallpaper preview"></canvas>
+          <div class="drop" id="drop" hidden>
+            <div>
+              <p><b>Drop photos of your boards here</b><br>or use Add photos. They stay on this device.</p>
+              <div class="drop-btns">
+                <label class="btn primary">Add photos<input type="file" accept="image/*" multiple hidden data-add></label>
+                <button class="btn" type="button" id="samples">Try with sample renders</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="hint" id="hint">Drag the picture to move it, scroll or pinch to zoom.</p>
+        <div class="export">
+          <span class="size" id="sizeLabel"></span>
+          <select id="format" aria-label="File format">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+          </select>
+          <button class="btn primary" type="button" id="download">Download</button>
+          <button class="btn" type="button" id="share" hidden>Save to Photos…</button>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="group">
+          <div class="group-head"><h2>Photos</h2><label class="btn small">Add<input type="file" accept="image/*" multiple hidden data-add></label></div>
+          <ul class="thumbs" id="thumbs"></ul>
+          <p class="note" id="thumbNote">Tick the photos to use. Collage and Prints use all ticked photos, the other styles use the first.</p>
+        </div>
+
+        <div class="group">
+          <h2>Screen</h2>
+          <select id="preset" aria-label="Screen size"></select>
+          <div class="custom" id="custom" hidden>
+            <input id="cw" type="number" min="320" max="8000" step="1" aria-label="Width in pixels"> ×
+            <input id="ch" type="number" min="320" max="8000" step="1" aria-label="Height in pixels"> px
+          </div>
+          <label class="check"><input type="checkbox" id="guides" checked> <span id="guidesLabel">Show lock screen clock</span></label>
+        </div>
+
+        <div class="group">
+          <h2>Style</h2>
+          <div class="styles" id="styles" role="radiogroup" aria-label="Style"></div>
+          <div id="styleOpts"></div>
+        </div>
+
+        <div class="group">
+          <h2>Colour</h2>
+          <div class="row"><span>Palette</span><div class="palette" id="palette"></div></div>
+          <label class="row"><span>Grade</span>
+            <select id="grade">
+              <option value="none">Natural</option>
+              <option value="vivid">Vivid</option>
+              <option value="film">Faded film</option>
+              <option value="warm">Warm</option>
+              <option value="cool">Cool</option>
+              <option value="mono">Black and white</option>
+              <option value="duotone">Duotone</option>
+            </select>
+          </label>
+          <div class="row" id="duoRow" hidden><span>Duotone</span><span class="pair"><input type="color" id="duoA" aria-label="Shadow colour"><input type="color" id="duoB" aria-label="Highlight colour"></span></div>
+          <label class="row"><span>Vignette</span><input type="range" id="vignette" min="0" max="1" step="0.01"></label>
+          <label class="row"><span>Grain</span><input type="range" id="grain" min="0" max="1" step="0.01"></label>
+        </div>
+
+        <div class="group">
+          <h2>Text</h2>
+          <input id="title" type="text" placeholder="Title, e.g. Pangea · Dualshot R2" autocomplete="off">
+          <input id="subtitle" type="text" placeholder="Second line (optional)" autocomplete="off">
+          <label class="row"><span>Font</span>
+            <select id="font">
+              <option value="helvetica">Helvetica</option>
+              <option value="cherry">GMK legend (OpenCherry)</option>
+              <option value="mono">Monospace</option>
+            </select>
+          </label>
+          <label class="row"><span>Place</span>
+            <select id="textPos">
+              <option value="bl">Bottom left</option>
+              <option value="bc">Bottom centre</option>
+              <option value="br">Bottom right</option>
+              <option value="c">Centre</option>
+              <option value="tl">Top left</option>
+              <option value="tr">Top right</option>
+            </select>
+          </label>
+          <label class="row"><span>Size</span><input type="range" id="textSize" min="0.4" max="2.5" step="0.05"></label>
+          <div class="row"><span>Colour</span>
+            <div class="seg" role="group" aria-label="Text colour" id="textColor">
+              <button type="button" data-v="white">White</button>
+              <button type="button" data-v="black">Black</button>
+              <button type="button" data-v="accent">Accent</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn reset" type="button" id="reset">Reset style settings</button>
+      </aside>
+    </div>
+  </div>
+  <script src="src/theme.js"></script>
+  <script type="module" src="src/wallpaper.js"></script>
+</body>
+</html>
