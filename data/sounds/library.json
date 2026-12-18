@@ -1,0 +1,242 @@
+{
+  "note": "Hand-picked YouTube sound tests for James's boards. Switch sound tests come from data/switches/unikeys-tactile.json (the switch tracker) plus the extras below. Titles are as YouTube search listed them on 2026-12-18.",
+  "boards": [
+    {
+      "id": "pangea",
+      "name": "Bowl Pangea (full size)",
+      "blurb": "Few sound tests exist for the full-size Pangea yet, so tests of the Pangea Mini (same maker and case style) are here for reference.",
+      "videos": [
+        {
+          "id": "aPqCBX3H5YM",
+          "title": "Finally, A Full-Size Custom Keyboard That Looks Amazing.",
+          "kind": "review",
+          "variant": "Full size"
+        },
+        {
+          "id": "gF0AusTMrCQ",
+          "title": "Meet Bowl Keyboards & The Pangea",
+          "kind": "review",
+          "variant": "Full size"
+        },
+        {
+          "id": "98VdeF2LgwI",
+          "title": "Bowl Pangea Mini with lubed Gateron Deeppings Typing Sounds",
+          "kind": "sound",
+          "variant": "Pangea Mini",
+          "switches": "Gateron Deepping (lubed)"
+        },
+        {
+          "id": "aJIA1R5yets",
+          "title": "Bowl Pangea Mini with lubed Gateron Fades Typing Sounds",
+          "kind": "sound",
+          "variant": "Pangea Mini",
+          "switches": "Gateron Fade (lubed)"
+        },
+        {
+          "id": "R2e1W-O9LJk",
+          "title": "Intro Keygeek Typing Sounds - Pangea Mini - GMK",
+          "kind": "sound",
+          "variant": "Pangea Mini",
+          "keycaps": "GMK"
+        },
+        {
+          "id": "3oleh4K5HpI",
+          "title": "Intro Keygeek Typing Sounds - Pangea Mini - DCS",
+          "kind": "sound",
+          "variant": "Pangea Mini",
+          "keycaps": "DCS"
+        },
+        {
+          "id": "yWpMaJqrfN0",
+          "title": "Pangea Mini IM Typing Sounds - GMK",
+          "kind": "sound",
+          "variant": "Pangea Mini",
+          "keycaps": "GMK"
+        }
+      ]
+    },
+    {
+      "id": "neo65",
+      "name": "Qwertykeys Neo65",
+      "blurb": "Many of the tracker's switch sound tests are recorded on an aluminium Neo65 with no foam, so they're a like-for-like guide to your own board.",
+      "videos": [
+        {
+          "id": "HoE2oLPeTx0",
+          "title": "Neo65 Sound Test",
+          "kind": "sound"
+        },
+        {
+          "id": "xQXWrGfZp8E",
+          "title": "Neo65 Sound Test",
+          "kind": "sound"
+        },
+        {
+          "id": "Bbp32qKUAEU",
+          "title": "Building the Neo65 + sound tests",
+          "kind": "sound"
+        },
+        {
+          "id": "kr87DigABuw",
+          "title": "NEO65 served 4 ways - typing sounds",
+          "kind": "sound"
+        },
+        {
+          "id": "RaFZPMYTRNU",
+          "title": "Neo65, the legendary successor to the QK65.",
+          "kind": "review"
+        },
+        {
+          "id": "nYUqaIJzmyA",
+          "title": "Neo65 Core Plus vs OG Neo65",
+          "kind": "sound",
+          "variant": "Core Plus vs original"
+        },
+        {
+          "id": "67ZKs2CijRw",
+          "title": "Neo65 Core Plus - Plate Sound Test - Carbon Fiber vs PP",
+          "kind": "sound",
+          "variant": "Core Plus",
+          "plate": "Carbon fibre vs PP"
+        },
+        {
+          "id": "73iiUFR6q84",
+          "title": "Neo 65 and 60 Cu Sound Test",
+          "kind": "sound",
+          "variant": "Cu (copper)"
+        },
+        {
+          "id": "sBrGi5LnB8A",
+          "title": "Dangkeebs Cookies N' Cream tactile switches on the NEO 65",
+          "kind": "sound",
+          "switches": "Dangkeebs Cookies N' Cream (tactile)"
+        }
+      ]
+    },
+    {
+      "id": "constellation",
+      "name": "AEBoards Constellation",
+      "blurb": "The lubed Alpaca trio is the same board and switches on three plates, which makes a neat plate comparison.",
+      "videos": [
+        {
+          "id": "ORNXbpbjS5I",
+          "title": "AEBoards Constellation 65 with Popu (Opblack) Switches Keyboard Sound Test",
+          "kind": "sound",
+          "switches": "Popu (Opblack)"
+        },
+        {
+          "id": "5lrHT23Acfo",
+          "title": "Aeboards Constellation 65 Sound Test + Build Vod",
+          "kind": "sound"
+        },
+        {
+          "id": "VCj2d6_CtL0",
+          "title": "AEBoards Constellation with lubed Alpacas (FR4 plate) Typing Sounds",
+          "kind": "sound",
+          "switches": "Alpaca (lubed)",
+          "plate": "FR4"
+        },
+        {
+          "id": "g2VplIG0sNI",
+          "title": "AEBoards Constellation with lubed Alpacas (on POM) Typing Sounds",
+          "kind": "sound",
+          "switches": "Alpaca (lubed)",
+          "plate": "POM"
+        },
+        {
+          "id": "hNfW40dh10s",
+          "title": "AEBoards Constellation with lubed Alpacas (brass plate) Typing Sounds",
+          "kind": "sound",
+          "switches": "Alpaca (lubed)",
+          "plate": "Brass"
+        },
+        {
+          "id": "HReeonz78o4",
+          "title": "AEBoards Constellation with lubed Naevies Typing Sounds",
+          "kind": "sound",
+          "switches": "Naevy (lubed)"
+        },
+        {
+          "id": "6wd7q4HncdA",
+          "title": "Constellation with Vintage Cherry MX Browns and FR4 Plate Sound Test",
+          "kind": "sound",
+          "switches": "Vintage Cherry MX Brown (tactile)",
+          "plate": "FR4"
+        },
+        {
+          "id": "eNmEI5-7epQ",
+          "title": "Sound Check - Constellation w/ Cherry MX Vintage Black Typing Test",
+          "kind": "sound",
+          "switches": "Vintage Cherry MX Black"
+        },
+        {
+          "id": "Zxc6HP9XGh8",
+          "title": "Constellation R2 with Penyus on CF Plate",
+          "kind": "sound",
+          "variant": "R2",
+          "switches": "Penyu",
+          "plate": "Carbon fibre"
+        },
+        {
+          "id": "gg5Nes0BZqs",
+          "title": "Constellation R2 with MX Black + Kailh Stem on UHMWPE Plate",
+          "kind": "sound",
+          "variant": "R2",
+          "plate": "UHMWPE"
+        },
+        {
+          "id": "8xGC_GAMOfw",
+          "title": "Constellation || Neapolitan Ice Cream || FR-4 Plate || Typing Sound ASMR",
+          "kind": "sound",
+          "plate": "FR4"
+        }
+      ]
+    }
+  ],
+  "switchExtras": [
+    {
+      "switch": "HMX Black Cat",
+      "id": "Db47Uwa9VD8",
+      "title": "HMX Black Cat tactile switch sound test on Neo65 Cu",
+      "kind": "sound",
+      "board": "Neo65 Cu"
+    },
+    {
+      "switch": "HMX Hydra Tactile Switch Edition",
+      "id": "yIW_eKZGH9E",
+      "title": "HMX Hydra tactile switch sound test on Neo65 Cu",
+      "kind": "sound",
+      "board": "Neo65 Cu"
+    },
+    {
+      "switch": "HMX Hydra Tactile Switch Edition",
+      "id": "36xkzT78jSM",
+      "title": "HMX Hydra Tactile Switch",
+      "kind": "review"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Constellation plates: FR4 vs POM vs brass",
+      "ids": [
+        "VCj2d6_CtL0",
+        "g2VplIG0sNI",
+        "hNfW40dh10s"
+      ]
+    },
+    {
+      "name": "Neo65 Core Plus vs the original",
+      "ids": [
+        "nYUqaIJzmyA",
+        "HoE2oLPeTx0"
+      ]
+    },
+    {
+      "name": "One of each board",
+      "ids": [
+        "98VdeF2LgwI",
+        "HoE2oLPeTx0",
+        "ORNXbpbjS5I"
+      ]
+    }
+  ]
+}
