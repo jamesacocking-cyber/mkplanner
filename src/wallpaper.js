@@ -1,0 +1,772 @@
+// Wallpaper creator: turns photos of my keyboards into desktop and phone wallpapers.
+// Everything happens in the browser. Photos are kept on this device in IndexedDB and
+// the settings in localStorage, so a reload brings the last wallpaper back.
+
+// ---------- screens ----------
+const PRESETS = [
+  { group: 'Desktop', id: 'uw3440', label: 'Ultrawide 21:9 · 3440 × 1440', w: 3440, h: 1440 },
+  { group: 'Desktop', id: 'uw2560', label: 'Ultrawide 21:9 · 2560 × 1080', w: 2560, h: 1080 },
+  { group: 'Desktop', id: 'suw5120', label: 'Super ultrawide 32:9 · 5120 × 1440', w: 5120, h: 1440 },
+  { group: 'Desktop', id: 'uhd', label: '4K 16:9 · 3840 × 2160', w: 3840, h: 2160 },
+  { group: 'Desktop', id: 'qhd', label: 'QHD 16:9 · 2560 × 1440', w: 2560, h: 1440 },
+  { group: 'Desktop', id: '5k', label: '5K 16:9 · 5120 × 2880', w: 5120, h: 2880 },
+  { group: 'Desktop', id: 'mbp14', label: 'MacBook Pro 14" · 3024 × 1964', w: 3024, h: 1964 },
+  { group: 'Phone', id: 'ip-promax', label: 'iPhone 16 / 17 Pro Max · 1320 × 2868', w: 1320, h: 2868, phone: true },
+  { group: 'Phone', id: 'ip-pro', label: 'iPhone 16 Pro, 17, 17 Pro · 1206 × 2622', w: 1206, h: 2622, phone: true },
+  { group: 'Phone', id: 'ip-std', label: 'iPhone 15, 16 · 1179 × 2556', w: 1179, h: 2556, phone: true },
+  { group: 'Phone', id: 'pixel-xl', label: 'Pixel 9 / 10 Pro XL · 1344 × 2992', w: 1344, h: 2992, phone: true },
+  { group: 'Phone', id: 's25u', label: 'Galaxy S25 Ultra · 1440 × 3120', w: 1440, h: 3120, phone: true },
+  { group: 'Other', id: 'custom', label: 'Custom size…' },
+];
+
+// ---------- styles and their options ----------
+const BACKDROPS = [['blur', 'Blurred photo'], ['glow', 'Palette glow'], ['accent', 'Accent colour'], ['dark', 'Dark'], ['light', 'Light']];
+const STYLES = {
+  hero: { name: 'Full bleed', opts: [] },
+  float: {
+    name: 'Floating',
+    opts: [
+      { k: 'scale', label: 'Size', type: 'range', min: 0.35, max: 0.95, step: 0.01, def: 0.74 },
+      { k: 'bg', label: 'Backdrop', type: 'select', options: BACKDROPS, def: 'blur' },
+      { k: 'radius', label: 'Corners', type: 'range', min: 0, max: 1, step: 0.01, def: 0.35 },
+      { k: 'shadow', label: 'Shadow', type: 'range', min: 0, max: 1, step: 0.01, def: 0.6 },
+    ],
+  },
+  collage: {
+    name: 'Collage',
+    opts: [
+      { k: 'gap', label: 'Gap', type: 'range', min: 0, max: 80, step: 1, def: 18 },
+      { k: 'radius', label: 'Corners', type: 'range', min: 0, max: 1, step: 0.01, def: 0.25 },
+      { k: 'bg', label: 'Backdrop', type: 'select', options: BACKDROPS, def: 'dark' },
+    ],
+  },
+  prints: {
+    name: 'Prints',
+    opts: [
+      { k: 'size', label: 'Size', type: 'range', min: 0.3, max: 0.8, step: 0.01, def: 0.5 },
+      { k: 'tilt', label: 'Tilt', type: 'range', min: 0, max: 1, step: 0.01, def: 0.5 },
+      { k: 'bg', label: 'Backdrop', type: 'select', options: BACKDROPS, def: 'blur' },
+      { k: 'seed', label: '', type: 'button', text: 'Shuffle the prints', def: 1 },
+    ],
+  },
+  mosaic: {
+    name: 'Keycap mosaic',
+    opts: [
+      { k: 'tile', label: 'Key size', type: 'range', min: 10, max: 90, step: 1, def: 30 },
+      { k: 'shape', label: 'Shape', type: 'select', options: [['cap', 'Keycaps'], ['flat', 'Flat squares'], ['dot', 'Round dots']], def: 'cap' },
+      { k: 'gaps', label: 'Gaps', type: 'select', options: [['dark', 'Dark'], ['light', 'Light'], ['accent', 'Accent colour']], def: 'dark' },
+    ],
+  },
+  halftone: {
+    name: 'Halftone',
+    opts: [
+      { k: 'dot', label: 'Dot size', type: 'range', min: 4, max: 40, step: 1, def: 12 },
+      { k: 'ink', label: 'Ink', type: 'select', options: [['palette', 'Palette ink on paper'], ['colour', 'Photo colours on dark'], ['black', 'Black on white'], ['accent', 'Accent on dark']], def: 'palette' },
+    ],
+  },
+  card: {
+    name: 'Palette card',
+    opts: [
+      { k: 'count', label: 'Swatches', type: 'range', min: 3, max: 6, step: 1, def: 5 },
+      { k: 'tone', label: 'Card', type: 'select', options: [['light', 'Light'], ['dark', 'Dark'], ['accent', 'Accent colour']], def: 'light' },
+      { k: 'hex', label: 'Hex codes', type: 'check', def: true },
+    ],
+  },
+};
+const STYLE_ICONS = {
+  hero: '<rect x="0" y="0" width="64" height="30" fill="currentColor" opacity=".55"/>',
+  float: '<rect x="0" y="0" width="64" height="30" fill="currentColor" opacity=".2"/><rect x="14" y="5" width="36" height="20" rx="3" fill="currentColor" opacity=".7"/>',
+  collage: '<rect x="3" y="3" width="28" height="24" rx="2" fill="currentColor" opacity=".6"/><rect x="34" y="3" width="27" height="11" rx="2" fill="currentColor" opacity=".45"/><rect x="34" y="16" width="27" height="11" rx="2" fill="currentColor" opacity=".7"/>',
+  prints: '<g fill="#fff" stroke="currentColor" stroke-opacity=".3"><rect x="8" y="6" width="16" height="19" transform="rotate(-8 16 15)"/><rect x="25" y="4" width="16" height="19" transform="rotate(5 33 14)"/><rect x="42" y="6" width="16" height="19" transform="rotate(-3 50 15)"/></g><g fill="currentColor" opacity=".6"><rect x="10" y="8" width="12" height="12" transform="rotate(-8 16 15)"/><rect x="27" y="6" width="12" height="12" transform="rotate(5 33 14)"/><rect x="44" y="8" width="12" height="12" transform="rotate(-3 50 15)"/></g>',
+  mosaic: Array.from({ length: 24 }, (_, i) => `<rect x="${(i % 8) * 8 + 1}" y="${Math.floor(i / 8) * 10 + 1}" width="6" height="8" rx="1.5" fill="currentColor" opacity="${(0.25 + ((i * 37) % 11) / 16).toFixed(2)}"/>`).join(''),
+  halftone: Array.from({ length: 40 }, (_, i) => { const x = (i % 10) * 6.4 + 3.2 + (Math.floor(i / 10) % 2) * 3.2; const y = Math.floor(i / 10) * 7.5 + 4; return `<circle cx="${x}" cy="${y}" r="${(0.6 + 2.4 * Math.abs(Math.sin(i * 0.7))).toFixed(1)}" fill="currentColor" opacity=".7"/>`; }).join(''),
+  card: '<rect x="0" y="0" width="64" height="30" fill="currentColor" opacity=".08"/><rect x="4" y="4" width="36" height="22" rx="1" fill="currentColor" opacity=".6"/><rect x="44" y="4" width="16" height="4" fill="#d24"/><rect x="44" y="10" width="16" height="4" fill="#fb3"/><rect x="44" y="16" width="16" height="4" fill="#29c"/><rect x="44" y="22" width="16" height="4" fill="#888"/>',
+};
+
+const DEFAULTS = {
+  preset: 'uw3440', cw: 3440, ch: 1440, guides: true, style: 'float',
+  grade: 'none', duoA: '#1d2340', duoB: '#f3c9a6', vignette: 0.25, grain: 0.15,
+  title: '', subtitle: '', font: 'helvetica', textPos: 'bl', textSize: 1, textColor: 'white', accent: null,
+  opts: {},
+};
+const STORE_KEY = 'mkplanner-wallpaper';
+let S = load();
+function load() {
+  try { return { ...structuredClone(DEFAULTS), ...JSON.parse(localStorage.getItem(STORE_KEY) || '{}') }; } catch { return structuredClone(DEFAULTS); }
+}
+const save = debounce(() => { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch { /* storage full or off */ } }, 300);
+const opt = (style, k) => S.opts[style]?.[k] ?? STYLES[style].opts.find((o) => o.k === k)?.def;
+
+// ---------- helpers ----------
+const $ = (id) => document.getElementById(id);
+function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const hex = ([r, g, b]) => '#' + [r, g, b].map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('');
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const lum = ([r, g, b]) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const shade = (c, t) => (t < 0 ? mix(c, [0, 0, 0], -t) : mix(c, [255, 255, 255], t));
+const css = (c, a = 1) => `rgba(${c.map(Math.round).join(',')},${a})`;
+function sat([r, g, b]) { const mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx === 0 ? 0 : (mx - mn) / mx; }
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+function rng(seed) { let s = (seed * 2654435761) >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; }; }
+const FILTER_OK = (() => { const c = canvas(2, 2).getContext('2d'); if (!('filter' in c)) return false; c.filter = 'blur(2px)'; return c.filter === 'blur(2px)'; })();
+
+// ---------- photos (IndexedDB) ----------
+let photos = []; // { id, name, blob, img, w, h, url, palette, on, fx, fy, zoom }
+const DB = new Promise((res) => {
+  try {
+    const r = indexedDB.open('mkplanner-wallpaper', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('photos', { keyPath: 'id' });
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => res(null);
+  } catch { res(null); }
+});
+async function dbAll() {
+  const db = await DB; if (!db) return [];
+  return new Promise((res) => { const q = db.transaction('photos').objectStore('photos').getAll(); q.onsuccess = () => res(q.result); q.onerror = () => res([]); });
+}
+async function dbPut(p) {
+  const db = await DB; if (!db) return;
+  const { id, name, blob, on, fx, fy, zoom, order } = p;
+  db.transaction('photos', 'readwrite').objectStore('photos').put({ id, name, blob, on, fx, fy, zoom, order });
+}
+async function dbDel(id) { const db = await DB; if (db) db.transaction('photos', 'readwrite').objectStore('photos').delete(id); }
+const persistPhotos = debounce(() => photos.forEach((p, i) => { p.order = i; dbPut(p); }), 400);
+
+async function decode(blob) {
+  let img;
+  try { img = await createImageBitmap(blob, { imageOrientation: 'from-image' }); } catch {
+    img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(blob); });
+  }
+  const w = img.width, h = img.height, max = 6000;
+  if (Math.max(w, h) > max) { // very large photos: keep a 6000 px copy so exports stay quick
+    const k = max / Math.max(w, h), c = canvas(w * k, h * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    img = c;
+  }
+  return img;
+}
+
+async function addPhoto(blob, name, rec = {}) {
+  const img = await decode(blob);
+  const p = {
+    id: rec.id ?? (crypto.randomUUID?.() ?? String(Math.random()).slice(2)), name, blob, img, w: img.width, h: img.height,
+    url: URL.createObjectURL(blob), palette: paletteOf(img), on: rec.on ?? true, fx: rec.fx ?? 0.5, fy: rec.fy ?? 0.5, zoom: rec.zoom ?? 1, order: rec.order ?? photos.length,
+  };
+  photos.push(p);
+  return p;
+}
+async function addFiles(files) {
+  const list = [...files].filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|avif)$/i.test(f.name));
+  for (const f of list) {
+    try { const p = await addPhoto(f, f.name); dbPut(p); } catch { alert(`Couldn't open ${f.name}. Try a JPEG or PNG.`); }
+  }
+  photos.forEach((p, i) => { p.order = i; });
+  refreshPhotos();
+}
+
+// k-means palette of a photo, most common colour first
+function paletteOf(img, k = 6) {
+  const n = 48, c = canvas(n, n), x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(img, 0, 0, n, n);
+  const d = x.getImageData(0, 0, n, n).data, px = [];
+  for (let i = 0; i < d.length; i += 4) px.push([d[i], d[i + 1], d[i + 2]]);
+  const dist = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+  const centres = [px.reduce((s, p) => s.map((v, i) => v + p[i] / px.length), [0, 0, 0])];
+  while (centres.length < k) { // farthest-point seeding keeps small bright accents
+    let best = px[0], bd = -1;
+    for (const p of px) { const m = Math.min(...centres.map((c2) => dist(p, c2))); if (m > bd) { bd = m; best = p; } }
+    centres.push([...best]);
+  }
+  let counts;
+  for (let it = 0; it < 10; it++) {
+    const sums = centres.map(() => [0, 0, 0]); counts = centres.map(() => 0);
+    for (const p of px) {
+      let bi = 0, bd = Infinity;
+      centres.forEach((c2, i) => { const dd = dist(p, c2); if (dd < bd) { bd = dd; bi = i; } });
+      sums[bi][0] += p[0]; sums[bi][1] += p[1]; sums[bi][2] += p[2]; counts[bi]++;
+    }
+    centres.forEach((c2, i) => { if (counts[i]) centres[i] = sums[i].map((v) => v / counts[i]); });
+  }
+  return centres.map((c2, i) => ({ c: c2, n: counts[i] })).filter((e) => e.n > 0).sort((a, b) => b.n - a.n).map((e) => e.c.map(Math.round));
+}
+
+const used = () => photos.filter((p) => p.on);
+const primary = () => used()[0];
+function palette() { return primary()?.palette ?? [[40, 44, 52], [120, 128, 140], [220, 222, 226], [214, 74, 60], [60, 130, 200], [240, 190, 60]]; }
+function accent() {
+  if (S.accent) return rgb(S.accent);
+  const p = palette();
+  return [...p].sort((a, b) => (sat(b) * (1 - Math.abs(lum(b) - 0.55))) - (sat(a) * (1 - Math.abs(lum(a) - 0.55))))[0];
+}
+const darkest = () => [...palette()].sort((a, b) => lum(a) - lum(b))[0];
+const lightest = () => [...palette()].sort((a, b) => lum(b) - lum(a))[0];
+
+// ---------- drawing ----------
+let hits = [];
+
+// Draw a photo to fill a box, cropped around its focus point; remembered for drag and zoom.
+function drawCover(ctx, p, x, y, w, h, hit = {}) {
+  const s = Math.max(w / p.w, h / p.h) * p.zoom;
+  const sw = w / s, sh = h / s;
+  const sx = (p.w - sw) * p.fx, sy = (p.h - sh) * p.fy;
+  ctx.drawImage(p.img, sx, sy, sw, sh, x, y, w, h);
+  hits.push({ p, x, y, w, h, s, sw, sh, rot: 0, ...hit });
+}
+
+const blurCache = new Map();
+function blurred(p, W, H) {
+  const key = `${p.id}:${W}x${H}`;
+  if (blurCache.has(key)) return blurCache.get(key);
+  const out = canvas(W, H), o = out.getContext('2d');
+  const small = canvas(Math.max(8, W / 24), Math.max(8, H / 24)), sx = small.getContext('2d');
+  const s = Math.max(small.width / p.w, small.height / p.h) * 1.15;
+  sx.drawImage(p.img, (small.width - p.w * s) / 2, (small.height - p.h * s) / 2, p.w * s, p.h * s);
+  const pad = Math.max(W, H) * 0.06;
+  if (FILTER_OK) {
+    o.filter = `blur(${Math.max(W, H) / 90}px) saturate(1.15)`;
+    o.drawImage(small, -pad, -pad, W + 2 * pad, H + 2 * pad);
+    o.filter = 'none';
+  } else {
+    const mid = canvas(W / 6, H / 6); mid.getContext('2d').drawImage(small, 0, 0, mid.width, mid.height);
+    o.drawImage(mid, -pad, -pad, W + 2 * pad, H + 2 * pad);
+  }
+  o.fillStyle = 'rgba(0,0,0,.12)'; o.fillRect(0, 0, W, H);
+  if (blurCache.size > 12) blurCache.delete(blurCache.keys().next().value);
+  blurCache.set(key, out);
+  return out;
+}
+
+function backdrop(ctx, W, H, kind) {
+  const p = primary();
+  if (kind === 'blur' && p) { ctx.drawImage(blurred(p, W, H), 0, 0); return; }
+  if (kind === 'glow') {
+    const pal = palette(), r = rng(7);
+    ctx.fillStyle = css(shade(darkest(), -0.35)); ctx.fillRect(0, 0, W, H);
+    const R = Math.max(W, H);
+    [...pal.slice(0, 5), accent()].forEach((c, i) => {
+      const x = W * (0.1 + 0.8 * r()), y = H * (0.1 + 0.8 * r()), rad = R * (0.35 + 0.3 * r());
+      const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+      g.addColorStop(0, css(c, i === 5 ? 0.75 : 0.55)); g.addColorStop(1, css(c, 0));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    });
+    return;
+  }
+  const fill = kind === 'accent' ? accent() : kind === 'light' ? [236, 235, 232] : [22, 23, 26];
+  ctx.fillStyle = css(fill); ctx.fillRect(0, 0, W, H);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+  else { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+}
+
+function shadowed(ctx, u, amount, fn) {
+  ctx.save();
+  ctx.shadowColor = `rgba(0,0,0,${0.55 * amount})`; ctx.shadowBlur = 70 * u * amount; ctx.shadowOffsetY = 26 * u * amount;
+  fn(); ctx.restore();
+}
+
+const DRAW = {
+  hero(ctx, W, H) { const p = primary(); if (p) drawCover(ctx, p, 0, 0, W, H); },
+
+  float(ctx, W, H, u) {
+    const p = primary(); if (!p) return;
+    backdrop(ctx, W, H, opt('float', 'bg'));
+    const k = opt('float', 'scale'), a = p.w / p.h;
+    let w = W * k, h = w / a;
+    if (h > H * k) { h = H * k; w = h * a; }
+    const x = (W - w) / 2, y = (H - h) / 2, r = opt('float', 'radius') * 60 * u;
+    shadowed(ctx, u, opt('float', 'shadow'), () => { roundRect(ctx, x, y, w, h, r); ctx.fillStyle = '#000'; ctx.fill(); });
+    ctx.save(); roundRect(ctx, x, y, w, h, r); ctx.clip(); drawCover(ctx, p, x, y, w, h); ctx.restore();
+  },
+
+  collage(ctx, W, H, u) {
+    const list = used().slice(0, 9); if (!list.length) return;
+    backdrop(ctx, W, H, opt('collage', 'bg'));
+    const g = opt('collage', 'gap') * u, r = opt('collage', 'radius') * 50 * u, n = list.length;
+    let best = null;
+    for (let rows = 1; rows <= n; rows++) { // split into rows, then score how well each cell fits its photo
+      const per = Array.from({ length: rows }, (_, i) => Math.floor(n / rows) + (i < n % rows ? 1 : 0));
+      const ch = (H - g * (rows + 1)) / rows;
+      let i = 0, score = 0;
+      for (const c of per) {
+        const cw = (W - g * (c + 1)) / c;
+        for (let j = 0; j < c; j++, i++) score += Math.abs(Math.log((cw / ch) / (list[i].w / list[i].h)));
+      }
+      if (!best || score < best.score) best = { score, per, ch };
+    }
+    let i = 0, y = g;
+    for (const c of best.per) {
+      const cw = (W - g * (c + 1)) / c;
+      for (let j = 0; j < c; j++, i++) {
+        const x = g + j * (cw + g);
+        ctx.save(); roundRect(ctx, x, y, cw, best.ch, r); ctx.clip(); drawCover(ctx, list[i], x, y, cw, best.ch); ctx.restore();
+      }
+      y += best.ch + g;
+    }
+  },
+
+  prints(ctx, W, H, u) {
+    const list = used().slice(0, 6); if (!list.length) return;
+    backdrop(ctx, W, H, opt('prints', 'bg'));
+    const r = rng(opt('prints', 'seed')), n = list.length, wide = W >= H;
+    const size = Math.min(W, H) * opt('prints', 'size') * (n > 3 ? 0.85 : 1);
+    const pw = size, border = pw * 0.055, photo = pw - 2 * border, ph = photo + border + pw * 0.2;
+    const long = wide ? W : H, item = wide ? pw : ph;
+    const span = Math.min(long * 0.72, Math.max(0, long - item * 1.6), item * 1.05 * (n - 1)); // keep the outer prints on screen
+    list.forEach((p, i) => {
+      const t = n === 1 ? 0.5 : i / (n - 1);
+      let along = long / 2 + span * (t - 0.5);
+      let across = ((wide ? H : W) / 2) + (r() - 0.5) * (wide ? H : W) * 0.14;
+      if (!wide) { // phone: zigzag down the screen, below the lock screen clock
+        const top = H * 0.3 + ph / 2, bottom = Math.max(top, H * 0.9 - ph / 2);
+        along = n === 1 ? (top + bottom) / 2 : top + (bottom - top) * t;
+        if (n > 1) across += (i % 2 ? 1 : -1) * W * 0.16;
+      }
+      const cx = wide ? along : across, cy = wide ? across : along;
+      const rot = (r() - 0.5) * 0.36 * opt('prints', 'tilt');
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+      shadowed(ctx, u, 0.55, () => { ctx.fillStyle = '#fbfaf6'; ctx.fillRect(-pw / 2, -ph / 2, pw, ph); });
+      const x = -pw / 2 + border, y = -ph / 2 + border;
+      drawCover(ctx, p, x, y, photo, photo, { rot, cx, cy });
+      ctx.restore();
+    });
+  },
+
+  mosaic(ctx, W, H, u) {
+    const p = primary(); if (!p) return;
+    const t = opt('mosaic', 'tile') * u, cols = Math.ceil(W / t), rows = Math.ceil(H / t), shape = opt('mosaic', 'shape');
+    const ox = (W - cols * t) / 2, oy = (H - rows * t) / 2;
+    const small = sample(p, cols, rows, W, H);
+    const gaps = opt('mosaic', 'gaps');
+    ctx.fillStyle = css(gaps === 'accent' ? shade(accent(), -0.2) : gaps === 'light' ? [232, 230, 226] : [16, 16, 18]);
+    ctx.fillRect(0, 0, W, H);
+    const gp = t * 0.06;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const k = (j * cols + i) * 4, c = [small[k], small[k + 1], small[k + 2]];
+      const x = ox + i * t, y = oy + j * t;
+      if (shape === 'dot') {
+        ctx.fillStyle = css(c); ctx.beginPath(); ctx.arc(x + t / 2, y + t / 2, t * 0.44, 0, Math.PI * 2); ctx.fill();
+      } else if (shape === 'flat') {
+        ctx.fillStyle = css(c); roundRect(ctx, x + gp, y + gp, t - 2 * gp, t - 2 * gp, t * 0.08); ctx.fill();
+      } else { // a keycap from above: darker skirt, lighter top set back toward the top edge
+        ctx.fillStyle = css(shade(c, -0.22)); roundRect(ctx, x + gp, y + gp, t - 2 * gp, t - 2 * gp, t * 0.12); ctx.fill();
+        ctx.fillStyle = css(shade(c, 0.06)); roundRect(ctx, x + t * 0.17, y + t * 0.11, t * 0.66, t * 0.62, t * 0.1); ctx.fill();
+      }
+    }
+    hits.push(coverHit(p, 0, 0, W, H));
+  },
+
+  halftone(ctx, W, H, u) {
+    const p = primary(); if (!p) return;
+    const ink = opt('halftone', 'ink'), d = opt('halftone', 'dot') * u;
+    const cols = Math.ceil(W / d) + 1, rows = Math.ceil(H / (d * 0.866)) + 1;
+    const small = sample(p, cols, rows, W, H);
+    const paper = ink === 'palette' ? shade(lightest(), 0.55) : ink === 'black' ? [244, 241, 234] : [18, 18, 22];
+    const inkC = ink === 'palette' ? shade(darkest(), -0.3) : ink === 'black' ? [20, 20, 22] : accent();
+    ctx.fillStyle = css(paper); ctx.fillRect(0, 0, W, H);
+    const light = lum(paper) > 0.5;
+    if (ink !== 'colour') { ctx.fillStyle = css(inkC); ctx.beginPath(); }
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const k = (j * cols + i) * 4, c = [small[k], small[k + 1], small[k + 2]];
+      const L = lum(c), v = light ? 1 - L : L;
+      const rad = Math.pow(v, 0.85) * d * 0.62;
+      if (rad < d * 0.04) continue;
+      const x = i * d + (j % 2) * d / 2, y = j * d * 0.866;
+      if (ink === 'colour') { ctx.fillStyle = css(shade(c, 0.1)); ctx.beginPath(); ctx.arc(x, y, Math.max(rad, d * 0.18), 0, Math.PI * 2); ctx.fill(); } else { ctx.moveTo(x + rad, y); ctx.arc(x, y, rad, 0, Math.PI * 2); }
+    }
+    if (ink !== 'colour') ctx.fill();
+    hits.push(coverHit(p, 0, 0, W, H));
+  },
+
+  card(ctx, W, H, u) {
+    const p = primary(); if (!p) return;
+    const tone = opt('card', 'tone');
+    const bg = tone === 'dark' ? [24, 24, 27] : tone === 'accent' ? accent() : [242, 240, 235];
+    ctx.fillStyle = css(bg); ctx.fillRect(0, 0, W, H);
+    const fg = lum(bg) > 0.55 ? [28, 28, 30] : [245, 245, 245];
+    const m = 70 * u, wide = W / H > 1.2, n = opt('card', 'count');
+    const pal = palette().slice(0, n);
+    let px, py, pw, ph, sw;
+    if (wide) { sw = W * 0.2; px = m; py = m; pw = W - 3 * m - sw; ph = H - 2 * m; } else { px = m; py = H * 0.29; pw = W - 2 * m; ph = H * 0.42; } // below the lock screen clock
+    ctx.save(); roundRect(ctx, px, py, pw, ph, 14 * u); ctx.clip(); drawCover(ctx, p, px, py, pw, ph); ctx.restore();
+    const font = fontFamily();
+    ctx.textBaseline = 'alphabetic';
+    pal.forEach((c, i) => {
+      let x, y, w, h;
+      if (wide) { const gap = 18 * u; h = (ph - gap * (n - 1)) / n; w = sw; x = W - m - sw; y = py + i * (h + gap); } else { const gap = 14 * u; w = (pw - gap * (n - 1)) / n; h = w * 1.35; x = px + i * (w + gap); y = py + ph + 40 * u; }
+      roundRect(ctx, x, y, w, h, 10 * u); ctx.fillStyle = css(c); ctx.fill();
+      if (opt('card', 'hex')) {
+        ctx.fillStyle = css(lum(c) > 0.55 ? [20, 20, 22] : [250, 250, 250], 0.9);
+        ctx.font = `600 ${Math.round((wide ? 26 : 22) * u)}px ${font}`;
+        ctx.fillText(hex(c).toUpperCase(), x + 14 * u, y + h - 16 * u);
+      }
+    });
+    ctx.fillStyle = css(fg, 0.07); // a little ruled line, like a colour reference card
+    if (!wide) ctx.fillRect(px, py - m * 0.9, pw, 2 * u);
+  },
+};
+
+// Sample a photo's crop (with its focus and zoom) down to one pixel per tile or dot.
+function sample(p, cols, rows, W, H) {
+  const c = canvas(cols, rows), x = c.getContext('2d', { willReadFrequently: true });
+  const s = Math.max(W / p.w, H / p.h) * p.zoom, sw = W / s, sh = H / s;
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(p.img, (p.w - sw) * p.fx, (p.h - sh) * p.fy, sw, sh, 0, 0, cols, rows);
+  return x.getImageData(0, 0, cols, rows).data;
+}
+function coverHit(p, x, y, w, h) { const s = Math.max(w / p.w, h / p.h) * p.zoom; return { p, x, y, w, h, s, sw: w / s, sh: h / s, rot: 0 }; }
+
+function fontFamily() {
+  return S.font === 'cherry' ? 'OpenCherry, "Helvetica Neue", Helvetica, Arial, sans-serif'
+    : S.font === 'mono' ? 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+      : '"Helvetica Neue", Helvetica, Arial, sans-serif';
+}
+
+// Colour grade, vignette and grain in one pass over the pixels.
+function finish(ctx, W, H, u) {
+  const g = S.grade, v = S.vignette, gr = S.grain;
+  if (g === 'none' && v < 0.005 && gr < 0.005) return;
+  const img = ctx.getImageData(0, 0, W, H), d = img.data;
+  const A = rgb(S.duoA), B = rgb(S.duoB);
+  const cx = W / 2, cy = H / 2, inv = 1 / Math.hypot(cx, cy);
+  const noise = rng(3), amp = gr * 34;
+  // grain is sized to the output, so it reads the same in the preview and the file
+  const gs = Math.max(1, Math.round(u * 1.4));
+  for (let y = 0; y < H; y++) {
+    const dy2 = (y - cy) ** 2;
+    let n = 0;
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4;
+      let r = d[i], gg = d[i + 1], b = d[i + 2];
+      if (g !== 'none') {
+        const L = 0.2126 * r + 0.7152 * gg + 0.0722 * b;
+        if (g === 'vivid') { r = L + (r - L) * 1.35; gg = L + (gg - L) * 1.35; b = L + (b - L) * 1.35; r = (r - 128) * 1.08 + 128; gg = (gg - 128) * 1.08 + 128; b = (b - 128) * 1.08 + 128; }
+        else if (g === 'film') { r = L + (r - L) * 0.78; gg = L + (gg - L) * 0.78; b = L + (b - L) * 0.78; r = 22 + r * 0.86 + 6; gg = 20 + gg * 0.85; b = 26 + b * 0.8; }
+        else if (g === 'warm') { r = r * 1.07 + 4; gg *= 1.0; b = b * 0.88; }
+        else if (g === 'cool') { r *= 0.9; gg *= 0.99; b = b * 1.06 + 6; }
+        else if (g === 'mono') { const m = (L - 128) * 1.12 + 128; r = gg = b = m; }
+        else if (g === 'duotone') { const t = L / 255; r = A[0] + (B[0] - A[0]) * t; gg = A[1] + (B[1] - A[1]) * t; b = A[2] + (B[2] - A[2]) * t; }
+      }
+      if (v > 0.005) {
+        const dd = Math.sqrt((x - cx) ** 2 + dy2) * inv; // 0 centre .. 1 corner
+        const f = 1 - v * 0.85 * Math.max(0, Math.min(1, (dd - 0.35) / 0.65)) ** 1.6;
+        r *= f; gg *= f; b *= f;
+      }
+      if (amp > 0.1) { if (x % gs === 0) n = (noise() - 0.5) * amp; r += n; gg += n; b += n; }
+      d[i] = r; d[i + 1] = gg; d[i + 2] = b;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+function drawText(ctx, W, H, u) {
+  const t = S.title.trim(), s = S.subtitle.trim();
+  if (!t && !s) return;
+  const size = 64 * u * S.textSize, sub = size * 0.46, phone = H > W;
+  const m = (phone ? 80 : 90) * u, font = fontFamily();
+  const pos = S.textPos;
+  const align = pos.endsWith('l') ? 'left' : pos.endsWith('r') ? 'right' : 'center';
+  const x = align === 'left' ? m : align === 'right' ? W - m : W / 2;
+  const block = (t ? size : 0) + (s ? sub * 1.5 : 0);
+  let y = pos.startsWith('t') ? m + (phone ? H * 0.28 : 0) : pos === 'c' ? H / 2 - block / 2 : H - m - block - (phone ? H * 0.08 : 0);
+  let col = S.textColor === 'black' ? [18, 18, 20] : S.textColor === 'accent' ? accent() : [255, 255, 255];
+  if (S.style === 'card' && S.textColor === 'white' && opt('card', 'tone') === 'light') col = [28, 28, 30]; // white on the light card can't be read
+  ctx.save();
+  ctx.textAlign = align; ctx.textBaseline = 'top'; ctx.fillStyle = css(col);
+  if (lum(col) > 0.5) { ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 24 * u; ctx.shadowOffsetY = 3 * u; }
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${(S.font === 'helvetica' ? -0.01 : 0.02) * size}px`;
+  if (t) { ctx.font = `${S.font === 'helvetica' ? 700 : 400} ${size}px ${font}`; ctx.fillText(t, x, y); y += size * 1.18; }
+  if (s) {
+    if ('letterSpacing' in ctx) ctx.letterSpacing = `${0.12 * sub}px`;
+    ctx.font = `500 ${sub}px ${font}`; ctx.globalAlpha = 0.82; ctx.fillText(S.font === 'helvetica' ? s.toUpperCase() : s, x, y);
+  }
+  ctx.restore();
+}
+
+function drawGuides(ctx, W, H, u) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 12 * u;
+  const now = new Date();
+  ctx.font = `600 ${44 * u}px -apple-system, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif`;
+  ctx.fillText(now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }), W / 2, H * 0.085);
+  ctx.font = `700 ${230 * u}px -apple-system, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif`;
+  ctx.fillText(now.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', hour12: false }), W / 2, H * 0.085 + 230 * u);
+  ctx.shadowBlur = 0;
+  roundRect(ctx, W / 2 - 140 * u, H - 30 * u, 280 * u, 10 * u, 5 * u); ctx.fill();
+  ctx.restore();
+}
+
+function render(cv, W, H, preview) {
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const u = Math.min(W, H) / 1000;
+  hits = [];
+  ctx.save(); ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#16171a'; ctx.fillRect(0, 0, W, H);
+  ctx.imageSmoothingQuality = 'high';
+  DRAW[S.style](ctx, W, H, u);
+  ctx.restore();
+  finish(ctx, W, H, u);
+  drawText(ctx, W, H, u);
+  if (preview && S.guides && size().phone) drawGuides(ctx, W, H, u);
+}
+
+// ---------- page ----------
+const view = $('view'), box = $('canvasBox');
+function size() {
+  if (S.preset === 'custom') return { w: clamp(Math.round(S.cw) || 1920, 320, 8000), h: clamp(Math.round(S.ch) || 1080, 320, 8000), phone: S.ch > S.cw };
+  return PRESETS.find((p) => p.id === S.preset) ?? PRESETS[0];
+}
+
+let queued = false;
+function draw() {
+  if (queued) return; queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    const { w, h, phone } = size();
+    const mobile = matchMedia('(max-width: 860px)').matches;
+    const cs = getComputedStyle(box);
+    const availW = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const availH = mobile ? innerHeight * 0.66 : box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const k = Math.min(availW / w, availH / h);
+    view.style.width = `${Math.round(w * k)}px`; view.style.height = `${Math.round(h * k)}px`;
+    view.classList.toggle('phone', !!phone);
+    const q = Math.min(1, (k * devicePixelRatio) || 1);
+    const W = Math.max(1, Math.round(w * q)), H = Math.max(1, Math.round(h * q));
+    if (view.width !== W || view.height !== H) { view.width = W; view.height = H; }
+    $('drop').hidden = photos.length > 0;
+    render(view, W, H, true);
+  });
+}
+
+function refreshPhotos() {
+  const ul = $('thumbs'); ul.textContent = '';
+  let n = 0;
+  photos.forEach((p, i) => {
+    const li = document.createElement('li'); li.className = p.on ? 'on' : '';
+    const img = document.createElement('img'); img.src = p.url; img.alt = p.name; img.title = p.on ? 'Click to leave out' : 'Click to use';
+    img.onclick = () => { p.on = !p.on; persistPhotos(); refreshPhotos(); };
+    const num = document.createElement('span'); num.className = 'n'; num.textContent = p.on ? ++n : '';
+    const x = document.createElement('button'); x.className = 'x'; x.type = 'button'; x.textContent = '×'; x.title = 'Remove';
+    x.onclick = () => { photos.splice(i, 1); dbDel(p.id); URL.revokeObjectURL(p.url); persistPhotos(); refreshPhotos(); };
+    li.append(img, num, x);
+    if (i > 0) { const f = document.createElement('button'); f.className = 'first'; f.type = 'button'; f.textContent = 'First'; f.title = 'Move to the front'; f.onclick = () => { photos.splice(i, 1); photos.unshift(p); p.on = true; persistPhotos(); refreshPhotos(); }; li.append(f); }
+    ul.append(li);
+  });
+  $('thumbNote').hidden = photos.length < 2;
+  refreshPalette();
+  draw();
+}
+
+function refreshPalette() {
+  const box2 = $('palette'); box2.textContent = '';
+  const auto = document.createElement('button'); auto.type = 'button'; auto.title = 'Automatic accent';
+  auto.style.background = `linear-gradient(135deg, ${hex(accent())} 50%, transparent 50%)`; auto.setAttribute('aria-pressed', String(!S.accent));
+  auto.onclick = () => { S.accent = null; changed(); refreshPalette(); };
+  box2.append(auto);
+  for (const c of palette()) {
+    const b = document.createElement('button'); b.type = 'button'; b.style.background = hex(c); b.title = `Use ${hex(c)} as the accent`;
+    b.setAttribute('aria-pressed', String(S.accent === hex(c)));
+    b.onclick = () => { S.accent = hex(c); changed(); refreshPalette(); };
+    box2.append(b);
+  }
+}
+
+function changed() { save(); draw(); }
+
+function buildStyleOpts() {
+  const wrap = $('styleOpts'); wrap.textContent = '';
+  for (const o of STYLES[S.style].opts) {
+    const set = (v) => { (S.opts[S.style] ??= {})[o.k] = v; changed(); };
+    if (o.type === 'button') {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = o.text;
+      b.onclick = () => set((opt(S.style, o.k) || 1) + 1); wrap.append(b); continue;
+    }
+    const row = document.createElement('label'); row.className = 'row';
+    const span = document.createElement('span'); span.textContent = o.label; row.append(span);
+    let el;
+    if (o.type === 'range') {
+      el = Object.assign(document.createElement('input'), { type: 'range', min: o.min, max: o.max, step: o.step, value: opt(S.style, o.k) });
+      el.oninput = () => set(Number(el.value));
+    } else if (o.type === 'select') {
+      el = document.createElement('select');
+      for (const [v, t] of o.options) el.append(new Option(t, v, false, v === opt(S.style, o.k)));
+      el.onchange = () => set(el.value);
+    } else {
+      el = Object.assign(document.createElement('input'), { type: 'checkbox', checked: !!opt(S.style, o.k) });
+      el.onchange = () => set(el.checked);
+      el.style.justifySelf = 'start';
+    }
+    row.append(el); wrap.append(row);
+  }
+}
+
+function buildStyles() {
+  const wrap = $('styles');
+  for (const [id, st] of Object.entries(STYLES)) {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.id = id;
+    b.innerHTML = `<svg viewBox="0 0 64 30" aria-hidden="true">${STYLE_ICONS[id]}</svg><span></span>`;
+    b.querySelector('span').textContent = st.name;
+    b.onclick = () => { S.style = id; syncStyles(); buildStyleOpts(); changed(); };
+    wrap.append(b);
+  }
+  syncStyles();
+}
+function syncStyles() { for (const b of $('styles').children) b.setAttribute('aria-checked', String(b.dataset.id === S.style)); }
+
+function bindControls() {
+  const sel = $('preset');
+  let group;
+  for (const p of PRESETS) {
+    if (p.group !== group?.label) { group = document.createElement('optgroup'); group.label = p.group; sel.append(group); }
+    group.append(new Option(p.label, p.id, false, p.id === S.preset));
+  }
+  const syncSize = () => {
+    const s = size();
+    $('custom').hidden = S.preset !== 'custom';
+    $('cw').value = S.cw; $('ch').value = S.ch;
+    $('sizeLabel').textContent = `${s.w} × ${s.h} px`;
+    $('guides').closest('label').hidden = !s.phone;
+  };
+  sel.onchange = () => {
+    const before = size();
+    S.preset = sel.value;
+    if (S.preset === 'custom') { S.cw = before.w; S.ch = before.h; }
+    // moving between a wide screen and a phone: a fresh focus point suits the new crop better
+    if (!!before.phone !== !!size().phone) photos.forEach((p) => { p.zoom = 1; });
+    if (size().phone && S.textPos === 'bl') S.textPos = 'bc';
+    $('textPos').value = S.textPos;
+    syncSize(); changed(); persistPhotos();
+  };
+  for (const id of ['cw', 'ch']) $(id).oninput = () => { S[id] = Number($(id).value); syncSize(); changed(); };
+  syncSize();
+
+  $('guides').checked = S.guides; $('guides').onchange = () => { S.guides = $('guides').checked; changed(); };
+  const simple = { grade: 'value', vignette: 'value', grain: 'value', title: 'value', subtitle: 'value', font: 'value', textPos: 'value', textSize: 'value', duoA: 'value', duoB: 'value' };
+  for (const [id, prop] of Object.entries(simple)) {
+    const el = $(id); el[prop] = S[id];
+    el.addEventListener('input', () => {
+      S[id] = el.type === 'range' ? Number(el.value) : el.value;
+      $('duoRow').hidden = S.grade !== 'duotone';
+      changed();
+    });
+  }
+  $('duoRow').hidden = S.grade !== 'duotone';
+  $('grade').addEventListener('change', () => { // seed the duotone from the photo the first time
+    if (S.grade === 'duotone' && primary()) { S.duoA = hex(shade(darkest(), -0.4)); S.duoB = hex(shade(accent(), 0.35)); $('duoA').value = S.duoA; $('duoB').value = S.duoB; changed(); }
+  });
+  const tc = $('textColor');
+  const syncTc = () => { for (const b of tc.children) b.setAttribute('aria-pressed', String(b.dataset.v === S.textColor)); };
+  for (const b of tc.children) b.onclick = () => { S.textColor = b.dataset.v; syncTc(); changed(); };
+  syncTc();
+
+  $('reset').onclick = () => {
+    const keep = { preset: S.preset, cw: S.cw, ch: S.ch, title: S.title, subtitle: S.subtitle };
+    S = { ...structuredClone(DEFAULTS), ...keep };
+    photos.forEach((p) => { p.fx = 0.5; p.fy = 0.5; p.zoom = 1; });
+    for (const [id, prop] of Object.entries(simple)) $(id)[prop] = S[id];
+    $('duoRow').hidden = true; syncTc(); syncStyles(); buildStyleOpts(); refreshPalette(); persistPhotos(); changed();
+  };
+
+  for (const input of document.querySelectorAll('[data-add]')) input.onchange = () => { addFiles(input.files); input.value = ''; };
+  $('samples').onclick = async () => {
+    for (const [f, n] of [['constellation-lilac.jpg', 'Constellation, lilac'], ['pangea-glacier.jpg', 'Pangea, Glacier'], ['neo65-black.jpg', 'Neo65, black']]) {
+      try { const b = await (await fetch(`src/img/wallpaper-samples/${f}`)).blob(); const p = await addPhoto(b, n); dbPut(p); } catch { /* sample missing */ }
+    }
+    refreshPhotos();
+  };
+
+  // drop and paste
+  for (const ev of ['dragenter', 'dragover']) box.addEventListener(ev, (e) => { e.preventDefault(); box.classList.add('over'); });
+  for (const ev of ['dragleave', 'drop']) box.addEventListener(ev, () => box.classList.remove('over'));
+  box.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files); });
+  document.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files ?? [])]; if (f.length) addFiles(f); });
+
+  $('download').onclick = () => exportImage('download');
+  $('share').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] }) && matchMedia('(pointer: coarse)').matches);
+  $('share').onclick = () => exportImage('share');
+  addEventListener('resize', draw);
+}
+
+// ---------- drag to move, wheel or pinch to zoom ----------
+function hitAt(px, py) {
+  for (let i = hits.length - 1; i >= 0; i--) {
+    const h = hits[i];
+    let x = px, y = py;
+    if (h.rot) { const c = Math.cos(-h.rot), s = Math.sin(-h.rot), dx = px - h.cx, dy = py - h.cy; x = dx * c - dy * s; y = dx * s + dy * c; }
+    if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) return h;
+  }
+  return null;
+}
+function bindDrag() {
+  const pts = new Map(); let target = null, pinch = 0;
+  const toCanvas = (e) => { const r = view.getBoundingClientRect(); return [(e.clientX - r.left) * view.width / r.width, (e.clientY - r.top) * view.height / r.height]; };
+  view.addEventListener('pointerdown', (e) => {
+    const [x, y] = toCanvas(e);
+    if (!pts.size) target = hitAt(x, y);
+    pts.set(e.pointerId, [x, y]);
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    if (target) { view.setPointerCapture(e.pointerId); view.classList.add('dragging'); }
+  });
+  view.addEventListener('pointermove', (e) => {
+    if (!target || !pts.has(e.pointerId)) return;
+    const [x, y] = toCanvas(e), [lx, ly] = pts.get(e.pointerId);
+    pts.set(e.pointerId, [x, y]);
+    const p = target.p;
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pinch) p.zoom = clamp(p.zoom * d / pinch, 1, 5);
+      pinch = d;
+    } else {
+      const s = Math.max(target.w / p.w, target.h / p.h) * p.zoom, sw = target.w / s, sh = target.h / s;
+      if (p.w - sw > 0.5) p.fx = clamp(p.fx - (x - lx) / s / (p.w - sw), 0, 1);
+      if (p.h - sh > 0.5) p.fy = clamp(p.fy - (y - ly) / s / (p.h - sh), 0, 1);
+    }
+    draw();
+  });
+  const end = (e) => { pts.delete(e.pointerId); if (!pts.size) { if (target) persistPhotos(); target = null; view.classList.remove('dragging'); } pinch = 0; };
+  view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+  view.addEventListener('wheel', (e) => {
+    const [x, y] = toCanvas(e), h = hitAt(x, y); if (!h) return;
+    e.preventDefault();
+    h.p.zoom = clamp(h.p.zoom * Math.exp(-e.deltaY * 0.0015), 1, 5);
+    draw(); persistPhotos();
+  }, { passive: false });
+}
+
+// ---------- export ----------
+async function exportImage(mode) {
+  if (!photos.length) return;
+  const { w, h } = size(), btn = mode === 'share' ? $('share') : $('download');
+  const label = btn.textContent; btn.textContent = 'Making…'; btn.disabled = true;
+  await new Promise((r) => setTimeout(r, 30));
+  try {
+    const c = canvas(w, h);
+    render(c, w, h, false);
+    draw(); // put the preview's hit areas back
+    const type = $('format').value === 'jpeg' ? 'image/jpeg' : 'image/png';
+    const blob = await new Promise((r) => c.toBlob(r, type, 0.93));
+    const name = `mkplanner-${S.style}-${w}x${h}.${type === 'image/png' ? 'png' : 'jpg'}`;
+    if (mode === 'share') {
+      await navigator.share({ files: [new File([blob], name, { type })], title: 'Wallpaper' }).catch(() => {});
+    } else {
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }
+  } finally { btn.textContent = label; btn.disabled = false; }
+}
+
+// ---------- start ----------
+bindControls(); buildStyles(); buildStyleOpts(); bindDrag();
+try { const f = new FontFace('OpenCherry', 'url(fonts/OpenCherry-Regular.otf)'); document.fonts.add(f); f.load().then(draw, () => {}); } catch { /* no FontFace */ }
+for (const r of (await dbAll()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))) {
+  try { await addPhoto(r.blob, r.name, r); } catch { dbDel(r.id); }
+}
+refreshPhotos();
+window.__wp = { get S() { return S; }, photos: () => photos, render, size, addFiles };

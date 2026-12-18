@@ -3,6 +3,7 @@
 Personal keyboard tools. `index.html` is the hub that links them:
 
 - **3D keycap viewer** (`viewer.html`): preview GMK keycap sets on my own keyboards in 3D.
+- **Wallpaper creator** (`wallpaper.html`): make desktop and phone wallpapers from photos of my boards. See [Wallpaper creator](#wallpaper-creator).
 - **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
 - **Group buy tracker** (`groupbuys.html`): Geekhack and Communikeys group buys with dates, kit prices in AUD, Oceania vendors and the organiser's latest update. See [Group buy tracker](#group-buy-tracker).
 
@@ -91,3 +92,14 @@ The page groups bottom-out forces into Milktooth-style weight tiers (`src/weight
 `.github/workflows/groupbuys.yml` runs `tools/update-groupbuys.mjs` every morning (7:37 am Sydney in summer). It reads Geekhack's feeds for threads with new posts, then the first page of each (and the page with the newest post, for the organiser's update), at most 40 threads a run; it reads dates, kits, prices, vendors and ETA from the first post, and the stage from the title. Anything it can't read keeps its previous value. `npm run groupbuys -- --offline` re-derives names, profiles and 3D viewer matches without fetching. The first data (18 Dec 2026) was entered by hand from the threads.
 
 `tools/test-groupbuys.mjs` (part of `npm test`) checks the parsing against real pages saved in `tools/fixtures/groupbuys`.
+
+## Wallpaper creator
+
+`wallpaper.html` (code in `src/wallpaper.js`) turns photos of my keyboards into wallpapers. It all runs in the browser: photos are kept on the device (IndexedDB) and never uploaded, and the settings are remembered (localStorage).
+
+- **Photos**: add, drop or paste them; tick the ones to use and move one to the front. *Try with sample renders* loads three renders from the 3D viewer (`src/img/wallpaper-samples/`).
+- **Screens**: ultrawide 3440 × 1440 and 2560 × 1080, 32:9 5120 × 1440, 4K, QHD, 5K, MacBook Pro 14", recent iPhones, Pixel Pro XL and Galaxy S25 Ultra, or a custom size. Phone sizes can show a lock screen clock in the preview (it isn't in the file).
+- **Styles**: Full bleed, Floating (photo on a blurred, glowing or plain backdrop), Collage (all ticked photos, laid out to suit their shapes), Prints (scattered instant-camera prints, shuffle for a new arrangement), Keycap mosaic, Halftone, Palette card (photo and its colour swatches with hex codes).
+- **Colour**: a palette is pulled from the first photo; pick its accent. Grades (vivid, faded film, warm, cool, black and white, duotone), vignette and grain.
+- **Text**: title and second line in Helvetica, the GMK legend font (OpenCherry) or monospace.
+- Drag the preview to move a photo inside its frame; scroll or pinch to zoom. **Download** saves a PNG or JPEG at full size; on a phone *Save to Photos…* opens the share sheet.
