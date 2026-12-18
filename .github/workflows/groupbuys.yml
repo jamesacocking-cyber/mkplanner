@@ -1,0 +1,70 @@
+# Keeps data/groupbuys/groupbuys.json up to date with Geekhack's group buy board and Communikeys
+# (James approved this daily Action on 2026-12-18), then (if GitHub Pages is set to
+# "GitHub Actions") publishes the site so the tracker is current.
+name: Group buys
+
+on:
+  schedule:
+    - cron: '37 20 * * *'   # daily, 20:37 UTC = 7:37 am Sydney (summer)
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-2xk1gy]
+    paths-ignore: ['data/**']
+
+concurrency:
+  group: groupbuys
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the parsing
+        run: node tools/test-groupbuys.mjs
+      - name: Read Geekhack and Communikeys
+        run: node tools/update-groupbuys.mjs
+      - name: Commit changes
+        run: |
+          if [ -z "$(git status --porcelain -- data/groupbuys)" ]; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/groupbuys
+          git commit -m "Group buys: $(date -u +%F)"
+          # the switch tracker's Action may have pushed in the meantime
+          git pull --rebase --quiet && git push
+
+  deploy:
+    needs: update
+    if: github.ref_name == 'claude/project-thread-2xk1gy'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - name: Is GitHub Pages set to deploy from Actions?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kind=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo none)
+          echo "build_type=$kind" >> "$GITHUB_OUTPUT"
+          [ "$kind" = workflow ] || echo "::notice::GitHub Pages isn't set to 'GitHub Actions', so the site wasn't published. The data was still updated."
+      - uses: actions/checkout@v4
+        if: steps.pages.outputs.build_type == 'workflow'
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.build_type == 'workflow'
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
+        if: steps.pages.outputs.build_type == 'workflow'

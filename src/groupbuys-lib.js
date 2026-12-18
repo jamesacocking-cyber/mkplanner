@@ -1,0 +1,229 @@
+// Shared by the group buy page (src/groupbuys.js) and its updater (tools/update-groupbuys.mjs):
+// reading Geekhack thread titles and first posts, working out a group buy's stage, and AUD prices.
+
+export const STATUSES = {
+  upcoming: 'Upcoming',
+  live: 'Live',
+  closed: 'GB closed',
+  production: 'In production',
+  shipping: 'Shipping',
+  complete: 'Complete',
+  cancelled: 'Cancelled',
+  unknown: 'Check thread',
+};
+
+// Keycap profiles, most specific first. James's own profiles are GMK (Cherry/CYL), MTNU, PBS and DCS.
+export const PROFILES = [
+  { id: 'MTNU', re: /\bMTNU\b/i },
+  { id: 'GMK', re: /\bGMK\b|\bCYL\b/i },
+  { id: 'DCS', re: /\bDCS\b/i },
+  { id: 'PBS', re: /\bPBS\b/i },
+  { id: 'SA', re: /\bSA\b/ },
+  { id: 'MW', re: /\bMW\b/ },
+  { id: 'SWG', re: /\bSWG\b/i },
+  { id: 'KKB', re: /\bKKB\b/i },
+  { id: 'DSS', re: /\bDSS\b/i },
+  { id: 'KAT', re: /\bKAT\b/ },
+  { id: 'MT3', re: /\bMT3\b/i },
+  { id: 'XDA', re: /\bXDA\b/i },
+  { id: 'CRP', re: /\bCRP\b/i },
+];
+export const MY_PROFILES = ['GMK', 'MTNU', 'PBS', 'DCS'];
+
+// Oceania vendors (ship from Australia or New Zealand).
+const OCE_VENDORS = /keebz\s*n\s*cables?|switchkeys|daily\s*clack|toro\s*studio|kebo|ilumkb\.com\.au|aeboards|dangkeebs|unikeys\s*oce/i;
+export const isOceania = (v) => /\b(OCE|OCEANIA|AU|AUS|AUSTRALIA|NZ|ANZ)\b/i.test(v.region ?? '') || OCE_VENDORS.test(v.name ?? '');
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const MONTH = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?';
+const DAY = '(\\d{1,2})(?:st|nd|rd|th)?';
+const YEAR = '(?:,?\\s*(\\d{4}))?';
+const monthIndex = (m) => MONTHS.indexOf(m.slice(0, 3).toLowerCase());
+const iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+
+// Every date in a piece of text, in order: "Nov 18", "18th November 2026", "12/9/26", "31/8/2026".
+// Numeric dates are read month-first (US style, as most Geekhack posts are) unless the first number is over 12.
+function dateTokens(text, dayFirst = false) {
+  const out = [];
+  const add = (index, length, m, d, y) => { if (m >= 0 && d >= 1 && d <= 31) out.push({ index, end: index + length, m, d, y: y ? Number(y) : null }); };
+  const res = [
+    [new RegExp(`\\b${MONTH}\\s+${DAY}\\b${YEAR}`, 'gi'), (x) => add(x.index, x[0].length, monthIndex(x[1]), Number(x[2]), x[3])],
+    [new RegExp(`\\b${DAY}(?:\\s+of)?\\s+${MONTH}\\b${YEAR}`, 'gi'), (x) => add(x.index, x[0].length, monthIndex(x[2]), Number(x[1]), x[3])],
+    [/\b(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})\b/g, (x) => {
+      let [a, b] = [Number(x[1]), Number(x[2])];
+      const y = x[3].length === 2 ? 2000 + Number(x[3]) : Number(x[3]);
+      if (a > 12 || (dayFirst && b <= 12)) [a, b] = [b, a];
+      add(x.index, x[0].length, a - 1, b, y);
+    }],
+    [/\b(20\d\d)-(\d\d)-(\d\d)\b/g, (x) => add(x.index, x[0].length, Number(x[2]) - 1, Number(x[3]), x[1])],
+  ];
+  for (const [re, fn] of res) for (const x of text.matchAll(re)) fn(x);
+  // drop tokens that overlap an earlier, longer one ("18th November 2026" also matches "November 2026"? no, but be safe)
+  out.sort((a, b) => a.index - b.index || b.end - a.end);
+  return out.filter((t, i) => !out.slice(0, i).some((u) => t.index < u.end));
+}
+
+// Fill in missing years: a date without one is taken to be within ~8 months after the reference date
+// (when the thread was posted), or in the same year if it's just before it.
+function withYear(t, ref) {
+  if (t.y) return t;
+  const r = new Date(ref);
+  let y = r.getUTCFullYear();
+  const delta = (t.m - r.getUTCMonth()) * 31 + (t.d - r.getUTCDate());
+  if (delta < -120) y += 1;
+  return { ...t, y };
+}
+
+// A group buy's dates from a title or a line of text. Returns { start, end } as ISO dates (either may be null).
+export function parseDates(text, ref = new Date(), dayFirst = false) {
+  if (!text) return { start: null, end: null };
+  // numeric dates: if reading them month-first gives a backwards or months-long range, read them day-first
+  if (!dayFirst && /\d{1,2}\/\d{1,2}\/\d{2}/.test(String(text))) {
+    const r = parseDates(text, ref, true);
+    const us = parseDatesOnce(text, ref, false);
+    const span = (x) => (x.start && x.end ? (new Date(x.end) - new Date(x.start)) / 864e5 : null);
+    const bad = (x) => span(x) != null && (span(x) < 0 || span(x) > 100);
+    return bad(us) && !bad(r) ? r : us;
+  }
+  return parseDatesOnce(text, ref, dayFirst);
+}
+function parseDatesOnce(text, ref, dayFirst) {
+  const s = String(text);
+  // "Dec 8 - 22", "5 to 23 November 2026": a bare day on one side of a range
+  const bare = [
+    [new RegExp(`\\b${MONTH}\\s+${DAY}\\s*(?:-|–|—|to|until|till)\\s*(\\d{1,2})(?:st|nd|rd|th)?\\b(?!\\s*\\/)${YEAR}`, 'i'), (x) => [
+      { m: monthIndex(x[1]), d: Number(x[2]), y: x[4] ? Number(x[4]) : null },
+      { m: monthIndex(x[1]), d: Number(x[3]), y: x[4] ? Number(x[4]) : null }]],
+    [new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:-|–|—|to|until|till)\\s*${DAY}\\s+${MONTH}${YEAR}`, 'i'), (x) => [
+      { m: monthIndex(x[3]), d: Number(x[1]), y: x[4] ? Number(x[4]) : null },
+      { m: monthIndex(x[3]), d: Number(x[2]), y: x[4] ? Number(x[4]) : null }]],
+  ];
+  const toks = dateTokens(s, dayFirst);
+  let pair = null;
+  if (toks.length < 2) for (const [re, fn] of bare) { const x = s.match(re); if (x) { pair = fn(x); break; } }
+  if (pair) {
+    const [a, b] = pair.map((t) => withYear(t, ref));
+    return { start: iso(a.y, a.m, a.d), end: iso(b.y, b.m, b.d) };
+  }
+  if (!toks.length) return { start: null, end: null };
+  // a range: two dates joined by -, to, until, through
+  for (let i = 0; i + 1 < toks.length; i++) {
+    const between = s.slice(toks[i].end, toks[i + 1].index);
+    if (/^\s*(?:-|–|—|~|to|and|until|till|through|thru)\s*$/i.test(between)) {
+      let a = toks[i], b = toks[i + 1];
+      // "October 8th - November 2nd, 2026": the year written once at the end applies to both
+      if (!a.y && b.y) a = { ...a, y: b.y - (a.m > b.m ? 1 : 0) };
+      a = withYear(a, ref); b = withYear(b, ref);
+      if (!toks[i + 1].y && b.m < a.m) b = { ...b, y: a.y + 1 };
+      return { start: iso(a.y, a.m, a.d), end: iso(b.y, b.m, b.d) };
+    }
+  }
+  const t = withYear(toks[0], ref);
+  const before = s.slice(Math.max(0, toks[0].index - 24), toks[0].index);
+  if (/(ends?|ending|until|till|live to|open to|closes?|closing|through|thru|to)\s*(on)?\s*$/i.test(before)) return { start: null, end: iso(t.y, t.m, t.d) };
+  if (/(starts?|starting|opens?|from|live|live on|on|begins?)\s*$/i.test(before)) return { start: iso(t.y, t.m, t.d), end: null };
+  return { start: null, end: null };
+}
+
+// Stage words in a title or update ("Shipping to vendors!", "MoQ reached!", "[COMPLETED]").
+export function statusHint(text) {
+  const s = String(text ?? '').toLowerCase();
+  if (/cancel+ed|cancel+ation|\bcancel\b/.test(s)) return 'cancelled';
+  if (/\b(completed?|fulfill?ed|fulfilment complete|fin\.?|all shipped|delivered to customers)\b/.test(s) && !/production complete/.test(s)) return 'complete';
+  if (/shipping|shipped|delivering|deliver(ed|ing) to vendors|now delivering|arrived|in stock|units are being delivered|production complete/.test(s)) return 'shipping';
+  if (/production|moq (reached|met|hit)|gb successful|will be made|confirmed/.test(s)) return 'production';
+  if (/\b(gb |group buy )?(closed|ended|over)\b/.test(s)) return 'closed';
+  if (/\blive\b|now open|orders (now )?open|open now/.test(s)) return 'live';
+  return null;
+}
+
+// "[GB] GMK CYL Neon Vice | Nov 18 - Dec 15" → { kind: 'GB', name: 'GMK CYL Neon Vice', note: 'Nov 18 - Dec 15', profile: 'GMK', ... }
+export function parseTitle(title, ref = new Date()) {
+  const raw = String(title ?? '').trim();
+  const tag = raw.match(/^\s*[[(]\s*(GB|Pre[\s-]?orders?|Extras|IC|In[\s-]?stock)\s*[\])]\s*[-–:]?\s*/i);
+  const kind = !tag ? null : /pre/i.test(tag[1]) ? 'Pre-order' : /extra/i.test(tag[1]) ? 'Extras' : tag[1].toUpperCase() === 'IC' ? 'IC' : /stock/i.test(tag[1]) ? 'In stock' : 'GB';
+  let rest = tag ? raw.slice(tag[0].length) : raw;
+  // the set's name ends at " | ", " - ", " – ", or a bracketed note
+  const cut = rest.search(/\s+[|–—-]\s+|\s*\|\s*|\s+[[(]/);
+  let name = cut > 0 ? rest.slice(0, cut) : rest;
+  let note = cut > 0 ? rest.slice(cut).replace(/^\s*[|–—-]\s*/, '').trim() : '';
+  name = name.replace(/[.!]+$/, '').trim();
+  const profile = PROFILES.find((p) => p.re.test(name))?.id ?? null;
+  const category = profile || /keyset|keycap|novelt/i.test(raw) ? 'keycaps'
+    : /keyboard|\d{2,3}\s*%|\btkl\b|pcb|numpad|ergo|split|\b(f|ssk)\d{2,3}\b|model f|beam spring|alps|wob|ec\b/i.test(raw) ? 'keyboards' : 'other';
+  return { kind, name, note, profile, category, status: statusHint(note || raw), ...parseDates(note || raw, ref) };
+}
+
+// Strip GMK/CYL/MTNU/profile words and round markers, for matching a set to the 3D viewer's library.
+export function baseName(name) {
+  return String(name ?? '').replace(/\b(GMK|CYL|MTNU|DCS|PBS|SA|MW|SWG|KKB|DSS)\b/gi, '')
+    .replace(/\b(R\d|round\s*\d+)\b/gi, '').replace(/[^a-z0-9]+/gi, ' ').trim().toLowerCase();
+}
+export function roundOf(text) {
+  const m = String(text ?? '').match(/\b(?:R|round\s*)(\d)\b/i);
+  return m ? Number(m[1]) : 1;
+}
+// The viewer's GMK set id for a group buy, if the 3D viewer has that colourway.
+export function viewerSetFor(item, sets) {
+  if (item.profile !== 'GMK' && item.profile !== 'MTNU') return null;
+  const base = baseName(item.name);
+  if (!base) return null;
+  const round = roundOf(item.title ?? item.name);
+  const same = sets.filter((s) => baseName(s.name) === base);
+  if (!same.length) return null;
+  return (same.find((s) => roundOf(s.name) === round) ?? same.sort((a, b) => roundOf(b.name) - roundOf(a.name))[0]).id;
+}
+
+// ---- prices ----
+const CURRENCIES = [
+  ['AUD', /A\$|AU\$|\bAUD\b/i],
+  ['CAD', /C\$|CA\$|\bCAD\b/i],
+  ['SGD', /S\$|\bSGD\b/i],
+  ['EUR', /€|\bEUR\b|\beuros?\b/i],
+  ['GBP', /£|\bGBP\b/i],
+  ['CNY', /¥|\bCNY\b|\bRMB\b/i],
+  ['KRW', /₩|\bKRW\b/i],
+  ['USD', /US\$|\$|\bUSD\b/i],
+];
+export function currencyOf(text) { return CURRENCIES.find(([, re]) => re.test(text))?.[0] ?? null; }
+
+// Kits and prices from a first post's text: lines like "Base Kit - $140", "Novelties: 60 USD", "TKL Base €109".
+export function parseKits(text) {
+  const kits = [];
+  const fallback = currencyOf(text) ?? 'USD';
+  for (const line of String(text ?? '').split(/\n+/)) {
+    const m = line.match(/^\s*[-•*]?\s*([A-Za-z0-9][\w &+/'().-]{1,40}?)\s*(?:kit)?\s*(?:[:–—-]|\s)\s*((?:US|A|AU|C|CA|S)?\$|€|£|¥)?\s*(\d{1,3}(?:[.,]\d{1,2})?)\s*(USD|EUR|GBP|AUD|CAD|SGD|CNY|euros?|€|£)?(?![\w%])(?!\s*(?:%|mm|u\b|keys|caps|pcs|units|sets|kits|moq))/i);
+    if (!m || (!m[2] && !m[4])) continue;
+    const name = m[1].replace(/\s*(kit|price)\s*$/i, '').trim();
+    if (/moq|shipping|vat|deposit|limit|total|sold|pricing|price|bundle|orders?$|^(from|starting|starts|only|just|now|up to)\b/i.test(name) || name.length > 32) continue;
+    const amount = Number(m[3].replace(',', '.'));
+    if (!(amount >= 3 && amount <= 600)) continue;
+    kits.push({ name: /kit$/i.test(name) ? name : `${name}`, price: amount, currency: currencyOf(`${m[2] ?? ''} ${m[4] ?? ''}`) ?? fallback });
+  }
+  return kits;
+}
+export function baseKit(kits) {
+  if (!kits?.length) return null;
+  return kits.find((k) => k.price != null && /base|value|core|mono ?kit|^100%|grand/i.test(k.name)) ?? kits.find((k) => k.price != null) ?? null;
+}
+
+// fx.perAUD: { USD: 0.644, EUR: 0.601, ... } (how much of each currency one Australian dollar buys)
+export function toAUD(price, currency, fx) {
+  if (price == null) return null;
+  if (!currency || currency === 'AUD') return price;
+  const rate = fx?.perAUD?.[currency];
+  return rate ? price / rate : null;
+}
+
+// The stage to show today: a "live" buy whose end date has passed is closed, one that hasn't started is upcoming.
+export function statusNow(item, now = new Date()) {
+  const today = now.toISOString().slice(0, 10);
+  let s = item.status ?? 'unknown';
+  if ((s === 'live' || s === 'unknown' || s === 'upcoming') && item.start && item.start > today) s = 'upcoming';
+  else if ((s === 'live' || s === 'upcoming' || s === 'unknown') && item.end && item.end < today) s = 'closed';
+  else if ((s === 'upcoming' || s === 'unknown') && item.start && item.start <= today && (!item.end || item.end >= today)) s = 'live';
+  return s;
+}
+export const OPEN = ['upcoming', 'live'];
+export const UNDERWAY = ['closed', 'production', 'shipping'];
+export const DONE = ['complete', 'cancelled'];

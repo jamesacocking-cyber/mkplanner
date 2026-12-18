@@ -1,0 +1,71 @@
+/* Group buy tracker (groupbuys.html). Builds on hub.css. */
+:root {
+  --st-live: #1f7a4d; --st-live-bg: #e2f4ea;
+  --st-upcoming: #2b5fb4; --st-upcoming-bg: #e3ecfb;
+  --st-closed: #5d5d66; --st-closed-bg: #ececef;
+  --st-production: #8a4b00; --st-production-bg: #fdecd2;
+  --st-shipping: #0f6b78; --st-shipping-bg: #dcf2f4;
+  --st-complete: #5d5d66; --st-complete-bg: #ececef;
+  --st-cancelled: #9a3b3b; --st-cancelled-bg: #f8e3e3;
+  --oce: #1f7a4d; --star: #e0a100;
+}
+:root[data-theme="dark"] {
+  --st-live: #7fdcaa; --st-live-bg: #19352a;
+  --st-upcoming: #8db4ff; --st-upcoming-bg: #1c2a44;
+  --st-closed: #b4b4be; --st-closed-bg: #2a2a30;
+  --st-production: #ffc979; --st-production-bg: #3a2a14;
+  --st-shipping: #7ad6e2; --st-shipping-bg: #15343a;
+  --st-complete: #b4b4be; --st-complete-bg: #2a2a30;
+  --st-cancelled: #e08b8b; --st-cancelled-bg: #3a1f1f;
+  --oce: #7fdcaa; --star: #ffcf4d;
+}
+.st { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; }
+.st.live { color: var(--st-live); background: var(--st-live-bg); }
+.st.upcoming { color: var(--st-upcoming); background: var(--st-upcoming-bg); }
+.st.closed, .st.unknown { color: var(--st-closed); background: var(--st-closed-bg); }
+.st.production { color: var(--st-production); background: var(--st-production-bg); }
+.st.shipping { color: var(--st-shipping); background: var(--st-shipping-bg); }
+.st.complete { color: var(--st-complete); background: var(--st-complete-bg); }
+.st.cancelled { color: var(--st-cancelled); background: var(--st-cancelled-bg); }
+.gb { position: relative; }
+.gb.finished { opacity: .72; }
+.gb .when { font-weight: 600; color: var(--text); }
+.gb .when.soon { color: var(--st-cancelled); }
+.gb h2 { padding-right: 34px; }
+.star {
+  position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer;
+  display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+.star[aria-pressed=true] { color: var(--star); border-color: var(--star); }
+.price { font-size: 15px; }
+.price b { font-size: 17px; }
+.price .orig { color: var(--muted); font-size: 13px; }
+.oce { font-size: 13px; color: var(--oce); font-weight: 600; }
+.oce.none { color: var(--muted); font-weight: 400; }
+.update { margin: 0; font-size: 13px; background: var(--chip); border-radius: 8px; padding: 8px 10px; }
+.update time { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+details.more { font-size: 13px; }
+details.more summary { cursor: pointer; color: var(--link); }
+details.more table { border-collapse: collapse; margin-top: 6px; width: 100%; }
+details.more td { padding: 2px 6px 2px 0; vertical-align: top; }
+details.more td.num { text-align: right; white-space: nowrap; }
+details.more td.reg { color: var(--muted); white-space: nowrap; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: auto; font-size: 14px; font-weight: 600; }
+.follow-filter {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer;
+  background: var(--button); border: 1px solid var(--field-border); border-radius: 6px;
+}
+.follow-filter .n { font-size: 11px; color: var(--muted); }
+.follow-filter[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.follow-filter[aria-pressed=true] .n { color: inherit; opacity: .7; }
+h2.section { font-size: 19px; margin: 36px 0 4px; }
+.wb { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.wbc { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.wbc .pic { aspect-ratio: 16 / 9; background: var(--panel); display: grid; place-items: center; }
+.wbc .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wbc .body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; }
+.wbc h3 { font-size: 15px; margin: 0; padding-right: 30px; }
+.wbc h3 a { color: inherit; text-decoration: none; }
+.wbc .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.wbc .star { width: 28px; height: 28px; font-size: 15px; top: 6px; right: 6px; }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>mkplanner – keyboard tools</title>
-  <meta name="claude:search" content="A home page for personal mechanical keyboard tools: a 3D keycap set viewer for three keyboards, a tracker of new tactile switches listed at the UniKeys shop with specs, prices and links, a wallpaper maker for desktop and phone screens from keyboard photos, and a library of YouTube sound tests to compare side by side.">
+  <meta name="claude:search" content="A home page for personal mechanical keyboard tools: a 3D keycap set viewer for three keyboards, a tracker of new tactile switches listed at the UniKeys shop with specs, prices and links, a group buy tracker for Geekhack and Communikeys with closing dates and AUD prices, a wallpaper maker for desktop and phone screens from keyboard photos, and a library of YouTube sound tests to compare side by side.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
 </head>
@@ -119,6 +119,22 @@
       }
       box.textContent = `${live.length} listed. Newest:`;
       box.append(ul);
+    } catch { /* not fetched yet */ }
+    // Group buys in James's profiles that are open now, soonest to close first.
+    try {
+      const { statusNow, MY_PROFILES } = await import('./src/groupbuys-lib.js');
+      const data = await (await fetch('data/groupbuys/groupbuys.json', { cache: 'no-cache' })).json();
+      const open = data.items.filter((i) => MY_PROFILES.includes(i.profile) && ['live', 'upcoming'].includes(statusNow(i)))
+        .sort((a, b) => String(a.end ?? '9').localeCompare(String(b.end ?? '9')));
+      const box = document.getElementById('gb-latest');
+      box.textContent = open.length ? `${open.length} open in your profiles:` : 'Nothing open in your profiles right now.';
+      const ul = document.createElement('ul');
+      for (const i of open.slice(0, 3)) {
+        const li = document.createElement('li');
+        li.textContent = i.name + (i.end ? ` · until ${new Date(i.end + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` : '');
+        ul.append(li);
+      }
+      if (open.length) box.append(ul);
     } catch { /* not fetched yet */ }
   </script>
 </body>
