@@ -123,6 +123,16 @@ export function loadLegendFont(url = 'fonts/OpenCherry-Regular.otf') {
   return fontReady;
 }
 
+/**
+ * A set's own legend for a key (see data/sets/prussian-alert.js), filled in from the
+ * plain legend where it leaves parts out: a 'dual' spec takes the key's usual pair.
+ */
+export function resolvePrint(print, key) {
+  if (!print) return legendFor(key);
+  if (print.kind === 'dual' && SHIFTED[key.id]) return { top: SHIFTED[key.id][0], bottom: SHIFTED[key.id][1], ...print };
+  return print;
+}
+
 /** What to print on a key: { kind: 'alpha'|'dual'|'text'|'fkey'|'arrow'|'none', ... } */
 export function legendFor(key) {
   const id = key.id;
@@ -161,6 +171,57 @@ function drawArrow(g, x, y, size, dir) {
 }
 
 /**
+ * OG icon modifiers as GMK prints them (sizes in mm, from the top-left legend corner):
+ * hollow arrows for Shift (up) and Caps Lock (down), the stacked tab arrows, a long arrow
+ * for Backspace and a long return arrow for Enter.
+ */
+function drawIcon(g, x, y, ppm, icon) {
+  const mm = (v) => v * ppm;
+  g.save();
+  g.lineWidth = mm(0.45);
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+  const path = (pts, close = false) => {
+    g.beginPath();
+    pts.forEach(([px, py], i) => (i ? g.lineTo(x + mm(px), y + mm(py)) : g.moveTo(x + mm(px), y + mm(py))));
+    if (close) g.closePath();
+    g.stroke();
+  };
+  // arrowhead (open V) at (px, py) pointing along (dx, dy)
+  const head = (px, py, dx, dy, len = 1.15) => {
+    const nx = -dy, ny = dx;
+    path([[px - dx * len + nx * len, py - dy * len + ny * len], [px, py], [px - dx * len - nx * len, py - dy * len - ny * len]]);
+  };
+  // a hollow block arrow 3.6 mm tall, 3.4 mm wide; flip for down
+  const hollow = (down) => {
+    const w = 3.4, h = 3.6, stem = 1.5, headH = 1.75;
+    const pts = [[w / 2, 0], [w, headH], [w / 2 + stem / 2, headH], [w / 2 + stem / 2, h], [w / 2 - stem / 2, h], [w / 2 - stem / 2, headH], [0, headH]];
+    path(down ? pts.map(([px, py]) => [px, h - py]) : pts, true);
+  };
+  switch (icon) {
+    case 'shift': hollow(false); break;
+    case 'caps': hollow(true); break;
+    case 'tab':
+      // ⇤ over ⇥
+      path([[0, 0.2], [0, 2.0]]); path([[0.5, 1.1], [3.6, 1.1]]); head(0.5, 1.1, -1, 0, 1.0);
+      path([[4.0, 2.7], [4.0, 4.5]]); path([[0.4, 3.6], [3.5, 3.6]]); head(3.5, 3.6, 1, 0, 1.0);
+      break;
+    case 'bksp':
+      path([[0.2, 1.5], [6.2, 1.5]]); head(0.2, 1.5, -1, 0);
+      break;
+    case 'enter':
+      // long arrow left with a hook up at its right end
+      path([[0.2, 2.6], [8.4, 2.6], [8.4, 0.9]]); head(0.2, 2.6, -1, 0);
+      break;
+    case 'kpenter':
+      path([[3.6, 0.2], [3.6, 3.2], [0.3, 3.2]]); head(0.3, 3.2, -1, 0, 1.0);
+      break;
+    default: break;
+  }
+  g.restore();
+}
+
+/**
  * Draw one cap top into the atlas.
  * @param g      2D context
  * @param cell   { x, y, w, h } inner rectangle in px (the cap top's full extent)
@@ -183,15 +244,20 @@ function drawCap(g, cell, pad, pxPerMm, legend, colours, showLegends, sub = null
   g.strokeStyle = colours.legend;
   const left = cell.x + MARGIN.left * pxPerMm;
   const top = cell.y + MARGIN.top * pxPerMm;
-  const text = (str, capMm, baselineY) => {
+  const right = cell.x + cell.w - MARGIN.left * pxPerMm;
+  const text = (str, capMm, baselineY, { x = left, align = 'left', colour = null, weight = '' } = {}) => {
     const px = (capMm / CAP_HEIGHT_EM) * pxPerMm;
-    g.font = `${px}px ${FONT}, "Helvetica Neue", Helvetica, Arial, sans-serif`;
+    g.font = `${weight} ${px}px ${FONT}, "Helvetica Neue", Helvetica, Arial, sans-serif`;
     g.textBaseline = 'alphabetic';
+    g.textAlign = align;
     // keep long words on the cap
     const maxW = cell.w - 2 * MARGIN.left * pxPerMm;
     const w = g.measureText(str).width;
-    if (w > maxW) g.font = `${px * (maxW / w)}px ${FONT}, "Helvetica Neue", Helvetica, Arial, sans-serif`;
-    g.fillText(str, left, baselineY);
+    if (w > maxW) g.font = `${weight} ${px * (maxW / w)}px ${FONT}, "Helvetica Neue", Helvetica, Arial, sans-serif`;
+    if (colour) g.fillStyle = colour;
+    g.fillText(str, x, baselineY);
+    g.fillStyle = colours.legend;
+    g.textAlign = 'left';
   };
   switch (legend.kind) {
     case 'alpha':
@@ -201,16 +267,43 @@ function drawCap(g, cell, pad, pxPerMm, legend, colours, showLegends, sub = null
       text(legend.text, SIZE.fkey, top + SIZE.fkey * pxPerMm);
       break;
     case 'dual': {
+      // Latin pair top left (faded on a low-contrast kit), optional sub-legends top and
+      // bottom right in the set's sub-legend colour
       const y1 = top + SIZE.dual * pxPerMm;
-      text(legend.top, SIZE.dual, y1);
-      text(legend.bottom, SIZE.dual, y1 + (SIZE.dual + MARGIN.dualGap) * pxPerMm);
+      const y2 = y1 + (SIZE.dual + MARGIN.dualGap) * pxPerMm;
+      const latin = legend.faintLatin ? colours.faint : null;
+      text(legend.top, SIZE.dual, y1, { colour: latin });
+      text(legend.bottom, SIZE.dual, y2, { colour: latin });
+      const sub = colours.sub ?? colours.legend;
+      if (legend.subTop) text(legend.subTop, SIZE.dual, y1, { x: right, align: 'right', colour: sub });
+      if (legend.subBottom) text(legend.subBottom, SIZE.dual, y2, { x: right, align: 'right', colour: sub });
+      break;
+    }
+    case 'cyr': {
+      // Cyrillic first: the Latin legend small and faded top left, the Cyrillic letter big,
+      // centred low on the cap
+      const [a, b] = legend.latin;
+      if (b) {
+        const y1 = top + SIZE.dual * pxPerMm;
+        text(a, SIZE.dual, y1, { colour: colours.faint });
+        text(b, SIZE.dual, y1 + (SIZE.dual + MARGIN.dualGap) * pxPerMm, { colour: colours.faint });
+      } else {
+        text(a, SIZE.dual, top + SIZE.dual * pxPerMm, { colour: colours.faint });
+      }
+      text(legend.main, SIZE.alpha, cell.y + cell.h - (MARGIN.top + 0.9) * pxPerMm, { x: cell.x + cell.w * 0.54, align: 'center', weight: '600' });
       break;
     }
     case 'arrow':
       drawArrow(g, left - 0.2 * pxPerMm, top - 0.1 * pxPerMm, SIZE.alpha * 1.05 * pxPerMm, legend.dir);
       break;
-    default:
-      text(legend.text, SIZE.text, top + SIZE.text * pxPerMm);
+    case 'icon':
+      drawIcon(g, left, top, pxPerMm, legend.icon);
+      break;
+    default: {
+      // one or two lines of small text
+      const lines = String(legend.text).split('\n');
+      lines.forEach((line, i) => text(line, SIZE.text, top + (SIZE.text + i * (SIZE.text + 0.9)) * pxPerMm));
+    }
   }
   if (subText && (legend.kind === 'alpha' || legend.kind === 'dual')) {
     // on number and punctuation keys the sub-legends line up with the two Latin legends
@@ -273,7 +366,7 @@ export function buildLegendAtlas(caps, { showLegends = true, sub = null, size = 
   const rects = new Map();
   for (const p of placed) {
     const key = p.cap.key;
-    drawCap(g, p.cell, pad, ppm, legendFor(key), p.cap.colours, showLegends, sub && { ...sub, id: key.id });
+    drawCap(g, p.cell, pad, ppm, resolvePrint(p.cap.print, key), p.cap.colours, showLegends, sub && { ...sub, id: key.id });
     rects.set(p.cap.key.id, {
       u0: p.cell.x / width,
       v0: 1 - (p.cell.y + p.cell.h) / height, // flipY: canvas top is v = 1

@@ -6,19 +6,17 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { boards } from '../data/boards/index.js';
 import { profiles } from '../data/profiles/index.js';
-import { gmkSets } from '../data/sets/gmk.js';
+import { prussianAlert, prussianAlertCap, COLOURS } from '../data/sets/prussian-alert.js';
 import { UNIT_MM, resolveKeys, defaultOptions, capSpec, southpawActive } from '../data/lib/layout.js';
 import { keycapGeometry, keycapWithAtlasUV } from './keycap.js';
 import { buildLoftCase, buildModelCase, buildUnderside, CAP_BOTTOM_Y } from './case.js';
 import { caseDesign } from './caseShapes.js';
-import { keyCategory, readableLegend } from './styles.js';
-import { loadLegendFont, buildLegendAtlas, SCRIPTS } from './legends.js';
+import { loadLegendFont, buildLegendAtlas } from './legends.js';
 import { lightingPresets, DEFAULT_LIGHTING, buildEnvironment, keyLight, keyIndex, luminance } from './lighting.js';
 import { scenes, DEFAULT_SCENE, deskmats, buildScene, buildDeskmat, DESKMAT } from './scenes.js';
 import { palettes } from '../data/finishes/cerakote.js';
 
 const deg = (d) => (d * Math.PI) / 180;
-const DEFAULT_SET = 'olivia';
 const PHOTO_MAX_SAMPLES = 1000;
 const PHOTO_MAX_PIXELS = 2.6e6; // path-traced pixels per frame; keeps retina screens responsive
 
@@ -27,10 +25,12 @@ const params = new URLSearchParams(location.search);
 const state = {
   boardId: params.get('board') ?? boards[0].id,
   profileId: params.get('profile') ?? profiles[0].id,
-  setId: params.get('set') ?? DEFAULT_SET,
   legends: params.get('legends') !== '0',
-  // which of the set's sub-legend kits to show: an index into set.sublegends, or 'none'
-  sub: params.get('sub'),
+  // GMK CYL Prussian Alert kits on the board: the alphas (Base or Cyrillic) and the alert keys
+  kits: {
+    alphas: params.get('alphas') === 'cyrillic' ? 'cyrillic' : 'base',
+    alerts: params.get('alerts') === 'alertless' ? 'alertless' : 'alert',
+  },
   lighting: lightingPresets[params.get('light')] ? params.get('light') : DEFAULT_LIGHTING,
   scene: scenes[params.get('scene')] ? params.get('scene') : DEFAULT_SCENE,
   deskmat: deskmats[params.get('mat')] ? params.get('mat') : 'none',
@@ -88,14 +88,6 @@ let deskmatGroup = null;
 // ---------------------------------------------------------------- lookups
 const currentBoard = () => boards.find((b) => b.id === state.boardId) ?? boards[0];
 const currentProfile = () => profiles.find((p) => p.id === state.profileId) ?? profiles[0];
-const currentSet = () => gmkSets.find((s) => s.id === state.setId) ?? gmkSets.find((s) => s.id === DEFAULT_SET) ?? gmkSets[0];
-// The sub-legend kit shown: the chosen one, else the set's first kit that keeps the Latin
-// legends (else its first), since a set that lists one is usually seen with it.
-function currentSub() {
-  const list = currentSet().sublegends ?? [];
-  if (!list.length || state.sub === 'none') return null;
-  return (state.sub != null && list[Number(state.sub)]) || list.find((s) => !s.mono) || list[0];
-}
 const currentLighting = () => lightingPresets[state.lighting] ?? lightingPresets[DEFAULT_LIGHTING];
 
 // ---------------------------------------------------------------- lighting
@@ -249,7 +241,6 @@ async function build() {
   await loadLegendFont();
   const board = currentBoard();
   const profile = currentProfile();
-  const set = currentSet();
   const opts = { ...defaultOptions(board), ...state.options };
   const keys = resolveKeys(board, opts);
   const design = caseDesign(board, state.finish);
@@ -345,11 +336,10 @@ async function build() {
     }
     const sculpt = profile.rowAssignment[k.row];
     const geo = keycapGeometry(profile, sculpt, k.w, k.h, Boolean(k.stepped));
-    const c = set[keyCategory(k)];
-    caps.push({ key: k, geo, tw: geo.userData.tw, td: geo.userData.td, colours: { cap: c.cap, legend: readableLegend(c.cap, c.legend) } });
+    const c = prussianAlertCap(k, state.kits);
+    caps.push({ key: k, geo, tw: geo.userData.tw, td: geo.userData.td, kit: c.kit, print: c.print, colours: { cap: c.cap, legend: c.legend, sub: c.sub, faint: c.faint } });
   }
-  const sub = currentSub();
-  const atlas = buildLegendAtlas(caps, { showLegends: state.legends, sub: sub && { script: sub.script, mono: sub.mono } });
+  const atlas = buildLegendAtlas(caps, { showLegends: state.legends });
   const capMat = capMaterial(profile, atlas.texture);
   for (const cap of caps) {
     const k = cap.key;
@@ -372,6 +362,7 @@ async function build() {
   updatePCGlow();
   placeBoard();
   updateCapsTable(board, profile, keys);
+  updateKitNotes(caps);
   if (photo.active) { photo.needsScene = true; photoLoop(); }
   render();
   window.__mkBuilt = seq;
@@ -542,8 +533,9 @@ const SAVE_UNAVAILABLE = new Set(['unavailable', 'host_unavailable', 'not_grante
 
 async function saveImage() {
   if (!photo.active) renderNow();
-  const board = currentBoard(), set = currentSet(), profile = currentProfile();
-  const name = `${board.id}-${set.id}-${profile.id}${photo.active ? '-photo' : ''}.png`;
+  const board = currentBoard(), profile = currentProfile();
+  const kits = `${state.kits.alphas === 'cyrillic' ? '-cyrillic' : ''}${state.kits.alerts === 'alertless' ? '-alertless' : ''}`;
+  const name = `${board.id}-${prussianAlert.id}${kits}-${profile.id}${photo.active ? '-photo' : ''}.png`;
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) return;
   const btn = $('save');
@@ -694,45 +686,25 @@ function buildBoardUI() {
   $('board-notes').textContent = `${board.colourway} · ${board.case.typingAngleDeg}° typing angle`;
 }
 
-const setLabel = (s) => `${s.name}${s.year ? ` (${s.year})` : ''}`;
-function fillSetList() {
-  const q = $('set-search').value.trim().toLowerCase();
-  const words = q.split(/\s+/).filter(Boolean);
-  const match = (s) => {
-    const hay = `${s.name} ${s.designer ?? ''} ${s.year ?? ''}`.toLowerCase();
-    return words.every((w) => hay.includes(w));
-  };
-  const list = gmkSets.filter(match);
-  fillSelect($('set'), list.map((s) => [s.id, setLabel(s)]), state.setId);
-  if (!list.some((s) => s.id === state.setId)) $('set').selectedIndex = -1;
-}
-
+// GMK CYL Prussian Alert: the set's colours, kits and which of them this board uses
 function updateSetNotes() {
-  const s = currentSet();
-  const sw = (c, letter) => `<span style="background:${c.cap};color:${c.legend}">${letter}</span>`;
-  const source = s.colourSource === 'codes'
-    ? 'Colours from the set\'s published colour codes.'
-    : s.colourSource === 'kit image'
-      ? 'Colours sampled from the base kit picture.'
-      : 'Rough colours: estimated from the kit picture, check the set page.';
-  const links = [s.page && `<a href="${s.page}" target="_blank" rel="noopener">Set page</a>`, s.gb && `<a href="${s.gb}" target="_blank" rel="noopener">Group buy</a>`].filter(Boolean).join('');
+  const s = prussianAlert;
+  const sw = (cap, legend, letter, title) => `<span style="background:${cap};color:${legend}" title="${title}">${letter}</span>`;
+  const links = [`<a href="${s.links.page}" target="_blank" rel="noopener">Oblotzky</a>`, `<a href="${s.links.gb}" target="_blank" rel="noopener">Group buy</a>`].join('');
   $('set-notes').innerHTML =
-    `<div><span class="swatches">${sw(s.alpha, 'A')}${sw(s.mod, 'M')}${sw(s.accent, 'E')}</span>${escapeHtml(setLabel(s))}${s.designer ? ` · ${escapeHtml(s.designer)}` : ''}</div>` +
-    `<div>${source}</div>` +
-    (links ? `<div class="set-links">${links}</div>` : '');
+    `<div><span class="swatches">${sw(COLOURS.blue, COLOURS.white, 'B', 'Prussian Blue, RAL 230 20 20')}${sw(COLOURS.grey, COLOURS.blue, 'G', 'Mortar Grey, RAL 000 65 00')}${sw(COLOURS.white, COLOURS.blue, 'W', 'Shadow White, RAL 000 85 00')}</span>${escapeHtml(s.name)} · ${escapeHtml(s.designer)}</div>` +
+    `<div>Colours from the set's RAL codes: Prussian Blue, Mortar Grey, Shadow White.</div>` +
+    `<div class="set-links">${links}</div>`;
 }
-// Sub-legend picker: only for sets whose page lists a kit with a second script
-function updateSubUI() {
-  const list = currentSet().sublegends ?? [];
-  $('sub-row').hidden = !list.length;
-  if (!list.length) return;
-  const label = (s) => {
-    const script = SCRIPTS[s.script]?.name ?? s.script;
-    const name = s.kit.toLowerCase().includes(script.toLowerCase()) ? s.kit : `${s.kit} (${script})`;
-    return s.mono ? `${name}, replaces letters` : name;
-  };
-  const chosen = currentSub();
-  fillSelect($('sub'), [...list.map((s, i) => [String(i), label(s)]), ['none', 'None']], chosen ? String(list.indexOf(chosen)) : 'none');
+function updateKitNotes(caps) {
+  const used = new Map();
+  for (const c of caps) used.set(c.kit, (used.get(c.kit) ?? 0) + 1);
+  const kits = prussianAlert.kits.map((k) => {
+    const n = used.get(k.name);
+    const status = n ? `${n} caps on this board` : k.shown ? 'not used' : k.note;
+    return `<div><span>${escapeHtml(k.name)} <small>€${k.price}</small></span><b>${escapeHtml(status)}</b></div>`;
+  });
+  $('kit-notes').innerHTML = kits.join('');
 }
 const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -792,25 +764,16 @@ function initUI() {
   fillSelect($('lighting'), Object.entries(lightingPresets).map(([id, p]) => [id, p.name]), state.lighting);
   fillSelect($('scene'), Object.entries(scenes).map(([id, sc]) => [id, sc.name]), state.scene);
   fillSelect($('deskmat'), Object.entries(deskmats).map(([id, m]) => [id, m.name]), state.deskmat);
-  $('set-search').placeholder = `Search ${gmkSets.length} sets, designers or years`;
-  fillSetList();
+  fillSelect($('alphas'), [['base', 'Base kit'], ['cyrillic', 'Cyrillic Alphas kit']], state.kits.alphas);
+  fillSelect($('alerts'), [['alert', 'Base kit (blue alert keys)'], ['alertless', 'Alertless kit']], state.kits.alerts);
   updateSetNotes();
-  updateSubUI();
   $('legends').checked = state.legends;
 
   $('board').addEventListener('change', (e) => { state.boardId = e.target.value; buildBoardUI(); build(); setView('angled'); });
   $('profile').addEventListener('change', (e) => { state.profileId = e.target.value; build(); });
-  $('set-search').addEventListener('input', fillSetList);
-  $('set').addEventListener('change', (e) => {
-    if (!e.target.value) return;
-    state.setId = e.target.value;
-    state.sub = null; // the new set's own default
-    updateSetNotes();
-    updateSubUI();
-    build();
-  });
+  $('alphas').addEventListener('change', (e) => { state.kits.alphas = e.target.value; build(); });
+  $('alerts').addEventListener('change', (e) => { state.kits.alerts = e.target.value; build(); });
   $('legends').addEventListener('change', (e) => { state.legends = e.target.checked; build(); });
-  $('sub').addEventListener('change', (e) => { state.sub = e.target.value; build(); });
   $('lighting').addEventListener('change', (e) => { state.lighting = e.target.value; applyLighting(); });
   $('scene').addEventListener('change', (e) => { state.scene = e.target.value; applyScene(); });
   $('deskmat').addEventListener('change', (e) => { state.deskmat = e.target.value; applyDeskmat(); });
