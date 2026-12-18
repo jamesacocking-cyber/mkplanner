@@ -218,8 +218,10 @@ export function cleanName(title) {
   return title
     .replace(/^\s*\[[^\]]*\]\s*/, '') // "[Pre-order] …"
     .replace(/\s*\((\d+)\s*pcs\)/i, '')
+    .replace(/\s*\(?\bx\s?\d{1,3}\)?\s*$/i, '') // SwitchKeys' "(x10)"
     .replace(/\s*\((in[- ]stock|pre-?order|restock(ed)?)\)/i, '')
     .replace(/\s*(factory[- ]lubed|pre-?lubed)\s*/i, ' ')
+    .replace(/\s+(tactile\s+)?switch(es)?\s+edition\s*$/i, '')
     .replace(/\s+(mechanical\s+)?(keyboard\s+)?switch(es)?\s*$/i, '')
     .replace(/\s+tactiles?\s*$/i, '') // every switch here is tactile
     .replace(/\s+/g, ' ')
@@ -230,6 +232,8 @@ export function cleanName(title) {
 // description ("1 quantity = 10 switches", "10 switches per order", "pack of 10").
 export function packOf(text = '') {
   const m = text.match(/\((\d+)\s*pcs\)/i)
+    ?? text.match(/\(\s*x\s?(\d{1,3})\s*\)/i)
+    ?? text.match(/\bx(\d{1,3})\s*$/i)
     ?? text.match(/^\s*(?:x\s*)?(\d{1,3})\s*(?:x|pcs|pieces|switch(?:es)?)?\s*$/i)
     ?? text.match(/\b(\d{1,3})\s*(?:pcs|pieces|switch(?:es)?)\s*(?:per|\/|a|in (?:a|each|one))\s*(?:pack|order|bag|unit|quantity)/i)
     ?? text.match(/1\s*(?:quantity|qty|unit|pack)\s*=\s*(\d{1,3})\s*(?:switch|pcs|pieces)/i)

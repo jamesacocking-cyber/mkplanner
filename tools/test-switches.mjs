@@ -152,8 +152,13 @@ assert.equal(packOf('x 35'), 35);
 assert.equal(packOf('10 switches per order'), 10);
 assert.equal(packOf('Sold in a pack of 10.'), 10);
 assert.equal(packOf('Default Title'), null);
+assert.equal(packOf('Tecsee Purple Panda Switches (x10)'), 10);
+assert.equal(packOf('C³ x TKC Kiwi Switches x10'), 10);
+assert.equal(cleanName('Tecsee Purple Panda Switches (x10)'), 'Tecsee Purple Panda');
+assert.equal(cleanName('Gateron Baby Kangaroo Switches (X10)'), 'Gateron Baby Kangaroo');
 assert.equal(packOf('2024'), null);
 assert.equal(cleanName('Gateron Type R Tactile Switches'), 'Gateron Type R');
+assert.equal(cleanName('GATERON G Pro 3.0 Brown Tactile Switch Edition'), 'GATERON G Pro 3.0 Brown');
 assert.equal(cleanName('Durock Medium Tactile Tactile Switch'), 'Durock Medium Tactile');
 
 // stock wording on product pages
@@ -223,6 +228,13 @@ const grouped = groupSwitches({ fx, shops, items: [
   { id: 'milktooth:x', shop: 'milktooth', name: 'Durock Medium', vendor: 'Durock', price: 4.25, currency: 'USD', pack: 10, available: true, firstSeen: '2026-12-01', specs: {}, videos: [], overview: 'c' },
 ] });
 assert.equal(grouped.length, 2);
+const apart = groupSwitches({ fx, shops, items: [
+  { id: 'ktechs:1', shop: 'ktechs', name: 'Haimu Sea Salt', vendor: 'Haimu', specs: {}, videos: [] },
+  { id: 'milktooth:1', shop: 'milktooth', name: 'MMD Sea Salt', vendor: 'MMD', specs: {}, videos: [] },
+  { id: 'ktechs:2', shop: 'ktechs', name: 'T1', vendor: 'Ktechs', specs: {}, videos: [] },
+  { id: 'milktooth:2', shop: 'milktooth', name: 'Durock T1', vendor: 'Durock', specs: {}, videos: [] },
+] });
+assert.equal(apart.length, 3, 'different makers stay apart; a listing with no maker joins');
 const bell = grouped.find((g) => g.key === 'bluebell');
 assert.equal(bell.name, 'Wingtree Bluebell', "UniKeys' name leads");
 assert.deepEqual(bell.specs, { stem: 'POM', bottomOutForce: '53g' });
