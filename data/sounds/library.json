@@ -1,5 +1,5 @@
 {
-  "note": "Hand-picked YouTube sound tests for James's boards. Switch sound tests come from data/switches/unikeys-tactile.json (the switch tracker) plus the extras below. Titles are as YouTube search listed them on 2026-12-18.",
+  "note": "Hand-picked YouTube sound tests for James's boards. Switch sound tests come from data/switches/tactile.json (the switch tracker) plus the extras below. Titles are as YouTube search listed them on 2026-12-18.",
   "boards": [
     {
       "id": "pangea",

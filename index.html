@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>mkplanner – keyboard tools</title>
-  <meta name="claude:search" content="A home page for personal mechanical keyboard tools: a 3D keycap set viewer for three keyboards, a tracker of new tactile switches listed at the UniKeys shop with specs, prices and links, a group buy tracker for Geekhack and Communikeys with closing dates and AUD prices, a wallpaper maker for desktop and phone screens from keyboard photos, and a library of YouTube sound tests to compare side by side.">
+  <meta name="claude:search" content="A home page for personal mechanical keyboard tools: a 3D keycap set viewer for three keyboards, a tracker of new tactile switches at six shops (UniKeys, Keebz N Cables, Cafege, SwitchKeys, Ktechs, Milktooth) with specs, AUD prices and stock at each shop, a group buy tracker for Geekhack and Communikeys with closing dates and AUD prices, a wallpaper maker for desktop and phone screens from keyboard photos, and a library of YouTube sound tests to compare side by side.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
   <link rel="stylesheet" href="src/skin.css">
@@ -47,8 +47,8 @@
           </svg>
         </div>
         <div class="body">
-          <h2>New tactile switches at UniKeys</h2>
-          <p>Checked every morning: every tactile switch UniKeys lists, newest first, with a short overview of its feel and build and a link to the shop.</p>
+          <h2>New Tactile Switches</h2>
+          <p>Checked every 3 hours at UniKeys, Keebz N Cables, Cafege, SwitchKeys, Ktechs and Milktooth: every tactile switch, newest first, with each shop's price and how much stock it has.</p>
           <div class="latest" id="latest"></div>
         </div>
       </a>
@@ -132,16 +132,20 @@
   <script type="module">
     // A peek at the newest tactile switches on the tracker's card.
     try {
-      const data = await (await fetch('data/switches/unikeys-tactile.json', { cache: 'no-cache' })).json();
-      const live = data.items.filter((i) => !i.gone);
+      const { DATA_URL, groupSwitches } = await import('./src/switch-groups.js');
+      const data = await (await fetch(DATA_URL, { cache: 'no-cache' })).json();
+      const live = groupSwitches(data).filter((g) => !g.gone)
+        .sort((a, b) => String(b.listedAt ?? '').localeCompare(String(a.listedAt ?? '')));
       const box = document.getElementById('latest');
       const ul = document.createElement('ul');
-      for (const i of live.slice(0, 3)) {
+      for (const g of live.slice(0, 3)) {
         const li = document.createElement('li');
-        li.textContent = i.name + (i.publishedAt ? ` · ${new Date(i.publishedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` : '');
+        const shops = g.offers.filter((o) => !o.gone && o.available).length;
+        li.textContent = g.name + (g.listedAt ? ` · ${new Date(g.listedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` : '') + ` · in stock at ${shops}`;
         ul.append(li);
       }
-      box.textContent = `${live.length} listed. Newest:`;
+      const shopCount = new Set(data.items.filter((i) => !i.gone).map((i) => i.shop)).size;
+      box.textContent = `${live.length} switches at ${shopCount} shop${shopCount === 1 ? '' : 's'}. Newest:`;
       box.append(ul);
     } catch { /* not fetched yet */ }
     // Group buys in James's profiles that are open now, soonest to close first.

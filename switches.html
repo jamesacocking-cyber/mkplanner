@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>New tactile switches at UniKeys – mkplanner</title>
-  <meta name="claude:search" content="A daily-updated list of the tactile mechanical keyboard switches sold by UniKeys, newest listings first, each with its photo, price, forces, travel, materials, a short overview and a link to the shop. Search, filter to new or in-stock switches, and sort.">
+  <title>New Tactile Switches – mkplanner</title>
+  <meta name="claude:search" content="New tactile mechanical keyboard switches from UniKeys, Keebz N Cables, Cafege, SwitchKeys, Ktechs and Milktooth, checked every few hours: one card per switch with its photo, forces, travel, materials, star rating, videos, and each shop's price in AUD and how much stock it has. Search, filter by weight, shop or stock, and sort.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
   <link rel="stylesheet" href="src/skin.css">
@@ -12,7 +12,7 @@
 <body>
   <div class="wrap">
     <div class="top">
-      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Tactile switches</span></h1>
+      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ New Tactile Switches</span></h1>
       <button id="theme" class="theme-toggle" type="button"></button>
     </div>
     <p class="summary" id="summary">Loading…</p>
@@ -26,23 +26,32 @@
       <select id="sort" aria-label="Sort">
         <option value="new">Newest listed</option>
         <option value="price">Price per switch</option>
+        <option value="stock">Most stock</option>
         <option value="force">Bottom-out force</option>
         <option value="rating">Star rating</option>
         <option value="name">Name</option>
       </select>
-      <label><input type="checkbox" id="stock"> In stock only</label>
+      <label><input type="checkbox" id="stock"> In stock somewhere</label>
       <label><input type="checkbox" id="gone"> Show delisted</label>
     </div>
     <div class="weightbar" id="weightbar">
       <span class="lab">Bottom-out weight</span>
       <div class="wbtns" id="weights" role="group" aria-label="Bottom-out weight"></div>
     </div>
+    <div class="weightbar">
+      <span class="lab">Shops</span>
+      <div class="wbtns" id="shops" role="group" aria-label="Shops"></div>
+    </div>
     </div>
     <div class="grid" id="grid"></div>
     <footer>
-      Data from <a href="https://unikeyboards.com/collections/tactile-switches">UniKeys' tactile switch collection</a>, read once a day by
-      <a href="https://github.com/jamesacocking-cyber/mkplanner/actions/workflows/unikeys-tactile.yml">a GitHub Action</a>.
-      Overviews are built from each listing's specs and description; star ratings are UniKeys customer reviews, and videos are the ones on each listing.
+      Data from <a href="https://unikeyboards.com/collections/tactile-switches">UniKeys</a>, <a href="https://www.keebzncables.com">Keebz N Cables</a>,
+      <a href="https://cafege.com.au">Cafege</a>, <a href="https://switchkeys.com.au">SwitchKeys</a>, <a href="https://ktechs.store">Ktechs</a> and
+      <a href="https://milktooth.com/products/switches">Milktooth</a>, read every 3 hours by
+      <a href="https://github.com/jamesacocking-cyber/mkplanner/actions/workflows/tactile-switches.yml">a GitHub Action</a>.
+      The same switch at several shops shares one card. Stock is what each shop's page admits to: an exact count where it prints one
+      ("Only 4 left"), otherwise in stock, low, pre-order or sold out; ▼/▲ shows how the count moved since the last change.
+      Overviews are built from each listing's specs and description; star ratings are the shops' customer reviews, and videos are the ones on each listing.
       Weight tiers follow <a href="https://milktooth.com">Milktooth</a>'s wording: under 48 g ultra light, 48–51 light, 52–54 medium-light, 55–62 medium, 62.5–69 medium-heavy, 70–79 heavy, 80 g and up extra heavy (bottom-out force).
       <span id="fx"></span>
     </footer>

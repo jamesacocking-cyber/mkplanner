@@ -1,16 +1,88 @@
 {
- "source": "https://unikeyboards.com/collections/tactile-switches",
  "checkedAt": "2026-12-17T20:50:42.125Z",
  "seededOn": "2026-12-16",
  "count": 50,
  "fx": {
   "AUD": 1.5527,
   "date": "2026-12-17",
-  "source": "European Central Bank via frankfurter.dev"
+  "source": "European Central Bank via frankfurter.dev",
+  "rates": {
+   "AUD": 1,
+   "USD": 1.5527
+  }
  },
+ "shops": {
+  "unikeys": {
+   "name": "UniKeys",
+   "url": "https://unikeyboards.com",
+   "country": "US",
+   "currency": "USD",
+   "seededOn": "2026-12-16",
+   "ok": true,
+   "error": null,
+   "checkedAt": "2026-12-17T20:50:42.125Z",
+   "count": 50
+  },
+  "knc": {
+   "name": "Keebz N Cables",
+   "url": "https://www.keebzncables.com",
+   "country": "AU",
+   "currency": "AUD",
+   "seededOn": null,
+   "ok": null,
+   "error": null,
+   "checkedAt": null,
+   "count": 0
+  },
+  "cafege": {
+   "name": "Cafege",
+   "url": "https://cafege.com.au",
+   "country": "AU",
+   "currency": "AUD",
+   "seededOn": null,
+   "ok": null,
+   "error": null,
+   "checkedAt": null,
+   "count": 0
+  },
+  "switchkeys": {
+   "name": "SwitchKeys",
+   "url": "https://switchkeys.com.au",
+   "country": "AU",
+   "currency": "AUD",
+   "seededOn": null,
+   "ok": null,
+   "error": null,
+   "checkedAt": null,
+   "count": 0
+  },
+  "ktechs": {
+   "name": "Ktechs",
+   "url": "https://ktechs.store",
+   "country": "SG",
+   "currency": "SGD",
+   "seededOn": null,
+   "ok": null,
+   "error": null,
+   "checkedAt": null,
+   "count": 0
+  },
+  "milktooth": {
+   "name": "Milktooth",
+   "url": "https://milktooth.com",
+   "country": "US",
+   "currency": "USD",
+   "seededOn": null,
+   "ok": null,
+   "error": null,
+   "checkedAt": null,
+   "count": 0
+  }
+ },
+ "skip": {},
  "items": [
   {
-   "id": 12803622961470,
+   "id": "unikeys:12803622961470",
    "name": "Wingtree Nezuko Light",
    "title": "Wingtree Nezuko Light Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -38,10 +110,18 @@
    "pageVideos": [],
    "rating": null,
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12797799104830,
+   "id": "unikeys:12797799104830",
    "name": "Wingtree Amiya",
    "title": "Wingtree Amiya Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -68,10 +148,18 @@
    "pageVideos": [],
    "rating": null,
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12735969001790,
+   "id": "unikeys:12735969001790",
    "name": "BSUN Hollow Tip",
    "title": "BSUN Hollow Tip Tactile Switch Factory Lubed (35PCS)",
    "vendor": "BSUN",
@@ -121,10 +209,18 @@
     "count": 1
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12721900781886,
+   "id": "unikeys:12721900781886",
    "name": "HMX White Meteor",
    "title": "HMX White Meteor Tactile Switch Factory Lubed (10PCS)",
    "vendor": "HMX",
@@ -205,10 +301,18 @@
     "count": 2
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12686929723710,
+   "id": "unikeys:12686929723710",
    "name": "Wingtree Bluebell",
    "title": "Wingtree Bluebell Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -270,10 +374,18 @@
     "count": 7
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12686927790398,
+   "id": "unikeys:12686927790398",
    "name": "Wingtree Watermelon",
    "title": "Wingtree Watermelon Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -325,10 +437,18 @@
     "count": 2
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12609780908350,
+   "id": "unikeys:12609780908350",
    "name": "Wingtree Camellia Light",
    "title": "Wingtree Camellia Light Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -389,10 +509,18 @@
     "count": 2
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12609210614078,
+   "id": "unikeys:12609210614078",
    "name": "HMX Saru V2",
    "title": "HMX Saru V2 Tactile Switch Factory Lubed (10PCS)",
    "vendor": "HMX",
@@ -435,10 +563,18 @@
     "count": 3
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "out",
+    "qty": 0
+   },
+   "stockLog": []
   },
   {
-   "id": 12572280815934,
+   "id": "unikeys:12572280815934",
    "name": "HMX Puppy",
    "title": "HMX Puppy Tactile Switch Factory Lubed (10PCS)",
    "vendor": "HMX",
@@ -491,10 +627,18 @@
     "count": 2
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12572279406910,
+   "id": "unikeys:12572279406910",
    "name": "HMX Cream Tea Light",
    "title": "HMX Cream Tea Light Tactile Switch Factory Lubed (10PCS)",
    "vendor": "HMX",
@@ -537,10 +681,18 @@
     "count": 3
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12563501187390,
+   "id": "unikeys:12563501187390",
    "name": "HMX K2",
    "title": "HMX K2 Tactile Switch Factory Lubed (10PCS)",
    "vendor": "HMX",
@@ -591,10 +743,18 @@
     "count": 5
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12563453477182,
+   "id": "unikeys:12563453477182",
    "name": "Wingtree Matcha Cream Light",
    "title": "Wingtree Matcha Cream Light Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -666,10 +826,18 @@
     "count": 4
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12563403473214,
+   "id": "unikeys:12563403473214",
    "name": "HMX TT Red S Light",
    "title": "HMX TT Red S Light Tactile Switch Factory Lubed (10PCS)",
    "vendor": "HMX",
@@ -731,10 +899,18 @@
     "count": 6
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "out",
+    "qty": 0
+   },
+   "stockLog": []
   },
   {
-   "id": 12554464330046,
+   "id": "unikeys:12554464330046",
    "name": "WINGTREE X LICHICX Pumpkin Silent HP",
    "title": "WINGTREE X LICHICX Pumpkin Silent HP Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -766,10 +942,18 @@
     "count": 1
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12554464264510,
+   "id": "unikeys:12554464264510",
    "name": "WINGTREE X LICHICX Orange Silent Light",
    "title": "WINGTREE X LICHICX Orange Silent Light Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -801,10 +985,18 @@
     "title": "KTT x 80 Retros 1989 Orange: Review by Vere",
     "url": "https://unikeyboards.com/blogs/unikeys-switch-reviews/ktt-x-80-retros-1989-orange-review-by-vere"
    },
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12517911494974,
+   "id": "unikeys:12517911494974",
    "name": "WINGTREE X LICHICX Taro Silent",
    "title": "WINGTREE X LICHICX Taro Silent Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -835,10 +1027,18 @@
     "count": 3
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12515615605054,
+   "id": "unikeys:12515615605054",
    "name": "WINGTREE Torrero Light",
    "title": "WINGTREE Torrero Light Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -891,10 +1091,18 @@
     "count": 26
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12486973751614,
+   "id": "unikeys:12486973751614",
    "name": "WINGTREE Yuying V2 Light",
    "title": "WINGTREE Yuying V2 Light Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -957,10 +1165,18 @@
     "count": 1
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12454146375998,
+   "id": "unikeys:12454146375998",
    "name": "HMX Reze",
    "title": "HMX Reze Tactile Switch Factory Lubed (10PCS)",
    "vendor": "HMX",
@@ -1003,10 +1219,18 @@
     "count": 14
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12443299053886,
+   "id": "unikeys:12443299053886",
    "name": "HMX Moonlight Silent",
    "title": "HMX Moonlight Silent Tactile Switch Factory Lubed (10PCS)",
    "vendor": "HMX",
@@ -1037,10 +1261,18 @@
     "count": 10
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12378861764926,
+   "id": "unikeys:12378861764926",
    "name": "KAILH Xuan",
    "title": "KAILH Xuan Tactile Switch Factory Lubed (10PCS)",
    "vendor": "Kailh",
@@ -1093,10 +1325,18 @@
     "count": 3
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12348174631230,
+   "id": "unikeys:12348174631230",
    "name": "WINGTREE Golden Apple V2",
    "title": "WINGTREE Golden Apple V2 Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -1138,10 +1378,18 @@
     "count": 17
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12290669117758,
+   "id": "unikeys:12290669117758",
    "name": "SILLYWORKS X HMX Waverider V2",
    "title": "SILLYWORKS X HMX Waverider V2 Tactile Switch Factory Lubed (10PCS)",
    "vendor": "HMX",
@@ -1194,10 +1442,18 @@
     "count": 11
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12289367507262,
+   "id": "unikeys:12289367507262",
    "name": "LICHICX Yamatake Silent Tactile Switch Edition",
    "title": "LICHICX Yamatake Silent Tactile Switch Factory Lubed Edition (10PCS)",
    "vendor": "WingTree",
@@ -1228,10 +1484,18 @@
     "count": 3
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12234220699966,
+   "id": "unikeys:12234220699966",
    "name": "WINGTREE Qingyan",
    "title": "WINGTREE Qingyan Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -1262,10 +1526,18 @@
     "count": 5
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12231700349246,
+   "id": "unikeys:12231700349246",
    "name": "HMX Black Cat",
    "title": "HMX Black Cat Tactile Switch Factory Lubed (10PCS)",
    "vendor": "HMX",
@@ -1308,10 +1580,18 @@
     "count": 8
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12231468679486,
+   "id": "unikeys:12231468679486",
    "name": "WINGTREE Puer Tea Light",
    "title": "WINGTREE Puer Tea Light Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -1373,10 +1653,18 @@
     "count": 6
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12199040352574,
+   "id": "unikeys:12199040352574",
    "name": "HMX Moksae Silent",
    "title": "HMX Moksae Silent Tactile Switch Factory Lubed (10PCS)",
    "vendor": "HMX",
@@ -1407,10 +1695,18 @@
     "count": 12
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12176054255934,
+   "id": "unikeys:12176054255934",
    "name": "WINGTREE BM10",
    "title": "WINGTREE BM10 Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -1462,10 +1758,18 @@
     "count": 5
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "out",
+    "qty": 0
+   },
+   "stockLog": []
   },
   {
-   "id": 12162408087870,
+   "id": "unikeys:12162408087870",
    "name": "HMX Hydra Tactile Switch Edition",
    "title": "HMX Hydra Tactile Switch Factory Lubed Edition (10PCS)",
    "vendor": "HMX",
@@ -1518,10 +1822,18 @@
     "count": 16
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12160815333694,
+   "id": "unikeys:12160815333694",
    "name": "WINGTREE BM11",
    "title": "WINGTREE BM11 Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -1573,10 +1885,18 @@
     "count": 4
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12067660726590,
+   "id": "unikeys:12067660726590",
    "name": "CHERRY MX Petal Light",
    "title": "CHERRY MX Petal Light Tactile Switch Factory Lubed (10PCS)",
    "vendor": "CHERRY",
@@ -1595,10 +1915,18 @@
     "count": 1
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12067660693822,
+   "id": "unikeys:12067660693822",
    "name": "CHERRY MX Falcon Tactile Switch (10PCS）",
    "title": "CHERRY MX Falcon Tactile Switch Factory Lubed (10PCS）",
    "vendor": "CHERRY",
@@ -1617,10 +1945,18 @@
     "count": 2
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12062363386174,
+   "id": "unikeys:12062363386174",
    "name": "Lubed, Filmed, And Spring Swapped CHERRY Falcon",
    "title": "Lubed, Filmed, And Spring Swapped CHERRY Falcon Tactile Switch (10PCS)",
    "vendor": "CHERRY",
@@ -1636,10 +1972,18 @@
    "pageVideos": [],
    "rating": null,
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12062363287870,
+   "id": "unikeys:12062363287870",
    "name": "Lubed, Filmed, And Spring Swapped CHERRY Petal Light",
    "title": "Lubed, Filmed, And Spring Swapped CHERRY Petal Light Tactile Switch (10PCS)",
    "vendor": "CHERRY",
@@ -1658,10 +2002,18 @@
     "count": 1
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12033126039870,
+   "id": "unikeys:12033126039870",
    "name": "HMX Volume 0 T Silent",
    "title": "HMX Volume 0 T Silent Tactile Switch Factory Lubed (35PCS)",
    "vendor": "HMX",
@@ -1692,10 +2044,18 @@
     "count": 11
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 12007528169790,
+   "id": "unikeys:12007528169790",
    "name": "WINGTREE Yuying Light",
    "title": "WINGTREE Yuying Light Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -1747,10 +2107,18 @@
     "count": 4
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 11991749919038,
+   "id": "unikeys:11991749919038",
    "name": "HMX Retro J Tactile Switch Edition",
    "title": "HMX Retro J Tactile Switch Factory Lubed Edition (10PCS)",
    "vendor": "HMX",
@@ -1793,10 +2161,18 @@
     "count": 15
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "out",
+    "qty": 0
+   },
+   "stockLog": []
   },
   {
-   "id": 11987623149886,
+   "id": "unikeys:11987623149886",
    "name": "WINGTREE Yunie",
    "title": "WINGTREE Yunie Tactile Switch Factory Lubed (10PCS)",
    "vendor": "WingTree",
@@ -1848,10 +2224,18 @@
     "count": 7
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 11965376725310,
+   "id": "unikeys:11965376725310",
    "name": "HMX K01 Light",
    "title": "HMX K01 Light Tactile Switch Factory Lubed (10PCS)",
    "vendor": "HMX",
@@ -1914,10 +2298,18 @@
     "count": 33
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 11944427159870,
+   "id": "unikeys:11944427159870",
    "name": "GATERON Azure Dragon V4",
    "title": "GATERON Azure Dragon V4 Tactile Switch Factory Lubed (10PCS)",
    "vendor": "Gateron",
@@ -1970,10 +2362,18 @@
     "count": 5
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 11732062699838,
+   "id": "unikeys:11732062699838",
    "name": "SILLYWORKS X GATERON Type R",
    "title": "SILLYWORKS X GATERON Type R Tactile Switch Factory Lubed (10PCS)",
    "vendor": "Gateron",
@@ -2029,10 +2429,18 @@
     "title": "Gateron x Siliworks Type R Tactile: Review by Vere",
     "url": "https://unikeyboards.com/blogs/unikeys-switch-reviews/gateron-x-siliworks-type-r-tactile-review-by-vere"
    },
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 11370515169598,
+   "id": "unikeys:11370515169598",
    "name": "MMD Princess Tactile V3 Switch Edition",
    "title": "MMD Princess Tactile V3 Switch Factory Lubed Edition (10PCS)",
    "vendor": "MMD",
@@ -2060,10 +2468,18 @@
     "count": 1
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 11370493935934,
+   "id": "unikeys:11370493935934",
    "name": "MMD Princess Tactile V4 Switch Edition",
    "title": "MMD Princess Tactile V4 Switch Factory Lubed Edition (10PCS)",
    "vendor": "MMD",
@@ -2091,10 +2507,18 @@
     "count": 1
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "out",
+    "qty": 0
+   },
+   "stockLog": []
   },
   {
-   "id": 10475237179710,
+   "id": "unikeys:10475237179710",
    "name": "MMD Holy Panda V3 Tactile Switch Edition",
    "title": "MMD Holy Panda V3 Tactile Switch Factory Lubed Edition (10PCS)",
    "vendor": "MMD",
@@ -2123,10 +2547,18 @@
     "count": 6
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 8299608703294,
+   "id": "unikeys:8299608703294",
    "name": "GATERON G Pro 3.0 Brown Tactile Switch Edition",
    "title": "GATERON G Pro 3.0 Brown Tactile Switch Factory Lubed Edition (10PCS)",
    "vendor": "Gateron",
@@ -2150,10 +2582,18 @@
    "pageVideos": [],
    "rating": null,
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 8280787878206,
+   "id": "unikeys:8280787878206",
    "name": "MMD Princess Tactile V2 Switch Edition",
    "title": "MMD Princess Tactile V2 Switch Factory Lubed Edition (10PCS)",
    "vendor": "MMD",
@@ -2182,10 +2622,18 @@
     "count": 7
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 8192225214782,
+   "id": "unikeys:8192225214782",
    "name": "OUTEMU Silent Lime V3 Pro",
    "title": "OUTEMU Silent Lime V3 Pro Tactile Switch Factory Lubed (10PCS)",
    "vendor": "Outemu",
@@ -2224,10 +2672,18 @@
     "count": 14
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   },
   {
-   "id": 8171355046206,
+   "id": "unikeys:8171355046206",
    "name": "GATERON Baby Kangaroo",
    "title": "GATERON Baby Kangaroo Tactile Switch (10 PCS)",
    "vendor": "Gateron",
@@ -2253,10 +2709,18 @@
     "count": 2
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "out",
+    "qty": 0
+   },
+   "stockLog": []
   },
   {
-   "id": 8158876500286,
+   "id": "unikeys:8158876500286",
    "name": "CHERRY MX2A Brown",
    "title": "CHERRY MX2A Brown Tactile Switch (10 PCS)",
    "vendor": "CHERRY",
@@ -2283,7 +2747,15 @@
     "count": 4
    },
    "writeup": null,
-   "firstSeen": "2026-12-16"
+   "firstSeen": "2026-12-16",
+   "shop": "unikeys",
+   "currency": "USD",
+   "preorder": false,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": []
   }
  ]
 }

@@ -1,15 +1,17 @@
-// Renders data/switches/unikeys-tactile.json (written by tools/update-unikeys-tactile.mjs).
+// New Tactile Switches: renders data/switches/tactile.json (written by
+// tools/update-tactile-switches.mjs) as one card per switch, with each shop's price and stock.
 import { TIERS, PREFERRED, tiersFor } from './weights.js';
+import { DATA_URL, NEW_DAYS, groupSwitches, isNewGroup, perSwitchAud, toAud } from './switch-groups.js';
 
-const NEW_DAYS = 45;
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const stored = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const store = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } };
 
 // Weight tiers to show: ?w= wins, then the last choice on this device, then the preferred ones.
 const ALL_WEIGHTS = [...TIERS.map((t) => t.id), 'unknown'];
 function initialWeights() {
-  let w = params.get('w');
-  if (!w) { try { w = localStorage.getItem('mkplanner-weights'); } catch { /* storage unavailable */ } }
+  const w = params.get('w') ?? stored('mkplanner-weights');
   const list = (w ?? '').split(',').filter((x) => ALL_WEIGHTS.includes(x));
   return new Set(w === 'all' ? ALL_WEIGHTS : list.length ? list : PREFERRED);
 }
@@ -21,15 +23,18 @@ const state = {
   stock: params.get('stock') === '1',
   gone: params.get('gone') === '1',
   weights: initialWeights(),
+  shops: null, // Set of shop ids, filled once the data says which shops there are
 };
 
 const LABELS = {
   tactileForce: 'Tactile', actuationForce: 'Actuation', bottomOutForce: 'Bottom-out', preTravel: 'Pre-travel',
   totalTravel: 'Travel', stem: 'Stem', topHousing: 'Top', bottomHousing: 'Bottom', spring: 'Spring', pins: 'Pins',
 };
-const DAY = 86400e3;
 const fmtDate = (d) => new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+const fmtShort = (d) => new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+const fmtWhen = (d) => new Date(d).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 const firstNumber = (s) => Number(String(s ?? '').match(/\d+(\.\d+)?/)?.[0] ?? NaN);
+const SYMBOL = { AUD: 'A$', USD: 'US$', SGD: 'S$' };
 
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
@@ -38,91 +43,149 @@ function el(tag, attrs = {}, ...kids) {
   return e;
 }
 
-// "New" = published by the shop in the last NEW_DAYS days.
-const isNew = (i) => !i.gone && i.publishedAt && Date.now() - new Date(i.publishedAt) < NEW_DAYS * DAY;
+let data = null;
+let groups = [];
+const fx = () => data.fx;
+const shopName = (id) => data.shops?.[id]?.name ?? id;
+const aud = (n) => (n == null ? null : `A$${n.toFixed(2)}`);
+const native = (o) => `${SYMBOL[o.currency] ?? o.currency + ' '}${o.price.toFixed(2)}`;
 
-let fx = null; // { AUD, date, source } from the data file
-function money(usd) {
-  if (usd == null) return null;
-  return fx?.AUD ? `A$${(usd * fx.AUD).toFixed(2)}` : `US$${usd.toFixed(2)}`;
-}
-
-function stars(r) {
-  const n = Math.round(r.value);
+function stars(value) {
+  const n = Math.round(value);
   return '★'.repeat(n) + '☆'.repeat(5 - n);
 }
 
 const tierCache = new Map();
-const tiers = (i) => { if (!tierCache.has(i.id)) tierCache.set(i.id, tiersFor(i.specs)); return tierCache.get(i.id); };
-const weightIds = (i) => { const t = tiers(i); return t.length ? t.map((x) => x.id) : ['unknown']; };
+const tiers = (g) => { if (!tierCache.has(g.key)) tierCache.set(g.key, tiersFor(g.specs)); return tierCache.get(g.key); };
+const weightIds = (g) => { const t = tiers(g); return t.length ? t.map((x) => x.id) : ['unknown']; };
 
-function card(i) {
-  const each = i.price != null && i.pack ? i.price / i.pack : null;
-  const priceText = i.price != null ? `${money(i.price)}${i.pack ? ` for ${i.pack} (${money(each)} each)` : ''}` : null;
-  const chips = Object.entries(LABELS).filter(([k]) => i.specs?.[k]).map(([k, l]) => el('li', {}, el('b', {}, l + ' '), i.specs[k]));
+// The listings a card shows: the chosen shops, delisted ones only when asked for.
+const offersOf = (g) => g.offers.filter((o) => state.shops.has(o.shop) && (state.gone || !o.gone));
+const bestOffer = (g) => offersOf(g).filter((o) => !o.gone && o.price != null)
+  .sort((a, b) => Number(b.available) - Number(a.available) || perSwitchAud(a, fx()) - perSwitchAud(b, fx()))[0] ?? null;
+const stockQty = (g) => offersOf(g).filter((o) => o.available).reduce((s, o) => s + (o.stock?.qty ?? 0), 0);
+
+// "4 left", "In stock", "Sold out" … and how it moved since the last change.
+function stockCell(o) {
+  const s = o.stock ?? { level: o.available ? 'in' : 'out', qty: null };
+  let label;
+  if (o.gone) label = 'Delisted';
+  else if (s.level === 'out') label = 'Sold out';
+  else if (s.level === 'preorder') label = 'Pre-order';
+  else if (s.level === 'backorder') label = 'Backorder';
+  else if (s.qty != null) label = `${s.qty} left`;
+  else label = s.level === 'low' ? 'Low stock' : 'In stock';
+  const cls = o.gone || s.level === 'out' ? 'out' : s.level === 'low' ? 'low' : s.level === 'in' ? 'in' : 'pre';
+  const title = s.qty != null && o.pack && !o.gone && s.level !== 'out' ? `${s.qty} × ${o.pack}-packs: about ${s.qty * o.pack} switches` : null;
+  const pill = el('span', { class: `stock ${cls}`, title }, label);
+  // movement: the last two stock readings with a count
+  const log = (o.stockLog ?? []).filter((x) => x.qty != null);
+  let move = null;
+  if (log.length >= 2) {
+    const [a, b] = log.slice(-2);
+    const d = b.qty - a.qty;
+    if (d) move = el('span', { class: 'move ' + (d < 0 ? 'down' : 'up'), title: `${a.qty} on ${fmtWhen(a.at + ':00:00Z')}, ${b.qty} on ${fmtWhen(b.at + ':00:00Z')}` },
+      `${d < 0 ? '▼' : '▲'} ${Math.abs(d)} since ${fmtShort(a.at + ':00:00Z')}`);
+  }
+  return [pill, move];
+}
+
+function stockTable(g) {
+  const rows = offersOf(g).map((o) => {
+    const each = perSwitchAud(o, fx());
+    const price = o.price != null
+      ? el('span', { title: o.currency !== 'AUD' ? `${native(o)} at the shop` : null },
+        `${aud(toAud(o.price, o.currency, fx())) ?? native(o)}${o.pack ? ` / ${o.pack}` : ''}`,
+        each != null && o.pack ? el('small', {}, ` (${aud(each)} ea)`) : null)
+      : el('span', { class: 'muted' }, 'No price');
+    return el('tr', { class: o.gone ? 'gone' : null },
+      el('th', { scope: 'row' }, el('a', { href: o.url, target: '_blank', rel: 'noopener', title: o.title }, shopName(o.shop))),
+      el('td', {}, price),
+      el('td', { class: 'stk' }, stockCell(o)));
+  });
+  return el('table', { class: 'offers' },
+    el('caption', { class: 'sr' }, `Price and stock at each shop`),
+    el('tbody', {}, rows));
+}
+
+function card(g) {
+  const chips = Object.entries(LABELS).filter(([k]) => g.specs?.[k]).map(([k, l]) => el('li', {}, el('b', {}, l + ' '), g.specs[k]));
+  const best = bestOffer(g);
+  const lead = best ?? offersOf(g)[0] ?? g.offers[0];
   // Shopify's CDN serves resized images with a _600x suffix; fall back to the original.
-  const img = i.image ? el('img', { src: i.image.replace(/(\.\w+)(\?|$)/, '_600x$1$2'), alt: i.name, loading: 'lazy' }) : el('span', {}, 'No photo');
-  if (i.image) {
+  const shopify = /cdn\.shopify\.com|\/cdn\/shop\//.test(g.image ?? '');
+  const img = g.image ? el('img', { src: shopify ? g.image.replace(/(\.\w+)(\?|$)/, '_600x$1$2') : g.image, alt: g.name, loading: 'lazy' }) : el('span', {}, 'No photo');
+  if (g.image) {
     img.addEventListener('error', () => {
-      if (img.src !== i.image) img.src = i.image;
+      if (img.src !== g.image) img.src = g.image;
       else img.replaceWith(el('span', {}, 'Photo unavailable'));
     });
   }
-  const t = tiers(i);
+  const t = tiers(g);
   const weight = t.length
     ? el('div', { class: 'weights' }, t.map((x) => el('span', { class: 'weight' + (PREFERRED.includes(x.id) ? ' pref' : '') }, x.label)))
     : null;
-  const yt = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${i.name} switch ${q}`)}`;
+  const yt = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${g.name} switch ${q}`)}`;
   const media = [
-    ...(i.videos ?? []).map((v) => el('a', { href: `https://www.youtube.com/watch?v=${v.id}`, target: '_blank', rel: 'noopener', title: v.label || null },
+    ...(g.videos ?? []).map((v) => el('a', { href: `https://www.youtube.com/watch?v=${v.id}`, target: '_blank', rel: 'noopener', title: v.label || null },
       '▶ ' + (v.kind === 'sound' ? 'Sound test' : 'Video review'))),
-    i.writeup && el('a', { href: i.writeup.url, target: '_blank', rel: 'noopener', title: i.writeup.title }, '✎ UniKeys review'),
+    g.writeup && el('a', { href: g.writeup.url, target: '_blank', rel: 'noopener', title: g.writeup.title }, '✎ UniKeys review'),
   ].filter(Boolean);
   // number repeated labels: "Sound test", "Sound test 2"
   const seen = {};
   for (const a of media) { const n = (seen[a.textContent] = (seen[a.textContent] ?? 0) + 1); if (n > 1) a.textContent += ` ${n}`; }
-  if (!(i.videos ?? []).some((v) => v.kind === 'sound')) {
+  if (!(g.videos ?? []).some((v) => v.kind === 'sound')) {
     media.push(el('a', { class: 'search', href: yt('sound test'), target: '_blank', rel: 'noopener' }, 'Search YouTube for sound tests'));
   }
+  const live = offersOf(g).filter((o) => !o.gone);
+  const inStock = live.filter((o) => o.available).length;
+  const bestEach = best && perSwitchAud(best, fx());
+  const ratingTitle = g.rating && `${g.rating.value.toFixed(1)} out of 5 from ${g.rating.count} review${g.rating.count === 1 ? '' : 's'}${g.rating.shops > 1 ? ` at ${g.rating.shops} shops` : ` at ${shopName(g.offers.find((o) => o.rating?.count)?.shop)}`}`;
 
-  return el('article', { class: 'sw' + (i.gone ? ' gone' : '') },
-    el('a', { class: 'pic', href: i.url, target: '_blank', rel: 'noopener', tabindex: '-1' }, img),
+  return el('article', { class: 'sw' + (g.gone ? ' gone' : '') },
+    el('a', { class: 'pic', href: lead.url, target: '_blank', rel: 'noopener', tabindex: '-1' }, img),
     el('div', { class: 'body' },
       el('div', { class: 'meta' },
-        isNew(i) && el('span', { class: 'badge new' }, 'New'),
-        i.gone ? el('span', { class: 'badge gone' }, 'Delisted') : !i.available && el('span', { class: 'badge out' }, 'Sold out'),
-        i.vendor && el('span', {}, i.vendor),
-        i.publishedAt && el('span', {}, 'Listed ' + fmtDate(i.publishedAt)),
+        isNewGroup(g) && el('span', { class: 'badge new' }, 'New'),
+        g.gone ? el('span', { class: 'badge gone' }, 'Delisted') : !inStock && el('span', { class: 'badge out' }, 'Sold out'),
+        g.vendor && el('span', {}, g.vendor),
+        g.listedAt && el('span', {}, 'Listed ' + fmtDate(g.listedAt)),
       ),
-      el('h2', {}, i.name),
+      el('h2', {}, g.name),
       weight,
       el('div', { class: 'meta' },
-        priceText && el('span', {}, priceText),
-        i.rating && el('a', { class: 'rating', href: i.url, target: '_blank', rel: 'noopener',
-          title: `${i.rating.value} out of 5 from ${i.rating.count} UniKeys review${i.rating.count === 1 ? '' : 's'}` },
-        el('span', { class: 'stars', 'aria-hidden': 'true' }, stars(i.rating)), ` ${i.rating.value.toFixed(1)} (${i.rating.count})`),
+        bestEach != null && el('span', {}, `From ${aud(bestEach)} a switch${best.available ? '' : ' (sold out)'}`),
+        el('span', {}, `${inStock} of ${live.length} shop${live.length === 1 ? '' : 's'} in stock`),
+        g.rating && el('span', { class: 'rating', title: ratingTitle },
+          el('span', { class: 'stars', 'aria-hidden': 'true' }, stars(g.rating.value)), ` ${g.rating.value.toFixed(1)} (${g.rating.count})`),
       ),
-      el('p', { class: 'overview' }, i.overview),
+      el('p', { class: 'overview' }, g.overview),
       chips.length > 0 && el('ul', { class: 'chips' }, chips),
       media.length > 0 && el('div', { class: 'media' }, media),
-      el('a', { class: 'go', href: i.url, target: '_blank', rel: 'noopener' }, i.gone ? 'Old UniKeys page ↗' : 'View at UniKeys ↗'),
+      stockTable(g),
     ),
   );
 }
 
-function render(data) {
+function visible(g) {
+  const offers = offersOf(g);
+  if (!offers.length) return false;
+  if (!state.gone && g.gone) return false;
+  if (state.stock && !offers.some((o) => o.available)) return false;
+  if (state.show === 'new' && !isNewGroup(g)) return false;
+  return weightIds(g).some((w) => state.weights.has(w));
+}
+
+function render() {
   const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const list = data.items.filter((i) =>
-    (state.gone || !i.gone) &&
-    (!state.stock || i.available) &&
-    (state.show === 'all' || isNew(i)) &&
-    weightIds(i).some((w) => state.weights.has(w)) &&
-    words.every((w) => [i.name, i.vendor, i.overview, ...tiers(i).map((t) => t.label), ...Object.values(i.specs ?? {})].join(' ').toLowerCase().includes(w)));
-  const perSwitch = (i) => (i.price != null ? i.price / (i.pack || 1) : Infinity);
-  const force = (i) => firstNumber(i.specs?.bottomOutForce) || Infinity;
+  const list = groups.filter((g) => visible(g) &&
+    words.every((w) => [g.name, g.vendor, g.overview, ...g.offers.map((o) => `${o.title} ${shopName(o.shop)}`), ...tiers(g).map((t) => t.label), ...Object.values(g.specs ?? {})].join(' ').toLowerCase().includes(w)));
+  const each = (g) => { const b = bestOffer(g); return b ? perSwitchAud(b, fx()) ?? Infinity : Infinity; };
+  const force = (g) => firstNumber(g.specs?.bottomOutForce) || Infinity;
   const by = {
-    new: (a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)),
-    price: (a, b) => perSwitch(a) - perSwitch(b),
+    new: (a, b) => String(b.listedAt ?? '').localeCompare(String(a.listedAt ?? '')) || a.name.localeCompare(b.name),
+    price: (a, b) => each(a) - each(b),
+    stock: (a, b) => stockQty(b) - stockQty(a) || offersOf(b).filter((o) => o.available).length - offersOf(a).filter((o) => o.available).length,
     force: (a, b) => force(a) - force(b),
     rating: (a, b) => (b.rating?.value ?? 0) - (a.rating?.value ?? 0) || (b.rating?.count ?? 0) - (a.rating?.count ?? 0),
     name: (a, b) => a.name.localeCompare(b.name),
@@ -132,11 +195,12 @@ function render(data) {
   grid.replaceChildren(...list.map(card));
   if (!list.length) {
     grid.replaceChildren(el('div', { class: 'empty' }, state.show === 'new' && !words.length
-      ? `No tactile switches at these weights listed in the last ${NEW_DAYS} days. Choose All, or add a weight.`
+      ? `No tactile switches at these weights and shops listed in the last ${NEW_DAYS} days. Choose All, or add a weight or shop.`
       : 'Nothing matches.'));
   }
   for (const b of document.querySelectorAll('[data-show]')) b.setAttribute('aria-pressed', String(b.dataset.show === state.show));
   for (const b of document.querySelectorAll('[data-weight]')) b.setAttribute('aria-pressed', String(state.weights.has(b.dataset.weight)));
+  for (const b of document.querySelectorAll('[data-shop]')) b.setAttribute('aria-pressed', String(state.shops.has(b.dataset.shop)));
   const q = new URLSearchParams();
   if (state.show === 'all') q.set('show', 'all');
   if (state.q) q.set('q', state.q);
@@ -145,56 +209,91 @@ function render(data) {
   if (state.gone) q.set('gone', '1');
   const w = [...state.weights].sort().join(',');
   if (w !== [...PREFERRED].sort().join(',')) q.set('w', state.weights.size === ALL_WEIGHTS.length ? 'all' : w || 'none');
+  const allShops = Object.keys(data.shops ?? {});
+  if (state.shops.size !== allShops.length) q.set('shops', [...state.shops].join(',') || 'none');
   if (params.get('theme')) q.set('theme', params.get('theme'));
-  try { history.replaceState(null, '', q.size ? '?' + q : location.pathname); } catch { /* sandboxed */ }
-  try { localStorage.setItem('mkplanner-weights', [...state.weights].join(',') || 'none'); } catch { /* storage unavailable */ }
+  try { history.replaceState(null, '', q.size ? '?' + String(q).replace(/%2C/g, ',') : location.pathname); } catch { /* sandboxed */ }
+  store('mkplanner-weights', [...state.weights].join(',') || 'none');
+  store('mkplanner-switch-shops', state.shops.size === allShops.length ? 'all' : [...state.shops].join(',') || 'none');
 }
 
-function weightButtons(data) {
+function weightButtons() {
   const counts = {};
-  for (const i of data.items) if (!i.gone) for (const w of weightIds(i)) counts[w] = (counts[w] ?? 0) + 1;
+  for (const g of groups) if (!g.gone) for (const w of weightIds(g)) counts[w] = (counts[w] ?? 0) + 1;
   $('weights').replaceChildren(...ALL_WEIGHTS.map((id) => {
     const label = id === 'unknown' ? 'Not listed' : TIERS.find((t) => t.id === id).label;
     const b = el('button', { type: 'button', 'data-weight': id,
       title: id === 'unknown' ? 'Listings that give no bottom-out force' : `${label} bottom-out force` },
     label, el('span', { class: 'n' }, String(counts[id] ?? 0)));
-    b.addEventListener('click', () => { state.weights.has(id) ? state.weights.delete(id) : state.weights.add(id); render(data); });
+    b.addEventListener('click', () => { state.weights.has(id) ? state.weights.delete(id) : state.weights.add(id); render(); });
     return b;
   }));
 }
 
+function shopButtons() {
+  const ids = Object.keys(data.shops ?? {});
+  $('shops').replaceChildren(...ids.map((id) => {
+    const s = data.shops[id];
+    const n = data.items.filter((i) => i.shop === id && !i.gone).length;
+    const b = el('button', { type: 'button', 'data-shop': id,
+      title: s.ok == null ? `${s.name}: not checked yet` : s.ok === false ? `${s.name} couldn't be read on the last check${s.error ? ` (${s.error})` : ''}; showing its earlier listings` : `${s.name} (${s.country}, prices in ${s.currency})` },
+    s.name, s.ok === false ? ' ⚠' : null, el('span', { class: 'n' }, String(n)));
+    b.addEventListener('click', () => { state.shops.has(id) ? state.shops.delete(id) : state.shops.add(id); render(); });
+    return b;
+  }));
+}
+
+function initialShops() {
+  const ids = Object.keys(data.shops ?? {});
+  const s = params.get('shops') ?? stored('mkplanner-switch-shops');
+  if (!s || s === 'all') return new Set(ids);
+  const list = s.split(',').filter((x) => ids.includes(x));
+  return new Set(s === 'none' ? [] : list.length ? list : ids);
+}
+
+function shopStatus() {
+  const parts = Object.values(data.shops ?? {}).map((s) => s.ok === false
+    ? `${s.name} couldn't be read on the last check (${s.error ?? 'unknown error'}), so its listings are from ${s.checkedAt ? fmtWhen(s.checkedAt) : 'an earlier check'}.`
+    : null).filter(Boolean);
+  const rates = data.fx?.rates;
+  const fxText = rates
+    ? `Prices are in Australian dollars: Keebz N Cables, Cafege and SwitchKeys charge in AUD; UniKeys and Milktooth (US dollars)${rates.SGD ? ' and Ktechs (Singapore dollars)' : ''} are converted at 1 USD = ${rates.USD.toFixed(4)} AUD${rates.SGD ? ` and 1 SGD = ${rates.SGD.toFixed(4)} AUD` : ''} (${data.fx.source}, ${fmtDate(data.fx.date)}), so a card charge will differ slightly. Hover a price to see the shop's own.`
+    : 'Foreign prices are shown in their own currency until the first exchange rate is fetched.';
+  $('fx').textContent = [fxText, ...parts].join(' ');
+}
+
 async function main() {
-  let data;
   try {
-    const res = await fetch('data/switches/unikeys-tactile.json', { cache: 'no-cache' });
+    const res = await fetch(DATA_URL, { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
     data = await res.json();
   } catch {
     $('summary').textContent = '';
     $('grid').replaceChildren(el('div', { class: 'empty' },
-      'The switch list hasn’t been fetched yet. It fills in when the daily GitHub Action first runs ',
-      '(Actions → UniKeys tactile switches → Run workflow), or locally with ', el('code', {}, 'npm run switches'), '.'));
+      'The switch list hasn’t been fetched yet. It fills in when the GitHub Action first runs ',
+      '(Actions → Tactile switches → Run workflow), or locally with ', el('code', {}, 'npm run switches'), '.'));
     return;
   }
-  fx = data.fx;
-  const live = data.items.filter((i) => !i.gone);
-  const fresh = live.filter(isNew).length;
-  const liked = live.filter((i) => tiers(i).some((t) => PREFERRED.includes(t.id))).length;
-  $('summary').textContent = `${live.length} tactile switches at UniKeys: ${fresh} listed in the last ${NEW_DAYS} days, ${liked} medium to heavy. List last changed ${fmtDate(data.checkedAt)}.`;
-  $('fx').textContent = fx?.AUD
-    ? `Prices are converted from UniKeys' US dollars at 1 USD = ${fx.AUD.toFixed(4)} AUD (${fx.source}, ${fmtDate(fx.date)}), so your card's charge will differ slightly.`
-    : 'Prices in US dollars until the first exchange rate is fetched.';
-  weightButtons(data);
+  groups = groupSwitches(data);
+  state.shops = initialShops();
+  const live = groups.filter((g) => !g.gone);
+  const fresh = live.filter((g) => isNewGroup(g)).length;
+  const liked = live.filter((g) => tiers(g).some((t) => PREFERRED.includes(t.id))).length;
+  const shopCount = new Set(data.items.filter((i) => !i.gone).map((i) => i.shop)).size;
+  $('summary').textContent = `${live.length} tactile switches across ${shopCount} shop${shopCount === 1 ? '' : 's'}: ${fresh} listed in the last ${NEW_DAYS} days, ${liked} medium to heavy. Prices and stock last checked ${fmtWhen(data.checkedAt)}.`;
+  shopStatus();
+  weightButtons();
+  shopButtons();
   $('controls').hidden = false;
   $('q').value = state.q;
   $('sort').value = state.sort;
   $('stock').checked = state.stock;
   $('gone').checked = state.gone;
-  $('q').addEventListener('input', (e) => { state.q = e.target.value; render(data); });
-  $('sort').addEventListener('change', (e) => { state.sort = e.target.value; render(data); });
-  $('stock').addEventListener('change', (e) => { state.stock = e.target.checked; render(data); });
-  $('gone').addEventListener('change', (e) => { state.gone = e.target.checked; render(data); });
-  for (const b of document.querySelectorAll('[data-show]')) b.addEventListener('click', () => { state.show = b.dataset.show; render(data); });
-  render(data);
+  $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+  $('sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
+  $('stock').addEventListener('change', (e) => { state.stock = e.target.checked; render(); });
+  $('gone').addEventListener('change', (e) => { state.gone = e.target.checked; render(); });
+  for (const b of document.querySelectorAll('[data-show]')) b.addEventListener('click', () => { state.show = b.dataset.show; render(); });
+  render();
 }
 main();

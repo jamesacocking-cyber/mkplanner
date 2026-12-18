@@ -72,15 +72,28 @@ ES modules need a web server: from the repo folder run e.g. `python3 -m http.ser
 
 `tools/profiles.html` shows profiles side by side. `node tools/shot.mjs <outdir> <query>...` renders screenshots headlessly (needs Playwright; `SHOT_DEVICE="iPhone 14"` emulates a phone).
 
-## Switch tracker
+## New Tactile Switches (switch tracker)
 
-`tools/update-unikeys-tactile.mjs` reads UniKeys' Shopify JSON feeds (`/collections/tactile-switches/products.json`, plus `keyboard-switches` filtered to tactiles), pulls specs out of each description (forces, travel, stem, housings, spring, pins), writes a short overview and saves `data/switches/unikeys-tactile.json`. It keeps the date it first saw each switch and marks delisted ones instead of dropping them. It also reads each product page's star rating (UniKeys customer reviews), the YouTube reviews and sound tests embedded in each listing, matching posts from UniKeys' own switch review blog, and a USD → AUD rate (ECB via frankfurter.dev, kept until it moves 0.5%) so the page shows Australian dollars.
+`tools/update-tactile-switches.mjs` reads six shops and saves one entry per shop listing in `data/switches/tactile.json`:
 
-The page groups bottom-out forces into Milktooth-style weight tiers (`src/weights.js`) and shows medium, medium-heavy and heavy by default. "New" on the page means UniKeys published the listing in the last 45 days.
+| Shop | Where | Read from | Currency |
+| --- | --- | --- | --- |
+| UniKeys | unikeyboards.com | Shopify feeds `/collections/tactile-switches` and `keyboard-switches` | USD |
+| Keebz N Cables | keebzncables.com | Shopify `/products.json` (whole catalogue) | AUD |
+| Cafege | cafege.com.au | Shopify `/products.json` | AUD |
+| SwitchKeys | switchkeys.com.au | Shopify `/products.json` | AUD |
+| Ktechs | ktechs.store (Singapore) | Shopify `/products.json` | SGD |
+| Milktooth | milktooth.com | product sitemap, then each product page (not Shopify) | USD |
 
-`.github/workflows/unikeys-tactile.yml` runs it every day at 20:17 UTC (7:17 am Sydney in summer), on every push to the default branch, and on demand (Actions → UniKeys tactile switches → Run workflow). It commits the data when something changed and, if GitHub Pages is set to deploy from GitHub Actions, publishes the site.
+For each tactile switch it pulls specs out of the description (forces, travel, stem, housings, spring, pins; weight variants such as "42g / 55g" become the bottom-out force), the pack size, writes a short overview, then reads the product page for its star rating (JSON-LD, Judge.me or Loox), YouTube reviews and sound tests, and **stock**: an exact count where the page prints one ("Only 4 left", "23 in stock", or `inventory_quantity` in the page's product JSON), otherwise in stock, low, pre-order, backorder or sold out. Each listing keeps a short `stockLog` of changes so the page can show stock going down. Milktooth pages that aren't tactile switches are remembered in `skip.milktooth`, so later runs only re-read the tactiles and new products. A shop that can't be read keeps its previous listings (the page marks it with ⚠). It also matches UniKeys' own switch review blog posts, and gets USD and SGD → AUD rates (ECB via frankfurter.dev, kept until one moves 0.5%).
 
-`npm run switches` runs it locally (needs access to unikeyboards.com); `npm test` checks the parser against `tools/fixtures/unikeys-products.json`.
+`src/switch-groups.js` puts the same switch at different shops on one card (by the distinctive words of its name, ignoring makers and collab partners) and is shared by the tracker, the build planner (cheapest shop), the sound test library and the hub. "New" means the earliest shop published it in the last 45 days (Milktooth gives no date, so the day the tracker first saw it, after its first check).
+
+The page groups bottom-out forces into Milktooth-style weight tiers (`src/weights.js`) and shows medium, medium-heavy and heavy by default; shop buttons pick which shops to include.
+
+`.github/workflows/tactile-switches.yml` runs it every 3 hours, on every push to the default branch, and on demand (Actions → Tactile switches → Run workflow). It commits the data when something changed and, if GitHub Pages is set to deploy from GitHub Actions, publishes the site.
+
+`npm run switches` runs it locally (needs access to the shops; `--only knc,cafege` reads just those); `npm test` checks the parsers against `tools/fixtures/unikeys-products.json` and samples in `tools/test-switches.mjs`.
 
 ## Group buy tracker
 
