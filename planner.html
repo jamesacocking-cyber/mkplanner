@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build planner – mkplanner</title>
+  <meta name="claude:search" content="Plan a keyboard build: pick one of three boards, a UniKeys tactile switch, screw-in stabilisers and a GMK keycap set with its kits, and get a parts checklist with quantities and a total cost in Australian dollars. Builds are saved on this device and can be shared as a link.">
+  <script src="src/theme-init.js"></script>
+  <link rel="stylesheet" href="src/hub.css">
+  <link rel="stylesheet" href="src/planner.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Build planner</span></h1>
+      <button id="theme" class="theme-toggle" type="button"></button>
+    </div>
+
+    <div class="builds">
+      <label class="lab" for="build">Build</label>
+      <select id="build" aria-label="Saved builds"></select>
+      <input id="buildName" type="text" aria-label="Build name" spellcheck="false">
+      <button class="btn" id="newBuild" type="button">New</button>
+      <button class="btn" id="dupBuild" type="button">Duplicate</button>
+      <button class="btn" id="delBuild" type="button">Delete</button>
+      <button class="btn" id="share" type="button">Copy link</button>
+    </div>
+
+    <div class="planner">
+      <div class="parts">
+        <section class="part" id="boardPart">
+          <h2>Board</h2>
+          <div class="boards" id="boards" role="radiogroup" aria-label="Board"></div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="boardOwned"> I already own this board (left out of the total)</label>
+          </div>
+          <div class="row" id="boardPriceRow"></div>
+          <p class="hint" id="boardHint"></p>
+        </section>
+
+        <section class="part">
+          <h2>Switches</h2>
+          <div class="row">
+            <select id="switch" aria-label="Switch"></select>
+          </div>
+          <div class="row" id="switchCustom" hidden></div>
+          <div class="row">
+            <label class="inline">Spares <input id="spares" type="number" min="0" max="50" step="1" inputmode="numeric"></label>
+            <label class="check"><input type="checkbox" id="prefOnly"> Medium to heavy only</label>
+          </div>
+          <p class="hint" id="switchHint"></p>
+        </section>
+
+        <section class="part">
+          <h2>Stabilisers</h2>
+          <div class="row">
+            <select id="stab" aria-label="Stabilisers"></select>
+          </div>
+          <div class="row" id="stabCustom" hidden></div>
+          <p class="hint" id="stabHint"></p>
+        </section>
+
+        <section class="part">
+          <h2>Keycaps</h2>
+          <div class="row">
+            <input id="setSearch" type="search" placeholder="Search 528 GMK sets, or type any set name" autocomplete="off" spellcheck="false" list="setList">
+            <datalist id="setList"></datalist>
+          </div>
+          <div class="setcard" id="setCard"></div>
+          <div class="kits" id="kits"></div>
+          <p class="hint" id="kitHint"></p>
+        </section>
+
+        <section class="part">
+          <h2>Extras</h2>
+          <div class="extras" id="extras"></div>
+          <div class="row adds" id="extraAdds"></div>
+        </section>
+      </div>
+
+      <aside class="summary-card" aria-label="Parts checklist">
+        <h2>Parts checklist</h2>
+        <ul class="checklist" id="checklist"></ul>
+        <dl class="totals" id="totals"></dl>
+        <div class="row">
+          <button class="btn" id="copyList" type="button">Copy checklist</button>
+          <span class="flash" id="flash" role="status"></span>
+        </div>
+        <p class="hint" id="fxNote"></p>
+      </aside>
+    </div>
+
+    <footer>
+      Switches and the exchange rate come from the <a href="switches.html">tactile switch tracker</a>; keycap sets from
+      <a href="https://matrixzj.github.io/docs/gmk-keycaps/">Keycaps Info From Matrix</a>.
+      Board, stabiliser and kit prices are starting points from the shops linked beside them (checked 18 Dec 2026), and every price can be overwritten.
+      Builds are saved in this browser; Copy link carries one to another device.
+    </footer>
+  </div>
+  <script src="src/theme.js"></script>
+  <script type="module" src="src/planner.js"></script>
+</body>
+</html>
