@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>mkplanner – keyboard tools</title>
-  <meta name="claude:search" content="A home page for personal mechanical keyboard tools: a 3D keycap set viewer for three keyboards, and a tracker of new tactile switches listed at the UniKeys shop with specs, prices and links.">
+  <meta name="claude:search" content="A home page for personal mechanical keyboard tools: a 3D keycap set viewer for three keyboards, a tracker of new tactile switches listed at the UniKeys shop with specs, prices and links, and a group buy tracker for Geekhack and Communikeys with closing dates and AUD prices.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
 </head>
@@ -50,6 +50,28 @@
           <div class="latest" id="latest"></div>
         </div>
       </a>
+      <a class="tool" href="groupbuys.html">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted)">
+            <rect x="36" y="18" width="92" height="80" rx="6" fill="var(--card)"/>
+            <path d="M36 38h92M58 12v12M106 12v12"/>
+            <g fill="var(--chip)" stroke-width="1.5">
+              <rect x="46" y="46" width="14" height="12" rx="2"/><rect x="66" y="46" width="14" height="12" rx="2"/><rect x="86" y="46" width="14" height="12" rx="2"/><rect x="106" y="46" width="14" height="12" rx="2"/>
+              <rect x="46" y="64" width="14" height="12" rx="2"/><rect x="66" y="64" width="14" height="12" rx="2"/><rect x="106" y="64" width="14" height="12" rx="2"/>
+              <rect x="46" y="82" width="14" height="10" rx="2"/><rect x="66" y="82" width="14" height="10" rx="2"/>
+            </g>
+            <rect x="86" y="64" width="14" height="12" rx="2" fill="var(--link)" stroke="var(--link)"/>
+            <path d="M150 74 l16 -16 h40 l-16 16 z" fill="var(--chip)"/>
+            <path d="M150 74 v14 h40 v-14 M190 88 l16 -16 v-14"/>
+            <path d="M178 40 l6 -12 6 12 -6 3z" fill="var(--link)" stroke="var(--link)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h2>Group buy tracker</h2>
+          <p>Geekhack and Communikeys group buys, checked every morning: closing dates, kit prices in AUD, Oceania vendors and the latest shipping updates. Follow the sets you want.</p>
+          <div class="latest" id="gb-latest"></div>
+        </div>
+      </a>
     </nav>
     <footer>Source on <a href="https://github.com/jamesacocking-cyber/mkplanner">GitHub</a>.</footer>
   </div>
@@ -68,6 +90,22 @@
       }
       box.textContent = `${live.length} listed. Newest:`;
       box.append(ul);
+    } catch { /* not fetched yet */ }
+    // Group buys in James's profiles that are open now, soonest to close first.
+    try {
+      const { statusNow, MY_PROFILES } = await import('./src/groupbuys-lib.js');
+      const data = await (await fetch('data/groupbuys/groupbuys.json', { cache: 'no-cache' })).json();
+      const open = data.items.filter((i) => MY_PROFILES.includes(i.profile) && ['live', 'upcoming'].includes(statusNow(i)))
+        .sort((a, b) => String(a.end ?? '9').localeCompare(String(b.end ?? '9')));
+      const box = document.getElementById('gb-latest');
+      box.textContent = open.length ? `${open.length} open in your profiles:` : 'Nothing open in your profiles right now.';
+      const ul = document.createElement('ul');
+      for (const i of open.slice(0, 3)) {
+        const li = document.createElement('li');
+        li.textContent = i.name + (i.end ? ` · until ${new Date(i.end + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` : '');
+        ul.append(li);
+      }
+      if (open.length) box.append(ul);
     } catch { /* not fetched yet */ }
   </script>
 </body>

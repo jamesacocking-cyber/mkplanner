@@ -4,6 +4,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 
 - **3D keycap viewer** (`viewer.html`): preview GMK keycap sets on my own keyboards in 3D.
 - **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
+- **Group buy tracker** (`groupbuys.html`): Geekhack and Communikeys group buys with dates, kit prices in AUD, Oceania vendors and the organiser's latest update. See [Group buy tracker](#group-buy-tracker).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
 **Profiles:** GMK (Cherry), MTNU, PBS (Penguin Belly Slide), Signature Plastics DCS.
@@ -78,3 +79,15 @@ The page groups bottom-out forces into Milktooth-style weight tiers (`src/weight
 `.github/workflows/unikeys-tactile.yml` runs it every day at 20:17 UTC (7:17 am Sydney in summer), on every push to the default branch, and on demand (Actions → UniKeys tactile switches → Run workflow). It commits the data when something changed and, if GitHub Pages is set to deploy from GitHub Actions, publishes the site.
 
 `npm run switches` runs it locally (needs access to unikeyboards.com); `npm test` checks the parser against `tools/fixtures/unikeys-products.json`.
+
+## Group buy tracker
+
+`groupbuys.html` lists the threads on Geekhack's [Group Buys and Preorders](https://geekhack.org/index.php?board=70.0) board and the designs on the [Communikeys](https://communikeys.xyz) Workbench (Communikeys hasn't opened any group buys yet; they'll appear with the Geekhack ones when it does).
+
+- **Show**: Current (open, plus closed buys still in production or shipping), Open now, Finished (complete or cancelled), All. Profile buttons pick GMK, MTNU, PBS, DCS (on by default), other keycap profiles, and keyboards and everything else.
+- Each card has the stage (Upcoming, Live with a countdown, GB closed, In production, Shipping, Complete, Cancelled), the group buy dates, the base kit price in AUD with the original price, the Oceania vendor if there is one, the ETA, the organiser's newest post, every kit and vendor, and **Preview in 3D** when the 3D viewer has that GMK colourway.
+- **☆ Follow** a set or a Workbench design and use **★ Following** to see only those. Follows are saved in the browser.
+
+`.github/workflows/groupbuys.yml` runs `tools/update-groupbuys.mjs` every morning (7:37 am Sydney in summer). It reads Geekhack's feeds for threads with new posts, then the first page of each (and the page with the newest post, for the organiser's update), at most 40 threads a run; it reads dates, kits, prices, vendors and ETA from the first post, and the stage from the title. Anything it can't read keeps its previous value. `npm run groupbuys -- --offline` re-derives names, profiles and 3D viewer matches without fetching. The first data (18 Dec 2026) was entered by hand from the threads.
+
+`tools/test-groupbuys.mjs` (part of `npm test`) checks the parsing against real pages saved in `tools/fixtures/groupbuys`.

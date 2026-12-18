@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group buy tracker – mkplanner</title>
+  <meta name="claude:search" content="A daily-updated tracker of mechanical keyboard group buys from Geekhack and Communikeys: keycap sets and keyboards with their group buy dates, kit prices converted to Australian dollars, Oceania vendors, estimated delivery and the organiser's latest shipping update. Follow the sets you're interested in.">
+  <script src="src/theme-init.js"></script>
+  <link rel="stylesheet" href="src/hub.css">
+  <link rel="stylesheet" href="src/groupbuys.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Group buys</span></h1>
+      <button id="theme" class="theme-toggle" type="button"></button>
+    </div>
+    <p class="summary" id="summary">Loading…</p>
+    <div id="controls" hidden>
+      <div class="controls">
+        <input id="q" type="search" placeholder="Search set, designer, vendor…" autocomplete="off" spellcheck="false">
+        <div class="seg" role="group" aria-label="Show">
+          <button type="button" data-show="current" aria-pressed="true" title="Open now, plus buys that have closed and are in production or shipping">Current</button>
+          <button type="button" data-show="open" aria-pressed="false">Open now</button>
+          <button type="button" data-show="done" aria-pressed="false" title="Complete or cancelled">Finished</button>
+          <button type="button" data-show="all" aria-pressed="false">All</button>
+        </div>
+        <select id="sort" aria-label="Sort">
+          <option value="closing">Closing soonest</option>
+          <option value="update">Latest activity</option>
+          <option value="new">Newest thread</option>
+          <option value="price">Base kit price</option>
+        </select>
+        <button type="button" class="follow-filter" id="following" aria-pressed="false">★ Following <span class="n" id="following-n">0</span></button>
+      </div>
+      <div class="weightbar">
+        <span class="lab">Show</span>
+        <div class="wbtns" id="kinds" role="group" aria-label="Profiles and kinds"></div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <section id="ck" hidden>
+      <h2 class="section">Communikeys workbench</h2>
+      <p class="summary" id="ck-summary"></p>
+      <div class="wb" id="wb"></div>
+      <button type="button" class="btn" id="wb-more" hidden>Show all</button>
+    </section>
+
+    <footer>
+      From Geekhack's <a href="https://geekhack.org/index.php?board=70.0">Group Buys and Preorders</a> board and
+      <a href="https://communikeys.xyz/workbench">Communikeys</a>, read once a day by
+      <a href="https://github.com/jamesacocking-cyber/mkplanner/actions/workflows/groupbuys.yml">a GitHub Action</a>.
+      Dates, kits, prices and vendors are read from each thread's first post, and the stage from its title, so check the thread before you buy.
+      The latest update is the organiser's newest post in the thread.
+      Follows are saved in this browser only.
+      <span id="fx"></span>
+    </footer>
+  </div>
+  <script src="src/theme.js"></script>
+  <script type="module" src="src/groupbuys.js"></script>
+</body>
+</html>
