@@ -195,7 +195,7 @@ export function parseKits(text) {
     const m = line.match(/^\s*[-•*]?\s*([A-Za-z0-9][\w &+/'().-]{1,40}?)\s*(?:kit)?\s*(?:[:–—-]|\s)\s*((?:US|A|AU|C|CA|S)?\$|€|£|¥)?\s*(\d{1,3}(?:[.,]\d{1,2})?)\s*(USD|EUR|GBP|AUD|CAD|SGD|CNY|euros?|€|£)?(?![\w%])(?!\s*(?:%|mm|u\b|keys|caps|pcs|units|sets|kits|moq))/i);
     if (!m || (!m[2] && !m[4])) continue;
     const name = m[1].replace(/\s*(kit|price)\s*$/i, '').trim();
-    if (/moq|shipping|vat|deposit|limit|total|sold|pricing|bundle|orders?$/i.test(name)) continue;
+    if (/moq|shipping|vat|deposit|limit|total|sold|pricing|price|bundle|orders?$|^(from|starting|starts|only|just|now|up to)\b/i.test(name) || name.length > 32) continue;
     const amount = Number(m[3].replace(',', '.'));
     if (!(amount >= 3 && amount <= 600)) continue;
     kits.push({ name: /kit$/i.test(name) ? name : `${name}`, price: amount, currency: currencyOf(`${m[2] ?? ''} ${m[4] ?? ''}`) ?? fallback });

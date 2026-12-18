@@ -8,7 +8,7 @@ on:
     - cron: '37 20 * * *'   # daily, 20:37 UTC = 7:37 am Sydney (summer)
   workflow_dispatch:
   push:
-    branches: [claude/project-thread-2xk1gy, claude/project-thread-ircoa6]  # second one: first test run, removed before merging
+    branches: [claude/project-thread-2xk1gy]
     paths-ignore: ['data/**']
 
 concurrency:

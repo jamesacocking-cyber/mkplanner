@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-18T06:28:03.298Z",
+ "checkedAt": "2026-12-18T06:29:46.953Z",
  "fx": {
   "perAUD": {
    "USD": 0.64404,
@@ -833,7 +833,7 @@
    "lastPostAt": "2026-12-04",
    "start": "2026-06-01",
    "end": "2026-06-30",
-   "status": "complete",
+   "status": "production",
    "kits": [],
    "vendors": [
     {
@@ -906,7 +906,8 @@
    "note": "60% PCB for Alps",
    "profile": null,
    "category": "keyboards",
-   "viewerSet": null
+   "viewerSet": null,
+   "status": "unknown"
   },
   {
    "id": "gh-126681",
@@ -1599,29 +1600,6 @@
    "viewerSet": null
   },
   {
-   "id": "gh-127289",
-   "source": "geekhack",
-   "url": "https://geekhack.org/index.php?topic=127289.0",
-   "title": "An Error Has Occurred!",
-   "starter": null,
-   "designer": null,
-   "postedAt": null,
-   "lastPostAt": "2026-11-18",
-   "start": null,
-   "end": null,
-   "kits": [],
-   "vendors": [],
-   "eta": null,
-   "image": null,
-   "status": "unknown",
-   "firstSeen": "2026-12-18",
-   "name": "An Error Has Occurred",
-   "note": null,
-   "profile": null,
-   "category": "other",
-   "viewerSet": null
-  },
-  {
    "id": "gh-127188",
    "source": "geekhack",
    "url": "https://geekhack.org/index.php?topic=127188.0",
@@ -1631,7 +1609,7 @@
    "lastPostAt": "2026-11-17",
    "start": "2026-10-02",
    "end": null,
-   "status": "shipping",
+   "status": "production",
    "kits": [
     {
      "name": "Base",
@@ -1923,7 +1901,8 @@
    "note": "40% Monokit",
    "profile": "DSS",
    "category": "keycaps",
-   "viewerSet": null
+   "viewerSet": null,
+   "status": "unknown"
   },
   {
    "id": "gh-127124",
@@ -2032,7 +2011,8 @@
    "note": "Four years later, it's here",
    "profile": null,
    "category": "other",
-   "viewerSet": null
+   "viewerSet": null,
+   "status": "unknown"
   },
   {
    "id": "gh-127251",
@@ -2056,7 +2036,8 @@
    "note": null,
    "profile": null,
    "category": "keyboards",
-   "viewerSet": null
+   "viewerSet": null,
+   "status": "unknown"
   },
   {
    "id": "gh-106068",
@@ -2218,7 +2199,8 @@
    "note": "EXTRAS 10/30 11 AM",
    "profile": null,
    "category": "keyboards",
-   "viewerSet": null
+   "viewerSet": null,
+   "status": "unknown"
   },
   {
    "id": "gh-123320",
@@ -2447,7 +2429,8 @@
    "note": null,
    "profile": null,
    "category": "keyboards",
-   "viewerSet": null
+   "viewerSet": null,
+   "status": "unknown"
   },
   {
    "id": "gh-127191",
@@ -2471,7 +2454,8 @@
    "note": null,
    "profile": null,
    "category": "keyboards",
-   "viewerSet": null
+   "viewerSet": null,
+   "status": "unknown"
   },
   {
    "id": "gh-127171",
@@ -2649,7 +2633,7 @@
    ],
    "eta": null,
    "image": "https://bord.design/holycaster/update/base.jpg",
-   "status": "closed",
+   "status": "production",
    "firstSeen": "2026-12-18",
    "update": {
     "date": "2026-09-24",
@@ -2807,13 +2791,7 @@
    "lastPostAt": "2026-08-12",
    "start": "2026-08-17",
    "end": "2026-09-17",
-   "kits": [
-    {
-     "name": "The starting price will fall within",
-     "price": 400,
-     "currency": "USD"
-    }
-   ],
+   "kits": [],
    "vendors": [
     {
      "name": "Toro Studio",
@@ -3165,7 +3143,7 @@
    "vendors": [],
    "eta": null,
    "image": "https://i.imgur.com/RfrucN8.jpeg",
-   "status": "cancelled",
+   "status": "production",
    "firstSeen": "2026-12-18",
    "update": {
     "date": "2026-09-21",
@@ -3380,13 +3358,7 @@
    "lastPostAt": "2026-07-07",
    "start": null,
    "end": null,
-   "kits": [
-    {
-     "name": "From",
-     "price": 349,
-     "currency": "USD"
-    }
-   ],
+   "kits": [],
    "vendors": [
     {
      "name": "Pantheon Keys — pantheonkeys.com",

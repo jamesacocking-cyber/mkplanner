@@ -198,8 +198,9 @@ export function enrich(item, sets) {
   if (item.source !== 'geekhack') return item;
   const t = parseTitle(item.title, new Date(item.postedAt ?? Date.now()));
   const out = { ...item, kind: t.kind ?? item.kind, name: t.name || item.name, note: t.note || null, profile: t.profile, category: t.category };
-  // a stage word in the current title wins (organisers update titles: "| Shipping to vendors!")
-  if (t.status) out.status = t.status;
+  // a stage word in the current title counts (organisers update titles: "| Shipping to vendors!"),
+  // and so does the organiser's newest post
+  out.status = stageFrom(t.status, updateStage(item.update?.text), item.status, item.start || item.end);
   out.start ??= t.start; out.end ??= t.end;
   out.viewerSet = sets ? viewerSetFor(out, sets) : item.viewerSet ?? null;
   return out;
@@ -208,6 +209,21 @@ export function enrich(item, sets) {
 // The further along of two stages (an organiser's "shipping to vendors" post moves a buy on).
 const STAGE_ORDER = ['unknown', 'upcoming', 'live', 'closed', 'production', 'shipping', 'complete', 'cancelled'];
 const later = (a, b) => (!a ? b ?? null : !b ? a : STAGE_ORDER.indexOf(a) >= STAGE_ORDER.indexOf(b) ? a : b);
+
+// Stage words in an organiser's post. Stricter than for titles: "should be completed within a week"
+// or "the numpad kit will be cancelled" must not mark the whole buy complete or cancelled.
+export function updateStage(text) {
+  const s = String(text ?? '').toLowerCase();
+  if (/\b(group buy|gb|the set|this set|it) (has been|was|is) (officially )?cancel+ed|cancel+ing (the|this) (gb|group buy)/.test(s)) return 'cancelled';
+  if (/\b(shipping|shipped|sent|arrived|delivered|heading) to (vendors|customers|forwarders)|now (shipping|delivering)|\bhas shipped|have shipped|fulfil+ment (has )?(started|begun)/.test(s)) return 'shipping';
+  if (/moq (has been |was )?(reached|met|hit)|will be made|going into production|into production|in production|production (has )?(started|begun)/.test(s)) return 'production';
+  return null;
+}
+// A finished or cancelled title is final; otherwise the furthest stage the title or the organiser's post shows.
+export function stageFrom(title, update, prev, hasDates) {
+  if (title === 'cancelled' || title === 'complete') return title;
+  return later(later(title, update), title || update ? null : prev) ?? (hasDates ? 'live' : 'unknown');
+}
 
 export function mergeTopic(prev, page, feedInfo, now = new Date()) {
   const ref = new Date(page.postedAt ?? prev?.postedAt ?? now);
@@ -228,7 +244,7 @@ export function mergeTopic(prev, page, feedInfo, now = new Date()) {
     vendors: pick(post.vendors, prev?.vendors ?? []),
     eta: pick(post.eta, prev?.eta ?? null),
     image: pick(page.image, prev?.image ?? null),
-    status: t.status ?? later(statusHint(feedInfo.update?.text), prev?.status) ?? (post.start || post.end ? 'live' : 'unknown'),
+    status: stageFrom(t.status, updateStage(feedInfo.update?.text), prev?.status, post.start || post.end),
     firstSeen: prev?.firstSeen ?? now.toISOString().slice(0, 10),
   };
   if (feedInfo.update) item.update = feedInfo.update;
@@ -289,7 +305,7 @@ async function main() {
     for (const t of queue.slice(0, MAX_TOPICS)) {
       try {
         const page = parseTopicPage(await get(`${GH}?topic=${t.id}.0`), now);
-        if (!page.title || /^\s*\[?IC\]/i.test(page.title)) continue;
+        if (!page.title || !page.posts.length || /an error has occurred/i.test(page.title) || /^\s*\[?IC\]/i.test(page.title)) continue;
         // the organiser's latest post: on the page with the newest reply, else on page 1
         let posts = page.posts;
         if (t.lastMsg && !posts.some((p) => p.id === t.lastMsg)) {

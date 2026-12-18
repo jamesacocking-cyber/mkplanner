@@ -99,3 +99,16 @@ assert.match(dahlias.image, /^https:\/\/communikeys\.xyz\/assets\//);
 assert.equal(parseCommunikeys(await readFile(new URL('ck-group-buys.html', dir), 'utf8'), 'group-buys').length, 0, 'no Communikeys group buys yet');
 
 console.log('Group buy parsing OK.');
+
+// stages from organisers' posts
+import { updateStage, stageFrom } from './update-groupbuys.mjs';
+assert.equal(updateStage('All other kits have hit MOQ and will be made! ETA March 2027. Please refer to your vendor for specifics on shipping.'), 'production');
+assert.equal(updateStage('MOQ update: all kits will be made except numpad which sadly will be cancelled.'), 'production');
+assert.equal(updateStage('The keycaps are almost finished with production and should be completed within a week'), null);
+assert.equal(updateStage('Selene has started shipping to vendors.'), 'shipping');
+assert.equal(updateStage('Unfortunately the group buy has been cancelled and refunds are being processed.'), 'cancelled');
+assert.equal(stageFrom('closed', 'production', 'live', true), 'production', 'GB ENDED + MOQ reached');
+assert.equal(stageFrom('cancelled', 'production', null, true), 'cancelled');
+assert.equal(stageFrom(null, null, 'shipping', true), 'shipping');
+assert.equal(stageFrom(null, null, null, false), 'unknown');
+console.log('Stage detection OK.');
