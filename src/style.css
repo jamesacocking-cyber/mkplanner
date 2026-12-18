@@ -94,8 +94,9 @@ button.theme-toggle:hover, .views button:hover, .photo-row button:hover { backgr
 .photo-row button { padding: 7px 0; font-size: 13px; font-weight: 600; }
 .photo-row button.active { background: var(--button-active); color: var(--button-active-text); border-color: var(--button-active); }
 
-#caps { font-size: 12px; }
-#caps div { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px solid var(--row-line); }
+#caps, .kits { font-size: 12px; }
+.kits { margin: 4px 0 10px; }
+#caps div, .kits div { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px solid var(--row-line); }
 #caps .caps-total { font-weight: 600; }
 
 /* Phones and narrow windows: the 3D view stays pinned at the top, controls scroll below it */
@@ -142,7 +143,9 @@ h2 { font: 400 18px/1.05 var(--pixel); text-transform: uppercase; letter-spacing
 label, .palette-head { font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 label select, #set, #set-search { font-family: var(--sans); text-transform: none; letter-spacing: 0; border-color: transparent; border-radius: 8px; }
 label.check { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 400; }
-.note, #caps { font-family: var(--mono); }
+.note, #caps, .kits { font-family: var(--mono); }
+.kits small { color: var(--muted); }
+.kits b { font-weight: 400; color: var(--muted); text-align: right; }
 button.theme-toggle, .views button, .photo-row button { font-family: var(--mono); border-color: transparent; border-radius: 8px; }
 .photo-row button { font-weight: 600; }
 .swatch[aria-checked="true"] { outline-color: var(--accent); }

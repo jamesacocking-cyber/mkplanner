@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#e7e7e4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
   <title>mkplanner – keycap set visualiser</title>
-  <meta name="claude:search" content="An interactive 3D keyboard viewer for previewing GMK keycap sets on three mechanical keyboards (Bowl Pangea, Qwertykeys Neo65, AEBoards Constellation). Pick a keyboard, keycap profile (GMK Cherry, MTNU, PBS or DCS), one of 528 GMK sets, case finishes, lighting, a home office desk scene and a pastel desk mat, then rotate the model or render a path-traced photo. A sidebar of controls sits beside the 3D view, in light or dark mode. Also called a keycap previewer or keyboard configurator.">
+  <meta name="claude:search" content="An interactive 3D keyboard viewer for previewing the GMK CYL Prussian Alert keycap set on three mechanical keyboards (Bowl Pangea, Qwertykeys Neo65, AEBoards Constellation). Pick a keyboard, keycap profile (GMK Cherry, MTNU, PBS or DCS), the GMK CYL Prussian Alert kits (Base, Cyrillic Alphas, Alertless), case finishes, lighting, a home office desk scene and a pastel desk mat, then rotate the model or render a path-traced photo. A sidebar of controls sits beside the 3D view, in light or dark mode. Also called a keycap previewer or keyboard configurator.">
   <script>
     // Apply the saved or system theme before the page paints
     (() => {
@@ -42,12 +42,12 @@
     <div id="finishes"></div>
     <label>Keycap profile <select id="profile"></select></label>
     <p class="note" id="profile-notes"></p>
-    <label for="set-search">GMK set</label>
-    <input id="set-search" type="search" placeholder="Search sets, designers or years" autocomplete="off" spellcheck="false">
-    <select id="set" size="9" aria-label="GMK set"></select>
+    <h2>Keycap set</h2>
     <div class="note" id="set-notes"></div>
+    <label>Alphas <select id="alphas"></select></label>
+    <label>Number row (alert keys) <select id="alerts"></select></label>
     <label class="check"><input type="checkbox" id="legends"> Legends</label>
-    <label id="sub-row" hidden>Sub-legends <select id="sub"></select></label>
+    <div class="kits" id="kit-notes"></div>
     <label>Scene <select id="scene"></select></label>
     <label>Desk mat (900 × 450 mm) <select id="deskmat"></select></label>
     <label>Lighting <select id="lighting"></select></label>

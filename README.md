@@ -10,7 +10,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
 **Profiles:** GMK (Cherry), MTNU, PBS (Penguin Belly Slide), Signature Plastics DCS.
-**Sets:** 528 GMK sets from Keycaps Info From Matrix.
+**Set:** GMK CYL Prussian Alert (GTour, 2026): Base, Cyrillic Alphas and Alertless kits, in its RAL colours (data/sets/prussian-alert.js). The 528-set GMK library (data/sets/gmk.js) is now only used by the build planner.
 
 ## Plan
 
@@ -22,7 +22,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 ## Using the viewer
 
 - **Keyboard** and, for the Constellation, **accent and plate colours** (brass, red, blue, green, lilac; plates default to black anodised on every board).
-- **Keycap profile** and **GMK set**: type in the search box to filter 528 sets by name, designer or year. The swatches show the base kit's alpha, modifier and accent colours, with links to the set page and group buy. Sets whose colours were estimated from a kit picture say so.
+- **Keycap profile** and **Keycap set**: GMK CYL Prussian Alert. Pick the alphas (Base kit or Cyrillic Alphas kit) and the number row (the Base kit's blue alert keys or the Alertless kit). The kit list shows how many caps of each kit the board uses.
 - **Scene**: a seamless studio backdrop, or one of four minimalist home offices (light oak, walnut and plaster, white, evening dark oak) with a desk, wall, monitor and a few objects. Each office picks a matching lighting preset, which you can change.
 - **Desk mat**: 900 × 450 mm, matte cloth with a stitched edge, in six pastels.
 - **Lighting**: studio softboxes (light or dark backdrop), daylight window, warm desk lamp, soft overcast, night with RGB accents, golden hour.
@@ -59,7 +59,7 @@ Run `npm test` to check every layout (no overlaps, keys inside the board, rows m
 | MTNU profile | Designer's comparison render, footprint estimated | Estimate |
 | PBS profile | Height from CannonKeys' comparison image; top and dish estimated | Estimate |
 | Stepped Caps Lock step height | Estimated from photos (45% of the cap height) | Estimate |
-| GMK set colours | Published colour codes (310 sets); kit picture samples (218, of which 138 rough) | Good / approximate |
+| Prussian Alert colours and kitting | RAL codes; Base and Cyrillic kit renders. Alertless kit estimated (render not seen) | Good / approximate |
 
 ## Rendering
 
