@@ -1,6 +1,7 @@
 // Sound test library: board videos from data/sounds/library.json, switch videos from the
-// switch tracker's data/switches/unikeys-tactile.json, and a bench of up to four YouTube players.
+// switch tracker's data/switches/tactile.json, and a bench of up to four YouTube players.
 import { PREFERRED, tiersFor } from './weights.js';
+import { DATA_URL, groupSwitches } from './switch-groups.js';
 
 const MAX = 4;
 const $ = (id) => document.getElementById(id);
@@ -315,7 +316,7 @@ function syncControls() {
 async function main() {
   const [lib, sw] = await Promise.all([
     fetch('data/sounds/library.json', { cache: 'no-cache' }).then((r) => r.json()),
-    fetch('data/switches/unikeys-tactile.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { items: [] })).catch(() => ({ items: [] })),
+    fetch(DATA_URL, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { items: [] })).catch(() => ({ items: [] })),
   ]);
 
   boards = lib.boards;
@@ -328,7 +329,7 @@ async function main() {
   }
 
   const extras = lib.switchExtras ?? [];
-  switches = (sw.items ?? []).filter((i) => !i.gone).map((i) => {
+  switches = groupSwitches(sw).filter((i) => !i.gone).map((i) => {
     const vids = [
       ...(i.videos ?? []).map((v) => ({ ...v, title: usefulLabel(v.label) ?? `${i.name} ${v.kind === 'sound' ? 'sound test' : 'video review'}` })),
       ...extras.filter((x) => x.switch === i.name).map((x) => ({ ...x, label: x.board })),

@@ -4,6 +4,7 @@ import { boards } from '../data/boards/index.js';
 import { gmkSets } from '../data/sets/gmk.js';
 import { boardPrices, stabs, kitEstimate, extraPresets } from '../data/planner/parts.js';
 import { PREFERRED, tiersFor } from './weights.js';
+import { DATA_URL, groupSwitches, toAud } from './switch-groups.js';
 
 const $ = (id) => document.getElementById(id);
 const STORE = 'mkplanner-builds';
@@ -24,7 +25,10 @@ function el(tag, attrs = {}, ...kids) {
 // ---------- reference data
 
 let fx = { AUD: FALLBACK_AUD, date: null, source: null, fallback: true };
-let switches = []; // live UniKeys tactiles
+let switches = []; // tactile switches from the tracker, each at its cheapest shop
+let shopNames = {};
+// A saved build may name a switch by its old UniKeys product number.
+const findSwitch = (id) => switches.find((x) => x.id === id || (typeof id === 'number' && x.offerIds.includes(`unikeys:${id}`)));
 
 const boardById = Object.fromEntries(boards.map((b) => [b.id, b]));
 const setById = Object.fromEntries(gmkSets.map((s) => [s.id, s]));
@@ -144,17 +148,17 @@ function lines(b) {
       aud: b.sw.amt != null ? toAUD(b.sw.amt * packs, b.sw.cur) : null, missing: b.sw.id == null,
     });
   } else {
-    const s = switches.find((x) => x.id === b.sw.id);
+    const s = findSwitch(b.sw.id);
     if (s) {
       const pack = s.pack || 1;
       const packs = Math.ceil(need / pack);
       out.push({
         key: 'switches', part: 'Switches', name: s.name, url: s.url,
-        detail: `${packs} × ${pack}-pack at ${aud(toAUD(s.price, 'USD'))} for ${n.keys} keys + ${need - n.keys} spares${s.available ? '' : ' · out of stock'}`,
-        aud: toAUD(s.price * packs, 'USD'),
+        detail: `${packs} × ${pack}-pack at ${aud(s.packAud)} from ${s.shop} for ${n.keys} keys + ${need - n.keys} spares${s.available ? '' : ' · out of stock everywhere'}`,
+        aud: s.packAud * packs,
       });
     } else {
-      out.push({ key: 'switches', part: 'Switches', name: 'Switch no longer listed at UniKeys', detail: 'pick another', aud: null, missing: true });
+      out.push({ key: 'switches', part: 'Switches', name: 'Switch no longer listed at any tracked shop', detail: 'pick another', aud: null, missing: true });
     }
   }
 
@@ -240,11 +244,11 @@ const preferred = (s) => tiersFor(s.specs).some((t) => PREFERRED.includes(t.id))
 
 function renderSwitch(b) {
   const sel = $('switch');
-  const list = switches.filter((s) => !b.prefOnly || preferred(s) || s.id === b.sw.id);
+  const list = switches.filter((s) => !b.prefOnly || preferred(s) || s === findSwitch(b.sw.id));
   sel.replaceChildren(
     el('option', { value: '', selected: b.sw.id == null, disabled: true }, switches.length ? 'Choose a switch…' : 'Switch list not loaded: enter your own'),
-    ...list.map((s) => el('option', { value: String(s.id), selected: s.id === b.sw.id },
-      `${s.name}${tierText(s) ? ` · ${tierText(s)}` : ''} · ${aud(toAUD(s.price / (s.pack || 1), 'USD'))} each${s.available ? '' : ' · out of stock'}`)),
+    ...list.map((s) => el('option', { value: String(s.id), selected: s === findSwitch(b.sw.id) },
+      `${s.name}${tierText(s) ? ` · ${tierText(s)}` : ''} · ${aud(s.packAud / (s.pack || 1))} each at ${s.shop}${s.available ? '' : ' · out of stock'}`)),
     el('option', { value: 'custom', selected: b.sw.id === 'custom' }, 'Other switch (enter name and price)'));
   $('spares').value = b.spares;
   $('prefOnly').checked = b.prefOnly;
@@ -258,12 +262,12 @@ function renderSwitch(b) {
       el('span', { class: 'lab' }, 'Price per pack'), moneyField(b.sw, update, 'Price per pack'),
       el('label', { class: 'inline' }, 'Pack of', el('input', { type: 'number', min: '1', step: '1', inputmode: 'numeric', value: b.sw.pack, oninput: (e) => { b.sw.pack = num(e.target.value) ?? 1; update(); } })));
   }
-  const s = switches.find((x) => x.id === b.sw.id);
+  const s = findSwitch(b.sw.id);
   $('switchHint').replaceChildren(...(s ? [
     [s.specs?.bottomOutForce && `Bottom-out ${s.specs.bottomOutForce}`, s.specs?.totalTravel && `${s.specs.totalTravel} travel`,
       s.specs?.stem && `${s.specs.stem} stem`, s.specs?.spring && `${s.specs.spring} spring`, /yes/i.test(s.specs?.lube ?? '') && 'factory lubed',
       s.rating && `${s.rating.value.toFixed(1)}★ from ${s.rating.count} review${s.rating.count === 1 ? "" : "s"}`].filter(Boolean).join(' · ') + '. ',
-    el('a', { href: s.url, target: '_blank', rel: 'noopener' }, 'UniKeys listing'), ' · ',
+    el('a', { href: s.url, target: '_blank', rel: 'noopener' }, `${s.shop} listing`), s.shops > 1 ? ` (cheapest of ${s.shops} shops)` : '', ' · ',
     el('a', { href: 'switches.html' }, 'compare in the tracker'),
   ] : []));
 }
@@ -435,7 +439,7 @@ function wire() {
   $('boardOwned').addEventListener('change', (e) => { cur().boardOwned = e.target.checked; renderBoard(cur()); update(); });
   $('switch').addEventListener('change', (e) => {
     const b = cur();
-    b.sw.id = e.target.value === 'custom' ? 'custom' : Number(e.target.value);
+    b.sw.id = e.target.value;
     renderSwitch(b); update();
   });
   $('spares').addEventListener('input', (e) => { cur().spares = Math.max(0, num(e.target.value) ?? 0); update(); });
@@ -468,15 +472,21 @@ function wire() {
 async function main() {
   load();
   try {
-    const res = await fetch('data/switches/unikeys-tactile.json', { cache: 'no-cache' });
+    const res = await fetch(DATA_URL, { cache: 'no-cache' });
     const data = await res.json();
-    switches = data.items.filter((i) => !i.gone && i.price != null);
     if (data.fx?.AUD) fx = data.fx;
+    shopNames = Object.fromEntries(Object.entries(data.shops ?? {}).map(([k, v]) => [k, v.name]));
+    // each switch at its cheapest shop (in stock first), priced in AUD
+    switches = groupSwitches(data).filter((g) => !g.gone && g.cheapest).map((g) => ({
+      ...g, offerIds: g.offers.map((o) => o.id), pack: g.cheapest.pack, url: g.cheapest.url,
+      packAud: toAud(g.cheapest.price, g.cheapest.currency, data.fx), shop: shopNames[g.cheapest.shop] ?? g.cheapest.shop,
+      shops: g.offers.filter((o) => !o.gone && o.price != null).length,
+    })).filter((s) => s.packAud != null).sort((a, b) => a.name.localeCompare(b.name));
   } catch { /* switch list missing: custom switches only */ }
   const d = fx.date ? new Date(fx.date).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
   $('fxNote').textContent = fx.fallback
     ? `US dollar prices are converted at an approximate 1 USD = ${FALLBACK_AUD} AUD.`
-    : `US dollar prices are converted at 1 USD = ${fx.AUD.toFixed(4)} AUD (${fx.source}, ${d}). Shipping and GST are not included unless you add them under Extras.`;
+    : `US dollar prices are converted at 1 USD = ${fx.AUD.toFixed(4)} AUD${fx.rates?.SGD ? ` (and Ktechs' Singapore dollars at 1 SGD = ${fx.rates.SGD.toFixed(4)} AUD)` : ''} (${fx.source}, ${d}). Switches are priced at their cheapest tracked shop. Shipping and GST are not included unless you add them under Extras.`;
   wire();
   renderAll();
   window.__planner = { store, lines: () => lines(cur()) };

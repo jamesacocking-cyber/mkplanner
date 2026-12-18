@@ -1,17 +1,19 @@
-# Keeps data/switches/unikeys-tactile.json up to date with the tactile switches UniKeys sells,
-# then (if GitHub Pages is set to "GitHub Actions") publishes the site so the hub is current.
-name: UniKeys tactile switches
+# Keeps data/switches/tactile.json up to date with the tactile switches, prices and stock at
+# UniKeys, Keebz N Cables, Cafege, SwitchKeys, Ktechs and Milktooth (James asked for these shops
+# and for stock tracking on 2026-12-18), then (if GitHub Pages is set to "GitHub Actions")
+# publishes the site so the tracker is current.
+name: Tactile switches
 
 on:
   schedule:
-    - cron: '17 20 * * *'   # daily, 20:17 UTC = 7:17 am Sydney (summer)
+    - cron: '17 */3 * * *'   # every 3 hours (8:17 am, 11:17 am … Sydney summer time); stock moves faster than listings
   workflow_dispatch:
   push:
     branches: [claude/project-thread-2xk1gy]
     paths-ignore: ['data/switches/**']
 
 concurrency:
-  group: unikeys-tactile
+  group: tactile-switches
   cancel-in-progress: false
 
 jobs:
@@ -26,8 +28,9 @@ jobs:
           node-version: 22
       - name: Check the curation logic
         run: node tools/test-switches.mjs
-      - name: Fetch UniKeys tactile switches
-        run: node tools/update-unikeys-tactile.mjs
+      - name: Read the shops
+        run: node tools/update-tactile-switches.mjs
+        timeout-minutes: 40
       - name: Commit changes
         run: |
           # --porcelain also sees the file the very first run creates (git diff ignores untracked files)
@@ -35,7 +38,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git add data/switches
-          git commit -m "UniKeys tactile switches: $(date -u +%F)"
+          git commit -m "Tactile switches: $(date -u '+%F %H:%M') UTC"
+          git pull --rebase --autostash
           git push
 
   deploy:

@@ -109,3 +109,24 @@ footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
 .media a { text-decoration: none; }
 .media a:hover { text-decoration: underline; }
 .media a.search { color: var(--muted); }
+
+/* price and stock at each shop, on a switch card */
+:root { --in: #1f7a4d; --in-bg: #e2f4ea; --low: #8a4b00; --low-bg: #fdecd2; --pre: #2b5fb4; --pre-bg: #e3ecfa; }
+:root[data-theme="dark"] { --in: #7fdcaa; --in-bg: #173527; --low: #ffc979; --low-bg: #3a2a14; --pre: #9cc0ff; --pre-bg: #1c2a44; }
+.offers { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: auto; }
+.offers th, .offers td { padding: 5px 0; border-top: 1px solid var(--border); text-align: left; vertical-align: middle; font-weight: normal; }
+.offers th { padding-right: 8px; }
+.offers th a { font-weight: 600; text-decoration: none; }
+.offers th a:hover { text-decoration: underline; }
+.offers td small { color: var(--muted); }
+.offers td.st { text-align: right; white-space: nowrap; }
+.offers tr.gone { opacity: .55; }
+.offers .muted { color: var(--muted); }
+.stock { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+.stock.in { background: var(--in-bg); color: var(--in); }
+.stock.low { background: var(--low-bg); color: var(--low); }
+.stock.pre { background: var(--pre-bg); color: var(--pre); }
+.stock.out { color: var(--gone); }
+.move { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.move.down { color: var(--low); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -7,7 +7,7 @@
   "scripts": {
     "test": "node tools/validate.mjs && node tools/test-switches.mjs && node tools/test-groupbuys.mjs",
     "preview": "node tools/validate.mjs --preview",
-    "switches": "node tools/update-unikeys-tactile.mjs",
+    "switches": "node tools/update-tactile-switches.mjs",
     "groupbuys": "node tools/update-groupbuys.mjs"
   }
 }
