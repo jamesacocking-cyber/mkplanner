@@ -5,6 +5,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **3D keycap viewer** (`viewer.html`): preview GMK keycap sets on my own keyboards in 3D.
 - **Wallpaper creator** (`wallpaper.html`): make desktop and phone wallpapers from photos of my boards. See [Wallpaper creator](#wallpaper-creator).
 - **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
+- **Sound test library** (`sounds.html`): YouTube sound tests for the three boards (hand-picked in `data/sounds/library.json`) and for every tracked switch that has videos (read live from the switch tracker data). Up to four go on a comparison bench, one plays at a time, and keys 1–4 flip between them; the bench is saved in the page link.
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
 **Profiles:** GMK (Cherry), MTNU, PBS (Penguin Belly Slide), Signature Plastics DCS.

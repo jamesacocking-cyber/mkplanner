@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound test library – mkplanner</title>
+  <meta name="claude:search" content="A library of YouTube keyboard sound tests for the Bowl Pangea, Qwertykeys Neo65 and AEBoards Constellation and for the tactile switches on the UniKeys switch tracker. Add up to four videos to a comparison bench and play them side by side, one at a time, switching with the number keys. Also called a typing sound comparison or switch sound test player.">
+  <script src="src/theme-init.js"></script>
+  <link rel="stylesheet" href="src/hub.css">
+  <link rel="stylesheet" href="src/sounds.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Sound tests</span></h1>
+      <button id="theme" class="theme-toggle" type="button"></button>
+    </div>
+    <p class="summary" id="summary">Loading…</p>
+
+    <section class="bench" aria-labelledby="bench-h">
+      <div class="bench-head">
+        <h2 id="bench-h">Compare</h2>
+        <div class="bench-opts">
+          <label title="Starting one video pauses the others"><input type="checkbox" id="solo" checked> One at a time</label>
+          <label title="When you switch videos with the number keys, the next one starts where the last one was"><input type="checkbox" id="sync"> Keep the time when switching</label>
+          <button type="button" class="btn" id="copy">Copy link</button>
+          <button type="button" class="btn" id="clear">Clear</button>
+        </div>
+      </div>
+      <div class="slots" id="slots"></div>
+      <p class="hint" id="hint"></p>
+    </section>
+
+    <section class="library" aria-label="Library">
+      <div class="controls">
+        <div class="seg" role="tablist" aria-label="Library">
+          <button type="button" data-tab="boards" aria-pressed="true">Boards</button>
+          <button type="button" data-tab="switches" aria-pressed="false">Switches</button>
+          <button type="button" data-tab="presets" aria-pressed="false">Ready-made</button>
+          <button type="button" data-tab="mine" aria-pressed="false">My links</button>
+        </div>
+        <input id="q" type="search" placeholder="Search boards, switches, plates…" autocomplete="off" spellcheck="false">
+        <span class="sw-only" id="swopts">
+          <label><input type="checkbox" id="pref" checked> Medium to heavy only</label>
+          <label><input type="checkbox" id="soundonly"> Sound tests only</label>
+          <label><input type="checkbox" id="onneo"> Recorded on a Neo65</label>
+        </span>
+      </div>
+      <form class="addlink" id="addlink" hidden>
+        <input id="url" type="url" placeholder="Paste a YouTube link (watch, youtu.be or Shorts)" required>
+        <input id="urlname" type="text" placeholder="Name it (optional)">
+        <button class="btn" type="submit">Add to bench</button>
+      </form>
+      <div class="list" id="list"></div>
+    </section>
+
+    <footer>
+      Board videos were picked from YouTube searches on 18 Dec 2026. Switch videos are the ones on each UniKeys listing in the
+      <a href="switches.html">switch tracker</a>, so they update with it every morning. Videos play from YouTube.
+      Keys <kbd>1</kbd>–<kbd>4</kbd> play that slot (and pause the rest), <kbd>0</kbd> pauses everything.
+    </footer>
+  </div>
+  <script src="src/theme.js"></script>
+  <script type="module" src="src/sounds.js"></script>
+</body>
+</html>
