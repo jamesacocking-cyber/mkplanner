@@ -86,12 +86,16 @@ const fxFrom = (usdAud, usdSgd, date, source) => ({ AUD: round4(usdAud), rates: 
 const tagList = (p) => (Array.isArray(p.tags) ? p.tags : String(p.tags ?? '').split(',')).map((t) => t.trim()).filter(Boolean);
 const words = (p) => [p.title, p.product_type, ...tagList(p)].join(' | ');
 
+const notForMx = (title) => /\bHE\b/.test(title) || /\b(hall[- ]effect|magnetic|low[- ]?profile)\b/i.test(title);
+
 export function isTactileSwitch(p) {
   const all = words(p);
   // Cafege calls them "… Tactiles" with no "switch" anywhere
   if (!/switch/i.test(all) && !/\btactiles?\b/i.test(p.title)) return false;
   // not keycaps, testers, pullers, lube, films, mystery boxes …
-  if (/\b(tester|puller|opener|lube|film|spring(s)? only|keycap|sample pack|sampler|bundles?|mystery|slider|stem(s)? only|kit)\b/i.test(p.title)) return false;
+  if (/\b(tester|puller|opener|lube|film|spring(s)? only|keycap|sample pack|sampler|bundles?|mystery|slider|stem(s)? only|kit|housings?|deconstructed)\b/i.test(p.title)) return false;
+  // magnetic (Hall effect) and low-profile switches don't fit an MX board
+  if (notForMx(p.title)) return false;
   if (/tactile/i.test(p.title)) return true;
   // fall back to the shop's own tags when the title doesn't say
   if (/linear|clicky|silent linear|hall effect|magnetic/i.test(p.title)) return false;
@@ -159,7 +163,7 @@ export function parseSpecs(html) {
     const isLabel = (l) => l.length <= 34 && !/^(tactile|linear|clicky|silent tactile)$/i.test(l) && specOf(l);
     const alone = isLabel(line);
     const next = lines[k + 1];
-    if (alone && next && next.length <= 80 && !isLabel(next)) {
+    if (alone && next && next.length <= 80 && !isLabel(next) && !/^show (more|less)\b/i.test(next)) {
       if (!specs[alone[0]]) specs[alone[0]] = next.trim();
       k++;
       continue;
@@ -214,8 +218,10 @@ export function cleanName(title) {
   return title
     .replace(/^\s*\[[^\]]*\]\s*/, '') // "[Pre-order] …"
     .replace(/\s*\((\d+)\s*pcs\)/i, '')
+    .replace(/\s*\(?\bx\s?\d{1,3}\)?\s*$/i, '') // SwitchKeys' "(x10)"
     .replace(/\s*\((in[- ]stock|pre-?order|restock(ed)?)\)/i, '')
     .replace(/\s*(factory[- ]lubed|pre-?lubed)\s*/i, ' ')
+    .replace(/\s+(tactile\s+)?switch(es)?\s+edition\s*$/i, '')
     .replace(/\s+(mechanical\s+)?(keyboard\s+)?switch(es)?\s*$/i, '')
     .replace(/\s+tactiles?\s*$/i, '') // every switch here is tactile
     .replace(/\s+/g, ' ')
@@ -226,6 +232,8 @@ export function cleanName(title) {
 // description ("1 quantity = 10 switches", "10 switches per order", "pack of 10").
 export function packOf(text = '') {
   const m = text.match(/\((\d+)\s*pcs\)/i)
+    ?? text.match(/\(\s*x\s?(\d{1,3})\s*\)/i)
+    ?? text.match(/\bx(\d{1,3})\s*$/i)
     ?? text.match(/^\s*(?:x\s*)?(\d{1,3})\s*(?:x|pcs|pieces|switch(?:es)?)?\s*$/i)
     ?? text.match(/\b(\d{1,3})\s*(?:pcs|pieces|switch(?:es)?)\s*(?:per|\/|a|in (?:a|each|one))\s*(?:pack|order|bag|unit|quantity)/i)
     ?? text.match(/1\s*(?:quantity|qty|unit|pack)\s*=\s*(\d{1,3})\s*(?:switch|pcs|pieces)/i)
@@ -344,7 +352,9 @@ export function parseStock(html = '') {
     ?? text.match(/\b(?:stock|inventory|quantity available)\s*[:：]\s*(\d{1,5})\b/i);
   if (m && out.qty == null) out.qty = Number(m[1]);
   out.low = /\blow (in )?stock\b|almost gone|selling fast|\bonly \d+ left\b/i.test(text);
-  out.backorder = /\bback-?order(ed)?\b/i.test(text);
+  // some themes carry every stock message in the page and show one: only trust "backordered"
+  // when the page doesn't also say in stock
+  out.backorder = /\bback-?order(ed)?\b/i.test(text) && !/\bin stock\b/i.test(text);
   return out;
 }
 
@@ -400,7 +410,7 @@ export function fromMilktooth(shop, url, html) {
   if (!rawTitle || (!specs.type && !Number.isFinite(price))) return undefined;
   const type = specs.type ?? '';
   const tactile = /tactile/i.test(type) || (!type && /tactile/i.test(rawTitle) && !/linear|clicky/i.test(rawTitle));
-  if (!tactile || /linear|clicky/i.test(type) && !/tactile/i.test(type)) return null;
+  if (!tactile || /linear|clicky/i.test(type) && !/tactile/i.test(type) || notForMx(rawTitle)) return null;
   if (!specs.type && !specs.bottomOutForce && !/switch/i.test(rawTitle)) return null;
   const availability = String(offer?.availability ?? '');
   const out = availability ? !/InStock|LimitedAvailability|PreOrder|BackOrder/i.test(availability) : /out of stock|sold out|notify me when (it'?s )?back/i.test(text);

@@ -14,12 +14,12 @@ const SHOP_ORDER = ['unikeys', 'knc', 'switchkeys', 'cafege', 'ktechs', 'milktoo
 // agree on them ("Wingtree x Yowzers Bluebell" at one, "Wingtree Bluebell" at another).
 const MAKERS = new Set(`gateron kailh durock jwk hmx wingtree akko outemu ttc cherry tecsee bsun haimu ktt kttx everglide
   zeal zealpc zealio invokeys wuque ws lichicx gazzew keygeek huano aflion leobog jerrzi geonworks geon sillyworks siliworks
-  yowzers zuoce studio mmd c3 c3equalz tangerine keebzncables knc clickpig swk swagkeys cidoo raesha lumia unikeys cafege
+  yowzers zuoce studio mmd c c3 c3equalz equalz tkc jwick tangerine keebzncables knc clickpig swk swagkeys cidoo raesha lumia unikeys cafege
   switchkeys ktechs milktooth grey greyswitch novelkeys nk drop kbdfans epomaker hippo bobagum boba lcet sp star spstar hmx
-  dareu sarokeys ajazz glorious panda holy tealios mode thic thock keychron owlab owl haimu hyperx razer f row frow ktechs`.split(/\s+/).filter(Boolean));
+  dareu sarokeys ajazz glorious tealios mode thic thock keychron owlab owl haimu hyperx razer f row frow ktechs`.split(/\s+/).filter(Boolean));
 const NOISE = new Set(['switch', 'switches', 'tactile', 'tactiles', 'mechanical', 'keyboard', 'factory', 'lubed', 'prelubed', 'pre', 'lube',
   'pcs', 'pack', 'x', 'the', 'and', 'edition', 'new', 'in', 'stock', 'order', 'restock', 'version']);
-const NUMWORD = /^\d+(pcs)?$/;
+const NUMWORD = /^x?\d+(pcs|g|gf)?$/;
 // Words too common to name a switch on their own ("Durock Medium", "Cherry Brown").
 const PLAIN = new Set(['light', 'medium', 'heavy', 'silent', 'brown', 'clear', 'white', 'black', 'red', 'blue', 'green', 'yellow',
   'pink', 'purple', 'orange', 'grey', 'gray', 'gold', 'silver', 'mx', 'mx2a', 'pro', 'max', 'mini', 'v2', 'v3', 'v4', 'ergo', 'u4t', 'type']);
@@ -60,13 +60,28 @@ export function listedAt(item, shops) {
   return item.firstSeen && item.firstSeen !== seeded ? item.firstSeen : null;
 }
 
+// The makers a listing names ("Haimu Sea Salt" → haimu), so "Haimu Sea Salt" and "MMD Sea Salt"
+// stay apart while "Durock T1" and a bare "T1" still meet.
+const SHOP_WORDS = new Set(['keebzncables', 'knc', 'cafege', 'switchkeys', 'ktechs', 'milktooth', 'unikeys', 'keebz', 'cables', 'n']);
+// Only the name counts: shops fill the vendor field loosely (Ktechs lists Emogogo under "Durock/JWK").
+function makersOf(item) {
+  return new Set(tokens(item.name).filter((w) => MAKERS.has(w) && !SHOP_WORDS.has(w)));
+}
+const compatible = (a, b) => !a.size || !b.size || [...a].some((w) => b.has(w));
+
 export function groupSwitches(data) {
   const fx = data.fx;
   const groups = new Map();
+  const clusters = new Map(); // key → [{ makers, id }]
   for (const i of data.items ?? []) {
-    const k = groupKey(i);
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(i);
+    const base = groupKey(i);
+    const makers = makersOf(i);
+    const list = clusters.get(base) ?? [];
+    let hit = list.find((c) => compatible(c.makers, makers));
+    if (!hit) { hit = { makers: new Set(), id: list.length ? `${base} ${[...makers].sort().join(' ')}` : base }; list.push(hit); clusters.set(base, list); }
+    for (const w of makers) hit.makers.add(w);
+    if (!groups.has(hit.id)) groups.set(hit.id, []);
+    groups.get(hit.id).push(i);
   }
   const rank = (o) => (o.gone ? 100 : 0) + SHOP_ORDER.indexOf(o.shop);
   return [...groups].map(([key, list]) => {

@@ -135,6 +135,8 @@ const knc = [
   { id: 14, title: 'Keygeek Kuriyama Linear Switches', product_type: 'Switches', tags: ['instock', 'Switches', 'tactile'], vendor: 'Keygeek', handle: 'k', body_html: '', variants: [] },
 ];
 assert.deepEqual(knc.map(isTactileSwitch), [true, true, true, false, false]);
+assert.deepEqual(['JWICK T1 Tactile Switch Bottom Housings', 'Haimu Moonlight Pro Silent Tactile HE', 'Nuphy Moss Low Profile Tactile Switch', 'MX2A Brixies, Deconstructed, Unlubed. Tactile Switch', 'LICHICX Raw Silent Linear/Tactile Switches']
+  .map((title) => isTactileSwitch({ title, tags: [], product_type: 'Switches' })), [false, false, false, false, true], 'parts, magnetic and low-profile switches are left out');
 const matcha = fromShopify(shop.knc, knc[0]);
 assert.equal(matcha.specs.bottomOutForce, '42g / 55g', 'weight variants become the bottom-out force');
 assert.equal(matcha.pack, 10);
@@ -150,14 +152,20 @@ assert.equal(packOf('x 35'), 35);
 assert.equal(packOf('10 switches per order'), 10);
 assert.equal(packOf('Sold in a pack of 10.'), 10);
 assert.equal(packOf('Default Title'), null);
+assert.equal(packOf('Tecsee Purple Panda Switches (x10)'), 10);
+assert.equal(packOf('C³ x TKC Kiwi Switches x10'), 10);
+assert.equal(cleanName('Tecsee Purple Panda Switches (x10)'), 'Tecsee Purple Panda');
+assert.equal(cleanName('Gateron Baby Kangaroo Switches (X10)'), 'Gateron Baby Kangaroo');
 assert.equal(packOf('2024'), null);
 assert.equal(cleanName('Gateron Type R Tactile Switches'), 'Gateron Type R');
+assert.equal(cleanName('GATERON G Pro 3.0 Brown Tactile Switch Edition'), 'GATERON G Pro 3.0 Brown');
 assert.equal(cleanName('Durock Medium Tactile Tactile Switch'), 'Durock Medium Tactile');
 
 // stock wording on product pages
 assert.deepEqual(parseStock('<header>Only 2 left in cart</header><div class="product"><p>Low stock - 4 items left</p><p>Backordered, shipping soon</p></div><section>You may also like</section><p>Only 1 left</p>'),
   { qty: 4, low: true, backorder: true });
 assert.deepEqual(parseStock('<div><span>In stock</span></div>'), { qty: null, low: false, backorder: false });
+assert.equal(parseStock('<p>In stock, ready to ship</p><p class="hidden">Backordered, shipping soon</p>').backorder, false, "a theme's hidden alternative isn't the state");
 assert.equal(parseStock('<div>Hurry, only 7 left!</div>').qty, 7);
 assert.equal(parseStock('<div>23 in stock</div>').qty, 23);
 assert.equal(parseStock('<script>var p = {"variants":[{"inventory_quantity":12},{"inventory_quantity":-3},{"inventory_quantity":5}]};</script>').qty, 17);
@@ -192,6 +200,7 @@ assert.equal(mt.specs.bottomOutForce, '65g');
 assert.equal(mt.specs.actuationForce, '48g');
 assert.equal(mt.specs.topHousing, 'Polycarbonate');
 assert.equal(mt.specs.pins, '5 pins');
+assert.equal(fromMilktooth(shop.milktooth, 'https://milktooth.com/products/m', mtPage.replace('<div>Spring</div>', '<div>Factory lubed</div><button>Show more data</button><div>Spring</div>')).specs.lube, undefined, "a button isn't a spec value");
 assert.deepEqual(mt.videos.map((v) => [v.id, v.kind]), [['LxGt5cZLYHs', 'sound']]);
 assert.equal(mt.image, 'https://img/m.jpg');
 assert.equal(fromMilktooth(shop.milktooth, 'https://milktooth.com/products/ice-king-linear', mtPage.replace('<div>Tactile</div>', '<div>Linear</div>').replace(/Tactile Tactile/g, 'Ice King Linear')), null, 'linears are skipped');
@@ -219,6 +228,13 @@ const grouped = groupSwitches({ fx, shops, items: [
   { id: 'milktooth:x', shop: 'milktooth', name: 'Durock Medium', vendor: 'Durock', price: 4.25, currency: 'USD', pack: 10, available: true, firstSeen: '2026-12-01', specs: {}, videos: [], overview: 'c' },
 ] });
 assert.equal(grouped.length, 2);
+const apart = groupSwitches({ fx, shops, items: [
+  { id: 'ktechs:1', shop: 'ktechs', name: 'Haimu Sea Salt', vendor: 'Haimu', specs: {}, videos: [] },
+  { id: 'milktooth:1', shop: 'milktooth', name: 'MMD Sea Salt', vendor: 'MMD', specs: {}, videos: [] },
+  { id: 'ktechs:2', shop: 'ktechs', name: 'T1', vendor: 'Ktechs', specs: {}, videos: [] },
+  { id: 'milktooth:2', shop: 'milktooth', name: 'Durock T1', vendor: 'Durock', specs: {}, videos: [] },
+] });
+assert.equal(apart.length, 3, 'different makers stay apart; a listing with no maker joins');
 const bell = grouped.find((g) => g.key === 'bluebell');
 assert.equal(bell.name, 'Wingtree Bluebell', "UniKeys' name leads");
 assert.deepEqual(bell.specs, { stem: 'POM', bottomOutForce: '53g' });
