@@ -101,7 +101,7 @@ function stockTable(g) {
     return el('tr', { class: o.gone ? 'gone' : null },
       el('th', { scope: 'row' }, el('a', { href: o.url, target: '_blank', rel: 'noopener', title: o.title }, shopName(o.shop))),
       el('td', {}, price),
-      el('td', { class: 'st' }, stockCell(o)));
+      el('td', { class: 'stk' }, stockCell(o)));
   });
   return el('table', { class: 'offers' },
     el('caption', { class: 'sr' }, `Price and stock at each shop`),

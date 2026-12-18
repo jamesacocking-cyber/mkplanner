@@ -119,7 +119,7 @@ footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
 .offers th a { font-weight: 600; text-decoration: none; }
 .offers th a:hover { text-decoration: underline; }
 .offers td small { color: var(--muted); }
-.offers td.st { text-align: right; white-space: nowrap; }
+.offers td.stk { text-align: right; white-space: nowrap; }
 .offers tr.gone { opacity: .55; }
 .offers .muted { color: var(--muted); }
 .stock { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--chip); color: var(--muted); }
