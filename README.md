@@ -3,6 +3,7 @@
 Personal keyboard tools. `index.html` is the hub that links them:
 
 - **3D keycap viewer** (`viewer.html`): preview GMK keycap sets on my own keyboards in 3D.
+- **Wallpaper creator** (`wallpaper.html`): make desktop and phone wallpapers from photos of my boards. See [Wallpaper creator](#wallpaper-creator).
 - **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
@@ -78,3 +79,14 @@ The page groups bottom-out forces into Milktooth-style weight tiers (`src/weight
 `.github/workflows/unikeys-tactile.yml` runs it every day at 20:17 UTC (7:17 am Sydney in summer), on every push to the default branch, and on demand (Actions → UniKeys tactile switches → Run workflow). It commits the data when something changed and, if GitHub Pages is set to deploy from GitHub Actions, publishes the site.
 
 `npm run switches` runs it locally (needs access to unikeyboards.com); `npm test` checks the parser against `tools/fixtures/unikeys-products.json`.
+
+## Wallpaper creator
+
+`wallpaper.html` (code in `src/wallpaper.js`) turns photos of my keyboards into wallpapers. It all runs in the browser: photos are kept on the device (IndexedDB) and never uploaded, and the settings are remembered (localStorage).
+
+- **Photos**: add, drop or paste them; tick the ones to use and move one to the front. *Try with sample renders* loads three renders from the 3D viewer (`src/img/wallpaper-samples/`).
+- **Screens**: ultrawide 3440 × 1440 and 2560 × 1080, 32:9 5120 × 1440, 4K, QHD, 5K, MacBook Pro 14", recent iPhones, Pixel Pro XL and Galaxy S25 Ultra, or a custom size. Phone sizes can show a lock screen clock in the preview (it isn't in the file).
+- **Styles**: Full bleed, Floating (photo on a blurred, glowing or plain backdrop), Collage (all ticked photos, laid out to suit their shapes), Prints (scattered instant-camera prints, shuffle for a new arrangement), Keycap mosaic, Halftone, Palette card (photo and its colour swatches with hex codes).
+- **Colour**: a palette is pulled from the first photo; pick its accent. Grades (vivid, faded film, warm, cool, black and white, duotone), vignette and grain.
+- **Text**: title and second line in Helvetica, the GMK legend font (OpenCherry) or monospace.
+- Drag the preview to move a photo inside its frame; scroll or pinch to zoom. **Download** saves a PNG or JPEG at full size; on a phone *Save to Photos…* opens the share sheet.
