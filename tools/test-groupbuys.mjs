@@ -211,11 +211,20 @@ const board = withParts({ category: 'keyboards', kits: [{ name: 'Keyboard + MX',
 assert.deepEqual(board.parts.map((x) => [x.type, x.name, x.source]), [['kit', 'Keyboard + MX', 'kits'], ['plate', 'Alu plate', 'kits'], ['plate', 'Alu', 'shop:switchkeys'], ['pcb', 'Solder PCB', 'shop:novelkeys']]);
 assert.equal(withParts({ category: 'keycaps', parts: [] }).parts, undefined);
 // parts sold on their own are attached to a tracked board, and kept when that shop isn't read
-const withBoard = mergeRecords(new Map(), [{ source: 'alexotos', category: 'keyboards', layout: '60%', name: 'Keycult No. 2/60', status: 'live', listings: [] }, kc2], new Set(['alexotos', 'shop:novelkeys']), today);
-const kc = [...withBoard.values()][0];
+const kcBoard = { source: 'alexotos', category: 'keyboards', layout: '60%', name: 'Keycult No. 2/60', status: 'live', listings: [] };
+const withBoard = () => mergeRecords(new Map(), [kcBoard, kc2], new Set(['alexotos', 'shop:novelkeys']), today);
+const kc = [...withBoard().values()][0];
 assert.ok(kc.parts.some((x) => x.type === 'pcb' && x.source === 'shop:novelkeys'));
-assert.ok([...mergeRecords(withBoard, [], new Set(['alexotos']), today).values()][0].parts.some((x) => x.source === 'shop:novelkeys'));
-assert.ok(!([...mergeRecords(withBoard, [], new Set(['shop:novelkeys']), today).values()][0].parts ?? []).length, 'dropped once NovelKeys no longer lists it');
+assert.ok([...mergeRecords(withBoard(), [kcBoard], new Set(['alexotos']), today).values()][0].parts.some((x) => x.source === 'shop:novelkeys'), 'kept when NovelKeys wasn’t read');
+assert.ok(!([...mergeRecords(withBoard(), [kcBoard], new Set(['alexotos', 'shop:novelkeys']), today).values()][0].parts ?? []).length, 'dropped once NovelKeys no longer lists it');
+// a board the trackers and shops no longer list goes, unless it ended in the last 30 days
+assert.equal(mergeRecords(withBoard(), [], new Set(['alexotos']), today).size, 0);
+const ended = mergeRecords(new Map(), [{ ...kcBoard, end: '2026-12-10' }], new Set(['alexotos']), today);
+assert.equal(mergeRecords(ended, [], new Set(['alexotos']), today).size, 1);
+// an item from an earlier run is rebuilt from this run's records (old names and categories don't linger)
+const old = new Map([['x-kb-mm-studio-class60-v2-1', { id: 'x-kb-mm-studio-class60-v2-1', source: 'shop:swagkeys', sources: ['shop:swagkeys'], name: '[Group-Buy] MM Studio Class 60 V2', category: 'keyboards', layout: '60%', firstSeen: '2026-12-01' }]]);
+const fresh = mergeRecords(old, [{ source: 'shop:swagkeys', category: 'keyboards', layout: '60%', name: 'MM Studio Class 60 V2', status: 'live' }], new Set(['shop:swagkeys']), today);
+assert.deepEqual([...fresh.values()].map((i) => [i.name, i.firstSeen]), [['MM Studio Class 60 V2', '2026-12-01']]);
 
 // stale "live" threads
 assert.equal(parseTitle('[GB] Wired In Sonoma - Alu + Steel/Copper 65% | 4 Colorways | LIVE til Jul 31', new Date('2026-07-07T00:00:00Z')).end, '2026-07-31');

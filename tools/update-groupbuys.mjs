@@ -245,11 +245,13 @@ function saneDates(start, end) {
 }
 function describe(name, { category, extra = '' } = {}) {
   const p = parseTitle(cleanName(name));
+  const caps = /keycaps?|keyset/i.test(name);
+  // "... Add-ons", "... Plates" or "... Keyboard Accessories" for a board, even one named after a keycap set
+  const parts = !caps && layoutOf(name) && /\b(add-?ons?|parts|plates?|pcbs?|weights?|(?:top|bottom) case|accessor(?:y|ies)|foams?|stabili[sz]ers?)\b/i.test(name)
+    && !/\bkeyboard kit\b|\bbarebones?\b/i.test(name);
   // "SENSY Seal80 DCS Night Special Edition Barebone Kit" is a board named after a DCS set, not keycaps
-  const board = /\b(barebones?|keyboard)\b/i.test(name) && !/keycaps?|keyset/i.test(name) && layoutOf(name);
-  // "... Add-ons" or "... Plates" for a board, even one named after a keycap set
-  const parts = /\b(add-?ons?|parts|plates?|pcbs?|weights?|(?:top|bottom) case)\b/i.test(name) && !/keycaps?|keyset/i.test(name) && layoutOf(name);
-  const cat = board ? 'keyboards' : parts ? 'parts' : category ?? p.category;
+  const board = !caps && layoutOf(name) && /\b(barebones?|keyboard)\b/i.test(name);
+  const cat = parts ? 'parts' : board ? 'keyboards' : category ?? p.category;
   return {
     name: p.name || cleanName(name),
     profile: cat === 'keycaps' ? p.profile : null,
@@ -422,6 +424,15 @@ function nearKey(key, byKey) {
 }
 
 export function mergeRecords(items, records, readSources, now = new Date()) {
+  // Items that only the trackers and shops know about are rebuilt from this run's records when every one of their
+  // sources was read; one that has gone from them stays for 30 days after its end date, as closed.
+  const today = now.toISOString().slice(0, 10);
+  const rebuilt = new Map();
+  for (const [id, item] of items) {
+    if (!id.startsWith('x-') || !(item.sources ?? [item.source]).every((x) => readSources.has(x))) continue;
+    rebuilt.set(id, item);
+    items.delete(id);
+  }
   const byKey = new Map();
   for (const i of items.values()) if (inScope(i)) byKey.set(matchKey(i), i);
   const fresh = new Map(); // id → listings from this run
@@ -434,12 +445,17 @@ export function mergeRecords(items, records, readSources, now = new Date()) {
     const key = matchKey(r);
     let item = byKey.get(key) ?? byKey.get(nearKey(key, byKey));
     if (!item) {
+      const id = `x-${slug(key)}`;
       item = {
-        id: `x-${slug(key)}`, source: r.source, url: r.url ?? r.listings?.find((l) => l.url)?.url ?? r.listing?.url ?? null,
+        id, source: r.source, url: r.url ?? r.listings?.find((l) => l.url)?.url ?? r.listing?.url ?? null,
         title: r.title, name: r.name, category: r.category, profile: r.profile, layout: r.layout, kind: r.kind,
         status: r.status, start: null, end: null, kits: [], vendors: [], eta: null, designer: null, image: null,
-        postedAt: r.postedAt ?? null, firstSeen: now.toISOString().slice(0, 10), ...(items.get(`x-${slug(key)}`) ?? {}),
+        postedAt: r.postedAt ?? null, firstSeen: rebuilt.get(id)?.firstSeen ?? today,
+        // listings and parts from shops not read this run carry over (the last pass keeps only those)
+        ...(rebuilt.has(id) ? { listings: rebuilt.get(id).listings, parts: rebuilt.get(id).parts } : {}),
+        ...(items.get(id) ?? {}),
       };
+      rebuilt.delete(id);
       items.set(item.id, item);
       byKey.set(key, item);
     }
@@ -458,6 +474,7 @@ export function mergeRecords(items, records, readSources, now = new Date()) {
     fresh.set(item.id, list);
     if (r.parts?.length && item.category === 'keyboards') addParts(item, r.parts, r.source);
   }
+  for (const [id, item] of rebuilt) if (item.end && item.end < today && (now - new Date(item.end)) / 864e5 <= 30) items.set(id, item);
   for (const r of loose) {
     const item = byKey.get(r.attachTo);
     if (item?.category === 'keyboards') addParts(item, r.parts, r.source);
