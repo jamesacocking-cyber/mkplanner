@@ -6,7 +6,7 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { boards } from '../data/boards/index.js';
 import { profiles } from '../data/profiles/index.js';
-import { prussianAlert, prussianAlertCap, COLOURS } from '../data/sets/prussian-alert.js';
+import { keycapSets } from '../data/sets/index.js';
 import { UNIT_MM, resolveKeys, defaultOptions, capSpec, southpawActive } from '../data/lib/layout.js';
 import { keycapGeometry, keycapWithAtlasUV } from './keycap.js';
 import { buildLoftCase, buildModelCase, buildUnderside, CAP_BOTTOM_Y } from './case.js';
@@ -27,10 +27,9 @@ const state = {
   profileId: params.get('profile') ?? profiles[0].id,
   legends: params.get('legends') !== '0',
   // GMK CYL Prussian Alert kits on the board: the alphas (Base or Cyrillic) and the alert keys
-  kits: {
-    alphas: params.get('alphas') === 'cyrillic' ? 'cyrillic' : 'base',
-    alerts: params.get('alerts') === 'alertless' ? 'alertless' : 'alert',
-  },
+  setId: keycapSets.some((s) => s.id === params.get('set')) ? params.get('set') : keycapSets[0].id,
+  // the set's kit choices (set.options), e.g. { alphas: 'cyrillic' }; from the URL by option id
+  kits: {},
   lighting: lightingPresets[params.get('light')] ? params.get('light') : DEFAULT_LIGHTING,
   scene: scenes[params.get('scene')] ? params.get('scene') : DEFAULT_SCENE,
   deskmat: deskmats[params.get('mat')] ? params.get('mat') : 'none',
@@ -87,6 +86,7 @@ let deskmatGroup = null;
 
 // ---------------------------------------------------------------- lookups
 const currentBoard = () => boards.find((b) => b.id === state.boardId) ?? boards[0];
+const currentSet = () => keycapSets.find((s) => s.id === state.setId) ?? keycapSets[0];
 const currentProfile = () => profiles.find((p) => p.id === state.profileId) ?? profiles[0];
 const currentLighting = () => lightingPresets[state.lighting] ?? lightingPresets[DEFAULT_LIGHTING];
 
@@ -241,6 +241,7 @@ async function build() {
   await loadLegendFont();
   const board = currentBoard();
   const profile = currentProfile();
+  const set = currentSet();
   const opts = { ...defaultOptions(board), ...state.options };
   const keys = resolveKeys(board, opts);
   const design = caseDesign(board, state.finish);
@@ -336,7 +337,7 @@ async function build() {
     }
     const sculpt = profile.rowAssignment[k.row];
     const geo = keycapGeometry(profile, sculpt, k.w, k.h, Boolean(k.stepped));
-    const c = prussianAlertCap(k, state.kits);
+    const c = set.capFor(k, state.kits);
     caps.push({ key: k, geo, tw: geo.userData.tw, td: geo.userData.td, kit: c.kit, print: c.print, colours: { cap: c.cap, legend: c.legend, sub: c.sub, faint: c.faint } });
   }
   const atlas = buildLegendAtlas(caps, { showLegends: state.legends });
@@ -534,8 +535,9 @@ const SAVE_UNAVAILABLE = new Set(['unavailable', 'host_unavailable', 'not_grante
 async function saveImage() {
   if (!photo.active) renderNow();
   const board = currentBoard(), profile = currentProfile();
-  const kits = `${state.kits.alphas === 'cyrillic' ? '-cyrillic' : ''}${state.kits.alerts === 'alertless' ? '-alertless' : ''}`;
-  const name = `${board.id}-${prussianAlert.id}${kits}-${profile.id}${photo.active ? '-photo' : ''}.png`;
+  const set = currentSet();
+  const kits = set.options.map((o) => (state.kits[o.id] !== o.choices[0][0] ? `-${state.kits[o.id]}` : '')).join('');
+  const name = `${board.id}-${set.id}${kits}-${profile.id}${photo.active ? '-photo' : ''}.png`;
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) return;
   const btn = $('save');
@@ -688,21 +690,42 @@ function buildBoardUI() {
 
 // GMK CYL Prussian Alert: the set's colours, kits and which of them this board uses
 function updateSetNotes() {
-  const s = prussianAlert;
-  const sw = (cap, legend, letter, title) => `<span style="background:${cap};color:${legend}" title="${title}">${letter}</span>`;
-  const links = [`<a href="${s.links.page}" target="_blank" rel="noopener">Oblotzky</a>`, `<a href="${s.links.gb}" target="_blank" rel="noopener">Group buy</a>`].join('');
+  const s = currentSet();
+  const sw = (c) => `<span style="background:${c.cap};color:${c.legend}" title="${escapeHtml(c.title)}">${c.letter}</span>`;
+  const links = [s.links.page && `<a href="${s.links.page}" target="_blank" rel="noopener">Set page</a>`, s.links.gb && `<a href="${s.links.gb}" target="_blank" rel="noopener">Group buy</a>`].filter(Boolean).join('');
   $('set-notes').innerHTML =
-    `<div><span class="swatches">${sw(COLOURS.blue, COLOURS.white, 'B', 'Prussian Blue, RAL 230 20 20')}${sw(COLOURS.grey, COLOURS.blue, 'G', 'Mortar Grey, RAL 000 65 00')}${sw(COLOURS.white, COLOURS.blue, 'W', 'Shadow White, RAL 000 85 00')}</span>${escapeHtml(s.name)} · ${escapeHtml(s.designer)}</div>` +
-    `<div>Colours from the set's RAL codes: Prussian Blue, Mortar Grey, Shadow White.</div>` +
-    `<div class="set-links">${links}</div>`;
+    `<div><span class="swatches">${s.swatches.map(sw).join('')}</span>${escapeHtml(s.designer)}</div>` +
+    `<div>${escapeHtml(s.colourNote)}</div>` +
+    (links ? `<div class="set-links">${links}</div>` : '');
+}
+// The set's kit pickers; choices come from the URL (by option id) or default to the first
+function setKitUI() {
+  const s = currentSet();
+  state.kits = {};
+  for (const o of s.options) {
+    const q = params.get(o.id);
+    state.kits[o.id] = o.choices.some(([id]) => id === q) ? q : o.choices[0][0];
+  }
+  $('set-options').innerHTML = '';
+  for (const o of s.options) {
+    const label = document.createElement('label');
+    label.textContent = `${o.label} `;
+    const sel = document.createElement('select');
+    fillSelect(sel, o.choices, state.kits[o.id]);
+    sel.addEventListener('change', () => { state.kits[o.id] = sel.value; build(); });
+    label.append(sel);
+    $('set-options').append(label);
+  }
+  updateSetNotes();
 }
 function updateKitNotes(caps) {
   const used = new Map();
   for (const c of caps) used.set(c.kit, (used.get(c.kit) ?? 0) + 1);
-  const kits = prussianAlert.kits.map((k) => {
+  const set = currentSet();
+  const kits = set.kits.map((k) => {
     const n = used.get(k.name);
     const status = n ? `${n} caps on this board` : k.shown ? 'not used' : k.note;
-    return `<div><span>${escapeHtml(k.name)} <small>€${k.price}</small></span><b>${escapeHtml(status)}</b></div>`;
+    return `<div><span>${escapeHtml(k.name)} ${k.price != null ? `<small>${set.currency}${k.price}</small>` : ''}</span><b>${escapeHtml(status)}</b></div>`;
   });
   $('kit-notes').innerHTML = kits.join('');
 }
@@ -764,15 +787,13 @@ function initUI() {
   fillSelect($('lighting'), Object.entries(lightingPresets).map(([id, p]) => [id, p.name]), state.lighting);
   fillSelect($('scene'), Object.entries(scenes).map(([id, sc]) => [id, sc.name]), state.scene);
   fillSelect($('deskmat'), Object.entries(deskmats).map(([id, m]) => [id, m.name]), state.deskmat);
-  fillSelect($('alphas'), [['base', 'Base kit'], ['cyrillic', 'Cyrillic Alphas kit']], state.kits.alphas);
-  fillSelect($('alerts'), [['alert', 'Base kit (blue alert keys)'], ['alertless', 'Alertless kit']], state.kits.alerts);
-  updateSetNotes();
+  fillSelect($('set'), keycapSets.map((s) => [s.id, s.name]), state.setId);
+  setKitUI();
   $('legends').checked = state.legends;
 
   $('board').addEventListener('change', (e) => { state.boardId = e.target.value; buildBoardUI(); build(); setView('angled'); });
   $('profile').addEventListener('change', (e) => { state.profileId = e.target.value; build(); });
-  $('alphas').addEventListener('change', (e) => { state.kits.alphas = e.target.value; build(); });
-  $('alerts').addEventListener('change', (e) => { state.kits.alerts = e.target.value; build(); });
+  $('set').addEventListener('change', (e) => { state.setId = e.target.value; setKitUI(); build(); });
   $('legends').addEventListener('change', (e) => { state.legends = e.target.checked; build(); });
   $('lighting').addEventListener('change', (e) => { state.lighting = e.target.value; applyLighting(); });
   $('scene').addEventListener('change', (e) => { state.scene = e.target.value; applyScene(); });

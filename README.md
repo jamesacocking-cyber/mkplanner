@@ -10,7 +10,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
 **Profiles:** GMK (Cherry), MTNU, PBS (Penguin Belly Slide), Signature Plastics DCS.
-**Set:** GMK CYL Prussian Alert (GTour, 2026): Base, Cyrillic Alphas and Alertless kits, in its RAL colours (data/sets/prussian-alert.js). The 528-set GMK library (data/sets/gmk.js) is now only used by the build planner.
+**Sets:** GMK CYL Prussian Alert (GTour, 2026): Base, Cyrillic Alphas and Alertless kits, in its RAL colours; GMK CYL Analog Dreams R3 (PWade3): Latin Base kit with mint, yellow or pink Esc and Enter (data/sets/). The 528-set GMK library (data/sets/gmk.js) is now only used by the build planner.
 
 ## Plan
 
@@ -22,7 +22,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 ## Using the viewer
 
 - **Keyboard** and, for the Constellation, **accent and plate colours** (brass, red, blue, green, lilac; plates default to black anodised on every board).
-- **Keycap profile** and **Keycap set**: GMK CYL Prussian Alert. Pick the alphas (Base kit or Cyrillic Alphas kit) and the number row (the Base kit's blue alert keys or the Alertless kit). The kit list shows how many caps of each kit the board uses.
+- **Keycap profile** and **Keycap set**: GMK CYL Prussian Alert or Analog Dreams R3, each with its own kit pickers. For Prussian Alert, pick the alphas (Base kit or Cyrillic Alphas kit) and the number row (the Base kit's blue alert keys or the Alertless kit). The kit list shows how many caps of each kit the board uses.
 - **Scene**: a seamless studio backdrop, or one of four minimalist home offices (light oak, walnut and plaster, white, evening dark oak) with a desk, wall, monitor and a few objects. Each office picks a matching lighting preset, which you can change.
 - **Desk mat**: 900 × 450 mm, matte cloth with a stitched edge, in six pastels.
 - **Lighting**: studio softboxes (light or dark backdrop), daylight window, warm desk lamp, soft overcast, night with RGB accents, golden hour.
