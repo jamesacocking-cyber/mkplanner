@@ -57,12 +57,14 @@ controls.addEventListener('change', onCameraChange);
 // where the path tracer lights the scene from the HDR room alone.
 const sun = new THREE.DirectionalLight(0xffffff, 1);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+// 4096 where the GPU allows it (desktop), else 2048: texel size decides how fine the
+// shadows on the caps' side walls are
+const SHADOW_MAP = renderer.capabilities.maxTextureSize >= 8192 && !matchMedia('(pointer: coarse)').matches ? 4096 : 2048;
+sun.shadow.mapSize.set(SHADOW_MAP, SHADOW_MAP);
 Object.assign(sun.shadow.camera, { left: -340, right: 340, top: 340, bottom: -340, near: 10, far: 2400 });
-// Depth bias plus a normal offset (in mm): without the offset, the caps' steep side walls,
-// which face the light at a grazing angle, shadow themselves in a jagged sawtooth.
+// Depth bias plus a normal offset (see fitShadows): without the offset, the caps' steep side
+// walls, which face the light at a grazing angle, shadow themselves in a jagged sawtooth.
 sun.shadow.bias = -0.0005;
-sun.shadow.normalBias = 0.8;
 sun.shadow.blurSamples = 16;
 scene.add(sun, sun.target);
 
@@ -120,7 +122,7 @@ function applyLighting() {
     sun.intensity = preset.key.intensity;
   }
   sun.position.copy(k.dir).multiplyScalar(1500);
-  sun.shadow.radius = Math.max(2, preset.key.shadowRadius);
+  fitShadows();
   groundMat.color.set(preset.ground);
   // automatic exposure: a white card facing up comes out white (times the preset's mood)
   renderer.toneMappingExposure = ((preset.exposure ?? 1) * Math.PI) / Math.max(1e-4, luminance(light.fullUp));
@@ -184,10 +186,7 @@ function applyScene({ suggestLighting = true } = {}) {
   sceneGroup = buildScene(state.scene);
   if (sceneGroup) scene.add(sceneGroup);
   ground.visible = !sceneGroup; // the studio's seamless floor
-  // shadows: tight around the board in the studio, the whole desk in an office
-  const r = sceneGroup ? 900 : 340;
-  Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r });
-  sun.shadow.camera.updateProjectionMatrix();
+  fitShadows();
   // stay above the desk in an office (the Bottom view turns the board over instead)
   controls.maxPolarAngle = sceneGroup ? deg(86) : Math.PI;
   controls.maxDistance = sceneGroup ? 2600 : 6000;
@@ -383,6 +382,32 @@ function placeBoard() {
   const onMat = deskmatGroup ? DESKMAT.thickness : 0;
   boardGroup.position.set(-(box.min.x + box.max.x) / 2, onMat - box.min.y, -(box.min.z + box.max.z) / 2);
   boardGroup.updateMatrixWorld(true);
+  fitShadows();
+}
+
+// Shadow map coverage: just the board (plus the shadow it throws) in the studio, the whole
+// desk in an office. A tighter fit means smaller texels, so smooth shadows on the caps;
+// the normal offset is a few texels, enough to stop self-shadowing on steep walls.
+// The depth range is fitted too: three's VSM keeps depth in half floats (about 11 bits),
+// so a 2.4 m range quantised depth into ~1 mm steps, which showed as a sawtooth on the
+// cap walls on some GPUs. Fitted to the board it is a fraction of a millimetre.
+function fitShadows() {
+  let r = 900;
+  if (!sceneGroup && boardGroup) {
+    const box = new THREE.Box3().setFromObject(boardGroup, true);
+    const size = box.getSize(new THREE.Vector3());
+    r = Math.min(340, Math.hypot(size.x, size.y, size.z) / 2 + 20);
+  }
+  sun.position.normalize().multiplyScalar(r + 60);
+  Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 20, far: 2 * r + 100 });
+  sun.shadow.camera.updateProjectionMatrix();
+  const texel = (2 * r) / SHADOW_MAP;
+  sun.shadow.normalBias = Math.max(0.35, 2.5 * texel);
+  // presets give the blur in texels of the original 680 mm, 2048 px map: keep it the same
+  // size in millimetres
+  const blurMm = Math.max(2, light.preset?.key.shadowRadius ?? 12) * (680 / 2048);
+  sun.shadow.radius = blurMm / texel;
+  render();
 }
 
 // ---------------------------------------------------------------- camera presets
