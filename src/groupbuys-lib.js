@@ -37,7 +37,7 @@ export const LAYOUTS = ['TKL', '60%'];
 // 65%, 75%, 600 mm and the like don't count.
 export function layoutOf(text) {
   const s = String(text ?? '');
-  if (/\btkl\b|tenkeyless|(?<![\d.])80\s*%|(?<![\d.])(?:80|87|88)(?![\d.%]|\s*(?:mm|g|gf|keys?\b|pcs|units|days|usd|eur|aud))|[a-z]80\b/i.test(s)) return 'TKL';
+  if (/\btkl\b|tenkeyless|(?<![\d.])80\s*%|(?<![\d.])(?:80|87|88)(?![\d.%]|\s*(?:mm|g|gf|keys?\b|pcs|units|days|usd|eur|aud|\$|-day|s\b))|[a-z]80\b/i.test(s)) return 'TKL';
   if (/(?<![\d.])60\s*%|hhkb|(?<![\d.])60(?![\d.%]|\s*(?:mm|g|gf|keys?\b|pcs|units|days|usd|eur|aud|\$|-day|s\b))|[a-z]60\b/i.test(s)) return '60%';
   return null;
 }
@@ -49,7 +49,7 @@ export function inScope(item) {
 // "GMK CYL Neon Vice" (Geekhack), "[Pre-order] GMK CYL Gorp R2 Keycaps" (a shop) and "GMK Gorp R2 | 7~14 Dec"
 // (KeyAtlas) → one key per set, so every source's listing lands on the same card.
 export function matchKey(item) {
-  const base = baseName(cleanName(item.name ?? item.title).replace(/,?\s+by\s+.+$/i, '').replace(/\b(\w{4,})s\b/g, '$1'))
+  const base = baseName(cleanName(item.name ?? item.title).replace(/,?\s+by\s+.+$/i, '').replace(/\b(\w{3,}[^s\W])s\b/g, '$1').replace(/\b([a-z]{3,}) (\d{2,3})\b/gi, '$1$2'))
     .replace(/\b(keycaps?|keycap set|set|keyboard|kit|keyboard kit|barebones?|group buy|gb|pre ?order|edition|tkl|custom)\b|,/g, '')
     .replace(/\s+/g, ' ').trim();
   const round = roundOf(item.title ?? item.name);
@@ -59,9 +59,9 @@ export function matchKey(item) {
 // "Neo80v2 Keyboard Kit (Pre-Order)" → "Neo80v2", "GMK Neon Vice (CYL)" → "GMK CYL Neon Vice".
 export function cleanName(title) {
   let s = String(title ?? '').replace(/\s+/g, ' ').trim();
-  s = s.replace(/^\s*[[(]\s*(?:group ?buy|gb|pre[\s-]?orders?|extras|in[\s-]?stock|ic)\s*[\])]\s*[-–:]?\s*/i, '');
-  s = s.replace(/\s*[[(]\s*(?:group ?buy|gb|pre[\s-]?orders?|preorder)\s*[\])]\s*/gi, ' ');
-  s = s.replace(/^\s*(?:group ?buy|gb|pre[\s-]?order)\s*[:–-]\s*/i, '');
+  s = s.replace(/^\s*[[(]\s*(?:group[\s-]?buy|gb|pre[\s-]?orders?|extras|in[\s-]?stock|ic|keyboards?|keycaps?|keyboard kit)\s*[\])]\s*[-–:]?\s*/i, '');
+  s = s.replace(/\s*[[(]\s*(?:group[\s-]?buy|gb|pre[\s-]?orders?|preorder)\s*[\])]\s*/gi, ' ');
+  s = s.replace(/^\s*(?:group[\s-]?buy|gb|pre[\s-]?order)\s*[:–-]\s*/i, '');
   if (/^GMK\b/i.test(s) && /\(CYL\)/i.test(s)) s = s.replace(/\s*\(CYL\)/i, '').replace(/^GMK\s+/i, 'GMK CYL ');
   s = s.replace(/\s+(?:keycaps?|keycap set)\b(?=\s+R\d)/i, '');
   s = s.replace(/\s+(?:keycaps?|keycap set|keyboard kit|keyboard|barebones? kit|kit)\s*$/i, '');
@@ -186,10 +186,12 @@ export function parseTitle(title, ref = new Date()) {
   let name = cut > 0 ? rest.slice(0, cut) : rest;
   let note = cut > 0 ? rest.slice(cut).replace(/^\s*[|–—-]\s*/, '').trim() : '';
   name = name.replace(/[.!]+$/, '').trim();
-  const profile = PROFILES.find((p) => p.re.test(name))?.id ?? null;
+  // "SENSY Seal80 DCS Night Special Edition Barebone Kit" is a board named after a DCS set, not keycaps
+  const board = /\b(barebones?|keyboard)\b/i.test(raw) && !/keycaps?|keyset/i.test(raw) && layoutOf(raw);
+  const profile = board ? null : PROFILES.find((p) => p.re.test(name))?.id ?? null;
   const layout = profile ? null : layoutOf(raw);
   // parts and extras for a board aren't the board: "Neo80v2 Spare Parts", "DC60 EC PCB", "Cat 60 PCB"
-  const part = /\b(pcbs?|plates?|spare parts?|parts|case only|foams?|weights?|stabili[sz]ers?|stabs|switch(es)?|desk ?mats?|desk ?pads?|artisans?|cables?|dynapak|conversion kit|add-?ons?|extras?|accessor(y|ies)|wrist ?rest)\b/i.test(name)
+  const part = /\b(pcbs?|plates?|spare parts?|parts|case only|(?:top|bottom) case|foams?|weights?|stabili[sz]ers?|stabs|switch(es)?|desk ?mats?|desk ?pads?|artisans?|cables?|dynapak|conversion kit|add-?ons?|extras?|accessor(y|ies)|wrist ?rest)\b/i.test(name)
     && !/\bkeyboard kit\b|\bbarebones?\b/i.test(name);
   const category = profile && !/\b(desk ?mats?|desk ?pads?|artisans?|cables?)\b/i.test(name) || !part && /keyset|keycap|novelt/i.test(raw) ? 'keycaps'
     : part ? 'parts'
