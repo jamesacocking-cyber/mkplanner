@@ -59,7 +59,10 @@ const sun = new THREE.DirectionalLight(0xffffff, 1);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -340, right: 340, top: 340, bottom: -340, near: 10, far: 2400 });
+// Depth bias plus a normal offset (in mm): without the offset, the caps' steep side walls,
+// which face the light at a grazing angle, shadow themselves in a jagged sawtooth.
 sun.shadow.bias = -0.0005;
+sun.shadow.normalBias = 0.8;
 sun.shadow.blurSamples = 16;
 scene.add(sun, sun.target);
 
