@@ -113,7 +113,13 @@ The page groups bottom-out forces into Milktooth-style weight tiers (`src/weight
 
 - **Photos**: add, drop or paste them; tick the ones to use and move one to the front. *Try with sample renders* loads three renders from the 3D viewer (`src/img/wallpaper-samples/`).
 - **Screens**: ultrawide 3440 × 1440 and 2560 × 1080, 32:9 5120 × 1440, 4K, QHD, 5K, MacBook Pro 14", recent iPhones, Pixel Pro XL and Galaxy S25 Ultra, or a custom size. Phone sizes can show a lock screen clock in the preview (it isn't in the file).
-- **Styles**: Full bleed, Floating (photo on a blurred, glowing or plain backdrop), Collage (all ticked photos, laid out to suit their shapes), Prints (scattered instant-camera prints, shuffle for a new arrangement), Keycap mosaic, Halftone, Palette card (photo and its colour swatches with hex codes).
+- **Cut-out scenes**: each ticked photo (up to four) is deep etched in the browser with IMG.LY's open-source background remover (`vendor/background-removal/`, AGPL; the ISNet model, about 80 MB, downloads once from IMG.LY's CDN and is cached; the cut-out is saved with the photo). The boards are then set into a generated scene, code in `src/wallpaper-scenes.js`:
+  - *Hyper bloom*: oversized glowing flowers in soft and sharp focus, bokeh and a light bloom (moods: sunset magenta, electric orchid, citrus jungle).
+  - *Neo noir micro industrial*: dark drafting grid, spotlight, neon rim light and floor reflection, rain, micro type spec block, callouts, barcode and hazard tape.
+  - *Hyper individualism*: clashing colour fields, giant title type, pattern panels, torn notes, marker scribbles, starbursts and die-cut sticker boards with tape.
+  - *Digi-cute*: pastel pixel grid, retro OS windows, chrome bubbles, pixel hearts, blob faces, the mascot and a speech bubble.
+  Every scene has trend colours or colours from the board, a decoration amount, board size and tilt, and Shuffle for a new layout. The title and second line are set into the design. Drag a board to move it, scroll or pinch to resize, Shift + scroll to tilt.
+- **Photo styles**: Full bleed, Floating (photo on a blurred, glowing or plain backdrop), Collage (all ticked photos, laid out to suit their shapes), Prints (scattered instant-camera prints, shuffle for a new arrangement), Keycap mosaic, Halftone, Palette card (photo and its colour swatches with hex codes).
 - **Colour**: a palette is pulled from the first photo; pick its accent. Grades (vivid, faded film, warm, cool, black and white, duotone), vignette and grain.
 - **Text**: title and second line in Helvetica, the GMK legend font (OpenCherry) or monospace.
 - Drag the preview to move a photo inside its frame; scroll or pinch to zoom. **Download** saves a PNG or JPEG at full size; on a phone *Save to Photos…* opens the share sheet.

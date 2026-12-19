@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wallpaper creator – mkplanner</title>
-  <meta name="claude:search" content="Make desktop and phone wallpapers from photos of your keyboards: ultrawide, 4K and phone sizes, styles such as full bleed, floating print, collage, scattered prints, keycap mosaic, halftone and palette card, with colour grades, text and PNG export.">
+  <meta name="claude:search" content="Make desktop and phone wallpapers from photos of your keyboards: the board is cut out of the photo automatically and set into generated scenes in four graphic design trends (Hyper bloom, Neo noir micro industrial, Hyper individualism, Digi-cute), or used in photo styles such as full bleed, floating print, collage, scattered prints, keycap mosaic, halftone and palette card, with colour grades, text and PNG export.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
   <link rel="stylesheet" href="src/wallpaper.css">
@@ -31,6 +31,7 @@
             </div>
           </div>
         </div>
+        <p class="cut-status" id="cutStatus" hidden></p>
         <p class="hint" id="hint">Drag the picture to move it, scroll or pinch to zoom.</p>
         <div class="export">
           <span class="size" id="sizeLabel"></span>
@@ -47,7 +48,7 @@
         <div class="group">
           <div class="group-head"><h2>Photos</h2><label class="btn small">Add<input type="file" accept="image/*" multiple hidden data-add></label></div>
           <ul class="thumbs" id="thumbs"></ul>
-          <p class="note" id="thumbNote">Tick the photos to use. Collage and Prints use all ticked photos, the other styles use the first.</p>
+          <p class="note" id="thumbNote">Tick the photos to use. Scenes cut out up to four, Collage and Prints use all ticked photos, the other photo styles use the first.</p>
         </div>
 
         <div class="group">
@@ -89,14 +90,15 @@
           <h2>Text</h2>
           <input id="title" type="text" placeholder="Title, e.g. Pangea · Dualshot R2" autocomplete="off">
           <input id="subtitle" type="text" placeholder="Second line (optional)" autocomplete="off">
-          <label class="row"><span>Font</span>
+          <label class="row overlay-only"><span>Font</span>
             <select id="font">
               <option value="helvetica">Helvetica</option>
               <option value="cherry">GMK legend (OpenCherry)</option>
               <option value="mono">Monospace</option>
             </select>
           </label>
-          <label class="row"><span>Place</span>
+          <p class="note" id="sceneNote" hidden>Cut-out scenes set your title and second line into the design.</p>
+          <label class="row overlay-only"><span>Place</span>
             <select id="textPos">
               <option value="bl">Bottom left</option>
               <option value="bc">Bottom centre</option>
@@ -106,8 +108,8 @@
               <option value="tr">Top right</option>
             </select>
           </label>
-          <label class="row"><span>Size</span><input type="range" id="textSize" min="0.4" max="2.5" step="0.05"></label>
-          <div class="row"><span>Colour</span>
+          <label class="row overlay-only"><span>Size</span><input type="range" id="textSize" min="0.4" max="2.5" step="0.05"></label>
+          <div class="row overlay-only"><span>Colour</span>
             <div class="seg" role="group" aria-label="Text colour" id="textColor">
               <button type="button" data-v="white">White</button>
               <button type="button" data-v="black">Black</button>
