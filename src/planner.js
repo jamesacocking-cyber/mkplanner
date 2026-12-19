@@ -36,21 +36,28 @@ const aud = (n) => (n == null ? '–' : `A$${n.toLocaleString('en-AU', { minimum
 const num = (v) => (v === '' || v == null ? null : Number(v));
 const fmtDay = (d) => new Date(`${d}T00:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
 
-// The priced parts of a group buy: the tracker's `parts` when it has them, else its kit rows
-// sorted by name into case kits, plates and PCBs.
+// The priced parts of a group buy: the tracker's `parts` (kit, plate and PCB rows from the GB
+// post and from each shop, Oceania shops first) when it has them, else its kit rows sorted by
+// name. A row with inKit is a plate or PCB choice inside a kit, priced as the extra over the
+// kit's cheapest option. available: false means sold out.
 const PART_TYPES = [['kit', 'Case'], ['plate', 'Plate'], ['pcb', 'PCB']];
 function partsOf(gb) {
   const rows = gb.parts?.length ? gb.parts : (gb.kits ?? []).map((k) => ({
     ...k, type: /plate/i.test(k.name) ? 'plate' : /\bpcb\b/i.test(k.name) ? 'pcb' : 'kit',
   }));
-  return rows.filter((r) => r.price != null).map((r, i) => ({
-    i, type: PART_TYPES.some(([t]) => t === r.type) ? r.type : 'other', name: r.name,
+  return rows.map((r, i) => ({ ...r, i })).filter((r) => r.price != null).map((r) => ({
+    i: r.i, type: PART_TYPES.some(([t]) => t === r.type) ? r.type : 'other',
+    name: r.name === 'From' ? 'Kit (lowest price on the group buy post)' : r.name.replace(/\u00a0/g, ' '),
     price: r.price, currency: r.currency ?? 'USD', aud: gbToAud(r.price, r.currency ?? 'USD', gbFx),
+    shop: r.shop ?? null, region: r.region ?? null, url: r.url ?? null, inKit: !!r.inKit, soldOut: r.available === false,
   }));
 }
+// Default choice: the first in-stock shop listing (Oceania shops come first), else the GB post's price.
+const defaultPart = (opts) => opts.find((o) => o.shop && !o.soldOut) ?? opts.find((o) => !o.soldOut) ?? opts[0];
+const whereOf = (p) => (p.shop ? `${p.shop}${p.region ? ` (${p.region})` : ''}` : 'group buy post');
 
 function sizeOf(gb) {
-  const text = `${gb?.size ?? ''} ${gb?.name ?? ''} ${gb?.note ?? ''} ${gb?.title ?? ''}`;
+  const text = `${gb?.layout ?? ''} ${gb?.size ?? ''} ${gb?.name ?? ''} ${gb?.note ?? ''} ${gb?.title ?? ''}`;
   return sizes.find((s) => s.match.test(text)) ?? null;
 }
 
@@ -137,11 +144,15 @@ function lines(b) {
       const pick = b.gb.pick[type];
       if (opts.length) {
         if (pick === 'none') continue;
-        const p = opts.find((o) => o.i === pick) ?? opts[0];
+        const p = opts.find((o) => o.i === pick) ?? defaultPart(opts);
+        const base = type === 'kit' ? board.name : `${board.name} ${p.name}`;
         out.push({
-          key: `gb:${type}`, part: label, name: p.name.toLowerCase().startsWith(board.name.toLowerCase()) ? p.name : `${board.name} ${p.name}`, url: board.url,
-          detail: `${p.currency === 'AUD' ? '' : `${p.currency} ${p.price} on the group buy page, `}${board.end ? `group buy ends ${fmtDay(board.end)}` : 'group buy live'}`,
-          aud: p.aud,
+          key: `gb:${type}`, part: label, url: p.url ?? board.url,
+          name: type === 'kit' && !/^Kit \(/.test(p.name) ? (p.name.toLowerCase().includes(board.name.toLowerCase()) ? p.name : `${board.name} ${p.name}`) : base,
+          detail: [p.inKit ? 'option inside the kit, extra over its cheapest choice' : null, `from ${whereOf(p)}`,
+            p.currency === 'AUD' ? null : `${p.currency} ${p.price}`, p.soldOut ? 'sold out' : null,
+            board.end ? `group buy ends ${fmtDay(board.end)}` : null].filter(Boolean).join(', '),
+          aud: p.aud, missing: p.soldOut,
         });
       } else {
         const m = b.gb.manual[type];
@@ -247,7 +258,7 @@ function renderBoard(b) {
         el('strong', {}, board.name),
         el('div', { class: 'bmeta' }, [
           board.note, sizeOf(board)?.label,
-          board.start || board.end ? `Group buy ${board.start ? fmtDay(board.start) : '?'} to ${board.end ? fmtDay(board.end) : '?'}` : 'Group buy live',
+          board.start && board.end ? `Group buy ${fmtDay(board.start)} to ${fmtDay(board.end)}` : board.end ? `Group buy ends ${fmtDay(board.end)}` : board.start ? `Group buy opened ${fmtDay(board.start)}` : 'Group buy live',
           oce.length ? `Oceania: ${oce.join(', ')}` : null,
         ].filter(Boolean).join(' · ')),
         el('div', { class: 'bmeta' }, el('a', { href: board.url, target: '_blank', rel: 'noopener' }, 'Group buy page')))].filter(Boolean));
@@ -268,12 +279,13 @@ function renderBoard(b) {
     const group = el('fieldset', { class: 'opt' }, el('legend', {}, label));
     if (opts.length) {
       const name = `pick-${type}`;
-      const pick = b.gb.pick[type] ?? opts[0].i;
+      const pick = b.gb.pick[type] ?? defaultPart(opts).i;
       const choose = (v) => { b.gb.pick[type] = v; update(); };
       for (const p of opts) {
-        group.append(el('label', { class: 'check' },
-          el('input', { type: 'radio', name, checked: pick === p.i, onchange: () => choose(p.i) }),
-          el('span', {}, p.name), el('span', { class: 'price' }, aud(p.aud))));
+        group.append(el('label', { class: `check${p.soldOut ? ' soldout' : ''}` },
+          el('input', { type: 'radio', name, checked: pick === p.i, disabled: p.soldOut && pick !== p.i, onchange: () => choose(p.i) }),
+          el('span', { class: 'oname' }, p.name, el('span', { class: 'bmeta' }, ` ${whereOf(p)}${p.inKit ? ', option in the kit' : ''}${p.soldOut ? ', sold out' : ''}`)),
+          el('span', { class: 'price' }, p.inKit ? `+${aud(p.aud)}` : aud(p.aud))));
       }
       group.append(el('label', { class: 'check' },
         el('input', { type: 'radio', name, checked: pick === 'none', onchange: () => choose('none') }),

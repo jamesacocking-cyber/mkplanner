@@ -94,3 +94,6 @@
   .builds .lab { display: none; }
   .kit .check { min-width: 0; flex: 1 1 100%; }
 }
+.opt .check .oname { display: flex; flex-direction: column; }
+.opt .check .oname .bmeta { font-size: 12px; }
+.opt .check.soldout { opacity: .5; }
