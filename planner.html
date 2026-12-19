@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Build planner – mkplanner</title>
-  <meta name="claude:search" content="Plan a keyboard build: pick one of three boards, a tactile switch from the switch tracker (cheapest shop), screw-in stabilisers and a GMK keycap set with its kits, and get a parts checklist with quantities and a total cost in Australian dollars. Builds are saved on this device and can be shared as a link.">
+  <meta name="claude:search" content="Plan a keyboard build from a keyboard in a live group buy: pick its case, plate and PCB, an in-stock tactile switch (heaviest first) and stabilisers, and get a parts checklist with quantities and a total in Australian dollars. Builds are saved on this device and can be shared as a link.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
   <link rel="stylesheet" href="src/planner.css">
@@ -31,12 +31,12 @@
       <div class="parts">
         <section class="part" id="boardPart">
           <h2>Board</h2>
-          <div class="boards" id="boards" role="radiogroup" aria-label="Board"></div>
           <div class="row">
-            <label class="check"><input type="checkbox" id="boardOwned"> I already own this board (left out of the total)</label>
+            <select id="gb" aria-label="Keyboard group buy"></select>
           </div>
-          <div class="row" id="boardPriceRow"></div>
-          <p class="hint" id="boardHint"></p>
+          <p class="hint" id="gbNote"></p>
+          <div class="gbcard" id="gbCard"></div>
+          <div class="options" id="gbParts"></div>
         </section>
 
         <section class="part">
@@ -46,8 +46,8 @@
           </div>
           <div class="row" id="switchCustom" hidden></div>
           <div class="row">
+            <label class="inline">Keys <input id="keys" type="number" min="1" max="200" step="1" inputmode="numeric"></label>
             <label class="inline">Spares <input id="spares" type="number" min="0" max="50" step="1" inputmode="numeric"></label>
-            <label class="check"><input type="checkbox" id="prefOnly"> Medium to heavy only</label>
           </div>
           <p class="hint" id="switchHint"></p>
         </section>
@@ -58,18 +58,10 @@
             <select id="stab" aria-label="Stabilisers"></select>
           </div>
           <div class="row" id="stabCustom" hidden></div>
-          <p class="hint" id="stabHint"></p>
-        </section>
-
-        <section class="part">
-          <h2>Keycaps</h2>
           <div class="row">
-            <input id="setSearch" type="search" placeholder="Search 528 GMK sets, or type any set name" autocomplete="off" spellcheck="false" list="setList">
-            <datalist id="setList"></datalist>
+            <label class="inline">2u stabilisers <input id="twoU" type="number" min="0" max="12" step="1" inputmode="numeric"></label>
           </div>
-          <div class="setcard" id="setCard"></div>
-          <div class="kits" id="kits"></div>
-          <p class="hint" id="kitHint"></p>
+          <p class="hint" id="stabHint"></p>
         </section>
 
         <section class="part">
@@ -92,10 +84,9 @@
     </div>
 
     <footer>
-      Switches and the exchange rate come from the <a href="switches.html">tactile switch tracker</a>; keycap sets from
-      <a href="https://matrixzj.github.io/docs/gmk-keycaps/">Keycaps Info From Matrix</a>.
-      Board, stabiliser and kit prices are starting points from the shops linked beside them (checked 18 Dec 2026), and every price can be overwritten.
-      Builds are saved in this browser; Copy link carries one to another device.
+      Boards are the keyboards in a live group buy on the <a href="groupbuys.html">group buy tracker</a>, which checks every day: a board appears when its group buy opens and drops off when it closes.
+      Case, plate and PCB prices are read from each group buy page. Switches are the tactiles in stock at a tracked shop on the <a href="switches.html">switch tracker</a>, heaviest bottom-out first, at the cheapest shop.
+      Every price is in Australian dollars and can be overwritten. Builds are saved in this browser, and Copy link carries one to another device.
     </footer>
   </div>
   <script src="src/theme.js"></script>

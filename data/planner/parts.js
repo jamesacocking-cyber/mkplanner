@@ -1,30 +1,18 @@
-// Prices for the build planner (planner.html). Every price here is a starting point the
-// page lets you overwrite, so check the shop before buying. "cur" is the currency the shop
-// charges in; US dollars are converted to AUD with the rate the switch tracker fetches daily.
-// Checked 18 Dec 2026.
-
-// Boards: the three James owns, so the planner treats them as owned unless you untick that.
-export const boardPrices = {
-  'pangea-fullsize': {
-    amt: 340, cur: 'USD', note: 'Milktooth estimate for the Pangea full size',
-    url: 'https://milktooth.com/catalog/item/bowl-keyboards-pangea-mini-0304',
-  },
-  neo65: {
-    amt: 99.99, cur: 'USD', note: 'Divinikey: case, weight and tri-mode hotswap PCB; plate sold separately',
-    url: 'https://divinikey.com/products/qwertykeys-neo65-case-and-weight',
-  },
-  constellation: {
-    amt: 269, cur: 'USD', note: 'Milktooth estimate for the polycarbonate Constellation',
-    url: 'https://milktooth.com/catalog/item/aeboards-constellation-0291-polycarbonate',
-  },
-};
-
-// PCB screw-in stabilisers (all three boards take them).
-//   set:     a bundle with `twoU` 2u stabs plus a 6.25u and a 7u wire (covers one spacebar)
+// Stabiliser prices for the build planner (planner.html). Shops charge in US dollars; the page
+// shows everything in AUD, converted with the rate the switch tracker fetches. Checked 19 Dec 2026.
+//
+// PCB screw-in stabilisers.
+//   set:     a bundle with `twoU` 2u stabs plus spacebar wires (covers one spacebar)
 //   extra2u: an add-on pack of `twoU` 2u stabs for boards needing more than the set has
 //   each:    sold one stabiliser at a time, any size
 // With a set but no add-on, extra 2u stabs are covered by buying another set.
 export const stabs = [
+  {
+    // James's preferred stabilisers (2026-12-19).
+    id: 'swagkeys-knight-v4', name: 'Swagkeys Knight V4 screw-in', cur: 'USD',
+    set: { amt: 15, twoU: 4, label: 'set (4 × 2u, 6.25u and 7u wires)' },
+    url: 'https://divinikey.com/products/swagkeys-knight-stabilizers',
+  },
   {
     id: 'tx-ap-screw', name: 'TX AP screw-in (Rev 4)', cur: 'USD',
     set: { amt: 11, twoU: 4, label: 'base set (4 × 2u, 6.25u and 7u wires)' },
@@ -43,18 +31,16 @@ export const stabs = [
   },
 ];
 
-// Rough group buy prices for GMK kits, used until you type the real price in.
-// GMK base kits have run about US$120 to US$150 at Divinikey, CannonKeys and KBDfans in 2026.
-export const kitEstimates = [
-  { match: /artisan/i, amt: 60 },
-  { match: /space|bars/i, amt: 40 },
-  { match: /num|40s|forties/i, amt: 55 },
-  { match: /novelt/i, amt: 50 },
-  { match: /alpha|mods?\b|accent|icon/i, amt: 70 },
-  { match: /international|norde|iso|ergo|extension|addition|rama/i, amt: 50 },
-  { match: /base|core|all|standard|set/i, amt: 135 },
+// Keys (so switches) and 2u stabilisers for a board size, used until you type the real count.
+export const sizes = [
+  { match: /\b(40|4[0-9])\s*%|\b40s?\b/i, label: '40%', keys: 47, twoU: 2 },
+  { match: /\b(60|6[0-4])\s*%|\b60\b|hhkb/i, label: '60%', keys: 61, twoU: 4 },
+  { match: /\b(65|6[5-9])\s*%|\b65\b|\b6[5-8]\b/i, label: '65%', keys: 68, twoU: 4 },
+  { match: /\b(75|7[0-9])\s*%|\b75\b/i, label: '75%', keys: 84, twoU: 4 },
+  { match: /tkl|tenkeyless|\b80\s*%|\b87\b|\b88\b/i, label: 'TKL', keys: 87, twoU: 4 },
+  { match: /\b(96|98|1800)\b|\b9[0-9]\s*%/i, label: '96%', keys: 100, twoU: 6 },
+  { match: /full[\s-]?size|\b10[0-9]\b|\b100\s*%|\b122\b/i, label: 'Full size', keys: 104, twoU: 7 },
 ];
-export const kitEstimate = (kit) => kitEstimates.find((e) => e.match.test(kit))?.amt ?? 50;
 
 // Quick-add rows in the Extras section (prices left blank for you to fill in).
-export const extraPresets = ['Plate', 'Switch lube', 'Switch films', 'Shipping', 'Import GST'];
+export const extraPresets = ['Switch lube', 'Switch films', 'Shipping', 'Import GST'];
