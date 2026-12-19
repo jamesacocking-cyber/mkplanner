@@ -519,10 +519,49 @@ function render(cv, W, H, preview) {
   ctx.fillStyle = '#16171a'; ctx.fillRect(0, 0, W, H);
   ctx.imageSmoothingQuality = 'high';
   if (isScene()) drawScene(ctx, W, H, u); else DRAW[S.style](ctx, W, H, u);
+  if (isScene() && preview && (W !== render.lastW || H !== render.lastH)) { render.lastW = W; render.lastH = H; thumbs(); }
   ctx.restore();
   finish(ctx, W, H, u);
   drawText(ctx, W, H, u);
   if (preview && S.guides && size().phone) drawGuides(ctx, W, H, u);
+  if (preview && isScene()) drawHandles(ctx);
+}
+
+// Resize and rotate handles around the selected board (preview only).
+const cssPx = () => view.width / Math.max(1, view.clientWidth); // canvas pixels per screen pixel
+function handleSpots() {
+  const id = selected === undefined ? lastPl[0]?.p.id : selected;
+  const b = lastPl.find((q) => q.p.id === id);
+  if (!b) return null;
+  const k = cssPx(), { x, y, w, h } = b.box, m = 9 * k;
+  const inside = ([px, py]) => [clamp(px, m, view.width - m), clamp(py, m, view.height - m)]; // keep handles grabbable when the board runs off the edge
+  const above = y - 34 * k >= m; // the turn handle goes below the board if there's no room above
+  const top = inside([x + w / 2, above ? y : y + h]);
+  return { b, corners: [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(inside), rotate: inside([x + w / 2, above ? y - 34 * k : y + h + 34 * k]), top };
+}
+function drawHandles(ctx) {
+  const hs = handleSpots(); if (!hs) return;
+  const k = cssPx(), { x, y, w, h } = hs.b.box;
+  ctx.save();
+  ctx.lineWidth = 1.5 * k; ctx.setLineDash([6 * k, 4 * k]);
+  ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.strokeRect(x + k, y + k, w, h);
+  ctx.strokeStyle = '#fff'; ctx.strokeRect(x, y, w, h); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(...hs.top); ctx.lineTo(...hs.rotate); ctx.stroke();
+  for (const [cx, cy] of [...hs.corners, hs.rotate]) {
+    ctx.beginPath(); ctx.arc(cx, cy, 7 * k, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 4 * k; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.lineWidth = 2.5 * k; ctx.strokeStyle = '#f26b1d'; ctx.stroke();
+  }
+  ctx.fillStyle = '#f26b1d'; ctx.font = `${11 * k}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('⟳', hs.rotate[0], hs.rotate[1] + 0.5 * k);
+  ctx.restore();
+}
+function handleAt(px, py) {
+  const hs = handleSpots(); if (!hs) return null;
+  const R = 18 * cssPx(), near = ([x, y]) => Math.hypot(px - x, py - y) <= R;
+  if (near(hs.rotate)) return { kind: 'rotate', b: hs.b };
+  if (hs.corners.some(near)) return { kind: 'corner', b: hs.b };
+  return null;
 }
 
 
@@ -534,7 +573,10 @@ let remover = null, cutQueue = Promise.resolve();
 function cropAlpha(img) {
   const c = canvas(img.width, img.height), x = c.getContext('2d', { willReadFrequently: true });
   x.drawImage(img, 0, 0);
-  const d = x.getImageData(0, 0, c.width, c.height).data;
+  const px = x.getImageData(0, 0, c.width, c.height), d = px.data;
+  // drop the faint haze the model keeps from desk shadows, keep the board's own soft edges
+  for (let i = 3; i < d.length; i += 4) d[i] = d[i] < 70 ? 0 : d[i] > 190 ? 255 : Math.round(((d[i] - 70) / 120) * 255);
+  x.putImageData(px, 0, 0);
   let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
   for (let y = 0; y < c.height; y++) for (let i = 0; i < c.width; i++) if (d[(y * c.width + i) * 4 + 3] > 24) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) return c;
@@ -564,7 +606,7 @@ function ensureCuts() {
         setStatus(`Couldn't cut out ${p.name}: ${e.message ?? e}. The scene uses the whole photo instead.`);
         await new Promise((r) => setTimeout(r, 4000));
       }
-      p.cutting = false; draw();
+      p.cutting = false; draw(); thumbs();
     }
     setStatus('');
   });
@@ -653,22 +695,41 @@ function drawBoards(ctx, W, H, pl, fx = {}) {
       if (fx.hard) ring(fx.hard.dx, fx.hard.dy, hex(fx.hard.colour));
       if (fx.outline) ring(0, 0, hex(fx.outline.colour));
     }
-    at(b, b.src);
+    if (fx.mono && FILTER_OK) { ctx.save(); ctx.filter = 'grayscale(1) contrast(1.15)'; at(b, b.src); ctx.restore(); } else at(b, b.src);
     hits.push({ kind: 'place', p: b.p, x: -b.w / 2, y: -b.h / 2, w: b.w, h: b.h, rot: b.rot, cx: b.cx, cy: b.cy, W, H, fit: b.s / ((b.p.place?.s ?? 1) * opt(S.style, 'boardSize')) });
   }
 }
 
-function drawScene(ctx, W, H, u) {
+// ---------- monthly editions: five versions of each scene style ----------
+let editions = { latest: null, list: [] }, edition = null;
+const versionList = (style = S.style) => edition?.styles?.[style] ?? [];
+const versionIdx = (style = S.style) => clamp(S.versions?.[style] ?? 0, 0, Math.max(0, versionList(style).length - 1));
+async function loadEditions() {
+  try {
+    const idx = await (await fetch('data/wallpaper/editions/index.json', { cache: 'no-cache' })).json();
+    editions = { latest: idx.latest, list: idx.editions ?? [] };
+    if (S.edition && !editions.list.some((e) => e.id === S.edition)) S.edition = null;
+    await loadEdition(S.edition ?? editions.latest);
+  } catch (e) { console.warn('No wallpaper editions', e); }
+}
+async function loadEdition(id) {
+  edition = await (await fetch(`data/wallpaper/editions/${id}.json`, { cache: 'no-cache' })).json();
+  buildStyleOpts(); draw();
+}
+
+let lastPl = [], selected; // undefined: the first board // the boards as last drawn in the preview, and the one with handles
+function drawScene(ctx, W, H, u, vIdx = versionIdx()) {
   if (!primary()) return;
   ensureCuts();
   const pl = placements(W, H);
+  lastPl = pl;
   const kb = pl.reduce((a, b) => {
     const x0 = Math.min(a.x, b.box.x), y0 = Math.min(a.y, b.box.y);
     return { x: x0, y: y0, w: Math.max(a.x + a.w, b.box.x + b.box.w) - x0, h: Math.max(a.y + a.h, b.box.y + b.box.h) - y0 };
   }, { ...pl[0].box });
   const api = {
     ctx, W, H, u, kb, boxes: pl.map((b) => b.box), r: rng(opt(S.style, 'seed') * 31 + 7), pal: palette(), accent: accent(),
-    title: S.title.trim(), sub: S.subtitle.trim(), opt: (k) => opt(S.style, k),
+    title: S.title.trim(), sub: S.subtitle.trim(), opt: (k) => opt(S.style, k), v: versionList()[vIdx] ?? {},
     fonts: {
       sans: '"Geist", "Helvetica Neue", Helvetica, Arial, sans-serif', mono: '"Geist Mono", ui-monospace, Menlo, Consolas, monospace',
       pixel: '"Geist Pixel", "Geist Mono", ui-monospace, monospace', serif: '"Didot", "Bodoni 72", "Playfair Display", Georgia, serif',
@@ -689,6 +750,22 @@ function drawScene(ctx, W, H, u) {
   };
   ctx.save(); SCENES[S.style].draw(api); ctx.restore();
 }
+
+// Small previews of each version on the current screen shape and photos.
+const thumbs = debounce(() => {
+  const cs = document.querySelectorAll('#styleOpts canvas.thumb');
+  if (!cs.length || !primary()) return;
+  const { w, h } = size(), tw = 150, th = 84, k = Math.min(tw / w, th / h);
+  const keepHits = hits, keepPl = lastPl;
+  for (const c of cs) {
+    c.width = Math.round(w * k * 2); c.height = Math.round(h * k * 2);
+    c.style.aspectRatio = `${w} / ${h}`;
+    const x = c.getContext('2d'), W = c.width, H = c.height;
+    x.fillStyle = '#16171a'; x.fillRect(0, 0, W, H);
+    try { drawScene(x, W, H, Math.min(W, H) / 1000, Number(c.dataset.v)); } catch (e) { console.warn(e); }
+  }
+  hits = keepHits; lastPl = keepPl;
+}, 350);
 
 // ---------- page ----------
 const view = $('view'), box = $('canvasBox');
@@ -751,10 +828,31 @@ function refreshPalette() {
   }
 }
 
-function changed() { save(); draw(); }
+function changed() { save(); draw(); if (isScene()) thumbs(); }
 
 function buildStyleOpts() {
   const wrap = $('styleOpts'); wrap.textContent = '';
+  if (isScene() && versionList().length) {
+    const head = document.createElement('div'); head.className = 'row';
+    const lab = document.createElement('span'); lab.textContent = 'Edition';
+    const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Edition');
+    for (const e of editions.list) sel.append(new Option(e.id === editions.latest ? `${e.title} (latest)` : e.title, e.id, false, e.id === edition?.edition));
+    sel.onchange = () => { S.edition = sel.value === editions.latest ? null : sel.value; save(); loadEdition(sel.value); };
+    head.append(lab, sel); wrap.append(head);
+    const grid = document.createElement('div'); grid.className = 'versions'; grid.setAttribute('role', 'radiogroup'); grid.setAttribute('aria-label', 'Version');
+    versionList().forEach((v, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(i === versionIdx()));
+      b.title = v.blurb ?? v.name;
+      const c = document.createElement('canvas'); c.className = 'thumb'; c.dataset.v = i;
+      const n = document.createElement('span'); n.textContent = v.name;
+      b.append(c, n);
+      b.onclick = () => { (S.versions ??= {})[S.style] = i; for (const o of grid.children) o.setAttribute('aria-checked', String(o === b)); $('versionBlurb').textContent = v.blurb ?? ''; changed(); };
+      grid.append(b);
+    });
+    const blurb = document.createElement('p'); blurb.className = 'note'; blurb.id = 'versionBlurb'; blurb.textContent = versionList()[versionIdx()]?.blurb ?? '';
+    wrap.append(grid, blurb);
+    thumbs();
+  }
   for (const o of STYLES[S.style].opts) {
     const set = (v) => { (S.opts[S.style] ??= {})[o.k] = v; changed(); };
     if (o.type === 'button') {
@@ -799,10 +897,14 @@ function buildStyles() {
   syncStyles();
 }
 function syncStyles() {
-  for (const b of $('styles').querySelectorAll('button[data-id]')) b.setAttribute('aria-checked', String(b.dataset.id === S.style));
+  const wrap = $('styles'), optsEl = $('styleOpts');
+  for (const b of wrap.querySelectorAll('button[data-id]')) b.setAttribute('aria-checked', String(b.dataset.id === S.style));
+  // a scene's versions and options sit right under the scene buttons
+  const photoHead = [...wrap.querySelectorAll('.style-head')][1];
+  if (isScene() && photoHead) wrap.insertBefore(optsEl, photoHead); else wrap.after(optsEl);
   for (const el of document.querySelectorAll('.overlay-only')) el.hidden = isScene();
   $('sceneNote').hidden = !isScene();
-  $('hint').textContent = isScene() ? 'Drag a board to move it, scroll or pinch to resize it, Shift + scroll to tilt it.' : 'Drag the picture to move it, scroll or pinch to zoom.';
+  $('hint').textContent = isScene() ? 'Drag a board to move it. Drag a corner handle to resize it and the round handle to turn it (or scroll / pinch to resize). Tap a board to pick it.' : 'Drag the picture to move it, scroll or pinch to zoom.';
   if (!isScene()) setStatus('');
 }
 
@@ -895,16 +997,35 @@ function bindDrag() {
   const toCanvas = (e) => { const r = view.getBoundingClientRect(); return [(e.clientX - r.left) * view.width / r.width, (e.clientY - r.top) * view.height / r.height]; };
   view.addEventListener('pointerdown', (e) => {
     const [x, y] = toCanvas(e);
-    if (!pts.size) target = hitAt(x, y);
+    if (!pts.size) {
+      const hd = isScene() ? handleAt(x, y) : null;
+      if (hd) { // grab a handle: scale from the board's centre, or turn around it
+        const p = hd.b.p; p.place ??= { x: hd.b.cx / view.width, y: hd.b.cy / view.height, s: 1, r: 0 };
+        target = { kind: hd.kind, p, cx: hd.b.cx, cy: hd.b.cy, d0: Math.hypot(x - hd.b.cx, y - hd.b.cy), s0: p.place.s, a0: Math.atan2(y - hd.b.cy, x - hd.b.cx), r0: p.place.r };
+      } else {
+        target = hitAt(x, y);
+        if (isScene()) { selected = target?.kind === 'place' ? target.p.id : null; draw(); }
+      }
+    }
     pts.set(e.pointerId, [x, y]);
     if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
     if (target) { view.setPointerCapture(e.pointerId); view.classList.add('dragging'); }
   });
   view.addEventListener('pointermove', (e) => {
+    if (!target && e.pointerType === 'mouse' && isScene()) { // show what a press would grab
+      const [x, y] = toCanvas(e), hd = handleAt(x, y), h = hd ? null : hitAt(x, y);
+      view.style.cursor = hd ? (hd.kind === 'rotate' ? 'alias' : 'nwse-resize') : h ? 'grab' : 'default';
+    }
     if (!target || !pts.has(e.pointerId)) return;
     const [x, y] = toCanvas(e), [lx, ly] = pts.get(e.pointerId);
     pts.set(e.pointerId, [x, y]);
     const p = target.p;
+    if (target.kind === 'corner') { p.place.s = clamp(target.s0 * Math.hypot(x - target.cx, y - target.cy) / Math.max(1, target.d0), 0.1, 5); draw(); return; }
+    if (target.kind === 'rotate') {
+      let r = target.r0 + ((Math.atan2(y - target.cy, x - target.cx) - target.a0) * 180) / Math.PI;
+      if (!e.shiftKey) { const snap = Math.round(r / 15) * 15; if (Math.abs(r - snap) < 3) r = snap; } // gentle snap to 15°
+      p.place.r = ((r + 540) % 360) - 180; draw(); return;
+    }
     if (target.kind === 'place') { // a cut-out board: move it, pinch to resize
       p.place ??= { x: target.cx / target.W, y: target.cy / target.H, s: 1, r: 0 };
       if (pts.size === 2) {
@@ -930,6 +1051,7 @@ function bindDrag() {
     e.preventDefault();
     if (h.kind === 'place') {
       const p = h.p; p.place ??= { x: h.cx / h.W, y: h.cy / h.H, s: 1, r: 0 };
+      selected = p.id;
       if (e.shiftKey) p.place.r = clamp(p.place.r + Math.sign(e.deltaY || e.deltaX) * 2, -180, 180); // shift + scroll tilts
       else p.place.s = clamp(p.place.s * Math.exp(-e.deltaY * 0.0015), 0.15, 4);
     } else h.p.zoom = clamp(h.p.zoom * Math.exp(-e.deltaY * 0.0015), 1, 5);
@@ -963,10 +1085,11 @@ async function exportImage(mode) {
 // ---------- start ----------
 bindControls(); buildStyles(); buildStyleOpts(); bindDrag();
 preloadScenes().then(draw);
+loadEditions();
 Promise.all(['Geist', 'Geist Mono', 'Geist Pixel'].map((f) => document.fonts.load(`20px "${f}"`).catch(() => {}))).then(draw);
 try { const f = new FontFace('OpenCherry', 'url(fonts/OpenCherry-Regular.otf)'); document.fonts.add(f); f.load().then(draw, () => {}); } catch { /* no FontFace */ }
 for (const r of (await dbAll()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))) {
   try { await addPhoto(r.blob, r.name, r); } catch { dbDel(r.id); }
 }
 refreshPhotos();
-window.__wp = { get S() { return S; }, photos: () => photos, render, size, addFiles };
+window.__wp = { get S() { return S; }, handles: () => { const h = handleSpots(); return h && { corners: h.corners, rotate: h.rotate }; }, photos: () => photos, render, size, addFiles };
