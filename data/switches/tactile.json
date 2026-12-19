@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-19T18:56:53.112Z",
+ "checkedAt": "2026-12-19T21:46:44.638Z",
  "seededOn": "2026-12-16",
  "count": 296,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-19T18:56:53.112Z",
+   "checkedAt": "2026-12-19T21:46:44.638Z",
    "count": 50
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-19T18:56:53.112Z",
+   "checkedAt": "2026-12-19T21:46:44.638Z",
    "count": 19
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-19T18:56:53.112Z",
+   "checkedAt": "2026-12-19T21:46:44.638Z",
    "count": 5
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-19T18:56:53.112Z",
+   "checkedAt": "2026-12-19T21:46:44.638Z",
    "count": 11
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-19T18:56:53.112Z",
+   "checkedAt": "2026-12-19T21:46:44.638Z",
    "count": 71
   },
   "milktooth": {
@@ -76,7 +76,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-19T18:56:53.112Z",
+   "checkedAt": "2026-12-19T21:46:44.638Z",
    "count": 140
   }
  },
@@ -2652,7 +2652,7 @@
     "stem": "POM",
     "spring": "Gold-plated"
    },
-   "overview": "67g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Gold-plated spring, 5-pin. Factory lubed. This tactile switch is super comfortable to type on. We find a medium bump when pressing down, and the sound reminds us of rain falling on the window. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "67g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Gold-plated spring, 5-pin. Factory lubed. This tactile switch is super comfortable to type on. We find a medium bump when pressing down, and the sound reminds us of rain falling on the window. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "SFDvToF-HKg",
@@ -10828,13 +10828,18 @@
    "writeup": null,
    "stock": {
     "level": "low",
-    "qty": 2
+    "qty": 1
    },
    "stockLog": [
     {
      "at": "2026-12-18T09",
      "level": "low",
      "qty": 2
+    },
+    {
+     "at": "2026-12-19T21",
+     "level": "low",
+     "qty": 1
     }
    ],
    "firstSeen": "2026-12-16"
