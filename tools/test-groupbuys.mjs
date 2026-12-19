@@ -112,3 +112,97 @@ assert.equal(stageFrom('cancelled', 'production', null, true), 'cancelled');
 assert.equal(stageFrom(null, null, 'shipping', true), 'shipping');
 assert.equal(stageFrom(null, null, null, false), 'unknown');
 console.log('Stage detection OK.');
+
+// scope: GMK CYL, GMK MTNU and DCS keycaps; TKL (incl. 80%) and 60% keyboards
+import { layoutOf, inScope, cleanName, matchKey } from '../src/groupbuys-lib.js';
+import { parseMoney, shopRecords, alexotosRecords, keyAtlasProjects, keyAtlasRecords, mergeRecords, SHOPS } from './update-groupbuys.mjs';
+for (const [name, layout] of [['CAT 60', '60%'], ['Neo80v2', 'TKL'], ['Chamber TKL', 'TKL'], ['Beacon 80% (WK F13)', 'TKL'], ['Smurve80 R2', 'TKL'],
+  ['Gehirn60 MX', '60%'], ['HHKB Studio', '60%'], ['Neo65', null], ['Pangea', null], ['Keyboard with 60 keys', null], ['Ships in 60 days', null], ['Seal80 TKL, Nights Edition', 'TKL']]) {
+  assert.equal(layoutOf(name), layout, name);
+}
+assert.ok(inScope({ category: 'keycaps', profile: 'DCS' }));
+assert.ok(!inScope({ category: 'keycaps', profile: 'PBS' }), 'PBS is out');
+assert.ok(!inScope({ category: 'keyboards', layout: null }), '65% and others are out');
+assert.ok(!inScope({ category: 'parts', layout: '60%' }));
+assert.equal(cleanName('[Pre-Order] GMK CYL Burgundy Keycaps R6'), 'GMK CYL Burgundy R6');
+assert.equal(cleanName('GMK Draco (CYL)'), 'GMK CYL Draco');
+assert.equal(cleanName('[Pre-order] Nexus60 Custom Keyboard Kit'), 'Nexus60 Custom');
+assert.equal(matchKey({ category: 'keycaps', profile: 'GMK', name: 'GMK Pilot' }), matchKey({ category: 'keycaps', profile: 'GMK', name: 'GMK CYL Pilot' }));
+assert.equal(matchKey({ category: 'keycaps', profile: 'DCS', name: 'DCS Nights by Kaptain Mike' }), matchKey({ category: 'keycaps', profile: 'DCS', name: 'DCS Nights' }));
+assert.equal(matchKey({ category: 'keyboards', name: 'Seal80 TKL, Nights Edition' }), matchKey({ category: 'keyboards', name: 'Seal80 Night Edition' }));
+assert.notEqual(matchKey({ category: 'keycaps', profile: 'GMK', name: 'GMK CYL Gorp R2' }), matchKey({ category: 'keycaps', profile: 'GMK', name: 'GMK CYL Gorp' }), 'rounds stay apart');
+assert.deepEqual(parseMoney('$169 grand base'), { price: 169, currency: 'USD' });
+assert.deepEqual(parseMoney('C$399.00'), { price: 399, currency: 'CAD' });
+assert.deepEqual(parseMoney('€89 base'), { price: 89, currency: 'EUR' });
+assert.equal(parseMoney('TBA'), null);
+
+// sources (saved 19 Dec 2026)
+const json = async (f) => JSON.parse(await readFile(new URL(f, dir), 'utf8'));
+const today = new Date('2026-12-19T00:00:00Z');
+const nkAll = shopRecords(SHOPS.find((s) => s.id === 'novelkeys'), (await json('shop-novelkeys.json')).products, today);
+const nk = nkAll.filter((r) => !r.attachTo);
+assert.deepEqual(nk.map((r) => r.name), ['GMK MTNU 1976', 'GMK CYL Pilot', 'DCS Mudbeam'], 'wrist rests, components and old boards are skipped');
+assert.deepEqual([nk[0].listing.shop, nk[0].listing.price, nk[0].listing.currency, nk[0].listing.available], ['NovelKeys', 45, 'USD', true]);
+const kc2 = nkAll.find((r) => r.attachTo);
+assert.equal(kc2.attachTo, matchKey({ category: 'keyboards', name: 'Keycult No. 2/60' }), 'the Components product goes on the No. 2/60');
+assert.deepEqual(kc2.parts.filter((x) => x.type === 'pcb').map((x) => [x.name, x.price]), [['PCB - Hot Swap', 45], ['PCB - Solder', 40]]);
+assert.ok(kc2.parts.some((x) => x.type === 'plate' && x.name === 'Plate - Polycarbonate' && x.price === 30 && x.currency === 'USD'));
+const knc = shopRecords(SHOPS.find((s) => s.id === 'knc'), (await json('shop-keebzncables.json')).products, today);
+assert.deepEqual(knc.map((r) => [r.name, r.category, r.profile ?? r.layout, r.kind]),
+  [['GMK CYL Gorp R2', 'keycaps', 'GMK', 'Pre-order'], ['GMK CYL Burgundy R6', 'keycaps', 'GMK', 'Pre-order'], ['Nexus60 Custom', 'keyboards', '60%', 'Pre-order']], 'desk mats and switches are skipped');
+const ax = alexotosRecords(await json('alexotos-data.json'));
+assert.ok(ax.every((r) => r.category !== 'accessories' && !/desk|wrist/i.test(r.name)), 'Alexotos accessories are skipped');
+const pilot = ax.find((r) => r.name === 'GMK CYL Pilot');
+assert.deepEqual([pilot.end, pilot.kits[0].price, pilot.kits[0].currency, pilot.listings.length > 3], ['2026-12-19', 78, 'USD', true]);
+assert.equal(ax.find((r) => /beacon/i.test(r.name)).layout, 'TKL');
+const ka = keyAtlasRecords(keyAtlasProjects(await readFile(new URL('keyatlas-groupbuys.html', dir), 'utf8')));
+assert.equal(ka.length, 12);
+assert.ok(ka.some((r) => r.name === 'GMK Pilot' && r.url.startsWith('https://keyatlas.io/projects/')));
+
+// merging: one item per set, listings from every shop, old listings kept when a source couldn't be read
+const mergedSets = mergeRecords(new Map(), [...nk, ...knc, ...ax, ...ka], new Set(['shop:novelkeys', 'shop:knc', 'alexotos', 'keyatlas']), today);
+const all = [...mergedSets.values()].filter(inScope);
+const p = all.filter((i) => /pilot/i.test(i.name));
+assert.equal(p.length, 1, 'Pilot from NovelKeys, Alexotos and KeyAtlas is one item');
+assert.deepEqual([...p[0].sources].sort(), ['alexotos', 'keyatlas', 'shop:novelkeys']);
+assert.ok(p[0].listings.some((l) => l.shop === 'NovelKeys' && l.price === 26));
+assert.equal(p[0].end, '2026-12-19');
+assert.ok(!all.some((i) => /bad rabbit|zoltraak|koyo/i.test(i.name)), 'MAG, MW and SWG keycaps are out of scope');
+const again = mergeRecords(mergedSets, [...ax], new Set(['alexotos']), today);
+assert.ok([...again.values()].find((i) => /pilot/i.test(i.name)).listings.some((l) => l.shop === 'NovelKeys'), 'NovelKeys listing kept when NovelKeys wasn’t read');
+
+// board parts for the build planner
+import { partType, boardOfParts, withParts } from './update-groupbuys.mjs';
+assert.deepEqual(['Base', 'Keyboard + MX', 'Alu plate', 'Hotswap PCB', 'Case Only + FR4 Plate', 'HE Daughterboard + FPC', 'Brass weight'].map((n) => partType(n)),
+  ['kit', 'kit', 'plate', 'pcb', 'kit', 'pcb', 'other']);
+assert.equal(boardOfParts('Neo80 Cu - Parts (Pre-Order)'), 'Neo80 Cu');
+assert.equal(boardOfParts('[PRE-ORDER] Parts for Seal80 Nights Edition [Sensy Lab x Kaptain Mike]'), 'Seal80 Nights Edition');
+assert.equal(boardOfParts('Neo80v2 Spare Parts (Pre-Order)'), 'Neo80v2');
+assert.equal(boardOfParts('Neo80 Extra Parts - Purchasing Alone'), 'Neo80');
+assert.equal(boardOfParts('Cat 60 PCB'), 'Cat 60');
+const seal = { id: 1, title: '[PRE-ORDER] Seal80 TKL, Nights Edition', handle: 'seal80', published_at: '2026-12-01', tags: [], product_type: 'Keyboards',
+  options: [{ name: 'Top Case', values: ['WK', 'WKL'] }, { name: 'Swtichplate', values: ['Carbon Fiber', 'PEI'] }, { name: 'PCB Type', values: ['Hotswap', 'Solder'] }],
+  variants: [['WK', 'Carbon Fiber', 'Hotswap', 476], ['WK', 'Carbon Fiber', 'Solder', 465], ['WK', 'PEI', 'Hotswap', 500], ['WK', 'PEI', 'Solder', 489], ['WKL', 'Carbon Fiber', 'Solder', 465]]
+    .map(([option1, option2, option3, price]) => ({ option1, option2, option3, price: String(price), available: true })) };
+const sealParts = shopRecords(SHOPS.find((x) => x.id === 'sneakbox'), [seal], today)[0].parts;
+assert.deepEqual(sealParts.map((x) => [x.type, x.name, x.price, !!x.inKit]), [
+  ['kit', 'Seal80 TKL, Nights Edition', 465, false],
+  ['plate', 'Carbon Fiber plate', 0, true], ['plate', 'PEI plate', 24, true],
+  ['pcb', 'Hotswap PCB', 11, true], ['pcb', 'Solder PCB', 0, true]]);
+const board = withParts({ category: 'keyboards', kits: [{ name: 'Keyboard + MX', price: 465, currency: 'USD' }, { name: 'Alu plate', price: 35, currency: 'USD' }],
+  parts: [{ type: 'pcb', name: 'Solder PCB', price: 40, currency: 'USD', source: 'shop:novelkeys', shop: 'NovelKeys', region: 'US' }, { type: 'plate', name: 'Alu', price: 35, currency: 'AUD', source: 'shop:switchkeys', shop: 'SwitchKeys', region: 'AU' }] });
+assert.deepEqual(board.parts.map((x) => [x.type, x.name, x.source]), [['kit', 'Keyboard + MX', 'kits'], ['plate', 'Alu plate', 'kits'], ['plate', 'Alu', 'shop:switchkeys'], ['pcb', 'Solder PCB', 'shop:novelkeys']]);
+assert.equal(withParts({ category: 'keycaps', parts: [] }).parts, undefined);
+// parts sold on their own are attached to a tracked board, and kept when that shop isn't read
+const withBoard = mergeRecords(new Map(), [{ source: 'alexotos', category: 'keyboards', layout: '60%', name: 'Keycult No. 2/60', status: 'live', listings: [] }, kc2], new Set(['alexotos', 'shop:novelkeys']), today);
+const kc = [...withBoard.values()][0];
+assert.ok(kc.parts.some((x) => x.type === 'pcb' && x.source === 'shop:novelkeys'));
+assert.ok([...mergeRecords(withBoard, [], new Set(['alexotos']), today).values()][0].parts.some((x) => x.source === 'shop:novelkeys'));
+assert.ok(!([...mergeRecords(withBoard, [], new Set(['shop:novelkeys']), today).values()][0].parts ?? []).length, 'dropped once NovelKeys no longer lists it');
+
+// stale "live" threads
+assert.equal(parseTitle('[GB] Wired In Sonoma - Alu + Steel/Copper 65% | 4 Colorways | LIVE til Jul 31', new Date('2026-07-07T00:00:00Z')).end, '2026-07-31');
+assert.equal(statusNow({ source: 'geekhack', status: 'live', start: null, end: null, postedAt: '2026-07-07' }, today), 'closed', 'live with no end date, 5 months on');
+assert.equal(statusNow({ source: 'geekhack', status: 'live', start: null, end: null, postedAt: '2026-12-01' }, today), 'live');
+assert.equal(statusNow({ source: 'shop:knc', status: 'live', start: null, end: null, postedAt: '2026-07-07' }, today), 'live', 'shops say when they stop selling');
+console.log('Sources and merging OK.');

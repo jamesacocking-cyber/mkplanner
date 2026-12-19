@@ -1,5 +1,5 @@
 // Renders data/groupbuys/groupbuys.json (written by tools/update-groupbuys.mjs).
-import { STATUSES, MY_PROFILES, OPEN, UNDERWAY, DONE, statusNow, toAUD, baseKit, isOceania } from './groupbuys-lib.js';
+import { STATUSES, OPEN, UNDERWAY, DONE, statusNow, toAUD, baseKit, isOceania } from './groupbuys-lib.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -8,20 +8,24 @@ const STORE = { follow: 'mkplanner-groupbuys-following', kinds: 'mkplanner-group
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } };
 
-// What to show: James's profiles first, then other keycaps, then boards and the rest.
+// The tracker covers GMK keycaps (CYL and MTNU), DCS keycaps, and TKL and 60% keyboards.
 const KINDS = [
-  ...MY_PROFILES.map((p) => ({ id: p, label: p, test: (i) => i.profile === p })),
-  { id: 'other-caps', label: 'Other keycaps', test: (i) => i.category === 'keycaps' && !MY_PROFILES.includes(i.profile) },
-  { id: 'boards', label: 'Keyboards and other', test: (i) => i.category !== 'keycaps' },
+  { id: 'GMK', label: 'GMK CYL', title: 'GMK keycaps in the Cherry (CYL) profile' },
+  { id: 'MTNU', label: 'GMK MTNU', title: 'GMK keycaps in the MTNU profile' },
+  { id: 'DCS', label: 'DCS', title: 'DCS profile keycaps' },
+  { id: 'TKL', label: 'TKL', title: 'Tenkeyless and 80% keyboards' },
+  { id: '60%', label: '60%', title: '60% keyboards' },
 ];
-const kindOf = (i) => KINDS.find((k) => k.test(i))?.id ?? 'boards';
+const KIND_IDS = KINDS.map((k) => k.id);
+const kindOf = (i) => (i.category === 'keycaps' ? i.profile : i.layout);
+const storedKinds = () => { const k = (params.get('kinds')?.split(',') ?? load(STORE.kinds, KIND_IDS)).filter((x) => KIND_IDS.includes(x)); return k.length ? k : KIND_IDS; };
 
 const state = {
   show: ['current', 'open', 'done', 'all'].includes(params.get('show')) ? params.get('show') : 'current',
   q: params.get('q') ?? '',
   sort: params.get('sort') ?? 'closing',
   following: params.get('following') === '1',
-  kinds: new Set(params.get('kinds')?.split(',') ?? load(STORE.kinds, MY_PROFILES)),
+  kinds: new Set(storedKinds()),
   follow: new Set(load(STORE.follow, [])),
   wbAll: false,
 };
@@ -80,17 +84,21 @@ function when(i, s) {
 function card(i, rerender) {
   const s = statusNow(i, now);
   const base = baseKit(i.kits);
-  const oce = (i.vendors ?? []).filter(isOceania);
+  const vendors = whereToBuy(i);
+  const oce = vendors.filter((v) => v.oce);
   const img = imageUrl(i.image);
   const pic = img ? el('img', { src: img, alt: i.name, loading: 'lazy', referrerpolicy: 'no-referrer' }) : el('span', {}, 'No picture');
   if (img) pic.addEventListener('error', () => pic.replaceWith(el('span', {}, 'Picture unavailable')));
   const viewerProfile = i.profile === 'MTNU' ? 'mtnu' : 'gmk-cherry';
-  const kits = (i.kits ?? []).length > 1 || (i.vendors ?? []).length
+  const kits = (i.kits ?? []).length > 1 || vendors.length
     ? el('details', { class: 'more' },
-      el('summary', {}, [i.kits?.length ? `${i.kits.length} kit${i.kits.length === 1 ? '' : 's'}` : null, i.vendors?.length ? `${i.vendors.length} vendors` : null].filter(Boolean).join(', ')),
-      i.kits?.length ? el('table', {}, el('tbody', {}, i.kits.map((k) => el('tr', {},
+      el('summary', {}, [i.kits?.length > 1 ? `${i.kits.length} kits` : null, vendors.length ? `Where to buy (${vendors.length})` : null].filter(Boolean).join(', ')),
+      i.kits?.length > 1 ? el('table', {}, el('tbody', {}, i.kits.map((k) => el('tr', {},
         el('td', {}, k.name), el('td', { class: 'num' }, audText(k)), el('td', { class: 'num reg' }, k.currency === 'AUD' ? '' : money(k.price, k.currency)))))) : null,
-      i.vendors?.length ? el('table', {}, el('tbody', {}, i.vendors.map((v) => el('tr', {}, el('td', { class: 'reg' }, v.region), el('td', {}, v.name))))) : null)
+      vendors.length ? el('table', { class: 'buy' }, el('tbody', {}, vendors.map((v) => el('tr', { class: v.oce ? 'oce-row' : null },
+        el('td', { class: 'reg' }, v.region ?? ''),
+        el('td', {}, v.url ? el('a', { href: v.url, target: '_blank', rel: 'noopener' }, v.name) : v.name, v.available === false ? el('span', { class: 'reg' }, ' sold out') : null),
+        el('td', { class: 'num' }, v.price ? `from ${audText(v)}` : ''))))) : null)
     : null;
   return el('article', { class: `sw gb${DONE.includes(s) ? ' finished' : ''}` },
     star(i.id, rerender),
@@ -106,33 +114,60 @@ function card(i, rerender) {
       el('div', { class: 'meta' },
         (i.start || i.end) && el('span', {}, `${i.kind === 'Pre-order' ? 'Pre-order' : 'GB'} ${range(i.start, i.end)}`),
         i.designer && el('span', {}, `by ${i.designer}`),
-        i.eta && el('span', {}, `ETA ${i.eta}`),
+        i.eta && el('span', {}, `ETA ${i.eta.replace(/^eta[:\s]*/i, '')}`),
       ),
-      base && el('div', { class: 'price' }, el('b', {}, audText(base)), ` ${kitLabel(base.name)}`,
+      base && el('div', { class: 'price' }, base.name === 'From' ? 'From ' : null, el('b', {}, audText(base)), base.name === 'From' ? null : ` ${kitLabel(base.name)}`,
         base.currency !== 'AUD' && aud(base) != null ? el('span', { class: 'orig' }, ` (${money(base.price, base.currency)})`) : null),
-      (i.vendors ?? []).length ? el('div', { class: 'oce' + (oce.length ? '' : ' none') },
+      vendors.length ? el('div', { class: 'oce' + (oce.length ? '' : ' none') },
         oce.length ? `Oceania: ${oce.map((v) => v.name).join(', ')}` : 'No Oceania vendor listed') : null,
       i.update?.text && el('p', { class: 'update' }, el('time', { datetime: i.update.date }, `Update ${fmt(i.update.date)}`), i.update.text),
       kits,
       el('div', { class: 'links' },
-        el('a', { href: i.url, target: '_blank', rel: 'noopener' }, i.source === 'communikeys' ? 'Communikeys ↗' : 'Geekhack thread ↗'),
+        sourceLinks(i),
         i.viewerSet && el('a', { href: `viewer.html?set=${encodeURIComponent(i.viewerSet)}&profile=${viewerProfile}` }, 'Preview in 3D'),
       ),
     ),
   );
 }
 
-const showMatch = (s) => ({ current: [...OPEN, ...UNDERWAY, 'unknown'], open: OPEN, done: DONE, all: Object.keys(STATUSES) }[state.show].includes(s));
+// Shop listings, tracker vendor lists and the Geekhack vendor list, one row per shop, Oceania first.
+function whereToBuy(i) {
+  const rows = new Map();
+  const key = (n) => String(n ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  for (const l of i.listings ?? []) {
+    const k = key(l.shop);
+    const had = rows.get(k);
+    if (had && (had.price || !l.price)) continue;
+    rows.set(k, { name: l.shop, region: l.region, url: l.url, price: l.price, currency: l.currency, available: l.available });
+  }
+  for (const v of i.vendors ?? []) if (!rows.has(key(v.name))) rows.set(key(v.name), { name: v.name, region: v.region, url: v.url });
+  return [...rows.values()].map((v) => ({ ...v, oce: isOceania(v) }))
+    .sort((a, b) => b.oce - a.oce || (aud(a) ?? Infinity) - (aud(b) ?? Infinity));
+}
+
+const SOURCE_NAMES = { geekhack: 'Geekhack thread', communikeys: 'Communikeys', alexotos: 'Alexotos', keyatlas: 'KeyAtlas' };
+function sourceLinks(i) {
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+  const shopName = (u) => [...(i.listings ?? []), ...(i.vendors ?? []).map((v) => ({ ...v, shop: v.name }))].find((l) => l.url && host(l.url) === host(u))?.shop ?? host(u);
+  const label = (u) => /geekhack\.org/.test(u) ? SOURCE_NAMES.geekhack : /communikeys/.test(u) ? SOURCE_NAMES.communikeys : /keyatlas/.test(u) ? SOURCE_NAMES.keyatlas : /alexotos/.test(u) ? SOURCE_NAMES.alexotos : shopName(u);
+  const links = [];
+  if (i.url) links.push(el('a', { href: i.url, target: '_blank', rel: 'noopener' }, `${label(i.url)} ↗`));
+  const also = (i.sources ?? []).filter((x) => SOURCE_NAMES[x] && label(i.url ?? '') !== SOURCE_NAMES[x]).map((x) => SOURCE_NAMES[x].replace(' thread', ''));
+  if (also.length) links.push(el('span', { class: 'also' }, `Also on ${also.join(', ')}`));
+  return links;
+}
+
+const showMatch = (s) => ({ current: [...OPEN, ...UNDERWAY, 'ic', 'unknown'], open: OPEN, done: DONE, all: Object.keys(STATUSES) }[state.show].includes(s));
 
 function render(data) {
   const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const hay = (i) => [i.name, i.title, i.designer, i.starter, i.profile, i.eta, ...(i.vendors ?? []).map((v) => `${v.name} ${v.region}`)].join(' ').toLowerCase();
+  const hay = (i) => [i.name, i.title, i.designer, i.starter, i.profile, i.layout, i.eta, ...(i.vendors ?? []).map((v) => `${v.name} ${v.region}`), ...(i.listings ?? []).map((v) => `${v.shop} ${v.region}`)].join(' ').toLowerCase();
   const list = data.items.filter((i) =>
     (!state.following || state.follow.has(i.id)) &&
     (state.following || state.kinds.has(kindOf(i))) &&
     showMatch(statusNow(i, now)) &&
     words.every((w) => hay(i).includes(w)));
-  const order = (i) => { const s = statusNow(i, now); return OPEN.includes(s) ? 0 : UNDERWAY.includes(s) ? 1 : s === 'unknown' ? 2 : 3; };
+  const order = (i) => { const s = statusNow(i, now); return OPEN.includes(s) ? 0 : s === 'ic' ? 1 : UNDERWAY.includes(s) ? 2 : s === 'unknown' ? 3 : 4; };
   const ending = (i) => (statusNow(i, now) === 'upcoming' ? i.start : i.end) ?? '9999';
   const activity = (i) => String(i.update?.date > (i.lastPostAt ?? '') ? i.update.date : i.lastPostAt ?? i.postedAt ?? '');
   const price = (i) => { const b = baseKit(i.kits); return b ? aud(b) ?? Infinity : Infinity; };
@@ -148,7 +183,7 @@ function render(data) {
   if (!list.length) {
     $('grid').replaceChildren(el('div', { class: 'empty' }, state.following && !state.follow.size
       ? 'You’re not following anything yet. Tap ☆ on a group buy or a Communikeys design to follow it.'
-      : state.show === 'open' ? 'No group buys in these profiles are open right now. Try All, or add a profile.' : 'Nothing matches.'));
+      : state.show === 'open' ? 'No group buys of these kinds are open right now. Try All, or turn on another kind.' : 'Nothing matches.'));
   }
   for (const b of document.querySelectorAll('[data-show]')) b.setAttribute('aria-pressed', String(b.dataset.show === state.show));
   for (const b of document.querySelectorAll('[data-kind]')) b.setAttribute('aria-pressed', String(state.kinds.has(b.dataset.kind)));
@@ -172,7 +207,7 @@ function renderWorkbench(data) {
   $('ck').hidden = false;
   const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
   const list = wb.filter((w) =>
-    (state.following ? state.follow.has(w.id) : (w.profile ? state.kinds.has(w.profile) : state.kinds.has('boards'))) &&
+    (state.following ? state.follow.has(w.id) : state.kinds.has(w.profile)) &&
     words.every((x) => `${w.name} ${w.designer} ${w.tag} ${w.pitch ?? ''}`.toLowerCase().includes(x)))
     .sort((a, b) => (state.follow.has(b.id) - state.follow.has(a.id)) || (b.back ?? 0) - (a.back ?? 0) || (b.comments ?? 0) - (a.comments ?? 0));
   const openCk = data.items.filter((i) => i.source === 'communikeys').length;
@@ -202,7 +237,7 @@ function kindButtons(data) {
   const counts = {};
   for (const i of data.items) counts[kindOf(i)] = (counts[kindOf(i)] ?? 0) + 1;
   $('kinds').replaceChildren(...KINDS.map((k) => {
-    const b = el('button', { type: 'button', 'data-kind': k.id, title: MY_PROFILES.includes(k.id) ? `${k.label} profile` : null }, k.label, el('span', { class: 'n' }, String(counts[k.id] ?? 0)));
+    const b = el('button', { type: 'button', 'data-kind': k.id, title: k.title }, k.label, el('span', { class: 'n' }, String(counts[k.id] ?? 0)));
     b.addEventListener('click', () => { state.kinds.has(k.id) ? state.kinds.delete(k.id) : state.kinds.add(k.id); render(data); });
     return b;
   }));
@@ -221,11 +256,12 @@ async function main() {
   }
   fx = data.fx;
   const st = data.items.map((i) => statusNow(i, now));
-  const mine = data.items.filter((i) => MY_PROFILES.includes(i.profile));
-  const mineOpen = mine.filter((i) => OPEN.includes(statusNow(i, now)));
-  const soon = mineOpen.filter((i) => i.end && daysUntil(i.end) <= 7).length;
-  $('summary').textContent = `${st.filter((s) => OPEN.includes(s)).length} group buys open now (${mineOpen.length} in GMK, MTNU, PBS or DCS${soon ? `, ${soon} closing within a week` : ''}), `
-    + `${st.filter((s) => UNDERWAY.includes(s)).length} closed and in production or shipping. Checked ${fmt(data.checkedAt.slice(0, 10))}.`;
+  const open = data.items.filter((i) => OPEN.includes(statusNow(i, now)));
+  const caps = open.filter((i) => i.category === 'keycaps').length;
+  const soon = open.filter((i) => i.end && daysUntil(i.end) <= 7).length;
+  $('summary').textContent = `${open.length} group buys and pre-orders open now (${caps} GMK and DCS keycap sets, ${open.length - caps} TKL and 60% keyboards${soon ? `; ${soon} closing within a week` : ''}), `
+    + `${st.filter((s) => s === 'ic').length} interest checks, ${st.filter((s) => UNDERWAY.includes(s)).length} closed and in production or shipping. Checked ${fmt(data.checkedAt.slice(0, 10))}.`;
+  sourcesNote(data);
   $('fx').textContent = fx?.perAUD
     ? `Prices are converted to Australian dollars at the European Central Bank's rate for ${fmt(fx.date)} (1 AUD = ${fx.perAUD.USD.toFixed(4)} USD = ${fx.perAUD.EUR.toFixed(4)} EUR), before shipping, GST and card fees.`
     : 'Prices are in the currency the thread gives until the first exchange rate is fetched.';
@@ -240,4 +276,13 @@ async function main() {
   for (const b of document.querySelectorAll('[data-show]')) b.addEventListener('click', () => { state.show = b.dataset.show; render(data); });
   render(data);
 }
+// Which sources were read, and which can't be (with the reason).
+function sourcesNote(data) {
+  const read = data.sourcesRead ?? [];
+  const shops = read.filter((x) => x.startsWith('shop:')).length;
+  const out = (data.unreadable ?? []).map((u) => `${u.name} (${u.why})`);
+  $('sources').textContent = `${shops ? `Also read from ${shops} vendor stores' group buy and pre-order listings. ` : ''}`
+    + (out.length ? `Not read: ${out.join('; ')}. Their group buys still show up when Alexotos, KeyAtlas or Geekhack lists them.` : '');
+}
+
 main();
