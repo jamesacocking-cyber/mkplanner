@@ -6,7 +6,6 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **Wallpaper creator** (`wallpaper.html`): make desktop and phone wallpapers from photos of my boards. See [Wallpaper creator](#wallpaper-creator).
 - **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
 - **Group buy tracker** (`groupbuys.html`): Geekhack and Communikeys group buys with dates, kit prices in AUD, Oceania vendors and the organiser's latest update. See [Group buy tracker](#group-buy-tracker).
-- **Sound test library** (`sounds.html`): YouTube sound tests for the three boards (hand-picked in `data/sounds/library.json`) and for every tracked switch that has videos (read live from the switch tracker data). Up to four go on a comparison bench, one plays at a time, and keys 1–4 flip between them; the bench is saved in the page link.
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
 **Profiles:** GMK (Cherry), MTNU, PBS (Penguin Belly Slide), Signature Plastics DCS.
@@ -87,9 +86,11 @@ ES modules need a web server: from the repo folder run e.g. `python3 -m http.ser
 
 For each tactile switch it pulls specs out of the description (forces, travel, stem, housings, spring, pins; weight variants such as "42g / 55g" become the bottom-out force), the pack size, writes a short overview, then reads the product page for its star rating (JSON-LD, Judge.me or Loox), YouTube reviews and sound tests, and **stock**: an exact count where the page prints one ("Only 4 left", "23 in stock", or `inventory_quantity` in the page's product JSON), otherwise in stock, low, pre-order, backorder or sold out. Each listing keeps a short `stockLog` of changes so the page can show stock going down. Milktooth pages that aren't tactile switches are remembered in `skip.milktooth`, so later runs only re-read the tactiles and new products. A shop that can't be read keeps its previous listings (the page marks it with ⚠). It also matches UniKeys' own switch review blog posts, and gets USD and SGD → AUD rates (ECB via frankfurter.dev, kept until one moves 0.5%).
 
-`src/switch-groups.js` puts the same switch at different shops on one card (by the distinctive words of its name, ignoring makers and collab partners) and is shared by the tracker, the build planner (cheapest shop), the sound test library and the hub. "New" means the earliest shop published it in the last 45 days (Milktooth gives no date, so the day the tracker first saw it, after its first check).
+`src/switch-groups.js` puts the same switch at different shops on one card (by the distinctive words of its name, ignoring makers and collab partners) and is shared by the tracker, the build planner (cheapest shop) and the hub. "New" means the earliest shop published it in the last 45 days (Milktooth gives no date, so the day the tracker first saw it, after its first check).
 
 The page groups bottom-out forces into Milktooth-style weight tiers (`src/weights.js`) and shows medium, medium-heavy and heavy by default; shop buttons pick which shops to include.
+
+**Sound tests** live on the tracker too: every video on a card (from the shop listings, plus hand-picked ones in `data/switches/videos.json`, matched to a card by switch name) has a Compare button that puts it on a bench of up to four YouTube players at the top of the page (`src/sound-bench.js`). One plays at a time, keys 1–4 play a slot and 0 pauses, "Keep the time" starts the next video where the last one was, and the bench is saved in the page link (`?v=`). "Has a sound test" filters the cards. The old `sounds.html` only redirects here.
 
 `.github/workflows/tactile-switches.yml` runs it every 3 hours, on every push to the default branch, and on demand (Actions → Tactile switches → Run workflow). It commits the data when something changed and, if GitHub Pages is set to deploy from GitHub Actions, publishes the site.
 

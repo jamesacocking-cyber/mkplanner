@@ -176,7 +176,8 @@ export function parseSpecs(html) {
   // a lone force usually means bottom-out
   if (specs.force && !specs.bottomOutForce) specs.bottomOutForce = specs.force;
   delete specs.force;
-  if (specs.pins) specs.pins = specs.pins.replace(/^pcb\s*\(?\s*(\d)\s*-?\s*pins?\)?$/i, '$1 pins');
+  // "PCB (5-pin)", "PCB mount (5-pin)", "5 Pins" → "5 pins"; "Plate (3-pin)" too
+  if (specs.pins) { const n = specs.pins.match(/(\d)\s*-?\s*pins?\b/i)?.[1]; if (n) specs.pins = `${n} pins`; }
   return { specs, rest };
 }
 

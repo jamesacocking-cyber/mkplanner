@@ -118,3 +118,7 @@ footer { border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
 .stock.out { color: var(--muted); background: transparent; box-shadow: inset 0 0 0 1px var(--field-border); }
 .move { font-family: var(--mono); }
 .move.down { color: var(--accent); }
+/* sound test bench and video buttons */
+.vbtn, .tobench, .cap .src, .hint { font-family: var(--mono); }
+.vbtn[aria-pressed=true], .tobench { background: var(--accent); color: var(--accent-ink); }
+.cap .key { background: var(--accent); color: var(--accent-ink); }

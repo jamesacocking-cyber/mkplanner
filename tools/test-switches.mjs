@@ -200,6 +200,7 @@ assert.equal(mt.specs.bottomOutForce, '65g');
 assert.equal(mt.specs.actuationForce, '48g');
 assert.equal(mt.specs.topHousing, 'Polycarbonate');
 assert.equal(mt.specs.pins, '5 pins');
+assert.equal(fromMilktooth(shop.milktooth, 'https://milktooth.com/products/m2', mtPage.replace('PCB (5-pin)', 'PCB mount (5-pin)')).specs.pins, '5 pins');
 assert.equal(fromMilktooth(shop.milktooth, 'https://milktooth.com/products/m', mtPage.replace('<div>Spring</div>', '<div>Factory lubed</div><button>Show more data</button><div>Spring</div>')).specs.lube, undefined, "a button isn't a spec value");
 assert.deepEqual(mt.videos.map((v) => [v.id, v.kind]), [['LxGt5cZLYHs', 'sound']]);
 assert.equal(mt.image, 'https://img/m.jpg');
