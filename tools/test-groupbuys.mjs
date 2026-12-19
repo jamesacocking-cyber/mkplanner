@@ -131,6 +131,12 @@ assert.equal(matchKey({ category: 'keycaps', profile: 'GMK', name: 'GMK Pilot' }
 assert.equal(matchKey({ category: 'keycaps', profile: 'DCS', name: 'DCS Nights by Kaptain Mike' }), matchKey({ category: 'keycaps', profile: 'DCS', name: 'DCS Nights' }));
 assert.equal(matchKey({ category: 'keyboards', name: 'Seal80 TKL, Nights Edition' }), matchKey({ category: 'keyboards', name: 'Seal80 Night Edition' }));
 assert.notEqual(matchKey({ category: 'keycaps', profile: 'GMK', name: 'GMK CYL Gorp R2' }), matchKey({ category: 'keycaps', profile: 'GMK', name: 'GMK CYL Gorp' }), 'rounds stay apart');
+assert.equal(cleanName('[Group-Buy] MM Studio Class 60 V2'), 'MM Studio Class 60 V2');
+assert.equal(cleanName('[ Keyboard ] Stinga 60'), 'Stinga 60');
+assert.equal(layoutOf('GMK CYL 80s Vibes'), null);
+assert.equal(matchKey({ category: 'keyboards', name: 'Class 60 V2' }), matchKey({ category: 'keyboards', name: 'Class60 V2' }));
+assert.equal(parseTitle('[GB] SENSY Seal80 DCS Night Special Edition Barebone Kit').category, 'keyboards', 'a board named after a DCS set');
+assert.equal(parseTitle('TOFU TKL R2 Top Case').category, 'parts');
 assert.deepEqual(parseMoney('$169 grand base'), { price: 169, currency: 'USD' });
 assert.deepEqual(parseMoney('C$399.00'), { price: 399, currency: 'CAD' });
 assert.deepEqual(parseMoney('€89 base'), { price: 89, currency: 'EUR' });
@@ -158,6 +164,17 @@ assert.equal(ax.find((r) => /beacon/i.test(r.name)).layout, 'TKL');
 const ka = keyAtlasRecords(keyAtlasProjects(await readFile(new URL('keyatlas-groupbuys.html', dir), 'utf8')));
 assert.equal(ka.length, 12);
 assert.ok(ka.some((r) => r.name === 'GMK Pilot' && r.url.startsWith('https://keyatlas.io/projects/')));
+
+// "MM Studio Class 60 V2" at one shop is the "Class60 V2" the trackers list; a board named after a DCS set stays a board
+const near = mergeRecords(new Map(), [
+  { source: 'alexotos', category: 'keyboards', layout: '60%', name: 'Class60 V2', status: 'live' },
+  ...shopRecords(SHOPS.find((x) => x.id === 'swagkeys'), [{ id: 2, title: '[Group-Buy] MM Studio Class 60 V2', handle: 'class60', published_at: '2026-12-08', tags: [], options: [], variants: [{ price: '240.00', available: true }, { price: '2.00', available: true }] }], today),
+  ...shopRecords(SHOPS.find((x) => x.id === 'geon'), [{ id: 3, title: '[Group Buy] SENSY Seal80 DCS Night Special Edition Barebone Kit', handle: 'seal', published_at: '2026-12-08', tags: [], options: [], variants: [{ price: '450.00', available: true }] },
+    { id: 4, title: '[Group Buy] SENSY Seal80 DCS Night Special Edition Add-ons', handle: 'seal-add', published_at: '2026-12-08', tags: [], options: [], variants: [{ price: '16.00', available: true }] }], today),
+], new Set(['alexotos', 'shop:swagkeys', 'shop:geon']), today);
+const nearAll = [...near.values()].filter(inScope);
+assert.deepEqual(nearAll.map((i) => [i.name, i.category, i.layout]), [['Class60 V2', 'keyboards', '60%'], ['SENSY Seal80 DCS Night Special Edition', 'keyboards', 'TKL']]);
+assert.equal(nearAll[0].listings[0].price, 240, 'the $2 add-on variant isn’t the board’s price');
 
 // merging: one item per set, listings from every shop, old listings kept when a source couldn't be read
 const mergedSets = mergeRecords(new Map(), [...nk, ...knc, ...ax, ...ka], new Set(['shop:novelkeys', 'shop:knc', 'alexotos', 'keyatlas']), today);

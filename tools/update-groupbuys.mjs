@@ -229,7 +229,7 @@ export const UNREADABLE = [
   ['Reddit', 'refuses requests from GitHub’s servers'],
 ];
 
-const GBISH = /group ?buy|\[gb\]|\(gb\)|\bgb\b|pre-?orders?|preorder/i;
+const GBISH = /group[\s-]?buy|\[gb\]|\(gb\)|\bgb\b|pre-?orders?|preorder/i;
 // "$169 grand base", "€89 base", "From $45", "C$155" → { price, currency }
 export function parseMoney(text) {
   const m = String(text ?? '').match(/((?:US|A|AU|C|CA|S)?\$|€|£|¥)\s*(\d{1,4}(?:[.,]\d{1,2})?)|(\d{1,4}(?:[.,]\d{1,2})?)\s*(€|USD|EUR|AUD|SGD|CAD)/i);
@@ -245,7 +245,11 @@ function saneDates(start, end) {
 }
 function describe(name, { category, extra = '' } = {}) {
   const p = parseTitle(cleanName(name));
-  const cat = category ?? p.category;
+  // "SENSY Seal80 DCS Night Special Edition Barebone Kit" is a board named after a DCS set, not keycaps
+  const board = /\b(barebones?|keyboard)\b/i.test(name) && !/keycaps?|keyset/i.test(name) && layoutOf(name);
+  // "... Add-ons" or "... Plates" for a board, even one named after a keycap set
+  const parts = /\b(add-?ons?|parts|plates?|pcbs?|weights?|(?:top|bottom) case)\b/i.test(name) && !/keycaps?|keyset/i.test(name) && layoutOf(name);
+  const cat = board ? 'keyboards' : parts ? 'parts' : category ?? p.category;
   return {
     name: p.name || cleanName(name),
     profile: cat === 'keycaps' ? p.profile : null,
@@ -325,7 +329,9 @@ export function shopRecords(shop, products, now = new Date()) {
     const dates = saneDates(post.start, post.end);
     // A sold-out listing only matters while its group buy is recent.
     if (!available && !(dates.end && now - new Date(dates.end) < 30 * 864e5)) continue;
-    const prices = (p.variants ?? []).map((v) => Number(v.price)).filter((n) => n > 0);
+    let prices = (p.variants ?? []).map((v) => Number(v.price)).filter((n) => n > 0);
+    // a board's $2 variant is an add-on (screws, a sample), not the board
+    if (d.category === 'keyboards') prices = prices.filter((n) => n >= 0.2 * Math.max(...prices));
     out.push({
       source: `shop:${shop.id}`, ...d, title: p.title,
       ...(d.category === 'keyboards' && prices.length ? { parts: kitParts(p, shop, prices) } : {}),
@@ -403,6 +409,18 @@ const sameShop = (a, b) => slug(a).replace(/-?(keyboards?|works|industries|store
 
 // Files every record under its card. readSources: the sources that answered this run; a card keeps
 // the listings of a source that didn't, so one bad day doesn't strip its shops.
+// "MM Studio Class 60 V2" and "Class60 V2", "KBDfans Ko-Onibi 60%" and "Ko-Onibi 60%": one name ends with the other.
+function nearKey(key, byKey) {
+  const [kind, base, round] = key.split('|');
+  const ok = (b) => b.length >= 5 && (/\d/.test(b) || b.includes(' '));
+  for (const k of byKey.keys()) {
+    const [k2, b2, r2] = k.split('|');
+    if (k2 !== kind || r2 !== round || b2 === base) continue;
+    if ((base.endsWith(` ${b2}`) && ok(b2)) || (b2.endsWith(` ${base}`) && ok(base))) return k;
+  }
+  return null;
+}
+
 export function mergeRecords(items, records, readSources, now = new Date()) {
   const byKey = new Map();
   for (const i of items.values()) if (inScope(i)) byKey.set(matchKey(i), i);
@@ -414,7 +432,7 @@ export function mergeRecords(items, records, readSources, now = new Date()) {
     if (r.attachTo) { loose.push(r); continue; }
     if (!inScope(r)) continue;
     const key = matchKey(r);
-    let item = byKey.get(key);
+    let item = byKey.get(key) ?? byKey.get(nearKey(key, byKey));
     if (!item) {
       item = {
         id: `x-${slug(key)}`, source: r.source, url: r.url ?? r.listings?.find((l) => l.url)?.url ?? r.listing?.url ?? null,
