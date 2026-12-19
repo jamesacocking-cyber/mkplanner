@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>New Tactile Switches – mkplanner</title>
-  <meta name="claude:search" content="New tactile mechanical keyboard switches from UniKeys, Keebz N Cables, Cafege, SwitchKeys, Ktechs and Milktooth, checked every few hours: one card per switch with its photo, forces, travel, materials, star rating, videos, and each shop's price in AUD and how much stock it has. Search, filter by weight, shop or stock, and sort.">
+  <meta name="claude:search" content="New tactile mechanical keyboard switches from UniKeys, Keebz N Cables, Cafege, SwitchKeys, Ktechs and Milktooth, checked every few hours: one card per switch with its photo, forces, travel, materials, star rating, videos, each shop's price in AUD and how much stock it has, and YouTube sound tests to compare side by side on a bench of up to four players. Search, filter by weight, shop, stock or sound test, and sort.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
   <link rel="stylesheet" href="src/skin.css">
@@ -33,6 +33,7 @@
         <option value="name">Name</option>
       </select>
       <label><input type="checkbox" id="stock"> In stock somewhere</label>
+      <label><input type="checkbox" id="sound"> Has a sound test</label>
       <label><input type="checkbox" id="gone"> Show delisted</label>
     </div>
     <div class="weightbar" id="weightbar">
@@ -44,7 +45,21 @@
       <div class="wbtns" id="shops" role="group" aria-label="Shops"></div>
     </div>
     </div>
+    <section class="bench" id="bench" aria-labelledby="bench-h" hidden>
+      <div class="bench-head">
+        <h2 id="bench-h">Compare sound tests</h2>
+        <div class="bench-opts">
+          <label title="Starting one video pauses the others"><input type="checkbox" id="solo" checked> One at a time</label>
+          <label title="When you switch videos with the number keys, the next one starts where the last one was"><input type="checkbox" id="sync"> Keep the time when switching</label>
+          <button type="button" class="btn" id="copy">Copy link</button>
+          <button type="button" class="btn" id="clear">Clear</button>
+        </div>
+      </div>
+      <div class="slots" id="slots"></div>
+      <p class="hint" id="hint"></p>
+    </section>
     <div class="grid" id="grid"></div>
+    <button type="button" class="tobench" id="tobench" hidden></button>
     <footer>
       Data from <a href="https://unikeyboards.com/collections/tactile-switches">UniKeys</a>, <a href="https://www.keebzncables.com">Keebz N Cables</a>,
       <a href="https://cafege.com.au">Cafege</a>, <a href="https://switchkeys.com.au">SwitchKeys</a>, <a href="https://ktechs.store">Ktechs</a> and
@@ -52,7 +67,8 @@
       <a href="https://github.com/jamesacocking-cyber/mkplanner/actions/workflows/tactile-switches.yml">a GitHub Action</a>.
       The same switch at several shops shares one card. Stock is what each shop's page admits to: an exact count where it prints one
       ("Only 4 left"), otherwise in stock, low, pre-order or sold out; ▼/▲ shows how the count moved since the last change.
-      Overviews are built from each listing's specs and description; star ratings are the shops' customer reviews, and videos are the ones on each listing.
+      Overviews are built from each listing's specs and description; star ratings are the shops' customer reviews. Videos are the ones on each listing plus a few picked from YouTube (<code>data/switches/videos.json</code>):
+      press Compare on up to four to play them side by side at the top, one at a time; keys <kbd>1</kbd>–<kbd>4</kbd> play that slot and <kbd>0</kbd> pauses. The comparison is saved in the page link.
       Weight tiers follow <a href="https://milktooth.com">Milktooth</a>'s wording: under 48 g ultra light, 48–51 light, 52–54 medium-light, 55–62 medium, 62.5–69 medium-heavy, 70–79 heavy, 80 g and up extra heavy (bottom-out force).
       <span id="fx"></span>
     </footer>

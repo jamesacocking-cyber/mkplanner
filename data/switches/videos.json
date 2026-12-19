@@ -1,0 +1,25 @@
+{
+ "note": "Hand-picked YouTube videos for tracked switches, on top of the ones on each shop listing. switch = the switch name as a shop lists it (matched like the tracker groups switches). board = the keyboard it was recorded on. Found by YouTube search on 2026-12-18.",
+ "videos": [
+  {
+   "switch": "HMX Black Cat",
+   "id": "Db47Uwa9VD8",
+   "title": "HMX Black Cat tactile switch sound test on Neo65 Cu",
+   "kind": "sound",
+   "board": "Neo65 Cu"
+  },
+  {
+   "switch": "HMX Hydra Tactile Switch Edition",
+   "id": "yIW_eKZGH9E",
+   "title": "HMX Hydra tactile switch sound test on Neo65 Cu",
+   "kind": "sound",
+   "board": "Neo65 Cu"
+  },
+  {
+   "switch": "HMX Hydra Tactile Switch Edition",
+   "id": "36xkzT78jSM",
+   "title": "HMX Hydra Tactile Switch",
+   "kind": "review"
+  }
+ ]
+}

@@ -130,3 +130,41 @@ footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
 .move { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
 .move.down { color: var(--low); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* sound test bench on New Tactile Switches (src/sound-bench.js) */
+kbd { font: 12px/1 ui-monospace, Menlo, monospace; padding: 2px 5px; border: 1px solid var(--field-border); border-bottom-width: 2px; border-radius: 4px; background: var(--card); }
+.bench { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 24px; scroll-margin-top: 12px; }
+.bench[hidden] { display: none; }
+.bench-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.bench-head h2 { font-size: 17px; margin: 0; }
+.bench-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.bench-opts label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.btn.icon { padding: 5px 8px; }
+.btn:disabled { opacity: .4; cursor: default; }
+.slots { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.slots[data-n="2"] { grid-template-columns: repeat(2, 1fr); }
+.slots[data-n="3"] { grid-template-columns: repeat(3, 1fr); }
+.slots[data-n="4"] { grid-template-columns: repeat(2, 1fr); }
+.slots[data-n="1"] .slot { max-width: 640px; }
+.slot { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; min-width: 0; }
+.player { aspect-ratio: 16 / 9; background: #000; }
+.player iframe, .player > div { width: 100%; height: 100%; border: 0; display: block; }
+.slot-foot { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; }
+.cap { flex: 1; min-width: 0; }
+.cap .src { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.cap .key { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: var(--text); color: var(--bg); font-size: 11px; font-weight: 700; }
+.cap .ttl { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cap .det { font-size: 12px; color: var(--muted); }
+.acts { display: flex; gap: 4px; flex-shrink: 0; }
+.hint { font-size: 13px; color: var(--muted); margin: 10px 0 0; min-height: 1.2em; transition: color .2s; }
+.hint.warn { color: var(--gone); }
+/* a card's videos: Compare toggle plus a YouTube link */
+.vpair { display: inline-flex; align-items: stretch; }
+.vbtn { font: inherit; font-size: 12px; cursor: pointer; padding: 3px 8px; color: var(--text); background: var(--chip); border: 1px solid transparent; border-radius: 999px 0 0 999px; }
+.vbtn.sound { font-weight: 600; }
+.vbtn[aria-pressed=true] { background: var(--text); color: var(--bg); }
+.vpair .yt { display: inline-grid; place-items: center; padding: 0 8px; font-size: 12px; text-decoration: none; background: var(--chip); border-left: 1px solid var(--bg); border-radius: 0 999px 999px 0; }
+.tobench { position: fixed; right: 16px; bottom: 16px; z-index: 5; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 8px 14px; border: 0; border-radius: 999px; color: var(--bg); background: var(--text); box-shadow: 0 4px 16px rgb(0 0 0 / .25); }
+.tobench[hidden] { display: none; }
+@media (max-width: 760px) { .slots[data-n="2"], .slots[data-n="3"], .slots[data-n="4"] { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .slots[data-n] { grid-template-columns: 1fr; } .bench { padding: 10px; } }

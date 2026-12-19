@@ -1,7 +1,9 @@
 // New Tactile Switches: renders data/switches/tactile.json (written by
-// tools/update-tactile-switches.mjs) as one card per switch, with each shop's price and stock.
+// tools/update-tactile-switches.mjs) as one card per switch, with each shop's price and stock,
+// and a bench to compare the switches' sound tests side by side (src/sound-bench.js).
 import { TIERS, PREFERRED, tiersFor, forces } from './weights.js';
-import { DATA_URL, NEW_DAYS, groupSwitches, isNewGroup, perSwitchAud, toAud } from './switch-groups.js';
+import { DATA_URL, NEW_DAYS, groupSwitches, groupKey, isNewGroup, perSwitchAud, toAud } from './switch-groups.js';
+import { createBench } from './sound-bench.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -22,6 +24,7 @@ const state = {
   sort: params.get('sort') ?? 'new',
   stock: params.get('stock') === '1',
   gone: params.get('gone') === '1',
+  sound: params.get('sound') === '1',
   weights: initialWeights(),
   shops: null, // Set of shop ids, filled once the data says which shops there are
 };
@@ -125,14 +128,22 @@ function card(g) {
     ? el('div', { class: 'weights' }, t.map((x) => el('span', { class: 'weight' + (PREFERRED.includes(x.id) ? ' pref' : '') }, x.label)))
     : null;
   const yt = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${g.name} switch ${q}`)}`;
+  // each video: Compare puts it on the bench at the top of the page; ↗ opens it on YouTube
+  const seen = {};
   const media = [
-    ...(g.videos ?? []).map((v) => el('a', { href: `https://www.youtube.com/watch?v=${v.id}`, target: '_blank', rel: 'noopener', title: v.label || null },
-      '▶ ' + (v.kind === 'sound' ? 'Sound test' : 'Video review'))),
+    ...(g.videos ?? []).map((v) => {
+      const base = (v.kind === 'sound' ? 'Sound test' : 'Video review') + (onNeo65(v) ? ' on a Neo65' : '');
+      const n = (seen[base] = (seen[base] ?? 0) + 1);
+      const label = n > 1 ? `${base} ${n}` : base;
+      const on = bench?.has(v.id);
+      const cmp = el('button', { type: 'button', class: 'vbtn' + (v.kind === 'sound' ? ' sound' : ''), 'data-vid': v.id, 'aria-pressed': String(!!on),
+        title: `${on ? 'Take off' : 'Put on'} the comparison bench${v.label ? `: ${v.label}` : ''}` }, (on ? '✓ ' : '+ ') + label);
+      cmp.addEventListener('click', () => { if (bench.toggle(v.id) && bench.has(v.id) && bench.ids.length === 1) $('bench').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      return el('span', { class: 'vpair' }, cmp,
+        el('a', { class: 'yt', href: `https://www.youtube.com/watch?v=${v.id}`, target: '_blank', rel: 'noopener', title: 'Open on YouTube', 'aria-label': `Open ${label} on YouTube` }, '↗'));
+    }),
     g.writeup && el('a', { href: g.writeup.url, target: '_blank', rel: 'noopener', title: g.writeup.title }, '✎ UniKeys review'),
   ].filter(Boolean);
-  // number repeated labels: "Sound test", "Sound test 2"
-  const seen = {};
-  for (const a of media) { const n = (seen[a.textContent] = (seen[a.textContent] ?? 0) + 1); if (n > 1) a.textContent += ` ${n}`; }
   if (!(g.videos ?? []).some((v) => v.kind === 'sound')) {
     media.push(el('a', { class: 'search', href: yt('sound test'), target: '_blank', rel: 'noopener' }, 'Search YouTube for sound tests'));
   }
@@ -171,6 +182,7 @@ function visible(g) {
   if (!offers.length) return false;
   if (!state.gone && g.gone) return false;
   if (state.stock && !offers.some((o) => o.available)) return false;
+  if (state.sound && !(g.videos ?? []).some((v) => v.kind === 'sound')) return false;
   if (state.show === 'new' && !isNewGroup(g)) return false;
   return weightIds(g).some((w) => state.weights.has(w));
 }
@@ -205,16 +217,22 @@ function render() {
   for (const b of document.querySelectorAll('[data-show]')) b.setAttribute('aria-pressed', String(b.dataset.show === state.show));
   for (const b of document.querySelectorAll('[data-weight]')) b.setAttribute('aria-pressed', String(state.weights.has(b.dataset.weight)));
   for (const b of document.querySelectorAll('[data-shop]')) b.setAttribute('aria-pressed', String(state.shops.has(b.dataset.shop)));
+  saveUrl();
+}
+
+function saveUrl() {
   const q = new URLSearchParams();
   if (state.show === 'all') q.set('show', 'all');
   if (state.q) q.set('q', state.q);
   if (state.sort !== 'new') q.set('sort', state.sort);
   if (state.stock) q.set('stock', '1');
   if (state.gone) q.set('gone', '1');
+  if (state.sound) q.set('sound', '1');
   const w = [...state.weights].sort().join(',');
   if (w !== [...PREFERRED].sort().join(',')) q.set('w', state.weights.size === ALL_WEIGHTS.length ? 'all' : w || 'none');
   const allShops = Object.keys(data.shops ?? {});
   if (state.shops.size !== allShops.length) q.set('shops', [...state.shops].join(',') || 'none');
+  if (bench?.ids.length) q.set('v', bench.ids.join(','));
   if (params.get('theme')) q.set('theme', params.get('theme'));
   try { history.replaceState(null, '', q.size ? '?' + String(q).replace(/%2C/g, ',') : location.pathname); } catch { /* sandboxed */ }
   store('mkplanner-weights', [...state.weights].join(',') || 'none');
@@ -266,6 +284,52 @@ function shopStatus() {
   $('fx').textContent = [fxText, ...parts].join(' ');
 }
 
+// ---------- sound tests ----------
+
+let bench = null;
+let benchInView = false;
+// Shop captions are often marketing snippets: keep one as a title only when it describes the video.
+const usefulLabel = (l) => (l && /sound test|review|typing|neo\s?65|tested by/i.test(l) ? l.replace(/^●\s*/, '').trim() : null);
+const onNeo65 = (v) => /neo\s?65/i.test(`${v.label ?? ''} ${v.title ?? ''} ${v.board ?? ''}`);
+
+// Hand-picked videos (data/switches/videos.json) join the card of the switch they name.
+async function addExtraVideos() {
+  let extra = [];
+  try { extra = (await (await fetch('data/switches/videos.json', { cache: 'no-cache' })).json()).videos ?? []; } catch { /* none */ }
+  for (const x of extra) {
+    const k = groupKey({ name: x.switch });
+    const g = groups.find((g) => g.offers.some((o) => groupKey(o) === k));
+    if (g && !g.videos.some((v) => v.id === x.id)) g.videos.push({ id: x.id, kind: x.kind, label: x.title, board: x.board });
+  }
+}
+
+function videoInfo(id) {
+  for (const g of groups) {
+    const v = g.videos?.find((x) => x.id === id);
+    if (v) {
+      return { source: g.name, title: usefulLabel(v.label) ?? `${g.name} ${v.kind === 'sound' ? 'sound test' : 'video review'}`,
+        detail: [onNeo65(v) && 'On a Neo65', g.specs?.bottomOutForce && `${g.specs.bottomOutForce} bottom-out`].filter(Boolean).join(' · ') || null };
+    }
+  }
+  return { source: 'YouTube', title: 'YouTube video', detail: null };
+}
+
+function benchPill() {
+  const n = bench?.ids.length ?? 0;
+  $('tobench').hidden = !n || benchInView;
+  $('tobench').textContent = `🔊 Bench (${n}) ↑`;
+}
+
+function benchChanged() {
+  for (const b of document.querySelectorAll('[data-vid]')) {
+    const on = bench.has(b.dataset.vid);
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = (on ? '✓ ' : '+ ') + b.textContent.slice(2);
+  }
+  benchPill();
+  if (state.shops) saveUrl();
+}
+
 async function main() {
   try {
     const res = await fetch(DATA_URL, { cache: 'no-cache' });
@@ -279,6 +343,8 @@ async function main() {
     return;
   }
   groups = groupSwitches(data);
+  await addExtraVideos();
+  bench = createBench({ ids: (params.get('v') ?? '').split(','), info: videoInfo, onChange: benchChanged });
   state.shops = initialShops();
   const live = groups.filter((g) => !g.gone);
   const fresh = live.filter((g) => isNewGroup(g)).length;
@@ -293,10 +359,14 @@ async function main() {
   $('sort').value = state.sort;
   $('stock').checked = state.stock;
   $('gone').checked = state.gone;
+  $('sound').checked = state.sound;
   $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
   $('sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
   $('stock').addEventListener('change', (e) => { state.stock = e.target.checked; render(); });
   $('gone').addEventListener('change', (e) => { state.gone = e.target.checked; render(); });
+  $('sound').addEventListener('change', (e) => { state.sound = e.target.checked; render(); });
+  $('tobench').addEventListener('click', () => $('bench').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  new IntersectionObserver(([e]) => { benchInView = e.isIntersecting; benchPill(); }).observe($('bench'));
   for (const b of document.querySelectorAll('[data-show]')) b.addEventListener('click', () => { state.show = b.dataset.show; render(); });
   render();
 }
