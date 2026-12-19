@@ -70,7 +70,7 @@
         </div>
         <div class="body">
           <h2>Group buy tracker</h2>
-          <p>Geekhack and Communikeys group buys, checked every morning: closing dates, kit prices in AUD, Oceania vendors and the latest shipping updates. Follow the sets you want.</p>
+          <p>GMK CYL, GMK MTNU and DCS keycaps, and TKL and 60% keyboards, gathered every morning from Geekhack, Communikeys, Alexotos, KeyAtlas and the vendor stores: closing dates, prices in AUD, where to buy and shipping updates.</p>
           <div class="latest" id="gb-latest"></div>
         </div>
       </a>
@@ -132,14 +132,14 @@
       box.textContent = `${live.length} switches at ${shopCount} shop${shopCount === 1 ? '' : 's'}. Newest:`;
       box.append(ul);
     } catch { /* not fetched yet */ }
-    // Group buys in James's profiles that are open now, soonest to close first.
+    // Group buys in the tracker's scope that are open now, soonest to close first.
     try {
-      const { statusNow, MY_PROFILES } = await import('./src/groupbuys-lib.js');
+      const { statusNow, inScope } = await import('./src/groupbuys-lib.js');
       const data = await (await fetch('data/groupbuys/groupbuys.json', { cache: 'no-cache' })).json();
-      const open = data.items.filter((i) => MY_PROFILES.includes(i.profile) && ['live', 'upcoming'].includes(statusNow(i)))
+      const open = data.items.filter((i) => inScope(i) && ['live', 'upcoming'].includes(statusNow(i)))
         .sort((a, b) => String(a.end ?? '9').localeCompare(String(b.end ?? '9')));
       const box = document.getElementById('gb-latest');
-      box.textContent = open.length ? `${open.length} open in your profiles:` : 'Nothing open in your profiles right now.';
+      box.textContent = open.length ? `${open.length} open now:` : 'Nothing open right now.';
       const ul = document.createElement('ul');
       for (const i of open.slice(0, 3)) {
         const li = document.createElement('li');

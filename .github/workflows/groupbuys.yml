@@ -1,4 +1,5 @@
-# Keeps data/groupbuys/groupbuys.json up to date with Geekhack's group buy board and Communikeys
+# Keeps data/groupbuys/groupbuys.json up to date from Geekhack's group buy board, Communikeys,
+# Alexotos' tracker data, KeyAtlas and the vendor stores James listed
 # (James approved this daily Action on 2026-12-18), then (if GitHub Pages is set to
 # "GitHub Actions") publishes the site so the tracker is current.
 name: Group buys
@@ -27,7 +28,7 @@ jobs:
           node-version: 22
       - name: Check the parsing
         run: node tools/test-groupbuys.mjs
-      - name: Read Geekhack and Communikeys
+      - name: Read Geekhack, Communikeys, Alexotos, KeyAtlas and the vendor stores
         run: node tools/update-groupbuys.mjs
       - name: Commit changes
         run: |

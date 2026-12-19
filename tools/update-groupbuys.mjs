@@ -16,7 +16,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseTitle, parseDates, parseKits, statusHint, viewerSetFor } from '../src/groupbuys-lib.js';
+import { parseTitle, parseDates, parseKits, statusHint, viewerSetFor, layoutOf, inScope, matchKey, cleanName, currencyOf, MY_PROFILES } from '../src/groupbuys-lib.js';
 
 const OUT = fileURLToPath(new URL('../data/groupbuys/groupbuys.json', import.meta.url));
 const GH = 'https://geekhack.org/index.php';
@@ -191,13 +191,302 @@ export function parseCommunikeys(html, section) {
 }
 export const ckProfile = (tag) => { const t = String(tag ?? ''); return /MTNU/i.test(t) ? 'MTNU' : /GMK|CYL/i.test(t) ? 'GMK' : /DCS/i.test(t) ? 'DCS' : /PBS/i.test(t) ? 'PBS' : null; };
 
+
+// ---------- other sources: Alexotos, KeyAtlas and the shops ----------
+//
+// Each gives "records": one set or board as that source sees it, with the shop listings it knows
+// of. mergeRecords() files every record under the Geekhack thread for the same set when there is
+// one (matchKey), or under a card of its own.
+
+// Shops James named (2026-12-19) that run Shopify, so /products.json lists what they sell.
+// Prices are in the shop's own currency (checked with each shop's /meta.json).
+export const SHOPS = [
+  { id: 'knc', name: 'Keebz N Cables', url: 'https://keebzncables.com', region: 'AU', currency: 'AUD' },
+  { id: 'switchkeys', name: 'SwitchKeys', url: 'https://switchkeys.com.au', region: 'AU', currency: 'AUD' },
+  { id: 'soupkeys', name: 'SoupKeys', url: 'https://www.soupkeys.com', region: 'AU', currency: 'AUD' },
+  { id: 'bowl', name: 'Bowl Keyboards', url: 'https://bowlkeyboards.com', region: 'US', currency: 'USD' },
+  { id: 'omnitype', name: 'Omnitype', url: 'https://omnitype.com', region: 'US', currency: 'USD' },
+  { id: 'novelkeys', name: 'NovelKeys', url: 'https://novelkeys.com', region: 'US', currency: 'USD' },
+  { id: 'sneakbox', name: 'Sneakbox', url: 'https://sneakbox.com', region: 'US', currency: 'USD' },
+  { id: 'mode', name: 'Mode Designs', url: 'https://modedesigns.com', region: 'US', currency: 'USD' },
+  { id: 'merisi', name: 'Merisi Works', url: 'https://merisi.works', region: 'US', currency: 'USD' },
+  { id: 'jjw', name: 'jjw', url: 'https://jjwkb.com', region: 'US', currency: 'USD' },
+  { id: 'oblotzky', name: 'Oblotzky Industries', url: 'https://oblotzky.industries', region: 'EU', currency: 'EUR' },
+  { id: 'kbdfans', name: 'KBDfans', url: 'https://kbdfans.com', region: 'CN', currency: 'USD' },
+  { id: 'qwertykeys', name: 'Qwertykeys', url: 'https://qwertykeys.com', region: 'HK', currency: 'USD' },
+  { id: 'swagkeys', name: 'Swagkeys', url: 'https://swagkeys.com', region: 'KR', currency: 'USD' },
+  { id: 'geon', name: 'Geon Works', url: 'https://geon.works', region: 'KR', currency: 'USD' },
+  { id: 'klc', name: 'KLC', url: 'https://klc-playground.com', region: 'KR', currency: 'USD' },
+  { id: 'ilumkb', name: 'iLumkb', url: 'https://ilumkb.com', region: 'SG', currency: 'SGD' },
+  { id: 'qwertyqop', name: 'qwertyqop', url: 'https://qwertyqop.com', region: 'SG', currency: 'SGD' },
+];
+// Named sources with nothing this script can read, said on the page so they aren't silently missing.
+export const UNREADABLE = [
+  ['GMK', 'its own shop has no product feed; its sets come in through the other shops, Alexotos and KeyAtlas'],
+  ['Toro Studio, Machina, Nuxros, Keyspensory and Show Labs', 'no shop site found that can be read (missing, parked or blocked)'],
+  ['zFrontier', 'an app with no readable listing'],
+  ['KeycapLendar', 'an app whose data can’t be read without signing in'],
+  ['Reddit', 'refuses requests from GitHub’s servers'],
+];
+
+const GBISH = /group ?buy|\[gb\]|\(gb\)|\bgb\b|pre-?orders?|preorder/i;
+// "$169 grand base", "€89 base", "From $45", "C$155" → { price, currency }
+export function parseMoney(text) {
+  const m = String(text ?? '').match(/((?:US|A|AU|C|CA|S)?\$|€|£|¥)\s*(\d{1,4}(?:[.,]\d{1,2})?)|(\d{1,4}(?:[.,]\d{1,2})?)\s*(€|USD|EUR|AUD|SGD|CAD)/i);
+  if (!m) return null;
+  return { price: Number((m[2] ?? m[3]).replace(',', '.')), currency: currencyOf(m[1] ?? m[4]) ?? 'USD' };
+}
+const day = (d) => (d ? String(d).replace(/^\$D/, '').slice(0, 10) : null);
+// Some trackers get years wrong ("30 Nov - 20 Dec" saved as ending 2023): drop an end that's
+// before the start or more than five months after it.
+function saneDates(start, end) {
+  if (start && end && (end < start || (new Date(end) - new Date(start)) / 864e5 > 150)) end = null;
+  return { start: start ?? null, end: end ?? null };
+}
+function describe(name, { category, extra = '' } = {}) {
+  const p = parseTitle(cleanName(name));
+  const cat = category ?? p.category;
+  return {
+    name: p.name || cleanName(name),
+    profile: cat === 'keycaps' ? p.profile : null,
+    layout: cat === 'keyboards' ? p.layout ?? layoutOf(`${name} ${extra}`) : null,
+    category: cat,
+  };
+}
+
+// ---------- board parts (read by the build planner) ----------
+// A part row: { type: 'kit' | 'plate' | 'pcb' | 'other', name, price, currency, source, shop, region, url, available, inKit }.
+// inKit rows are choices inside a kit (price is the extra over the kit's cheapest price); the others are bought on their own.
+export function partType(name, fallback = 'other') {
+  const s = String(name ?? '');
+  if (/\b(kit|keyboard|case|barebones?|bundle)\b|^\s*(base|from)\s*$/i.test(s)) return 'kit';
+  if (/\bplates?\b/i.test(s)) return 'plate';
+  if (/\bpcbs?\b|daughter ?board/i.test(s)) return 'pcb';
+  return fallback;
+}
+// "Neo80 Cu - Parts (Pre-Order)", "[PRE-ORDER] Parts for Seal80 Nights Edition [...]", "Cat 60 PCB" → the board's name
+const PART_WORDS = /\b(?:spare|extra)?\s*(?:parts?|plates?|pcbs?|components)\b(?:\s+for\b)?/gi;
+export function boardOfParts(title) {
+  const s = cleanName(title).replace(/\s*\[[^\]]*\]\s*/g, ' ').replace(PART_WORDS, ' ');
+  return s.split(/\s+[|–—-]\s+|\s+-\s*$|^\s*-\s+/).map((x) => x.trim()).find(Boolean) ?? '';
+}
+const PARTS_PRODUCT = /\b(?:parts?|plates?|pcbs?|components)\b/i;
+const tidy = (t) => cleanName(t).replace(/\s*\[[^\]]*\]\s*/g, ' ').replace(/\s+/g, ' ').trim();
+
+// Rows for a keyboard kit product: the kit at its cheapest, plus each plate or PCB choice it offers.
+function kitParts(p, shop, prices) {
+  const base = Math.min(...prices);
+  const row = { shop: shop.name, region: shop.region, url: `${shop.url}/products/${p.handle}`, currency: shop.currency };
+  const out = [{ type: 'kit', name: p.title.replace(/\s*[[(][^\])]*(?:pre-?order|group ?buy|gb)[^\])]*[\])]\s*/gi, ' ').trim(), price: base, available: (p.variants ?? []).some((v) => v.available), ...row }];
+  (p.options ?? []).forEach((o, n) => {
+    const type = /plate/i.test(o.name) && !/pcb/i.test(o.name) ? 'plate' : /pcb/i.test(o.name) && !/plate/i.test(o.name) ? 'pcb' : null;
+    if (!type) return;
+    const cheapest = (v) => Math.min(...(p.variants ?? []).filter((x) => x[`option${n + 1}`] === v).map((x) => Number(x.price)).filter((x) => x > 0));
+    const costs = o.values.map((v) => [v, cheapest(v)]).filter(([, c]) => Number.isFinite(c));
+    const low = Math.min(...costs.map(([, c]) => c));
+    for (const [v, c] of costs) out.push({ type, name: /plate|pcb/i.test(v) ? v : `${v} ${type === 'plate' ? 'plate' : 'PCB'}`, price: Math.round((c - low) * 100) / 100, inKit: true, ...row });
+  });
+  return out;
+}
+// Rows for a product that sells a board's plates, PCBs and spares on their own.
+function partsProductRows(p, shop) {
+  const fallback = partType(p.title.replace(/\bparts?\b/i, ''), 'other');
+  return (p.variants ?? []).filter((v) => Number(v.price) > 0).map((v) => ({
+    type: partType(v.title === 'Default Title' ? p.title : v.title, fallback),
+    name: v.title === 'Default Title' ? tidy(p.title) : v.title, price: Number(v.price), currency: shop.currency,
+    shop: shop.name, region: shop.region, url: `${shop.url}/products/${p.handle}`, available: !!v.available,
+  })).map((r) => (r.type === 'kit' ? { ...r, type: 'other' } : r));
+}
+
+// A Shopify shop's group buys and pre-orders.
+const ADDON = /down ?payment|\[extras|\bextras? (?:pre-?order|run)|artisans?\b|\b\d?\s*pack\b|accent pack/i;
+
+export function shopRecords(shop, products, now = new Date()) {
+  const out = [];
+  for (const p of products ?? []) {
+    const tags = (p.tags ?? []).join(' ');
+    const type = String(p.product_type ?? '');
+    // plates, PCBs and spares sold on their own go on the board they're for (if it's tracked, and they're on sale or recent)
+    if (PARTS_PRODUCT.test(p.title) && !/keycap|deskmat|desk mat|switch/i.test(`${p.title} ${type}`) && boardOfParts(p.title)) {
+      const board = boardOfParts(p.title);
+      const rows = partsProductRows(p, shop);
+      if ((rows.some((r) => r.available) || now - new Date(p.published_at ?? 0) < 400 * 864e5) && layoutOf(board)) out.push({ source: `shop:${shop.id}`, attachTo: matchKey({ category: 'keyboards', name: board }), title: p.title, parts: rows });
+      continue;
+    }
+    if (now - new Date(p.published_at ?? p.created_at ?? 0) > 400 * 864e5) continue;
+    if (!GBISH.test(`${p.title} ${tags} ${type}`)) continue;
+    // Down payments, extras runs, artisans and small packs are add-ons, not group buys of their own.
+    if (ADDON.test(p.title)) continue;
+    const d = describe(p.title, { category: /keycap/i.test(type) ? 'keycaps' : undefined, extra: `${type} ${tags}` });
+    if (/parts?|accessor|artisan|desk|cable|switch/i.test(type) && d.category !== 'keycaps') continue;
+    const text = htmlToText(p.body_html ?? '');
+    const post = parseFirstPost(text, new Date(p.published_at ?? now));
+    const available = (p.variants ?? []).some((v) => v.available);
+    const dates = saneDates(post.start, post.end);
+    // A sold-out listing only matters while its group buy is recent.
+    if (!available && !(dates.end && now - new Date(dates.end) < 30 * 864e5)) continue;
+    const prices = (p.variants ?? []).map((v) => Number(v.price)).filter((n) => n > 0);
+    out.push({
+      source: `shop:${shop.id}`, ...d, title: p.title,
+      ...(d.category === 'keyboards' && prices.length ? { parts: kitParts(p, shop, prices) } : {}),
+      kind: /pre-?order|preorder/i.test(`${p.title} ${tags}`) ? 'Pre-order' : 'GB',
+      status: available ? 'live' : 'closed',
+      ...dates, eta: post.eta, image: p.images?.[0]?.src ?? null,
+      postedAt: day(p.published_at),
+      listing: { shop: shop.name, region: shop.region, url: `${shop.url}/products/${p.handle}`,
+        price: prices.length ? Math.min(...prices) : null, currency: shop.currency, available },
+    });
+  }
+  return out;
+}
+
+// Alexotos' group buy tracker (alexotos.com/group-buy-tracker) publishes its list as data.json on GitHub.
+export function alexotosRecords(data) {
+  const out = [];
+  for (const i of data?.items ?? []) {
+    if (!['keycaps', 'keyboard'].includes(i.type)) continue;
+    if (i.type === 'keyboard' && /dynapak|dynacap|\bpcbs?\b|plates?\b|case only|conversion/i.test(i.name)) continue;
+    const d = describe(i.name, { category: i.type === 'keycaps' ? 'keycaps' : 'keyboards', extra: i.note ?? '' });
+    const money = parseMoney(i.price);
+    out.push({
+      source: 'alexotos', ...d, title: i.name,
+      kind: i.kind === 'preorder' ? 'Pre-order' : i.kind === 'ic' ? 'IC' : 'GB',
+      status: i.kind === 'ic' ? 'ic' : i.soon ? 'upcoming' : 'live',
+      ...saneDates(i.start, i.end), eta: i.ships ?? null, designer: i.designer ?? null, image: i.img ?? null,
+      postedAt: i.added ?? null, priceText: i.price ?? null,
+      kits: money ? [{ name: /base/i.test(i.price) ? 'Base' : 'From', price: money.price, currency: money.currency }] : [],
+      listings: (i.vendors ?? []).map((v) => ({ shop: v.n, region: v.r, url: v.u, ...(parseMoney(v.p) ?? { price: null, currency: null }), end: v.end ?? null })),
+    });
+  }
+  return out;
+}
+
+// KeyAtlas (keyatlas.io) project lists are Next.js pages: the projects are in the page's flight data.
+export function keyAtlasProjects(html) {
+  let flight = '';
+  for (const m of String(html).matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)) { try { flight += JSON.parse(m[1]); } catch { /* not a string chunk */ } }
+  const out = [];
+  for (let at = flight.indexOf('"initialProjects":['); at >= 0; at = flight.indexOf('"initialProjects":[', at + 1)) {
+    const i = flight.indexOf('[', at);
+    let depth = 0, inStr = false;
+    for (let j = i; j < flight.length; j++) {
+      const c = flight[j];
+      if (inStr) { if (c === '\\') j++; else if (c === '"') inStr = false; continue; }
+      if (c === '"') inStr = true;
+      else if (c === '[' || c === '{') depth++;
+      else if ((c === ']' || c === '}') && !--depth) { try { out.push(...JSON.parse(flight.slice(i, j + 1))); } catch { /* cut short */ } break; }
+    }
+  }
+  return out;
+}
+const KA_STATUS = { GROUP_BUY: 'live', INTEREST_CHECK: 'ic', PRODUCTION: 'production', SHIPPING: 'shipping', COMPLETED: 'complete', CANCELLED: 'cancelled', CANCELED: 'cancelled' };
+export function keyAtlasRecords(projects) {
+  const out = [];
+  for (const p of projects ?? []) {
+    if (!['KEYCAPS', 'KEYBOARDS'].includes(p.category)) continue;
+    const d = describe(p.title, { category: p.category === 'KEYCAPS' ? 'keycaps' : 'keyboards' });
+    if (d.category === 'keycaps' && !d.profile && (p.tags ?? []).includes('dcs-profile')) d.profile = 'DCS';
+    out.push({
+      source: 'keyatlas', ...d, title: p.title, url: `https://keyatlas.io/projects/${p.slug}`,
+      kind: 'GB', status: KA_STATUS[p.status] ?? 'unknown',
+      ...saneDates(day(p.gbStartDate), day(p.gbEndDate)), eta: p.estimatedDelivery || null, designer: p.designer ?? null,
+      image: p.heroImage ?? null, postedAt: day(p.createdAt),
+      kits: p.priceMin ? [{ name: 'From', price: p.priceMin / 100, currency: p.currency ?? 'USD' }] : [],
+      listings: p.vendor?.name ? [{ shop: p.vendor.name, region: null, url: null, price: null, currency: null }] : [],
+    });
+  }
+  return out;
+}
+
+const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const sameShop = (a, b) => slug(a).replace(/-?(keyboards?|works|industries|store|studio)$/, '') === slug(b).replace(/-?(keyboards?|works|industries|store|studio)$/, '');
+
+// Files every record under its card. readSources: the sources that answered this run; a card keeps
+// the listings of a source that didn't, so one bad day doesn't strip its shops.
+export function mergeRecords(items, records, readSources, now = new Date()) {
+  const byKey = new Map();
+  for (const i of items.values()) if (inScope(i)) byKey.set(matchKey(i), i);
+  const fresh = new Map(); // id → listings from this run
+  const freshParts = new Map(); // id → part rows from this run
+  const addParts = (item, rows, source) => freshParts.set(item.id, [...(freshParts.get(item.id) ?? []), ...rows.map((x) => ({ ...x, source }))]);
+  const loose = [];
+  for (const r of records) {
+    if (r.attachTo) { loose.push(r); continue; }
+    if (!inScope(r)) continue;
+    const key = matchKey(r);
+    let item = byKey.get(key);
+    if (!item) {
+      item = {
+        id: `x-${slug(key)}`, source: r.source, url: r.url ?? r.listings?.find((l) => l.url)?.url ?? r.listing?.url ?? null,
+        title: r.title, name: r.name, category: r.category, profile: r.profile, layout: r.layout, kind: r.kind,
+        status: r.status, start: null, end: null, kits: [], vendors: [], eta: null, designer: null, image: null,
+        postedAt: r.postedAt ?? null, firstSeen: now.toISOString().slice(0, 10), ...(items.get(`x-${slug(key)}`) ?? {}),
+      };
+      items.set(item.id, item);
+      byKey.set(key, item);
+    }
+    // fill gaps; a Geekhack thread's own details win
+    for (const k of ['start', 'end', 'eta', 'designer', 'image']) if (item[k] == null && r[k] != null) item[k] = r[k];
+    if (!item.kits?.length && r.kits?.length) item.kits = r.kits;
+    if (!item.url && r.url) item.url = r.url;
+    if (item.source !== 'geekhack' && r.status && (item.status === 'unknown' || (r.source === 'alexotos' && r.status !== 'closed'))) item.status = r.status;
+    item.sources = [...new Set([...(item.sources ?? [item.source]), r.source])];
+    const list = fresh.get(item.id) ?? [];
+    for (const l of [...(r.listings ?? []), r.listing].filter(Boolean)) {
+      const same = list.find((x) => sameShop(x.shop, l.shop));
+      if (!same) list.push({ ...l, source: r.source });
+      else for (const k of ['url', 'price', 'currency', 'region', 'end', 'available']) if (same[k] == null && l[k] != null) same[k] = l[k];
+    }
+    fresh.set(item.id, list);
+    if (r.parts?.length && item.category === 'keyboards') addParts(item, r.parts, r.source);
+  }
+  for (const r of loose) {
+    const item = byKey.get(r.attachTo);
+    if (item?.category === 'keyboards') addParts(item, r.parts, r.source);
+  }
+  for (const item of items.values()) {
+    if (item.category === 'keyboards') {
+      const keptParts = (item.parts ?? []).filter((x) => x.source !== 'kits' && !readSources.has(x.source));
+      const rows = [...(freshParts.get(item.id) ?? []), ...keptParts];
+      if (rows.length) item.parts = rows; else delete item.parts;
+    }
+    const kept = (item.listings ?? []).filter((l) => !readSources.has(l.source));
+    const now2 = fresh.get(item.id) ?? [];
+    const merged = [...now2, ...kept.filter((l) => !now2.some((x) => sameShop(x.shop, l.shop)))];
+    if (merged.length) item.listings = merged; else delete item.listings;
+  }
+  return items;
+}
+
 // ---------- merging ----------
 
 // Re-derive everything that comes from the title, keeping hand-entered or previously read details.
 export function enrich(item, sets) {
-  if (item.source !== 'geekhack') return item;
+  return withParts(enrichOne(item, sets));
+}
+// A board's part rows: the kits from its post or tracker, then what the shops list; kits, plates, PCBs, other.
+const PART_ORDER = ['kit', 'plate', 'pcb', 'other'];
+export function withParts(item) {
+  if (item.category !== 'keyboards') { if (!item.parts) return item; const { parts, ...rest } = item; return rest; }
+  const fromKits = (item.kits ?? []).filter((k) => k.price > 0).map((k, n) => ({
+    type: partType(k.name, n === 0 ? 'kit' : 'other'), name: k.name, price: k.price, currency: k.currency, source: 'kits' }));
+  // one row per shop, part and price (a shop can list the same plate in "Plate", "PCB" and "Extra parts" products)
+  const seen = new Map();
+  for (const x of (item.parts ?? []).filter((r) => r.source !== 'kits')) {
+    const k = [x.shop, x.type, String(x.name).toLowerCase(), x.price, !!x.inKit].join('|');
+    if (!seen.has(k) || (x.available && !seen.get(k).available)) seen.set(k, x);
+  }
+  const rows = [...fromKits, ...seen.values()];
+  const oce = (x) => (/^(AU|NZ)$/.test(x.region ?? '') ? 0 : 1);
+  rows.sort((a, b) => PART_ORDER.indexOf(a.type) - PART_ORDER.indexOf(b.type) || (a.source === 'kits' ? -1 : b.source === 'kits' ? 1 : 0)
+    || oce(a) - oce(b) || String(a.shop ?? '').localeCompare(String(b.shop ?? '')) || !!a.inKit - !!b.inKit || a.price - b.price);
+  if (!rows.length) { const { parts, ...rest } = item; return rest; }
+  return { ...item, parts: rows };
+}
+function enrichOne(item, sets) {
+  if (item.source !== 'geekhack') return { ...item, viewerSet: sets ? viewerSetFor(item, sets) : item.viewerSet ?? null };
   const t = parseTitle(item.title, new Date(item.postedAt ?? Date.now()));
-  const out = { ...item, kind: t.kind ?? item.kind, name: t.name || item.name, note: t.note || null, profile: t.profile, category: t.category };
+  const out = { ...item, kind: t.kind ?? item.kind, name: t.name || item.name, note: t.note || null, profile: t.profile, layout: t.layout, category: t.category };
   // a stage word in the current title counts (organisers update titles: "| Shipping to vendors!"),
   // and so does the organiser's newest post
   out.status = stageFrom(t.status, updateStage(item.update?.text), item.status, item.start || item.end);
@@ -275,6 +564,8 @@ async function main() {
   const items = new Map((previous?.items ?? []).map((i) => [i.id, i]));
   let workbench = previous?.workbench ?? [];
   let fx = previous?.fx ?? null;
+  let pendingRecords = null;
+  let sourcesRead = previous?.sourcesRead ?? [];
 
   if (!offline) {
     // 1. Geekhack: threads with new posts, and new threads
@@ -331,16 +622,44 @@ async function main() {
           status: prev?.status ?? 'live', firstSeen: prev?.firstSeen ?? now.toISOString().slice(0, 10) });
       }
       const wb = parseCommunikeys(await get('https://communikeys.xyz/workbench'), 'workbench');
-      if (wb.length) workbench = wb.map((w) => ({ ...w, profile: ckProfile(w.tag) }));
+      if (wb.length) workbench = wb.map((w) => ({ ...w, profile: ckProfile(w.tag) })).filter((w) => MY_PROFILES.includes(w.profile));
       console.log(`Communikeys: ${gbs.length} group buys, ${wb.length} workbench designs.`);
     } catch (e) { console.warn(`  communikeys: ${e.message}`); }
+
+    // 3. Alexotos, KeyAtlas and the shops
+    const records = [];
+    const read = new Set();
+    const take = (source, recs) => { records.push(...recs); read.add(source); console.log(`${source}: ${recs.length} in scope or near it.`); };
+    try { take('alexotos', alexotosRecords(JSON.parse(await get('https://raw.githubusercontent.com/alexotos/group-buy-radar/main/data.json', 'application/json')))); }
+    catch (e) { console.warn(`  alexotos: ${e.message}`); }
+    try {
+      const projects = [];
+      // KeyAtlas asks crawlers to wait 10 s between requests (robots.txt), and keeps /api/ to itself
+      for (let page = 1; page <= 3; page++) {
+        if (page > 1) await sleep(10500);
+        projects.push(...keyAtlasProjects(await get(`https://keyatlas.io/projects?status=GROUP_BUY${page > 1 ? `&page=${page}` : ''}`)));
+      }
+      if (projects.length) take('keyatlas', keyAtlasRecords(projects));
+    } catch (e) { console.warn(`  keyatlas: ${e.message}`); }
+    for (const shop of SHOPS) {
+      try {
+        const { products } = JSON.parse(await get(`${shop.url}/products.json?limit=250`, 'application/json'));
+        take(`shop:${shop.id}`, shopRecords(shop, products, now));
+      } catch (e) { console.warn(`  ${shop.name}: ${e.message}`); }
+      await sleep(800);
+    }
+    sourcesRead = [...read];
+    pendingRecords = records;
 
     fx = await fetchFx(fx);
   }
 
-  const list = [...items.values()].map((i) => enrich(i, sets))
+  let all = new Map([...items.values()].map((i) => enrich(i, sets)).map((i) => [i.id, i]));
+  if (pendingRecords) all = mergeRecords(all, pendingRecords, new Set(sourcesRead), now);
+  const list = [...all.values()].map((i) => enrich(i, sets)).filter(inScope)
     .sort((a, b) => String(b.lastPostAt ?? b.postedAt).localeCompare(String(a.lastPostAt ?? a.postedAt)));
-  const data = { checkedAt: now.toISOString(), fx, items: list, workbench };
+  workbench = workbench.filter((w) => MY_PROFILES.includes(w.profile));
+  const data = { checkedAt: now.toISOString(), fx, sourcesRead, unreadable: UNREADABLE.map(([name, why]) => ({ name, why })), items: list, workbench };
   const strip = (d) => d && JSON.stringify({ ...d, checkedAt: null });
   if (previous && strip(previous) === strip(data)) { console.log(`No changes (${list.length} group buys).`); return; }
   await mkdir(dirname(OUT), { recursive: true });

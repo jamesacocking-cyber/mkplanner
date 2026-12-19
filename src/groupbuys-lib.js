@@ -9,6 +9,7 @@ export const STATUSES = {
   shipping: 'Shipping',
   complete: 'Complete',
   cancelled: 'Cancelled',
+  ic: 'Interest check',
   unknown: 'Check thread',
 };
 
@@ -28,7 +29,44 @@ export const PROFILES = [
   { id: 'XDA', re: /\bXDA\b/i },
   { id: 'CRP', re: /\bCRP\b/i },
 ];
-export const MY_PROFILES = ['GMK', 'MTNU', 'PBS', 'DCS'];
+export const MY_PROFILES = ['GMK', 'MTNU', 'DCS'];
+
+// What James tracks (2026-12-19): GMK keycaps (CYL and MTNU) and DCS, and TKL and 60% keyboards. Nothing else.
+export const LAYOUTS = ['TKL', '60%'];
+// "TKL", "tenkeyless", "80%", "Smurve80", "Code:002 TKL" → TKL; "60%", "CAT 60", "Rin60", "HHKB" → 60%.
+// 65%, 75%, 600 mm and the like don't count.
+export function layoutOf(text) {
+  const s = String(text ?? '');
+  if (/\btkl\b|tenkeyless|(?<![\d.])80\s*%|(?<![\d.])(?:80|87|88)(?![\d.%]|\s*(?:mm|g|gf|keys?\b|pcs|units|days|usd|eur|aud))|[a-z]80\b/i.test(s)) return 'TKL';
+  if (/(?<![\d.])60\s*%|hhkb|(?<![\d.])60(?![\d.%]|\s*(?:mm|g|gf|keys?\b|pcs|units|days|usd|eur|aud|\$|-day|s\b))|[a-z]60\b/i.test(s)) return '60%';
+  return null;
+}
+export function inScope(item) {
+  if (item.category === 'keycaps') return MY_PROFILES.includes(item.profile);
+  if (item.category === 'keyboards') return LAYOUTS.includes(item.layout);
+  return false;
+}
+// "GMK CYL Neon Vice" (Geekhack), "[Pre-order] GMK CYL Gorp R2 Keycaps" (a shop) and "GMK Gorp R2 | 7~14 Dec"
+// (KeyAtlas) → one key per set, so every source's listing lands on the same card.
+export function matchKey(item) {
+  const base = baseName(cleanName(item.name ?? item.title).replace(/,?\s+by\s+.+$/i, '').replace(/\b(\w{4,})s\b/g, '$1'))
+    .replace(/\b(keycaps?|keycap set|set|keyboard|kit|keyboard kit|barebones?|group buy|gb|pre ?order|edition|tkl|custom)\b|,/g, '')
+    .replace(/\s+/g, ' ').trim();
+  const round = roundOf(item.title ?? item.name);
+  return `${item.category === 'keycaps' ? item.profile : 'kb'}|${base}|${round}`;
+}
+// A shop's product title as a set name: "[Group Buy] GMK MTNU 1976" → "GMK MTNU 1976",
+// "Neo80v2 Keyboard Kit (Pre-Order)" → "Neo80v2", "GMK Neon Vice (CYL)" → "GMK CYL Neon Vice".
+export function cleanName(title) {
+  let s = String(title ?? '').replace(/\s+/g, ' ').trim();
+  s = s.replace(/^\s*[[(]\s*(?:group ?buy|gb|pre[\s-]?orders?|extras|in[\s-]?stock|ic)\s*[\])]\s*[-–:]?\s*/i, '');
+  s = s.replace(/\s*[[(]\s*(?:group ?buy|gb|pre[\s-]?orders?|preorder)\s*[\])]\s*/gi, ' ');
+  s = s.replace(/^\s*(?:group ?buy|gb|pre[\s-]?order)\s*[:–-]\s*/i, '');
+  if (/^GMK\b/i.test(s) && /\(CYL\)/i.test(s)) s = s.replace(/\s*\(CYL\)/i, '').replace(/^GMK\s+/i, 'GMK CYL ');
+  s = s.replace(/\s+(?:keycaps?|keycap set)\b(?=\s+R\d)/i, '');
+  s = s.replace(/\s+(?:keycaps?|keycap set|keyboard kit|keyboard|barebones? kit|kit)\s*$/i, '');
+  return s.replace(/\s+/g, ' ').trim();
+}
 
 // Oceania vendors (ship from Australia or New Zealand).
 const OCE_VENDORS = /keebz\s*n\s*cables?|switchkeys|daily\s*clack|toro\s*studio|kebo|ilumkb\.com\.au|aeboards|dangkeebs|unikeys\s*oce/i;
@@ -109,7 +147,7 @@ function parseDatesOnce(text, ref, dayFirst) {
   // a range: two dates joined by -, to, until, through
   for (let i = 0; i + 1 < toks.length; i++) {
     const between = s.slice(toks[i].end, toks[i + 1].index);
-    if (/^\s*(?:-|–|—|~|to|and|until|till|through|thru)\s*$/i.test(between)) {
+    if (/^\s*(?:-|–|—|~|to|and|until|till?|through|thru)\s*$/i.test(between)) {
       let a = toks[i], b = toks[i + 1];
       // "October 8th - November 2nd, 2026": the year written once at the end applies to both
       if (!a.y && b.y) a = { ...a, y: b.y - (a.m > b.m ? 1 : 0) };
@@ -120,7 +158,7 @@ function parseDatesOnce(text, ref, dayFirst) {
   }
   const t = withYear(toks[0], ref);
   const before = s.slice(Math.max(0, toks[0].index - 24), toks[0].index);
-  if (/(ends?|ending|until|till|live to|open to|closes?|closing|through|thru|to)\s*(on)?\s*$/i.test(before)) return { start: null, end: iso(t.y, t.m, t.d) };
+  if (/(ends?|ending|until|till?|live to|open to|closes?|closing|through|thru|to)\s*(on)?\s*$/i.test(before)) return { start: null, end: iso(t.y, t.m, t.d) };
   if (/(starts?|starting|opens?|from|live|live on|on|begins?)\s*$/i.test(before)) return { start: iso(t.y, t.m, t.d), end: null };
   return { start: null, end: null };
 }
@@ -149,9 +187,14 @@ export function parseTitle(title, ref = new Date()) {
   let note = cut > 0 ? rest.slice(cut).replace(/^\s*[|–—-]\s*/, '').trim() : '';
   name = name.replace(/[.!]+$/, '').trim();
   const profile = PROFILES.find((p) => p.re.test(name))?.id ?? null;
-  const category = profile || /keyset|keycap|novelt/i.test(raw) ? 'keycaps'
-    : /keyboard|\d{2,3}\s*%|\btkl\b|pcb|numpad|ergo|split|\b(f|ssk)\d{2,3}\b|model f|beam spring|alps|wob|ec\b/i.test(raw) ? 'keyboards' : 'other';
-  return { kind, name, note, profile, category, status: statusHint(note || raw), ...parseDates(note || raw, ref) };
+  const layout = profile ? null : layoutOf(raw);
+  // parts and extras for a board aren't the board: "Neo80v2 Spare Parts", "DC60 EC PCB", "Cat 60 PCB"
+  const part = /\b(pcbs?|plates?|spare parts?|parts|case only|foams?|weights?|stabili[sz]ers?|stabs|switch(es)?|desk ?mats?|desk ?pads?|artisans?|cables?|dynapak|conversion kit|add-?ons?|extras?|accessor(y|ies)|wrist ?rest)\b/i.test(name)
+    && !/\bkeyboard kit\b|\bbarebones?\b/i.test(name);
+  const category = profile && !/\b(desk ?mats?|desk ?pads?|artisans?|cables?)\b/i.test(name) || !part && /keyset|keycap|novelt/i.test(raw) ? 'keycaps'
+    : part ? 'parts'
+    : layout || /keyboard|\d{2,3}\s*%|\btkl\b|pcb|numpad|ergo|split|\b(f|ssk)\d{2,3}\b|model f|beam spring|alps|wob|ec\b/i.test(raw) ? 'keyboards' : 'other';
+  return { kind, name, note, profile, layout, category, status: statusHint(note || raw), ...parseDates(note || raw, ref) };
 }
 
 // Strip GMK/CYL/MTNU/profile words and round markers, for matching a set to the 3D viewer's library.
@@ -219,11 +262,18 @@ export function toAUD(price, currency, fx) {
 export function statusNow(item, now = new Date()) {
   const today = now.toISOString().slice(0, 10);
   let s = item.status ?? 'unknown';
+  if (s === 'ic') return item.start && item.start <= today && (!item.end || item.end >= today) ? 'live' : item.start && item.start > today ? 'upcoming' : 'ic';
   if ((s === 'live' || s === 'unknown' || s === 'upcoming') && item.start && item.start > today) s = 'upcoming';
   else if ((s === 'live' || s === 'upcoming' || s === 'unknown') && item.end && item.end < today) s = 'closed';
   else if ((s === 'upcoming' || s === 'unknown') && item.start && item.start <= today && (!item.end || item.end >= today)) s = 'live';
+  // A Geekhack thread still titled "live", with no end date and started two months ago, has almost certainly closed.
+  if (s === 'live' && !item.end && item.source === 'geekhack' && item.kind !== 'Pre-order' && (item.sources ?? ['geekhack']).every((x) => x === 'geekhack')) {
+    const began = item.start ?? item.postedAt;
+    if (began && (now - new Date(began)) / 864e5 > 60) s = 'closed';
+  }
   return s;
 }
 export const OPEN = ['upcoming', 'live'];
+export const SOON = ['ic'];
 export const UNDERWAY = ['closed', 'production', 'shipping'];
 export const DONE = ['complete', 'cancelled'];

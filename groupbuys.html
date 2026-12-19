@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Group buy tracker – mkplanner</title>
-  <meta name="claude:search" content="A daily-updated tracker of mechanical keyboard group buys from Geekhack and Communikeys: keycap sets and keyboards with their group buy dates, kit prices converted to Australian dollars, Oceania vendors, estimated delivery and the organiser's latest shipping update. Follow the sets you're interested in.">
+  <meta name="claude:search" content="A daily-updated tracker of GMK (CYL and MTNU) and DCS keycap group buys and TKL and 60% keyboard group buys, from Geekhack, Communikeys, Alexotos, KeyAtlas and vendor stores, with their group buy dates, kit prices converted to Australian dollars, Oceania vendors, estimated delivery and the organiser's latest shipping update. Follow the sets you're interested in.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
   <link rel="stylesheet" href="src/groupbuys.css">
@@ -36,7 +36,7 @@
       </div>
       <div class="weightbar">
         <span class="lab">Show</span>
-        <div class="wbtns" id="kinds" role="group" aria-label="Profiles and kinds"></div>
+        <div class="wbtns" id="kinds" role="group" aria-label="Keycap profiles and keyboard sizes"></div>
       </div>
     </div>
     <div class="grid" id="grid"></div>
@@ -49,11 +49,14 @@
     </section>
 
     <footer>
-      From Geekhack's <a href="https://geekhack.org/index.php?board=70.0">Group Buys and Preorders</a> board and
-      <a href="https://communikeys.xyz/workbench">Communikeys</a>, read once a day by
-      <a href="https://github.com/jamesacocking-cyber/mkplanner/actions/workflows/groupbuys.yml">a GitHub Action</a>.
-      Dates, kits, prices and vendors are read from each thread's first post, and the stage from its title, so check the thread before you buy.
-      The latest update is the organiser's newest post in the thread.
+      Covers GMK keycaps (CYL and MTNU), DCS keycaps, and TKL (including 80%) and 60% keyboards.
+      Read once a day by <a href="https://github.com/jamesacocking-cyber/mkplanner/actions/workflows/groupbuys.yml">a GitHub Action</a> from
+      Geekhack's <a href="https://geekhack.org/index.php?board=70.0">Group Buys and Preorders</a> board,
+      <a href="https://communikeys.xyz/workbench">Communikeys</a>,
+      <a href="https://alexotos.com/group-buy-tracker">Alexotos' group buy tracker</a>,
+      <a href="https://keyatlas.io/projects?status=GROUP_BUY">KeyAtlas</a> and the vendors' own stores.
+      <span id="sources"></span>
+      Dates, kits, prices and vendors come from each thread, tracker or shop listing, so check before you buy.
       Follows are saved in this browser only.
       <span id="fx"></span>
     </footer>
