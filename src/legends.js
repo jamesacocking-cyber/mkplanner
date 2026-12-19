@@ -170,15 +170,22 @@ function drawArrow(g, x, y, size, dir) {
   g.restore();
 }
 
+// Small icons beside a word: scale, and the drawn size (mm) at that scale
+const ICON_SMALL = {
+  bksp: { scale: 0.42, w: 2.7, h: 1.3 },
+  enter: { scale: 0.36, w: 3.1, h: 1.9 },
+  shift: { scale: 0.62, w: 2.1, h: 2.2 },
+};
+
 /**
  * OG icon modifiers as GMK prints them (sizes in mm, from the top-left legend corner):
  * hollow arrows for Shift (up) and Caps Lock (down), the stacked tab arrows, a long arrow
  * for Backspace and a long return arrow for Enter.
  */
-function drawIcon(g, x, y, ppm, icon) {
-  const mm = (v) => v * ppm;
+function drawIcon(g, x, y, ppm, icon, scale = 1) {
+  const mm = (v) => v * ppm * scale;
   g.save();
-  g.lineWidth = mm(0.45);
+  g.lineWidth = 0.45 * ppm;
   g.lineCap = 'round';
   g.lineJoin = 'round';
   const path = (pts, close = false) => {
@@ -205,6 +212,12 @@ function drawIcon(g, x, y, ppm, icon) {
       // ⇤ over ⇥
       path([[0, 0.2], [0, 2.0]]); path([[0.5, 1.1], [3.6, 1.1]]); head(0.5, 1.1, -1, 0, 1.0);
       path([[4.0, 2.7], [4.0, 4.5]]); path([[0.4, 3.6], [3.5, 3.6]]); head(3.5, 3.6, 1, 0, 1.0);
+      break;
+    case 'tabTop':
+      path([[0, 0.2], [0, 2.0]]); path([[0.5, 1.1], [3.6, 1.1]]); head(0.5, 1.1, -1, 0, 1.0);
+      break;
+    case 'tabBottom':
+      path([[4.0, 0.2], [4.0, 2.0]]); path([[0.4, 1.1], [3.5, 1.1]]); head(3.5, 1.1, 1, 0, 1.0);
       break;
     case 'bksp':
       path([[0.2, 1.5], [6.2, 1.5]]); head(0.2, 1.5, -1, 0);
@@ -299,6 +312,32 @@ function drawCap(g, cell, pad, pxPerMm, legend, colours, showLegends, sub = null
     case 'icon':
       drawIcon(g, left, top, pxPerMm, legend.icon);
       break;
+    case 'icontext': {
+      // a small icon, then the word (Analog Dreams: "<- Backspace", "<-' Enter", "^ Shift")
+      const s = ICON_SMALL[legend.icon];
+      drawIcon(g, left, top + (SIZE.text - s.h) / 2 * pxPerMm, pxPerMm, legend.icon, s.scale);
+      text(legend.text, SIZE.text, top + SIZE.text * pxPerMm, { x: left + (s.w + 0.8) * pxPerMm });
+      break;
+    }
+    case 'tabtext':
+      // |<- over the word, ->| under it
+      drawIcon(g, left, top - 0.2 * pxPerMm, pxPerMm, 'tabTop', 0.62);
+      text(legend.text, SIZE.text, top + (1.6 + SIZE.text) * pxPerMm);
+      drawIcon(g, left, top + (2.3 + SIZE.text) * pxPerMm, pxPerMm, 'tabBottom', 0.62);
+      break;
+    case 'textover':
+      // the word, the icon under it (numpad Enter)
+      text(legend.text, SIZE.text, top + SIZE.text * pxPerMm);
+      drawIcon(g, left, top + (SIZE.text + 1.0) * pxPerMm, pxPerMm, legend.icon, 0.75);
+      break;
+    case 'numnav': {
+      // numpad digit, its nav function under it (a word, or an arrow at the right)
+      text(legend.text, SIZE.alpha, top + SIZE.alpha * pxPerMm);
+      const y2 = top + (SIZE.alpha + 1.2) * pxPerMm;
+      if (legend.nav.arrow) drawArrow(g, right - 3.0 * pxPerMm, y2 - 0.6 * pxPerMm, 3.0 * pxPerMm, legend.nav.arrow);
+      else text(legend.nav, SIZE.text, y2 + SIZE.text * pxPerMm);
+      break;
+    }
     default: {
       // one or two lines of small text
       const lines = String(legend.text).split('\n');

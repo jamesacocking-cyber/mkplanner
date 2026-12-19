@@ -36,6 +36,19 @@ export const prussianAlert = {
     { id: 'extension', name: 'Extension', price: 52, shown: false, note: 'render not seen yet' },
     { id: 'nordeuk', name: 'NorDeUK', price: 49, shown: false, note: 'ISO keys, these boards are ANSI' },
   ],
+  currency: '€',
+  swatches: [
+    { cap: COLOURS.blue, legend: COLOURS.white, letter: 'B', title: 'Prussian Blue, RAL 230 20 20' },
+    { cap: COLOURS.grey, legend: COLOURS.blue, letter: 'G', title: 'Mortar Grey, RAL 000 65 00' },
+    { cap: COLOURS.white, legend: COLOURS.blue, letter: 'W', title: 'Shadow White, RAL 000 85 00' },
+  ],
+  colourNote: "Colours from the set's RAL codes: Prussian Blue, Mortar Grey, Shadow White.",
+  // kit pickers: each a choice passed to capFor
+  options: [
+    { id: 'alphas', label: 'Alphas', choices: [['base', 'Base kit'], ['cyrillic', 'Cyrillic Alphas kit']] },
+    { id: 'alerts', label: 'Number row (alert keys)', choices: [['alert', 'Base kit (blue alert keys)'], ['alertless', 'Alertless kit']] },
+  ],
+  capFor: (key, choice) => prussianAlertCap(key, choice),
 };
 
 // Number row, Backspace and the keys beside them: the blue "alert" row
