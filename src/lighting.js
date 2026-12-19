@@ -100,6 +100,118 @@ export const lightingPresets = {
     ground: '#b9987a',
     exposure: 0.9,
   },
+  // ---- more looks (2026-12-19): hard and soft, warm and cool, side, back and front light
+  noon: {
+    name: 'Midday sun',
+    room: { ceiling: [0.28, 0.38, 0.62], horizon: [0.46, 0.48, 0.5], floor: [0.2, 0.18, 0.15] },
+    lights: [
+      { az: -30, el: 68, w: 4, h: 4, radiance: 1500, color: [1, 0.97, 0.92] }, // high sun, front-left
+      { az: 150, el: 40, w: 120, h: 60, radiance: 0.45, color: [0.6, 0.75, 1] }, // blue sky
+    ],
+    key: { light: 0, share: 0.9, shadowRadius: 3 },
+    ground: '#c9c2b6',
+    exposure: 0.95,
+  },
+  sunsetBack: {
+    name: 'Sunset backlight',
+    room: { ceiling: [0.12, 0.13, 0.2], horizon: [0.2, 0.16, 0.14], floor: [0.06, 0.05, 0.045] },
+    lights: [
+      { az: 165, el: 18, w: 6, h: 6, radiance: 700, color: [1, 0.48, 0.2] }, // low sun behind the board
+      { az: 0, el: 30, w: 90, h: 50, radiance: 0.45, color: [0.62, 0.68, 0.95] }, // dusk sky fill, front
+    ],
+    key: { light: 0, share: 0.9, shadowRadius: 6 },
+    ground: '#5e5753',
+    exposure: 0.9,
+  },
+  dramatic: {
+    name: 'Dramatic side light',
+    room: { ceiling: [0.01, 0.01, 0.011], horizon: [0.012, 0.012, 0.013], floor: [0.006, 0.006, 0.006] },
+    lights: [
+      { az: -95, el: 20, w: 14, h: 22, radiance: 26, color: [1, 0.96, 0.9] }, // hard grid spot, low left
+      { az: 120, el: 30, w: 30, h: 40, radiance: 0.25, color: [0.8, 0.88, 1] }, // faint fill, back right
+    ],
+    key: { light: 0, share: 0.85, shadowRadius: 4 },
+    ground: '#1e1e21',
+    exposure: 0.7,
+  },
+  ringLight: {
+    name: 'Ring light (front)',
+    room: { ceiling: [0.06, 0.06, 0.065], horizon: [0.07, 0.07, 0.075], floor: [0.03, 0.03, 0.03] },
+    lights: [
+      { az: 0, el: 30, w: 36, h: 36, radiance: 5.5, color: [1, 1, 1] }, // ring light facing the board
+      { az: 180, el: 25, w: 120, h: 40, radiance: 0.35, color: [1, 1, 1] }, // wall behind
+    ],
+    key: { light: 0, share: 0.7, shadowRadius: 10 },
+    ground: '#55565a',
+    exposure: 1,
+  },
+  lightTent: {
+    name: 'Light tent (product shot)',
+    room: { ceiling: [1.4, 1.4, 1.42], horizon: [1.1, 1.1, 1.12], floor: [0.85, 0.85, 0.86] },
+    lights: [
+      { az: 0, el: 75, w: 90, h: 90, radiance: 2.2, color: [1, 1, 1] }, // diffused top panel
+      { az: -90, el: 25, w: 60, h: 50, radiance: 1.2, color: [1, 1, 1] }, // left wall panel
+      { az: 90, el: 25, w: 60, h: 50, radiance: 1.2, color: [1, 1, 1] }, // right wall panel
+    ],
+    key: { light: 0, share: 0.5, shadowRadius: 26 },
+    ground: '#f2f2f2',
+    exposure: 1.05,
+  },
+  office: {
+    name: 'Office fluorescents',
+    room: { ceiling: [0.3, 0.32, 0.33], horizon: [0.28, 0.29, 0.29], floor: [0.14, 0.14, 0.14] },
+    lights: [
+      { az: -20, el: 70, w: 50, h: 18, radiance: 4.5, color: [0.92, 0.98, 1.04] }, // ceiling panel, front
+      { az: 160, el: 62, w: 50, h: 18, radiance: 3.5, color: [0.92, 0.98, 1.04] }, // ceiling panel, behind
+    ],
+    key: { light: 0, share: 0.55, shadowRadius: 18 },
+    ground: '#a9abad',
+    exposure: 1,
+  },
+  northWindow: {
+    name: 'Cool north window',
+    room: { ceiling: [0.36, 0.38, 0.42], horizon: [0.26, 0.27, 0.3], floor: [0.14, 0.14, 0.15] },
+    lights: [
+      { az: 150, el: 28, w: 80, h: 55, radiance: 3.6, color: [0.82, 0.9, 1.08] }, // big window, behind right
+    ],
+    key: { light: 0, share: 0.6, shadowRadius: 22 },
+    ground: '#9ea3a8',
+    exposure: 1,
+  },
+  candle: {
+    name: 'Candlelight',
+    room: { ceiling: [0.006, 0.004, 0.003], horizon: [0.012, 0.008, 0.005], floor: [0.006, 0.004, 0.003] },
+    lights: [
+      { az: -60, el: 14, w: 6, h: 9, radiance: 140, color: [1, 0.64, 0.32] }, // candle, low front-left
+      { az: 70, el: 12, w: 5, h: 8, radiance: 60, color: [1, 0.6, 0.3] }, // second candle, right
+    ],
+    key: { light: 0, share: 0.85, shadowRadius: 6 },
+    ground: '#2e2722',
+    exposure: 0.65,
+  },
+  monitor: {
+    name: 'Monitor glow at night',
+    room: { ceiling: [0.006, 0.007, 0.01], horizon: [0.008, 0.009, 0.013], floor: [0.004, 0.004, 0.006] },
+    lights: [
+      { az: 180, el: 18, w: 60, h: 28, radiance: 3.2, color: [0.78, 0.88, 1.1] }, // monitor behind the board
+      { az: 175, el: 4, w: 80, h: 5, radiance: 1.4, color: [0.55, 0.4, 1] }, // bias light under the monitor
+    ],
+    key: { light: 0, share: 0.7, shadowRadius: 10 },
+    ground: '#16171c',
+    exposure: 0.55,
+  },
+  neon: {
+    name: 'Neon pink and teal',
+    room: { ceiling: [0.01, 0.008, 0.014], horizon: [0.014, 0.01, 0.018], floor: [0.006, 0.005, 0.008] },
+    lights: [
+      { az: -80, el: 30, w: 14, h: 50, radiance: 6, color: [1, 0.2, 0.62] }, // pink neon tube, left
+      { az: 80, el: 30, w: 14, h: 50, radiance: 6, color: [0.1, 0.9, 0.85] }, // teal neon tube, right
+      { az: 0, el: 60, w: 40, h: 30, radiance: 0.6, color: [1, 1, 1] }, // dim white top light
+    ],
+    key: { light: 0, share: 0.55, shadowRadius: 8 },
+    ground: '#1c1820',
+    exposure: 0.6,
+  },
 };
 
 export const DEFAULT_LIGHTING = 'studio';
