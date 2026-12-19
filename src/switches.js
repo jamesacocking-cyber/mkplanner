@@ -1,6 +1,6 @@
 // New Tactile Switches: renders data/switches/tactile.json (written by
 // tools/update-tactile-switches.mjs) as one card per switch, with each shop's price and stock.
-import { TIERS, PREFERRED, tiersFor } from './weights.js';
+import { TIERS, PREFERRED, tiersFor, forces } from './weights.js';
 import { DATA_URL, NEW_DAYS, groupSwitches, isNewGroup, perSwitchAud, toAud } from './switch-groups.js';
 
 const $ = (id) => document.getElementById(id);
@@ -33,7 +33,6 @@ const LABELS = {
 const fmtDate = (d) => new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 const fmtShort = (d) => new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 const fmtWhen = (d) => new Date(d).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-const firstNumber = (s) => Number(String(s ?? '').match(/\d+(\.\d+)?/)?.[0] ?? NaN);
 const SYMBOL = { AUD: 'A$', USD: 'US$', SGD: 'S$' };
 
 function el(tag, attrs = {}, ...kids) {
@@ -181,12 +180,17 @@ function render() {
   const list = groups.filter((g) => visible(g) &&
     words.every((w) => [g.name, g.vendor, g.overview, ...g.offers.map((o) => `${o.title} ${shopName(o.shop)}`), ...tiers(g).map((t) => t.label), ...Object.values(g.specs ?? {})].join(' ').toLowerCase().includes(w)));
   const each = (g) => { const b = bestOffer(g); return b ? perSwitchAud(b, fx()) ?? Infinity : Infinity; };
-  const force = (g) => firstNumber(g.specs?.bottomOutForce) || Infinity;
+  // a switch sold in several weights sorts by its lightest going up, its heaviest coming down;
+  // switches with no bottom-out force go last either way
+  const fs = (g) => forces(g.specs?.bottomOutForce);
+  const light = (g) => (fs(g).length ? Math.min(...fs(g)) : Infinity);
+  const heavy = (g) => (fs(g).length ? Math.max(...fs(g)) : -Infinity);
   const by = {
     new: (a, b) => String(b.listedAt ?? '').localeCompare(String(a.listedAt ?? '')) || a.name.localeCompare(b.name),
     price: (a, b) => each(a) - each(b),
     stock: (a, b) => stockQty(b) - stockQty(a) || offersOf(b).filter((o) => o.available).length - offersOf(a).filter((o) => o.available).length,
-    force: (a, b) => force(a) - force(b),
+    force: (a, b) => light(a) - light(b) || a.name.localeCompare(b.name),
+    heavy: (a, b) => heavy(b) - heavy(a) || a.name.localeCompare(b.name),
     rating: (a, b) => (b.rating?.value ?? 0) - (a.rating?.value ?? 0) || (b.rating?.count ?? 0) - (a.rating?.count ?? 0),
     name: (a, b) => a.name.localeCompare(b.name),
   }[state.sort] ?? (() => 0);
