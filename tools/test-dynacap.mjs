@@ -147,3 +147,10 @@ assert.deepEqual(cfg.filenameFields, ['enter', 'bottom_row']);
 console.log('Dynacap planner logic OK');
 assert.equal(classify(P('EC / Dynacap Plate Offsets and Screws'), V('Naevies Offsets 1.6x3.5')), null);
 assert.equal(classify(P('EC / Dynacap Plate Offsets and Screws'), V('Dynacap Offsets 1.6x4.5')), null);
+// Astro Domes
+const astro = classify(P('[Pre-order] Astro Domes by BlindAssassin'), V('70g Weird (Green/Black)'));
+assert.equal(astro.type, 'domes'); assert.equal(astro.weight, 'astro-70'); assert.equal(astro.pack, 36); assert.equal(astro.preorder, true);
+assert.equal(classify(P('Astro Domes by BlindAssassin'), V('Lean')).weight, 'astro-90');
+assert.equal(classify(P('Astro Domes by BlindAssassin'), V('Astro Dome sample Pack')).sample, true);
+assert.equal(classify(P('DynaCap™ DOEMS'), V('Light')).brand, 'dynacap');
+console.log('Astro Domes OK');

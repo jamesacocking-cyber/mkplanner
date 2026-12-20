@@ -6,7 +6,7 @@ import { resolveKeys } from '../data/lib/layout.js';
 import { sizes } from '../data/planner/parts.js';
 import { PCB_FAMILIES, KITS, MY_BOARDS, PLATE_FAB_ESTIMATE, SHOP_ORDER } from '../data/dynacap/reference.js';
 import {
-  PART_TYPES, countsFromKeys, countsFromPlateOptions, countsFromSize, needs, keysOf, toAUD, cheapest, nameScore, norm, boardFrom,
+  PART_TYPES, ASTRO_DOMES, DYNACAP_DOMES, countsFromKeys, countsFromPlateOptions, countsFromSize, needs, keysOf, toAUD, cheapest, nameScore, norm, boardFrom,
 } from './dynacap-lib.js';
 import { dxfToSvg } from './dxf-preview.js';
 
@@ -380,6 +380,57 @@ function renderPcb(r) {
   box.replaceChildren(...kids);
 }
 
+// ---------- domes
+
+const astroOf = (w) => ASTRO_DOMES.find((d) => `astro-${d.grams}` === w);
+function domeLabel(w) {
+  const a = astroOf(w);
+  if (a) return `Astro Domes ${a.grams}g ${a.name}`;
+  const d = DYNACAP_DOMES.find((x) => x.weight === w);
+  return d ? `DynaCap DOEMS ${d.label}` : 'Domes';
+}
+function domeChoices() {
+  return [
+    { group: 'DynaCap DOEMS (18 a pack)', list: DYNACAP_DOMES.map((d) => ({ value: d.weight, label: d.label, sub: null })) },
+    { group: 'Astro Domes by BlindAssassin (36 a pack)', list: ASTRO_DOMES.map((d) => ({ value: `astro-${d.grams}`, label: `${d.grams}g ${d.name}`, sub: [d.colour, d.redux ? `feels like ${d.redux}` : null].filter(Boolean).join(' · ') })) },
+  ];
+}
+function fillDomeSelect() {
+  const sel = $('domeWeight');
+  sel.replaceChildren(...domeChoices().map((g) => el('optgroup', { label: g.group }, ...g.list.map((o) => el('option', { value: o.value, selected: o.value === state.domeWeight }, o.label)))));
+}
+
+// Stock checker: every dome weight, with each shop's price and stock.
+function renderDomes(r) {
+  const need = state.c ? keysOf(state.c) : null;
+  const domes = items().filter((i) => i.type === 'domes');
+  const rows = [];
+  for (const g of domeChoices()) {
+    rows.push(el('div', { class: 'dgroup' }, g.group));
+    const list = [...g.list];
+    if (g.group.startsWith('Astro')) list.push({ value: 'astro-sample', label: 'Sample pack', sub: 'one strip of each of six weights (not for a full build)' });
+    for (const o of list) {
+      const offers = sortOffers(domes.filter((i) => i.weight === o.value));
+      const inStock = offers.filter((i) => i.available);
+      const pick = el('input', { type: 'radio', name: 'dome', value: o.value, checked: state.domeWeight === o.value, disabled: o.value === 'astro-sample' });
+      pick.addEventListener('change', () => { state.domeWeight = o.value; $('domeWeight').value = o.value; save(); render(); });
+      const best = need && o.value !== 'astro-sample' ? cheapest(offers.map((i) => ({ ...i, aud: audOf(i) })), need) : null;
+      rows.push(el('label', { class: `drow${inStock.length ? '' : ' out'}` },
+        pick,
+        el('span', { class: 'dname' }, el('b', {}, o.label), o.sub ? el('span', { class: 'hint' }, o.sub) : null),
+        el('span', { class: 'dshops' }, offers.length
+          ? offers.map((i) => el('a', { class: `dshop ${i.available ? 'in' : 'sold'}`, href: i.url, target: '_blank', rel: 'noopener', title: titleOf(i) },
+            `${shopName(i.shop)} ${aud(audOf(i))}`, el('span', { class: 'st' }, i.available ? (i.preorder ? 'Pre-order' : 'In stock') : 'Sold out')))
+          : el('span', { class: 'hint' }, 'Not listed at a tracked shop')),
+        el('span', { class: 'price' }, best ? `${best.packs} × ${best.offer.pack} = ${aud(best.aud)}` : '')));
+    }
+  }
+  const note = astroOf(state.domeWeight)
+    ? el('p', { class: 'hint' }, 'Astro Domes are EC dome strips for Topre-style boards. DynaCap says any dome with a flat floor should seat in its housings, and Keebz N Cables has a review from a DynaCap build, but DynaCap hasn\'t tested them. That reviewer lubed the springs and used silencing rings, since the domes have less preload than stock ones. Astro weights are measured at the tactile peak without a spring.')
+    : null;
+  $('domes').replaceChildren(el('div', { class: 'dlist' }, ...rows), note);
+}
+
 // ---------- cost
 
 function renderCost(r) {
@@ -392,21 +443,18 @@ function renderCost(r) {
     const integrated = state.plateResult?.integrated;
     for (const n of needs(c, { integrated, thinPlate: state.thinPlate })) {
       let offers = items().filter((i) => i.type === n.type && (n.type !== 'wire' || i.size === n.size));
-      if (n.type === 'domes') {
-        const w = offers.filter((i) => i.weight === state.domeWeight);
-        if (w.length) offers = w;
-      }
+      if (n.type === 'domes') offers = offers.filter((i) => i.weight === state.domeWeight && !i.sample);
       const priced = offers.map((i) => ({ ...i, aud: audOf(i) }));
       let pool = priced;
       if (state.auFirst) { const au = priced.filter((i) => isAU(i.shop) && i.available); if (au.length) pool = au; }
       const best = cheapest(pool, n.need);
-      const label = n.type === 'wire' ? `${n.size}u spacebar wire` : n.type === 'domes' ? `Domes (${state.domeWeight})` : PART_TYPES[n.type].label;
+      const label = n.type === 'wire' ? `${n.size}u spacebar wire` : n.type === 'domes' ? domeLabel(state.domeWeight) : PART_TYPES[n.type].label;
       const stockAt = [...new Set(priced.filter((i) => i.available).map((i) => shopName(i.shop)))];
       if (best) {
         total += best.aud;
         rows.push(el('li', { class: best.offer.available ? '' : 'missing' },
           el('span', { class: 'what' }, el('span', { class: 'kind' }, `${n.need} needed`), link(best.offer.url, label),
-            el('span', { class: 'detail' }, `${best.packs} × ${best.offer.pack > 1 ? `pack of ${best.offer.pack}` : 'each'} at ${shopName(best.offer.shop)}${best.offer.available ? '' : ' (sold out)'}${n.note ? ` · ${n.note}` : ''}`),
+            el('span', { class: 'detail' }, `${best.packs} × ${best.offer.pack > 1 ? `pack of ${best.offer.pack}` : 'each'} at ${shopName(best.offer.shop)}${best.offer.available ? (best.offer.preorder ? ' (pre-order)' : '') : ' (sold out)'}${n.note ? ` · ${n.note}` : ''}`),
             el('span', { class: 'detail' }, stockAt.length ? `In stock at ${stockAt.join(', ')}` : 'Sold out everywhere')),
           el('span', { class: 'amt' }, aud(best.aud))));
         lines.push(`${label}: ${n.need} (${best.packs} × ${best.offer.pack}) at ${shopName(best.offer.shop)} ${aud(best.aud)}`);
@@ -464,6 +512,7 @@ function render() {
     state.pick.kind === 'mine' ? '' : el('span', {}, el('b', {}, r.name), r.gb ? [' · ', link(r.gb.url, 'group buy')] : null, r.plate && state.pick.kind !== 'plate' ? ` · matched to ${r.plate.name} on Cipulot's plate maker` : null));
   renderPlate(r);
   renderCounts(r);
+  renderDomes(r);
   renderPcb(r);
   renderCost(r);
 }
@@ -471,7 +520,7 @@ function render() {
 async function main() {
   renderMine();
   wireSearch();
-  $('domeWeight').value = state.domeWeight;
+  fillDomeSelect();
   $('domeWeight').addEventListener('change', (e) => { state.domeWeight = e.target.value; save(); render(); });
   $('auFirst').checked = state.auFirst;
   $('auFirst').addEventListener('change', (e) => { state.auFirst = e.target.checked; save(); render(); });

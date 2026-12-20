@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-20T06:10:19.118Z",
+ "checkedAt": "2026-12-20T06:24:12.610Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93383,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2026-12-20T06:09:38.253Z",
+  "checkedAt": "2026-12-20T06:23:33.273Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -849,8 +849,8 @@
    "currency": "AUD",
    "ok": true,
    "products": 285,
-   "listings": 22,
-   "checkedAt": "2026-12-20T06:09:39.481Z"
+   "listings": 31,
+   "checkedAt": "2026-12-20T06:23:34.303Z"
   },
   {
    "id": "dailyclack",
@@ -861,7 +861,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2026-12-20T06:09:43.401Z"
+   "checkedAt": "2026-12-20T06:23:37.724Z"
   },
   {
    "id": "dynacap",
@@ -872,7 +872,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2026-12-20T06:09:43.683Z"
+   "checkedAt": "2026-12-20T06:23:38.007Z"
   },
   {
    "id": "cleverkeebs",
@@ -883,7 +883,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2026-12-20T06:09:43.941Z"
+   "checkedAt": "2026-12-20T06:23:38.189Z"
   },
   {
    "id": "cannonkeys",
@@ -894,7 +894,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2026-12-20T06:09:47.344Z"
+   "checkedAt": "2026-12-20T06:23:41.791Z"
   },
   {
    "id": "ktechs",
@@ -904,8 +904,8 @@
    "currency": "SGD",
    "ok": true,
    "products": 1413,
-   "listings": 60,
-   "checkedAt": "2026-12-20T06:09:50.920Z"
+   "listings": 69,
+   "checkedAt": "2026-12-20T06:23:48.814Z"
   },
   {
    "id": "prototypist",
@@ -916,7 +916,7 @@
    "ok": true,
    "products": 4314,
    "listings": 80,
-   "checkedAt": "2026-12-20T06:10:09.170Z"
+   "checkedAt": "2026-12-20T06:24:04.945Z"
   },
   {
    "id": "oblotzky",
@@ -927,7 +927,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2026-12-20T06:10:10.772Z"
+   "checkedAt": "2026-12-20T06:24:06.104Z"
   },
   {
    "id": "geon",
@@ -938,7 +938,7 @@
    "ok": true,
    "products": 156,
    "listings": 1,
-   "checkedAt": "2026-12-20T06:10:11.592Z"
+   "checkedAt": "2026-12-20T06:24:06.335Z"
   },
   {
    "id": "deskhero",
@@ -949,7 +949,7 @@
    "ok": true,
    "products": 1339,
    "listings": 35,
-   "checkedAt": "2026-12-20T06:10:17.233Z"
+   "checkedAt": "2026-12-20T06:24:10.816Z"
   },
   {
    "id": "kbdfans",
@@ -960,7 +960,7 @@
    "ok": true,
    "products": 444,
    "listings": 23,
-   "checkedAt": "2026-12-20T06:10:19.118Z"
+   "checkedAt": "2026-12-20T06:24:12.610Z"
   }
  ],
  "items": [
@@ -1044,6 +1044,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "light",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSC08023_21cf287e-7f61-4a37-a48e-4b8fece2183f.jpg?v=1763893986"
   },
   {
@@ -1058,6 +1059,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "medium",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSC08023_21cf287e-7f61-4a37-a48e-4b8fece2183f.jpg?v=1763893986"
   },
   {
@@ -1072,6 +1074,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "heavy",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSC08023_21cf287e-7f61-4a37-a48e-4b8fece2183f.jpg?v=1763893986"
   },
   {
@@ -1143,6 +1146,151 @@
    "family": "alice",
    "name": "EC Alice X",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/60x_standalone.jpg?v=1768894060"
+  },
+  {
+   "shop": "keebzncables",
+   "id": "keebzncables:52365572604213",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "Astro Dome sample Pack",
+   "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52365572604213",
+   "price": 11.27,
+   "currency": "AUD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-sample",
+   "pack": 24,
+   "sample": true,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_7336-2.jpg?v=1771910166"
+  },
+  {
+   "shop": "keebzncables",
+   "id": "keebzncables:52365572636981",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "35g Shiner - Amber",
+   "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52365572636981",
+   "price": 15.78,
+   "currency": "AUD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-35",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_7336-2.jpg?v=1771910166"
+  },
+  {
+   "shop": "keebzncables",
+   "id": "keebzncables:52365572669749",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "50g Pepper - Burgundy",
+   "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52365572669749",
+   "price": 15.78,
+   "currency": "AUD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-50",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_7336-2.jpg?v=1771910166"
+  },
+  {
+   "shop": "keebzncables",
+   "id": "keebzncables:52578751447349",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "60g Whatadome - White/Orange",
+   "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52578751447349",
+   "price": 15.78,
+   "currency": "AUD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-60",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_7336-2.jpg?v=1771910166"
+  },
+  {
+   "shop": "keebzncables",
+   "id": "keebzncables:52365572702517",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "70g Weird - Green/Black",
+   "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52365572702517",
+   "price": 15.78,
+   "currency": "AUD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-70",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_7336-2.jpg?v=1771910166"
+  },
+  {
+   "shop": "keebzncables",
+   "id": "keebzncables:52365572735285",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "90g Lean - Purple Drank",
+   "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52365572735285",
+   "price": 15.78,
+   "currency": "AUD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-90",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_7336-2.jpg?v=1771910166"
+  },
+  {
+   "shop": "keebzncables",
+   "id": "keebzncables:52365572768053",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "120g Fiesta - Teal/Pink/Orange",
+   "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52365572768053",
+   "price": 15.78,
+   "currency": "AUD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-120",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_7336-2.jpg?v=1771910166"
+  },
+  {
+   "shop": "keebzncables",
+   "id": "keebzncables:52404497056053",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "160g Big D - Blue/Gray",
+   "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52404497056053",
+   "price": 16.53,
+   "currency": "AUD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-160",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_7336-2.jpg?v=1771910166"
+  },
+  {
+   "shop": "keebzncables",
+   "id": "keebzncables:52404497088821",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "500g Texas Tea - Black",
+   "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52404497088821",
+   "price": 16.53,
+   "currency": "AUD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-500",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_7336-2.jpg?v=1771910166"
   },
   {
    "shop": "keebzncables",
@@ -2628,6 +2776,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "light",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0054/0878/4458/files/DSC01526.jpg?v=1763609908"
   },
   {
@@ -2642,6 +2791,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "medium",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0054/0878/4458/files/DSC01526.jpg?v=1763609908"
   },
   {
@@ -2656,6 +2806,7 @@
    "type": "domes",
    "pack": 72,
    "weight": "heavy",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0054/0878/4458/files/DSC01526.jpg?v=1763609908"
   },
   {
@@ -2670,6 +2821,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "heavy",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0054/0878/4458/files/DSC01526.jpg?v=1763609908"
   },
   {
@@ -2684,6 +2836,7 @@
    "type": "domes",
    "pack": 72,
    "weight": "heavy",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0054/0878/4458/files/DSC01526.jpg?v=1763609908"
   },
   {
@@ -3727,6 +3880,151 @@
   },
   {
    "shop": "ktechs",
+   "id": "ktechs:47603958350054",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "Shiner (35g)",
+   "url": "https://ktechs.store/products/astro-domes?variant=47603958350054",
+   "price": 18.7,
+   "currency": "SGD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-35",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/IMG_8948.png?v=1779601341"
+  },
+  {
+   "shop": "ktechs",
+   "id": "ktechs:47603958382822",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "Pepper (50g)",
+   "url": "https://ktechs.store/products/astro-domes?variant=47603958382822",
+   "price": 18.7,
+   "currency": "SGD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-50",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/IMG_8948.png?v=1779601341"
+  },
+  {
+   "shop": "ktechs",
+   "id": "ktechs:47752972959974",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "Whatadome (60g)",
+   "url": "https://ktechs.store/products/astro-domes?variant=47752972959974",
+   "price": 18.7,
+   "currency": "SGD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-60",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/IMG_8948.png?v=1779601341"
+  },
+  {
+   "shop": "ktechs",
+   "id": "ktechs:47603958415590",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "Weird (70g)",
+   "url": "https://ktechs.store/products/astro-domes?variant=47603958415590",
+   "price": 18.7,
+   "currency": "SGD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-70",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/IMG_8948.png?v=1779601341"
+  },
+  {
+   "shop": "ktechs",
+   "id": "ktechs:47603958448358",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "Lean (90g)",
+   "url": "https://ktechs.store/products/astro-domes?variant=47603958448358",
+   "price": 18.7,
+   "currency": "SGD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-90",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/IMG_8948.png?v=1779601341"
+  },
+  {
+   "shop": "ktechs",
+   "id": "ktechs:47603958481126",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "Fiesta (120g)",
+   "url": "https://ktechs.store/products/astro-domes?variant=47603958481126",
+   "price": 18.7,
+   "currency": "SGD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-120",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/IMG_8948.png?v=1779601341"
+  },
+  {
+   "shop": "ktechs",
+   "id": "ktechs:47603958513894",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "Big D (160g)",
+   "url": "https://ktechs.store/products/astro-domes?variant=47603958513894",
+   "price": 18.7,
+   "currency": "SGD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-160",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/IMG_8948.png?v=1779601341"
+  },
+  {
+   "shop": "ktechs",
+   "id": "ktechs:47603958546662",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "Texas Tea (500g)",
+   "url": "https://ktechs.store/products/astro-domes?variant=47603958546662",
+   "price": 18.7,
+   "currency": "SGD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-500",
+   "pack": 36,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/IMG_8948.png?v=1779601341"
+  },
+  {
+   "shop": "ktechs",
+   "id": "ktechs:47603958579430",
+   "product": "Astro Domes by BlindAssassin",
+   "variant": "Astro Dome Sample Packs",
+   "url": "https://ktechs.store/products/astro-domes?variant=47603958579430",
+   "price": 13.2,
+   "currency": "SGD",
+   "available": true,
+   "type": "domes",
+   "brand": "astro",
+   "weight": "astro-sample",
+   "pack": 24,
+   "sample": true,
+   "preorder": false,
+   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/IMG_8948.png?v=1779601341"
+  },
+  {
+   "shop": "ktechs",
    "id": "ktechs:47544883839206",
    "product": "MetaPulse Parts",
    "variant": "EM60 EC PCB only",
@@ -4168,6 +4466,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "light",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/DSC01634.jpg?v=1763862877"
   },
   {
@@ -4182,6 +4481,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "medium",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/DSC01634.jpg?v=1763862877"
   },
   {
@@ -4196,6 +4496,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "heavy",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/DSC01634.jpg?v=1763862877"
   },
   {
@@ -5342,6 +5643,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "light",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/DSC01526_1100x_1fefc75b-1d10-4595-b263-94936b3eddfd.jpg?v=1763979139"
   },
   {
@@ -5356,6 +5658,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "medium",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/DSC01526_1100x_1fefc75b-1d10-4595-b263-94936b3eddfd.jpg?v=1763979139"
   },
   {
@@ -5370,6 +5673,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "heavy",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/DSC01526_1100x_1fefc75b-1d10-4595-b263-94936b3eddfd.jpg?v=1763979139"
   },
   {
@@ -6009,6 +6313,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "light",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0865/5368/files/DSC01507_bd78b1ff-1ccf-4747-b7c3-01686a91e151.webp?v=1764268374"
   },
   {
@@ -6023,6 +6328,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "medium",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0865/5368/files/DSC01507_bd78b1ff-1ccf-4747-b7c3-01686a91e151.webp?v=1764268374"
   },
   {
@@ -6037,6 +6343,7 @@
    "type": "domes",
    "pack": 18,
    "weight": "heavy",
+   "brand": "dynacap",
    "image": "https://cdn.shopify.com/s/files/1/0865/5368/files/DSC01507_bd78b1ff-1ccf-4747-b7c3-01686a91e151.webp?v=1764268374"
   },
   {

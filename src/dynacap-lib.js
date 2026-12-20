@@ -13,6 +13,22 @@
 
 // ---------- what a listing is
 
+// Every Astro Domes weight (BlindAssassin, at Keebz N Cables and Ktechs, 20 Dec 2026). Weights
+// are the tactile peak without a spring. redux: the BKE Redux dome it feels like.
+export const ASTRO_DOMES = [
+  { grams: 35, name: 'Shiner', colour: 'Amber', redux: 'lighter than any Redux' },
+  { grams: 50, name: 'Pepper', colour: 'Burgundy', redux: 'Redux Ultra Light' },
+  { grams: 60, name: 'Whatadome', colour: 'White/Orange', redux: null },
+  { grams: 70, name: 'Weird', colour: 'Green/Black', redux: 'Redux Light' },
+  { grams: 90, name: 'Lean', colour: 'Purple', redux: 'Redux Heavy' },
+  { grams: 120, name: 'Fiesta', colour: 'Teal/Pink/Orange', redux: 'Redux Extreme' },
+  { grams: 160, name: 'Big D', colour: 'Blue/Grey', redux: 'heavier than any Redux' },
+  { grams: 500, name: 'Texas Tea', colour: 'Crude oil brown (novelty weight)', redux: null },
+];
+export const DYNACAP_DOMES = [
+  { weight: 'light', label: 'Light 35g' }, { weight: 'medium', label: 'Medium 45g' }, { weight: 'heavy', label: 'Heavy 55g' },
+];
+
 export const PART_TYPES = {
   housing1u: { label: '1u housings', pack: 18 },
   slider1u: { label: '1u sliders', pack: 18 },
@@ -72,6 +88,16 @@ export function classify(product, variant = {}) {
     // a bundle of a PCB with a Topre/HHKB hub board is still the PCB
     return { type: 'pcb', family: pcbFamily(all), name: vt && !/^\d/.test(vt) ? vt : title };
   }
+  // Astro Domes by BlindAssassin: EC dome strips (4 domes a strip; a pack is 8 × 1u strips and
+  // 1 × 2u strip = 36 domes, one weight), not DynaCap-branded. weight: astro-<grams>.
+  if (/astro\s?-?domes?/i.test(title)) {
+    const preorder = /pre-?order/i.test(title) || /pre-?order|\beta\b/i.test(String(product.body_html ?? '').replace(/<[^>]+>/g, ' '));
+    if (/sample/i.test(vt)) return { type: 'domes', brand: 'astro', weight: 'astro-sample', pack: 24, sample: true, preorder };
+    const g = (vt || title).match(/(\d{2,3})\s?g\b/i);
+    const name = ASTRO_DOMES.find((d) => (g && d.grams === Number(g[1])) || new RegExp(`\\b${d.name}\\b`, 'i').test(vt));
+    if (!name && !g) return null;
+    return { type: 'domes', brand: 'astro', weight: `astro-${name?.grams ?? Number(g[1])}`, pack: 36, preorder };
+  }
   if (!dyna) return null;
   if (/naevies|offset/i.test(all)) return null; // AEBoards' Naevies parts and plate offsets aren't DynaCap build parts
   if (/dynapak/i.test(all)) {
@@ -108,6 +134,7 @@ export function classify(product, variant = {}) {
   if (type === 'domes') {
     const w = all.match(/\b(light|medium|heavy)\b/i);
     out.weight = w ? w[1].toLowerCase() : null;
+    out.brand = 'dynacap';
   }
   return out;
 }
