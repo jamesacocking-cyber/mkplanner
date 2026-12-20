@@ -10,8 +10,7 @@ on:
     - cron: '47 */3 * * *'   # every 3 hours (8:47 am, 11:47 am … Sydney summer time)
   workflow_dispatch:
   push:
-    # the feature branch too, for a trial run before merging (dispatch needs the file on the default branch)
-    branches: [claude/project-thread-2xk1gy, claude/project-thread-pal72d]
+    branches: [claude/project-thread-2xk1gy]
     paths: ['tools/update-discord.mjs', 'src/discord-lib.js', '.github/workflows/discord.yml']
 
 concurrency:
