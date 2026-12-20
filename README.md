@@ -122,6 +122,12 @@ The same set from several sources becomes one card (matched on profile, name and
 
 `tools/test-groupbuys.mjs` (part of `npm test`) checks the parsing and merging against real pages and feeds saved in `tools/fixtures/groupbuys`.
 
+### Discord announcements
+
+The tracker also shows **From your Discord feed**: announcements from the keyboard servers I follow into my own Discord server (with Discord's **Follow** button on a server's announcements channel). A bot in my server reads every channel it can see every 3 hours (`.github/workflows/discord.yml`, `tools/update-discord.mjs`) and saves the last 120 days to `data/discord/announcements.json`. Only messages that arrived from a followed channel are saved, so anything typed in the server itself stays private. Each announcement is tagged (group buy, restock, interest check, shipping, sale, giveaway), and tracker cards that an announcement names get a "Discord" line linking to it.
+
+Setup: create an application in the Discord Developer Portal, turn on **Message Content Intent** on its Bot page, invite it to the server with **View Channels** and **Read Message History** (OAuth2 → URL Generator, scope `bot`), and save its token as the `DISCORD_BOT_TOKEN` repository secret. Without the secret the Action does nothing. `node tools/test-discord.mjs` checks the message handling.
+
 ## Wallpaper creator
 
 `wallpaper.html` (code in `src/wallpaper.js`) turns photos of my keyboards into wallpapers. It all runs in the browser: photos are kept on the device (IndexedDB) and never uploaded, and the settings are remembered (localStorage).
