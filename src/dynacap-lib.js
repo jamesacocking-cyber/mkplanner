@@ -73,6 +73,7 @@ export function classify(product, variant = {}) {
     return { type: 'pcb', family: pcbFamily(all), name: vt && !/^\d/.test(vt) ? vt : title };
   }
   if (!dyna) return null;
+  if (/naevies|offset/i.test(all)) return null; // AEBoards' Naevies parts and plate offsets aren't DynaCap build parts
   if (/dynapak/i.test(all)) {
     const kind = /75|tkl/i.test(title) ? 'tkl-addon' : /hhkb/i.test(title) ? 'hhkb' : /integrated/i.test(title) ? 'integrated' : /60\s?\/\s?65|60%|65%/i.test(title) ? '6065' : 'board';
     return { type: 'dynapak', kind, plus: /plus|\+/i.test(title), board: kind === 'board' ? boardFrom(title) : null };
@@ -82,7 +83,8 @@ export function classify(product, variant = {}) {
   }
   const t = title.toLowerCase();
   let type = null;
-  if (/stab/i.test(t) && /slider|stem|housing|stabili[sz]ers?\b/i.test(t) && !/wire/i.test(t.replace(/sliders?\s*&\s*wires?/, ''))) type = 'stab';
+  if (/\bring/i.test(t)) type = 'rings';
+  else if (/stab/i.test(t) && /slider|stem|housing|stabili[sz]ers?\b/i.test(t) && !/wire/i.test(t.replace(/sliders?\s*&\s*wires?/, ''))) type = 'stab';
   else if (/(?:spacebar|stabili[sz]er)\s+wire/i.test(t)) type = 'wire';
   else if (/2u\s*slider/i.test(t)) type = 'slider2u';
   else if (/1u\s*slider/i.test(t) || /^dynacap\s*sliders?\b/i.test(t)) type = 'slider1u';
@@ -90,7 +92,6 @@ export function classify(product, variant = {}) {
   else if (/1u\s*housing/i.test(t) || /^dynacap\s*housings?\b/i.test(t)) type = 'housing1u';
   else if (/\bdoems?\b|\bdomes?\b/i.test(t)) type = 'domes';
   else if (/spring/i.test(t)) type = 'springs';
-  else if (/ring/i.test(t)) type = 'rings';
   else if (/gasket/i.test(t)) type = 'gaskets';
   else if (/screw|hardware/i.test(t)) type = 'screws';
   if (!type) return null;
@@ -114,7 +115,8 @@ export function classify(product, variant = {}) {
 // "Bauer Lite DynaCap Plate" → "Bauer Lite"; "Kohaku DynaCap EC Plate Kit" → "Kohaku".
 export function boardFrom(title) {
   return String(title).replace(/\u2122|\u00ae/g, '')
-    .replace(/\b(dyna\s*-?cap|dynapak|plus|\+|ec|integrated|plate|kit|pcb|barebones?|diy|group\s?buy|pre-?order)\b/gi, ' ')
+    .replace(/\[[^\]]*\]|\([^)]*\)/g, ' ')
+    .replace(/\b(dyna\s*-?cap|dynapak|plus|ec|integrated|plates?|kits?|pcbs?|barebones?|diy|group\s?buy|pre-?order|keyboard|add-?ons?|addons|extras?|extra parts|parts|accessories|for|the|edition|bundle)\b|\+/gi, ' ')
     .replace(/[-–|()]+/g, ' ').replace(/\s+/g, ' ').trim() || null;
 }
 

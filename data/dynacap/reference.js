@@ -31,7 +31,7 @@ export const KITS = [
   },
   {
     id: 'bauer-lite', name: 'Bauer Lite', aliases: ['Omnitype Bauer Lite'], size: '65%',
-    plateMatch: /bauer lite.*plate/i, pcbMatch: /bauer.*ec.*pcb|\bdc\s?-?65\b/i, plateMaker: { family: '65', board: 'Bauer_Lite' },
+    plateMatch: /bauer lite.*plate/i, pcbMatch: /bauer lite.*pcb|bauer ec pcb/i, plateMaker: { family: '65', board: 'Bauer_Lite' },
     note: 'Omnitype sells a DynaCap plate for it, and it is on Cipulot\'s 65% plate maker too.',
     source: 'https://dynacap.io/collections/dynacap-plates',
   },

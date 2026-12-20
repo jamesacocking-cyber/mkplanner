@@ -39,6 +39,9 @@ const plate = classify(P('Bauer Lite DynaCap™ Plate'), V('Concrete'));
 assert.equal(plate.type, 'plate'); assert.equal(plate.board, 'Bauer Lite');
 assert.equal(classify(P('Kohaku DynaCap® EC Plate Kit'), V('Default Title')).integrated, true);
 assert.equal(boardFrom('Derivative DynaCap® EC Plate Kit'), 'Derivative');
+assert.equal(boardFrom('Bauer 65 Keyboard Kit Addons (Group Buy)'), 'Bauer 65');
+assert.equal(boardFrom('The Wing Extra Parts'), 'Wing');
+assert.equal(classify(P('DynaCap™ Slider Rings'), V('Silicone / 0.5mm')).type, 'rings');
 const pcb = classify(P('Cipulot EC PCBs and Daughterboards'), V('EC60X-SE PCB'));
 assert.equal(pcb.type, 'pcb'); assert.equal(pcb.family, '60');
 assert.equal(classify(P('DC65 EC PCB'), V('Default Title')).family, '65');
@@ -142,3 +145,5 @@ assert.deepEqual(cfg.fields.bottom_row.options.map((o) => o.label), ['7U', '6.25
 assert.deepEqual(cfg.filenameFields, ['enter', 'bottom_row']);
 
 console.log('Dynacap planner logic OK');
+assert.equal(classify(P('EC / Dynacap Plate Offsets and Screws'), V('Naevies Offsets 1.6x3.5')), null);
+assert.equal(classify(P('EC / Dynacap Plate Offsets and Screws'), V('Dynacap Offsets 1.6x4.5')), null);
