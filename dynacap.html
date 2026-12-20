@@ -40,6 +40,12 @@
           <div id="counts"></div>
         </section>
 
+        <section class="part" id="domeSec">
+          <h2>Domes</h2>
+          <p class="hint lead">DynaCap's own DOEMS or BlindAssassin's Astro Domes. Pick a weight to price it; the list shows who has each in stock.</p>
+          <div id="domes"></div>
+        </section>
+
         <section class="part" id="pcbSec">
           <h2>EC PCB</h2>
           <div id="pcb"></div>
@@ -49,13 +55,7 @@
       <aside class="summary-card" aria-label="Dynacap build cost">
         <h2>Build cost</h2>
         <div class="row prefs">
-          <label class="inline">Domes
-            <select id="domeWeight" aria-label="Dome weight">
-              <option value="light">Light 35g</option>
-              <option value="medium">Medium 45g</option>
-              <option value="heavy">Heavy 55g</option>
-            </select>
-          </label>
+          <label class="inline">Domes <select id="domeWeight" aria-label="Domes"></select></label>
           <label class="check"><input type="checkbox" id="auFirst" checked> Australian shops first</label>
         </div>
         <ul class="checklist" id="checklist"></ul>
@@ -72,7 +72,7 @@
       Plate files come from <a href="https://github.com/Cipulot/cipulot_ec-plate-maker">Cipulot's EC plate maker</a> (CC BY-NC-SA 4.0), which makes DynaCap-style plates for Cipulot's universal 60%, 65%, TKL and Alice EC PCBs.
       Parts, plates and PCBs are read every 6 hours from the shops DynaCap lists as <a href="https://dynacap.io/retailers">retailers</a> and shops that sell Cipulot's PCBs; prices are converted to Australian dollars at the European Central Bank's rate.
       Housing counts come from the board's layout: one housing, slider, dome and spring per key, 2u housings for 2u–2.75u keys, and a stabiliser pair and wire for each spacebar (the middle of a spacebar sits on a 1u housing).
-      Shipping and import GST aren't included.
+      Domes are DynaCap's own DOEMS or BlindAssassin's Astro Domes. Shipping and import GST aren't included.
     </footer>
   </div>
   <script src="src/theme.js"></script>
