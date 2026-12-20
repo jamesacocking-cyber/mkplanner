@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-20T06:04:32.603Z",
+ "checkedAt": "2026-12-20T06:10:19.118Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93383,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2026-12-20T06:03:33.742Z",
+  "checkedAt": "2026-12-20T06:09:38.253Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -849,8 +849,8 @@
    "currency": "AUD",
    "ok": true,
    "products": 285,
-   "listings": 25,
-   "checkedAt": "2026-12-20T06:03:35.265Z"
+   "listings": 22,
+   "checkedAt": "2026-12-20T06:09:39.481Z"
   },
   {
    "id": "dailyclack",
@@ -861,7 +861,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2026-12-20T06:03:39.789Z"
+   "checkedAt": "2026-12-20T06:09:43.401Z"
   },
   {
    "id": "dynacap",
@@ -872,7 +872,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2026-12-20T06:03:40.335Z"
+   "checkedAt": "2026-12-20T06:09:43.683Z"
   },
   {
    "id": "cleverkeebs",
@@ -883,7 +883,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2026-12-20T06:03:40.548Z"
+   "checkedAt": "2026-12-20T06:09:43.941Z"
   },
   {
    "id": "cannonkeys",
@@ -894,7 +894,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2026-12-20T06:03:46.320Z"
+   "checkedAt": "2026-12-20T06:09:47.344Z"
   },
   {
    "id": "ktechs",
@@ -905,7 +905,7 @@
    "ok": true,
    "products": 1413,
    "listings": 60,
-   "checkedAt": "2026-12-20T06:03:55.034Z"
+   "checkedAt": "2026-12-20T06:09:50.920Z"
   },
   {
    "id": "prototypist",
@@ -916,7 +916,7 @@
    "ok": true,
    "products": 4314,
    "listings": 80,
-   "checkedAt": "2026-12-20T06:04:19.973Z"
+   "checkedAt": "2026-12-20T06:10:09.170Z"
   },
   {
    "id": "oblotzky",
@@ -927,7 +927,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2026-12-20T06:04:22.339Z"
+   "checkedAt": "2026-12-20T06:10:10.772Z"
   },
   {
    "id": "geon",
@@ -938,7 +938,7 @@
    "ok": true,
    "products": 156,
    "listings": 1,
-   "checkedAt": "2026-12-20T06:04:22.849Z"
+   "checkedAt": "2026-12-20T06:10:11.592Z"
   },
   {
    "id": "deskhero",
@@ -949,7 +949,7 @@
    "ok": true,
    "products": 1339,
    "listings": 35,
-   "checkedAt": "2026-12-20T06:04:30.410Z"
+   "checkedAt": "2026-12-20T06:10:17.233Z"
   },
   {
    "id": "kbdfans",
@@ -960,7 +960,7 @@
    "ok": true,
    "products": 444,
    "listings": 23,
-   "checkedAt": "2026-12-20T06:04:32.603Z"
+   "checkedAt": "2026-12-20T06:10:19.118Z"
   }
  ],
  "items": [
@@ -1031,45 +1031,6 @@
    "type": "screws",
    "pack": 50,
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSC01587.webp?v=1787106226"
-  },
-  {
-   "shop": "keebzncables",
-   "id": "keebzncables:53236739703093",
-   "product": "EC / Dynacap Plate Offsets and Screws",
-   "variant": "M1.6 3mm Screws (50 pack)",
-   "url": "https://www.keebzncables.com/products/ec-plate-offsets-and-screws?variant=53236739703093",
-   "price": 3.76,
-   "currency": "AUD",
-   "available": true,
-   "type": "screws",
-   "pack": 50,
-   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/PXL_20260731_094700028.PORTRAIT.ORIGINAL.jpg?v=1785492069"
-  },
-  {
-   "shop": "keebzncables",
-   "id": "keebzncables:53236744225077",
-   "product": "EC / Dynacap Plate Offsets and Screws",
-   "variant": "Dynacap Offsets 1.6x4.5x2.5 (25 pack)",
-   "url": "https://www.keebzncables.com/products/ec-plate-offsets-and-screws?variant=53236744225077",
-   "price": 2.25,
-   "currency": "AUD",
-   "available": true,
-   "type": "screws",
-   "pack": 4,
-   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/PXL_20260731_094700028.PORTRAIT.ORIGINAL.jpg?v=1785492069"
-  },
-  {
-   "shop": "keebzncables",
-   "id": "keebzncables:53236744257845",
-   "product": "EC / Dynacap Plate Offsets and Screws",
-   "variant": "Naevies Offsets 1.6x3.5x2.5 (25 pack)",
-   "url": "https://www.keebzncables.com/products/ec-plate-offsets-and-screws?variant=53236744257845",
-   "price": 2.25,
-   "currency": "AUD",
-   "available": true,
-   "type": "screws",
-   "pack": 3,
-   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/PXL_20260731_094700028.PORTRAIT.ORIGINAL.jpg?v=1785492069"
   },
   {
    "shop": "keebzncables",
@@ -2612,8 +2573,8 @@
    "price": 6,
    "currency": "USD",
    "available": true,
-   "type": "slider1u",
-   "pack": 18,
+   "type": "rings",
+   "pack": 140,
    "image": "https://cdn.shopify.com/s/files/1/0054/0878/4458/files/DSC08002.jpg?v=1763610814"
   },
   {
@@ -2625,8 +2586,8 @@
    "price": 6,
    "currency": "USD",
    "available": true,
-   "type": "slider1u",
-   "pack": 18,
+   "type": "rings",
+   "pack": 140,
    "image": "https://cdn.shopify.com/s/files/1/0054/0878/4458/files/DSC08002.jpg?v=1763610814"
   },
   {
@@ -2638,8 +2599,8 @@
    "price": 6,
    "currency": "USD",
    "available": true,
-   "type": "slider1u",
-   "pack": 18,
+   "type": "rings",
+   "pack": 140,
    "image": "https://cdn.shopify.com/s/files/1/0054/0878/4458/files/DSC08002.jpg?v=1763610814"
   },
   {
@@ -2651,8 +2612,8 @@
    "price": 6,
    "currency": "USD",
    "available": true,
-   "type": "slider1u",
-   "pack": 18,
+   "type": "rings",
+   "pack": 140,
    "image": "https://cdn.shopify.com/s/files/1/0054/0878/4458/files/DSC08002.jpg?v=1763610814"
   },
   {
@@ -3194,7 +3155,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Blue Ridge Addons",
+   "board": "Blue Ridge",
    "image": "https://cdn.shopify.com/s/files/1/0238/7342/1376/files/Blue_Ridge_EC_plate.webp?v=1750889563"
   },
   {
@@ -4333,7 +4294,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "for Blue Ridge",
+   "board": "Blue Ridge",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/DynaCapAdventureTheme1_square.jpg?v=1751002062"
   },
   {
@@ -4772,7 +4733,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4786,7 +4747,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4800,7 +4761,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4814,7 +4775,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4828,7 +4789,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4842,7 +4803,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4856,7 +4817,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4870,7 +4831,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4884,7 +4845,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4898,7 +4859,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4912,7 +4873,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4926,7 +4887,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4940,7 +4901,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4954,7 +4915,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4968,7 +4929,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -4982,7 +4943,7 @@
    "available": false,
    "type": "plate",
    "integrated": false,
-   "board": "Bauer 65 Extra Plates",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Bauer_65_Plate_Classic_Teal_Dist.jpg?v=1774949968"
   },
   {
@@ -5011,7 +4972,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Bauer 65 Keyboard Addons",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Hybrid-PCB_f79d70a2-aeb5-4e51-869c-05984ef5617b.webp?v=1775029067"
   },
   {
@@ -5026,7 +4987,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Bauer 65 Keyboard Addons",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Hybrid-PCB_f79d70a2-aeb5-4e51-869c-05984ef5617b.webp?v=1775029067"
   },
   {
@@ -5041,7 +5002,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Bauer 65 Keyboard Addons",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Hybrid-PCB_f79d70a2-aeb5-4e51-869c-05984ef5617b.webp?v=1775029067"
   },
   {
@@ -5115,7 +5076,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Gehirn60 Keyboard Addons",
+   "board": "Gehirn60",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/6u_mx_plate_55ad251a-4f64-43df-a1c9-6b348a4b981d.webp?v=1768396034"
   },
   {
@@ -5423,7 +5384,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Enso E Addons",
+   "board": "Enso E",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Enso-E_Border_Black_Alu_0_5x_d6e70f2f-095c-4b46-ba18-eb82ae66c0be.jpg?v=1765200554"
   },
   {
@@ -5438,7 +5399,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Enso E Keyboard",
+   "board": "Enso E",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Enso-E_Snow_04_Square_0_5x_00ad593d-b759-41aa-88c9-1f0caba39d62.jpg?v=1765200782"
   },
   {
@@ -5453,7 +5414,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Enso E Keyboard",
+   "board": "Enso E",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Enso-E_Snow_04_Square_0_5x_00ad593d-b759-41aa-88c9-1f0caba39d62.jpg?v=1765200782"
   },
   {
@@ -5468,7 +5429,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Enso E Keyboard",
+   "board": "Enso E",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Enso-E_Snow_04_Square_0_5x_00ad593d-b759-41aa-88c9-1f0caba39d62.jpg?v=1765200782"
   },
   {
@@ -5483,7 +5444,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Enso E Keyboard",
+   "board": "Enso E",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/Enso-E_Snow_04_Square_0_5x_00ad593d-b759-41aa-88c9-1f0caba39d62.jpg?v=1765200782"
   },
   {
@@ -5498,7 +5459,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Blue Ridge Addons",
+   "board": "Blue Ridge",
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/IMG_6264.jpg?v=1750946984"
   },
   {
@@ -5611,7 +5572,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "The Wing Extra Parts",
+   "board": "Wing",
    "image": "https://cdn.shopify.com/s/files/1/0335/2087/7700/files/thumbnail_f16125cc-f61b-49a2-82d7-ccf5b882b86c.jpg?v=1783119911"
   },
   {
@@ -5626,7 +5587,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Bauer 65 Extra Parts",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0335/2087/7700/files/bauer65_extras_thumbnail.jpg?v=1777382334"
   },
   {
@@ -5641,7 +5602,7 @@
    "type": "dynapak",
    "kind": "board",
    "plus": false,
-   "board": "Bauer 65 Extra Parts",
+   "board": "Bauer 65",
    "image": "https://cdn.shopify.com/s/files/1/0335/2087/7700/files/bauer65_extras_thumbnail.jpg?v=1777382334"
   },
   {
