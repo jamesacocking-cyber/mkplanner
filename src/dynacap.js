@@ -311,7 +311,7 @@ function plateHelp(r, havePlate) {
     el('summary', {}, havePlate ? 'Plate help: designers and laser cutters' : 'Get a plate made: who can design and cut one'),
     el('h3', {}, 'Design the plate file'), el('ul', { class: 'hlist' }, ...PLATE_HELP.design.map(item)),
     el('h3', {}, 'Cut it in stainless steel'), el('ul', { class: 'hlist' }, ...PLATE_HELP.cut.map(item)),
-    el('p', { class: 'hint' }, 'What to ask for: 1.5 mm 304 stainless (DynaCap housings clip into 1.5 mm; 1.2 mm needs DynaCap gaskets), the DXF cut as drawn at 1:1 in millimetres with no kerf allowance added, and deburred edges. Send Cipulot\'s plate specification PDF with the file. Stainless is heavier and stiffer than aluminium, and a little louder.'));
+    el('p', { class: 'hint' }, 'What to ask for: 1.5 mm 304 stainless (DynaCap housings clip into 1.5 mm; 1.2 mm needs DynaCap gaskets), the DXF cut as drawn at 1:1 in millimetres with no kerf allowance added, and deburred edges. The screw holes for the 2u and stabiliser housings must be tapped (threaded) for the DynaCap hardware kit's M2 screws (an M2.5 kit exists too: match the plate): say so when ordering, or tap them yourself with an M2 tap, slowly and with cutting fluid, as 1.5 mm stainless only gives a couple of threads. Send Cipulot\'s plate specification PDF with the file. Stainless is heavier and stiffer than aluminium, and a little louder.'));
   return box;
 }
 
