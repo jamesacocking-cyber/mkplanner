@@ -23,7 +23,7 @@ export const ASTRO_DOMES = [
   { grams: 90, name: 'Lean', colour: 'Purple', redux: 'Redux Heavy' },
   { grams: 120, name: 'Fiesta', colour: 'Teal/Pink/Orange', redux: 'Redux Extreme' },
   { grams: 160, name: 'Big D', colour: 'Blue/Grey', redux: 'heavier than any Redux' },
-  { grams: 500, name: 'Texas Tea', colour: 'Crude oil brown', redux: 'novelty' },
+  { grams: 500, name: 'Texas Tea', colour: 'Crude oil brown (novelty weight)', redux: null },
 ];
 export const DYNACAP_DOMES = [
   { weight: 'light', label: 'Light 35g' }, { weight: 'medium', label: 'Medium 45g' }, { weight: 'heavy', label: 'Heavy 55g' },
@@ -91,7 +91,7 @@ export function classify(product, variant = {}) {
   // Astro Domes by BlindAssassin: EC dome strips (4 domes a strip; a pack is 8 × 1u strips and
   // 1 × 2u strip = 36 domes, one weight), not DynaCap-branded. weight: astro-<grams>.
   if (/astro\s?-?domes?/i.test(title)) {
-    const preorder = /pre-?order/i.test(title);
+    const preorder = /pre-?order/i.test(title) || /pre-?order|\beta\b/i.test(String(product.body_html ?? '').replace(/<[^>]+>/g, ' '));
     if (/sample/i.test(vt)) return { type: 'domes', brand: 'astro', weight: 'astro-sample', pack: 24, sample: true, preorder };
     const g = (vt || title).match(/(\d{2,3})\s?g\b/i);
     const name = ASTRO_DOMES.find((d) => (g && d.grams === Number(g[1])) || new RegExp(`\\b${d.name}\\b`, 'i').test(vt));
