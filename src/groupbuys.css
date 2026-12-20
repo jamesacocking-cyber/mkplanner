@@ -75,3 +75,24 @@ h2.section { font-size: 19px; margin: 36px 0 4px; }
 .gb .more table.buy tr.oce-row td { color: var(--accent, #f26b1d); }
 .gb .more table.buy a { color: inherit; }
 .gb .links .also { opacity: .65; font-size: .9em; }
+/* From your Discord feed */
+.dc-hit { margin: 0; font-size: 13px; font-weight: 600; }
+.dc-hit a { color: #5865f2; }
+:root[data-theme="dark"] .dc-hit a { color: #9aa3ff; }
+.dc-hit .reg { color: var(--muted); font-weight: 400; }
+.dc-tags { flex-wrap: wrap; margin: 4px 0 12px; }
+.dc { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-bottom: 12px; align-items: start; }
+.dcc { background: var(--card); border: 1px solid var(--border); border-left: 3px solid #5865f2; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dcc img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--panel); }
+.dcc .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.dcc .meta b { color: var(--text); font-size: 13px; }
+.dcc .tag { font-size: 11px; background: var(--chip); border-radius: 4px; padding: 1px 6px; color: var(--text); }
+.dcc h3 { font-size: 15px; margin: 0; }
+.dc-text { margin: 0; font-size: 13px; white-space: pre-line; overflow-wrap: anywhere; }
+.dc-text p { margin: 6px 0 0; }
+details.dc-text summary { cursor: pointer; list-style: none; }
+details.dc-text[open] summary { display: none; }
+.dcc .links { font-size: 13px; }
+.dcc .also { font-weight: 400; color: var(--muted); }
+h2.section.first { margin-top: 8px; }
+#dc { margin-bottom: 28px; }
