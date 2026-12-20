@@ -1,0 +1,57 @@
+/* Dynacap build planner (dynacap.html). Builds on src/planner.css; src/skin.css loads last. */
+.search { position: relative; }
+#q { width: 100%; padding: 8px 10px; font-size: 15px; background: var(--field); border: 1px solid var(--field-border); border-radius: 8px; color: var(--text); box-sizing: border-box; }
+.results { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+  background: var(--card); border: 1px solid var(--field-border); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); max-height: 360px; overflow: auto; }
+.results li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+.results li:hover, .results li.on { background: var(--button-hover); }
+.rname { font-weight: 600; font-size: 14px; }
+.rsub { font: 500 12px var(--mono); color: var(--muted); white-space: nowrap; }
+#boardHint b { color: var(--text); }
+
+.verdict { margin: 0 0 10px; font-size: 15px; line-height: 1.45; }
+.verdict .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; margin-right: 4px; vertical-align: 1px; }
+.verdict.yes .badge { background: var(--accent); color: var(--accent-ink); }
+.verdict.no .badge { background: var(--chip); color: var(--muted); }
+.verdict.maybe .badge { background: var(--amber); color: #1a1a1a; }
+.hint.warn { color: var(--amber); }
+.part h3 { font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+.linkish { background: none; border: 0; padding: 0; color: var(--link); cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+.popts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 12px; margin: 10px 0 12px; }
+.popt { display: flex; flex-direction: column; gap: 4px; }
+.popt select { width: 100%; }
+.links { gap: 10px 16px; }
+.links .btn { text-decoration: none; }
+.dxfbox { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.dxfbox svg.dxf { width: 100%; height: auto; max-height: 300px; color: var(--accent); background: var(--panel); border-radius: 10px; padding: 10px; box-sizing: border-box; }
+
+.offers { display: flex; flex-direction: column; gap: 2px; }
+.offer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "r t st p" "r s st p"; gap: 0 12px; align-items: center;
+  padding: 8px 10px; border-radius: 8px; background: var(--panel); font-size: 14px; }
+.offer > input { grid-area: r; margin: 0; }
+.offer:not(:has(input)) { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "t st p" "s st p"; }
+.otitle { grid-area: t; min-width: 0; overflow-wrap: anywhere; }
+.otitle a { color: inherit; text-decoration-color: var(--field-border); }
+.oshop { grid-area: s; font: 500 12px var(--mono); color: var(--muted); }
+.offer .st { grid-area: st; padding: 2px 6px; border-radius: 5px; }
+.offer .st.in { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--text); }
+.offer .st.sold { color: var(--muted); }
+.offer.out { opacity: .6; }
+.offer .price { grid-area: p; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.offer .orig { display: block; font: 500 11px var(--mono); color: var(--muted); }
+
+.cgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.cnt { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 10px; background: var(--panel); }
+.cnum input { width: 64px !important; font: 400 22px var(--pixel); text-align: center; padding: 6px 4px !important; background: var(--field); border: 1px solid var(--field-border); border-radius: 6px; color: var(--text); }
+.clab { display: flex; flex-direction: column; font-size: 14px; }
+.clab .hint { margin: 2px 0 0; font-size: 12px; }
+.prefs { margin-bottom: 10px; }
+.checklist li { grid-template-columns: 1fr auto; }
+.checklist .money input { width: 80px !important; }
+
+@media (max-width: 860px) {
+  .offer { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "r t p" "r s st"; }
+  .offer:not(:has(input)) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t p" "s st"; }
+  .rsub { white-space: normal; text-align: right; }
+}

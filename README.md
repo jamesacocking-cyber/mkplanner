@@ -5,6 +5,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **3D keycap viewer** (`viewer.html`): preview GMK keycap sets on my own keyboards in 3D.
 - **Wallpaper creator** (`wallpaper.html`): make desktop and phone wallpapers from photos of my boards. See [Wallpaper creator](#wallpaper-creator).
 - **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
+- **Dynacap builds** (`dynacap.html`): for one of my boards or any board I search for, whether there's a DynaCap plate file, how many housings it needs, which EC PCB fits and where it's in stock, and the cost of the DynaCap parts, plate and PCB in AUD. See [Dynacap builds](#dynacap-builds).
 - **Group buy tracker** (`groupbuys.html`): GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas and vendor stores, with dates, prices in AUD, where to buy and the organiser's latest update. See [Group buy tracker](#group-buy-tracker).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
@@ -138,3 +139,13 @@ The same set from several sources becomes one card (matched on profile, name and
 - **Colour**: a palette is pulled from the first photo; pick its accent. Grades (vivid, faded film, warm, cool, black and white, duotone), vignette and grain.
 - **Text**: title and second line in Helvetica, the GMK legend font (OpenCherry) or monospace.
 - Drag the preview to move a photo inside its frame; scroll or pinch to zoom. **Download** saves a PNG or JPEG at full size; on a phone *Save to Photos…* opens the share sheet.
+
+## Dynacap builds
+
+`dynacap.html` plans a DynaCap (electro-capacitive) conversion. Pick one of my boards or search any board (Cipulot's plate-maker boards, DynaCap kits, boards on the group buy tracker, or a name you type).
+
+- **Plate file**: Cipulot's EC plate maker ([Cipulot/cipulot_ec-plate-maker](https://github.com/Cipulot/cipulot_ec-plate-maker), CC BY-NC-SA 4.0) has DynaCap-style DXF plates for about 50 boards on its universal 60%, 65%, TKL and Alice EC PCBs. The page picks the layout options, links the DXF straight from Cipulot's repo and draws a preview. Boards with their own DynaCap plates (integrated plate kits, DynaPaks) are listed from the shops.
+- **Housings**: one 1u housing per key under 2u plus the middle of each spacebar, a 2u housing per 2u–2.75u key, a stabiliser pair and wire per spacebar; a slider, dome and spring per key. From the board's layout file, the plate options, or a standard size (editable).
+- **EC PCB** and **cost**: listings with stock from the DynaCap retailers and shops that sell Cipulot's PCBs; each part comes from the cheapest Australian shop with stock, else the cheapest anywhere. Plates cut from a DXF use an editable estimate. Shipping and GST are not included.
+
+`tools/update-dynacap.mjs` writes `data/dynacap/dynacap.json` (Action `dynacap.yml`, every 6 hours): Cipulot's plate maker (read from its app.js with regular expressions, never run), the Shopify feeds of Keebz N Cables, Daily Clack, DynaCap/Omnitype, Clever Keebs, CannonKeys, Ktechs, Prototypist, Oblotzky, Geon, Deskhero and KBDfans, and ECB exchange rates. Hand-checked facts (PCB families, board kits, the verdict for my boards) are in `data/dynacap/reference.js`. `node tools/test-dynacap.mjs` checks the logic.

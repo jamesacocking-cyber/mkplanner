@@ -1,0 +1,262 @@
+// Shared logic for the Dynacap build planner (dynacap.html) and its shop reader
+// (tools/update-dynacap.mjs): what a shop listing is, how many parts a layout needs, and what
+// the cheapest way to buy them is in AUD.
+//
+// DynaCap (Omnitype / Clever Keebs) is an electro-capacitive switch kit for MX-style keycaps. A
+// build on a laser-cut plate needs, per key: a housing that clips into the plate (1u, or 2u for
+// stabilised 2u–2.75u keys), a slider, a dome and a conical spring, plus a silencing ring. Spacebars
+// (3u and longer) use a 1u housing in the middle and a pair of stabiliser housings with a wire.
+// Plates are 1.5 mm (1.2 mm plates need DynaCap gaskets). Machined "integrated" plates have the
+// housings built in. Sources: dynacap.io FAQ and build guide, DynaPak contents at Oblotzky
+// (60/65% pack = 4 × 18 1u housings, 2 × 2 2u housings, 1 stab pair, 4 × 18 domes, 108 springs,
+// 140 rings, 50 screws; 80% pack has 5 × 18), checked 20 Dec 2026.
+
+// ---------- what a listing is
+
+export const PART_TYPES = {
+  housing1u: { label: '1u housings', pack: 18 },
+  slider1u: { label: '1u sliders', pack: 18 },
+  housing2u: { label: '2u housings', pack: 2 },
+  slider2u: { label: '2u sliders and wires', pack: 2 },
+  stab: { label: 'Stabiliser sliders and housings', pack: 2 },
+  wire: { label: 'Spacebar wire', pack: 1 },
+  domes: { label: 'Domes', pack: 18 },
+  springs: { label: 'Conical springs', pack: 108 },
+  rings: { label: 'Silencing rings', pack: 140 },
+  gaskets: { label: 'Gaskets (1.2 mm plates)', pack: 1 },
+  screws: { label: 'Plate screws', pack: 50 },
+  dynapak: { label: 'DynaPak', pack: 1 },
+  plate: { label: 'Plate', pack: 1 },
+  pcb: { label: 'EC PCB', pack: 1 },
+};
+
+const DYNA = /dyna\s*-?\s*cap|dynapak|\bdoems?\b/i;
+const EC = /\bcipulot\b|\b(?:ec|dc)\s?-?(?:60|65|80|87|tkl|alice|pro)|\bdyna\s?(?:60|65)\b|electro-?\s?capacitive|\bec\b/i;
+const NOT_EC = /hall[\s-]?effect|\bhe\b|magnetic|naevies|topre\s+(?:switch|housing)|keycap/i;
+
+// The cheap parts ship as packs: "x18", "18 pack", "(2 pcs)", "Pack of 72", "108ct".
+export function packOf(text, type) {
+  const m = String(text).match(/(?:[x×]\s?(\d{1,3})\b)|(?:\b(\d{1,3})\s?(?:x\b|pcs?\b|pieces?\b|pack\b|ct\b|count\b|-pack\b))|(?:pack of (\d{1,3}))/i);
+  const n = m && Number(m[1] ?? m[2] ?? m[3]);
+  if (n && n > 0 && !(type === 'wire' && n > 4)) return n;
+  // a bare count in a variant name ("Medium 45g / 72"), but not a weight, size or length
+  if (['domes', 'springs', 'rings', 'housing1u', 'slider1u'].includes(type)) {
+    const bare = [...String(text).matchAll(/(?<![\d.])(\d{2,3})(?![\d.]|\s?(?:g|gf|u|mm|%)\b)/gi)].map((x) => Number(x[1])).filter((x) => x >= 6);
+    if (bare.length) return bare[bare.length - 1];
+  }
+  return PART_TYPES[type]?.pack ?? 1;
+}
+
+// Which EC PCB family a name belongs to (Cipulot's universal PCBs and Omnitype's DC versions).
+export function pcbFamily(text) {
+  const t = String(text);
+  if (/\balice\b/i.test(t)) return 'alice';
+  if (/\b(?:ec|dc)\s?-?tkl|tkl\s?x\b/i.test(t)) return 'tkl';
+  if (/\b(?:ec|dc|dyna)\s?-?65/i.test(t)) return '65';
+  if (/\b(?:ec|dc|dyna)\s?-?60/i.test(t)) return '60';
+  return null;
+}
+
+// One shop variant → { type, ... } or null when it isn't a DynaCap part, plate or EC PCB.
+// product: a Shopify product ({ title, vendor, tags, product_type }); variant: one of its variants.
+export function classify(product, variant = {}) {
+  const title = String(product.title ?? '').replace(/\u2122|\u00ae/g, '');
+  const vt = /^default title$/i.test(variant.title ?? '') ? '' : String(variant.title ?? '');
+  const all = `${title} ${vt}`;
+  const meta = `${product.vendor ?? ''} ${(Array.isArray(product.tags) ? product.tags.join(' ') : product.tags) ?? ''} ${product.product_type ?? ''}`;
+  if (/lube|puller|deskpad|desk mat|keycaps?\b|gift card|sticker|merch|shirt|hoodie|switch(?:es)? tester/i.test(title)) return null;
+  const dyna = DYNA.test(all) || DYNA.test(meta);
+  const isPcb = /\bpcb\b|daughter\s?board/i.test(all);
+
+  if (isPcb && !NOT_EC.test(all) && (EC.test(all) || dyna)) {
+    // a bundle of a PCB with a Topre/HHKB hub board is still the PCB
+    return { type: 'pcb', family: pcbFamily(all), name: vt && !/^\d/.test(vt) ? vt : title };
+  }
+  if (!dyna) return null;
+  if (/naevies|offset/i.test(all)) return null; // AEBoards' Naevies parts and plate offsets aren't DynaCap build parts
+  if (/dynapak/i.test(all)) {
+    const kind = /75|tkl/i.test(title) ? 'tkl-addon' : /hhkb/i.test(title) ? 'hhkb' : /integrated/i.test(title) ? 'integrated' : /60\s?\/\s?65|60%|65%/i.test(title) ? '6065' : 'board';
+    return { type: 'dynapak', kind, plus: /plus|\+/i.test(title), board: kind === 'board' ? boardFrom(title) : null };
+  }
+  if (/plate/i.test(title) && !/screw/i.test(title)) {
+    return { type: 'plate', integrated: /integrated|plate kit/i.test(title), board: boardFrom(title) };
+  }
+  const t = title.toLowerCase();
+  let type = null;
+  if (/\bring/i.test(t)) type = 'rings';
+  else if (/stab/i.test(t) && /slider|stem|housing|stabili[sz]ers?\b/i.test(t) && !/wire/i.test(t.replace(/sliders?\s*&\s*wires?/, ''))) type = 'stab';
+  else if (/(?:spacebar|stabili[sz]er)\s+wire/i.test(t)) type = 'wire';
+  else if (/2u\s*slider/i.test(t)) type = 'slider2u';
+  else if (/1u\s*slider/i.test(t) || /^dynacap\s*sliders?\b/i.test(t)) type = 'slider1u';
+  else if (/2u\s*housing/i.test(t)) type = 'housing2u';
+  else if (/1u\s*housing/i.test(t) || /^dynacap\s*housings?\b/i.test(t)) type = 'housing1u';
+  else if (/\bdoems?\b|\bdomes?\b/i.test(t)) type = 'domes';
+  else if (/spring/i.test(t)) type = 'springs';
+  else if (/gasket/i.test(t)) type = 'gaskets';
+  else if (/screw|hardware/i.test(t)) type = 'screws';
+  if (!type) return null;
+  const out = { type, pack: packOf(vt || title, type) };
+  if (type === 'housing1u' || type === 'domes' || type === 'springs') {
+    // the variant may carry the pack size instead of the title ("Light / 72")
+    out.pack = packOf(vt, type) !== PART_TYPES[type].pack ? packOf(vt, type) : packOf(title, type);
+  }
+  if (type === 'wire') {
+    const u = all.match(/(\d(?:\.\d{1,2})?)\s?u\b/i);
+    out.size = u ? Number(u[1]) : null;
+    out.pack = out.size === 3 ? 2 : 1;
+  }
+  if (type === 'domes') {
+    const w = all.match(/\b(light|medium|heavy)\b/i);
+    out.weight = w ? w[1].toLowerCase() : null;
+  }
+  return out;
+}
+
+// "Bauer Lite DynaCap Plate" → "Bauer Lite"; "Kohaku DynaCap EC Plate Kit" → "Kohaku".
+export function boardFrom(title) {
+  return String(title).replace(/\u2122|\u00ae/g, '')
+    .replace(/\[[^\]]*\]|\([^)]*\)/g, ' ')
+    .replace(/\b(dyna\s*-?cap|dynapak|plus|ec|integrated|plates?|kits?|pcbs?|barebones?|diy|group\s?buy|pre-?order|keyboard|add-?ons?|addons|extras?|extra parts|parts|accessories|for|the|edition|bundle)\b|\+/gi, ' ')
+    .replace(/[-–|()]+/g, ' ').replace(/\s+/g, ' ').trim() || null;
+}
+
+// ---------- what a layout needs
+
+// Keys of a board (from data/boards: { w, h }) → housing counts.
+//   one:   keys on a 1u housing (everything under 2u, plus the middle of each spacebar)
+//   two:   stabilised keys on a 2u housing (2u–2.75u wide, or 2u tall like a numpad +)
+//   bars:  spacebars and other 3u+ keys, by length: each takes a stabiliser pair and a wire
+export function countsFromKeys(keys) {
+  const c = { one: 0, two: 0, bars: [] };
+  for (const k of keys) {
+    const long = Math.max(k.w ?? 1, k.h ?? 1);
+    if (long >= 3) { c.one++; c.bars.push(long); } else if (long >= 2) c.two++; else c.one++;
+  }
+  return c;
+}
+
+export const keysOf = (c) => c.one + c.two; // every key has one slider, dome and spring
+
+// Cipulot's plate-maker options (Cipulot/cipulot_ec-plate-maker) → housing counts.
+// Each universal PCB has a base layout (ANSI, unified keys) without its bottom row; the options
+// then add keys. Bottom rows are { one, two, bars }; long split pieces sit on 2u housings when the
+// option says so. Counts for the JIS and split rows are estimates.
+const BASE = {
+  '60': { one: 49, two: 4 }, // number row 13 + 2u Backspace, Tab row 14, Caps row 12 + Enter, Shift row 10 + both shifts
+  '65': { one: 55, two: 3 }, // 60% rows plus the right column (4) and arrows (3), 1.75u right Shift
+  tkl: { one: 49 + 10, two: 4 }, // 60% rows plus nav (6) and arrows (4); F-row added by its option
+  alice: { one: 60, two: 4 }, // Alice: Backspace, Enter, both Shifts on 2u housings; spacebars below
+};
+const BOTTOM = {
+  '60': [
+    { one: 6, two: 0, bars: [7] }, { one: 4, two: 0, bars: [7] }, { one: 4, two: 0, bars: [7] },
+    { one: 7, two: 0, bars: [6.25] }, { one: 8, two: 2, bars: [] }, { one: 7, two: 0, bars: [6] },
+    { one: 7, two: 2, bars: [] }, { one: 7, two: 0, bars: [3, 3] }, { one: 7, two: 3, bars: [] },
+    { one: 4, two: 0, bars: [6] }, { one: 4, two: 2, bars: [] }, { one: 4, two: 0, bars: [3, 3] }, { one: 4, two: 3, bars: [] },
+    { one: 10, two: 1, bars: [], estimate: true }, { one: 8, two: 1, bars: [], estimate: true },
+    { one: 6, two: 0, bars: [7], wire: 6 }, { one: 4, two: 0, bars: [7], wire: 6 }, { one: 4, two: 0, bars: [7], wire: 6 },
+  ],
+  '65': [
+    { one: 7, two: 0, bars: [7] }, { one: 9, two: 0, bars: [6.25] }, { one: 10, two: 2, bars: [] }, { one: 7, two: 0, bars: [7], estimate: true },
+  ],
+};
+BOTTOM.tkl = BOTTOM['60'];
+
+export function countsFromPlateOptions(family, v = {}) {
+  const base = BASE[family];
+  if (!base) return null;
+  const c = { one: base.one, two: base.two, bars: [], wires: [], estimate: false };
+  if (family === 'alice') {
+    c.two += 2; // split spacebars: left 2u/2.25u and right 2.75u, both on 2u housings
+  } else {
+    const b = (BOTTOM[family] ?? [])[Number(v.bottom_row ?? 0)] ?? BOTTOM[family]?.[0];
+    if (b) {
+      c.one += b.one + b.bars.length; c.two += b.two; c.bars = [...b.bars];
+      c.wires = b.bars.map((u) => b.wire ?? u);
+      c.estimate ||= !!b.estimate;
+    }
+  }
+  if (family === 'tkl') c.one += v.f_row === '1' ? 16 : 17; // Esc + F1–F12 (+F13) and PrtSc, ScrLk, Pause
+  const split = (on) => { if (on) { c.one += 2; c.two -= 1; } };
+  split(v.backspace === '1');
+  split(family !== 'alice' && v.left_shift === '1');
+  split(v.right_shift === '1' || v.right_shift === '2');
+  if (v.enter === '1') { c.one += 2; c.two -= 1; c.estimate = true; } // ISO: extra key by Enter, short left Shift
+  return c;
+}
+
+// The stock-size guess the build planner uses for a board with no layout data.
+export function countsFromSize(label) {
+  return ({
+    '40%': { one: 45, two: 1, bars: [6.25] },
+    '60%': { one: 57, two: 4, bars: [6.25] },
+    '65%': { one: 64, two: 3, bars: [6.25] },
+    '75%': { one: 80, two: 3, bars: [6.25] },
+    TKL: { one: 83, two: 4, bars: [6.25] },
+    '96%': { one: 92, two: 7, bars: [6.25] },
+    'Full size': { one: 97, two: 7, bars: [6.25] },
+  })[label] ?? null;
+}
+
+// Parts list for a build: [{ type, need, note }]. Options: integrated (plate has housings built
+// in), thinPlate (1.2 mm plate: add gaskets), domeWeight.
+export function needs(counts, { integrated = false, thinPlate = false } = {}) {
+  const keys = keysOf(counts);
+  const bars = counts.bars ?? [];
+  const wires = (counts.wires?.length ? counts.wires : bars).map((u) => (u >= 6.75 ? 7 : u >= 6.1 ? 6.25 : u >= 5 ? 6 : 3));
+  const out = [];
+  if (!integrated) out.push({ type: 'housing1u', need: counts.one });
+  out.push({ type: 'slider1u', need: counts.one });
+  if (counts.two > 0) {
+    if (!integrated) out.push({ type: 'housing2u', need: counts.two });
+    out.push({ type: 'slider2u', need: counts.two });
+  }
+  if (bars.length) out.push({ type: 'stab', need: bars.length * 2, note: `${bars.length} spacebar${bars.length > 1 ? 's' : ''}` });
+  const bySize = {};
+  for (const w of wires) bySize[w] = (bySize[w] ?? 0) + 1;
+  for (const [size, n] of Object.entries(bySize)) out.push({ type: 'wire', size: Number(size), need: n });
+  out.push({ type: 'domes', need: keys });
+  out.push({ type: 'springs', need: keys });
+  out.push({ type: 'rings', need: counts.one + counts.two + bars.length * 2 });
+  if (thinPlate) out.push({ type: 'gaskets', need: 1 });
+  if (!integrated && counts.two + bars.length > 0) out.push({ type: 'screws', need: 1, note: 'M2 screws for the 2u and stabiliser housings' });
+  return out;
+}
+
+// ---------- prices
+
+// rates: { perAUD: { USD: 0.64, ... } } (AUD per unit = 1 / perAUD[cur]).
+export function toAUD(amount, currency, fx) {
+  if (amount == null) return null;
+  if (!currency || currency === 'AUD') return amount;
+  const r = fx?.perAUD?.[currency];
+  return r ? amount / r : null;
+}
+
+// Cheapest way to buy `need` pieces from a set of offers that may come in different pack sizes
+// (e.g. domes in 18s or 72s): returns { offer, packs, aud } with the lowest AUD total, using one
+// offer (no mixing). Offers: [{ pack, aud, available }]. In-stock offers win over sold-out ones.
+export function cheapest(offers, need) {
+  let best = null;
+  for (const o of offers) {
+    if (o.aud == null) continue;
+    const packs = Math.max(1, Math.ceil(need / (o.pack || 1)));
+    const total = packs * o.aud;
+    const better = !best || (o.available && !best.offer.available) || (o.available === best.offer.available && total < best.aud - 1e-9);
+    if (better) best = { offer: o, packs, aud: total };
+  }
+  return best;
+}
+
+// Loose name match for the board search: "bauer-lite", "Bauer Lite", "BAUER LITE R2".
+export const norm = (s) => String(s ?? '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+export function nameScore(query, name) {
+  const q = norm(query), n = norm(name);
+  if (!q || !n) return 0;
+  if (q === n) return 100;
+  if (n.startsWith(q) || q.startsWith(n)) return 80;
+  const qt = q.split(' '), nt = new Set(n.split(' '));
+  const hit = qt.filter((t) => nt.has(t) || [...nt].some((x) => x.length > 2 && (x.startsWith(t) || t.startsWith(x)))).length;
+  if (!hit) return n.replace(/ /g, '').includes(q.replace(/ /g, '')) ? 60 : 0;
+  return Math.round((hit / Math.max(qt.length, nt.size)) * 70);
+}
