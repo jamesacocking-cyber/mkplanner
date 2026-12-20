@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-20T07:31:20.749Z",
+ "checkedAt": "2026-12-20T19:20:29.241Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93383,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2026-12-20T07:30:19.429Z",
+  "checkedAt": "2026-12-20T19:19:48.000Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -850,7 +850,7 @@
    "ok": true,
    "products": 285,
    "listings": 31,
-   "checkedAt": "2026-12-20T07:30:20.467Z"
+   "checkedAt": "2026-12-20T19:19:49.271Z"
   },
   {
    "id": "dailyclack",
@@ -861,7 +861,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2026-12-20T07:30:25.202Z"
+   "checkedAt": "2026-12-20T19:19:53.251Z"
   },
   {
    "id": "dynacap",
@@ -872,7 +872,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2026-12-20T07:30:25.465Z"
+   "checkedAt": "2026-12-20T19:19:53.522Z"
   },
   {
    "id": "cleverkeebs",
@@ -883,7 +883,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2026-12-20T07:30:25.673Z"
+   "checkedAt": "2026-12-20T19:19:53.742Z"
   },
   {
    "id": "cannonkeys",
@@ -894,7 +894,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2026-12-20T07:30:29.902Z"
+   "checkedAt": "2026-12-20T19:19:58.726Z"
   },
   {
    "id": "ktechs",
@@ -905,7 +905,7 @@
    "ok": true,
    "products": 1414,
    "listings": 69,
-   "checkedAt": "2026-12-20T07:30:37.613Z"
+   "checkedAt": "2026-12-20T19:20:02.283Z"
   },
   {
    "id": "prototypist",
@@ -916,7 +916,7 @@
    "ok": true,
    "products": 4314,
    "listings": 80,
-   "checkedAt": "2026-12-20T07:31:06.962Z"
+   "checkedAt": "2026-12-20T19:20:20.179Z"
   },
   {
    "id": "oblotzky",
@@ -927,7 +927,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2026-12-20T07:31:09.553Z"
+   "checkedAt": "2026-12-20T19:20:22.316Z"
   },
   {
    "id": "geon",
@@ -938,7 +938,7 @@
    "ok": true,
    "products": 156,
    "listings": 1,
-   "checkedAt": "2026-12-20T07:31:10.156Z"
+   "checkedAt": "2026-12-20T19:20:22.514Z"
   },
   {
    "id": "deskhero",
@@ -949,7 +949,7 @@
    "ok": true,
    "products": 1339,
    "listings": 35,
-   "checkedAt": "2026-12-20T07:31:18.690Z"
+   "checkedAt": "2026-12-20T19:20:27.348Z"
   },
   {
    "id": "kbdfans",
@@ -960,7 +960,7 @@
    "ok": true,
    "products": 444,
    "listings": 23,
-   "checkedAt": "2026-12-20T07:31:20.749Z"
+   "checkedAt": "2026-12-20T19:20:29.241Z"
   }
  ],
  "items": [
@@ -970,7 +970,7 @@
    "product": "[Pre-Order] Extra DC65 EC Kohaku PCB",
    "variant": null,
    "url": "https://www.keebzncables.com/products/dc65-ec-kohaku-pcb",
-   "price": 76.65,
+   "price": 76.64,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -984,7 +984,7 @@
    "product": "[Pre-order] Integrated 60/65% DynaPak",
    "variant": "7U Spacebar",
    "url": "https://www.keebzncables.com/products/integrated-60-65-dynapak?variant=68584153710901",
-   "price": 131.51,
+   "price": 131.48,
    "currency": "AUD",
    "available": true,
    "type": "dynapak",
@@ -1111,7 +1111,7 @@
    "product": "Cipulot EC TKL X PCB",
    "variant": "EC TKL X SE",
    "url": "https://www.keebzncables.com/products/cipulot-ec-tkl-x-pcb?variant=52786119770421",
-   "price": 60.87,
+   "price": 60.86,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -1125,7 +1125,7 @@
    "product": "Cipulot EC 65X PCB",
    "variant": "EC65X PCB",
    "url": "https://www.keebzncables.com/products/cipulot-ec-65x-pcb?variant=52786118983989",
-   "price": 41.33,
+   "price": 41.32,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -1139,7 +1139,7 @@
    "product": "Cipulot EC Alice X PCB",
    "variant": "EC Alice X",
    "url": "https://www.keebzncables.com/products/cipulot-ec-alice-x-pcb?variant=52786117607733",
-   "price": 60.87,
+   "price": 60.86,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -1392,7 +1392,7 @@
    "product": "DynaCap 60/65% DynaPak Bundle",
    "variant": null,
    "url": "https://www.keebzncables.com/products/60-65-dynacap-bundle",
-   "price": 141.27,
+   "price": 141.25,
    "currency": "AUD",
    "available": true,
    "type": "dynapak",
@@ -1407,7 +1407,7 @@
    "product": "Cipulot EC 60X-SE PCBs and Bundles",
    "variant": "EC60X-SE PCB",
    "url": "https://www.keebzncables.com/products/cipulot-ec-pcbs-and-daughterboards?variant=51233368899893",
-   "price": 60.87,
+   "price": 60.86,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
