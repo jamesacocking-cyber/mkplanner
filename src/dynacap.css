@@ -66,6 +66,16 @@
 .dshop.in .st { color: var(--accent); }
 .dshop.sold { color: var(--muted); }
 .drow .price { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 13px; }
+details.help { margin-top: 16px; padding: 10px 12px; border-radius: 10px; background: var(--panel); }
+details.help summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+details.help[open] summary { margin-bottom: 4px; }
+.hlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.hlist li { display: flex; flex-direction: column; gap: 2px; }
+.hlist .hint { margin: 0; }
+.hname { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-size: 14px; font-weight: 600; }
+.hwhere { font: 500 12px var(--mono); color: var(--muted); }
+.tag.ss { color: var(--accent); }
+.checklist .what select { margin: 4px 0 2px; max-width: 220px; }
 @media (max-width: 860px) {
   .drow { grid-template-columns: auto minmax(0, 1fr) auto; }
   .drow .dshops { grid-column: 2 / -1; }
