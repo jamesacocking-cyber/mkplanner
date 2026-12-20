@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-20T06:24:12.610Z",
+ "checkedAt": "2026-12-20T07:31:20.749Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93383,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2026-12-20T06:23:33.273Z",
+  "checkedAt": "2026-12-20T07:30:19.429Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -850,7 +850,7 @@
    "ok": true,
    "products": 285,
    "listings": 31,
-   "checkedAt": "2026-12-20T06:23:34.303Z"
+   "checkedAt": "2026-12-20T07:30:20.467Z"
   },
   {
    "id": "dailyclack",
@@ -861,7 +861,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2026-12-20T06:23:37.724Z"
+   "checkedAt": "2026-12-20T07:30:25.202Z"
   },
   {
    "id": "dynacap",
@@ -872,7 +872,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2026-12-20T06:23:38.007Z"
+   "checkedAt": "2026-12-20T07:30:25.465Z"
   },
   {
    "id": "cleverkeebs",
@@ -883,7 +883,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2026-12-20T06:23:38.189Z"
+   "checkedAt": "2026-12-20T07:30:25.673Z"
   },
   {
    "id": "cannonkeys",
@@ -894,7 +894,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2026-12-20T06:23:41.791Z"
+   "checkedAt": "2026-12-20T07:30:29.902Z"
   },
   {
    "id": "ktechs",
@@ -903,9 +903,9 @@
    "country": "SG",
    "currency": "SGD",
    "ok": true,
-   "products": 1413,
+   "products": 1414,
    "listings": 69,
-   "checkedAt": "2026-12-20T06:23:48.814Z"
+   "checkedAt": "2026-12-20T07:30:37.613Z"
   },
   {
    "id": "prototypist",
@@ -916,7 +916,7 @@
    "ok": true,
    "products": 4314,
    "listings": 80,
-   "checkedAt": "2026-12-20T06:24:04.945Z"
+   "checkedAt": "2026-12-20T07:31:06.962Z"
   },
   {
    "id": "oblotzky",
@@ -927,7 +927,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2026-12-20T06:24:06.104Z"
+   "checkedAt": "2026-12-20T07:31:09.553Z"
   },
   {
    "id": "geon",
@@ -938,7 +938,7 @@
    "ok": true,
    "products": 156,
    "listings": 1,
-   "checkedAt": "2026-12-20T06:24:06.335Z"
+   "checkedAt": "2026-12-20T07:31:10.156Z"
   },
   {
    "id": "deskhero",
@@ -949,7 +949,7 @@
    "ok": true,
    "products": 1339,
    "listings": 35,
-   "checkedAt": "2026-12-20T06:24:10.816Z"
+   "checkedAt": "2026-12-20T07:31:18.690Z"
   },
   {
    "id": "kbdfans",
@@ -960,7 +960,7 @@
    "ok": true,
    "products": 444,
    "listings": 23,
-   "checkedAt": "2026-12-20T06:24:12.610Z"
+   "checkedAt": "2026-12-20T07:31:20.749Z"
   }
  ],
  "items": [
