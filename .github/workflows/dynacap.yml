@@ -9,7 +9,7 @@ on:
     - cron: '41 */6 * * *'   # every 6 hours
   workflow_dispatch:
   push:
-    branches: [claude/project-thread-2xk1gy, claude/project-thread-46ooba]
+    branches: [claude/project-thread-2xk1gy]
     paths: ['tools/update-dynacap.mjs', 'src/dynacap-lib.js', '.github/workflows/dynacap.yml']
 
 concurrency:
