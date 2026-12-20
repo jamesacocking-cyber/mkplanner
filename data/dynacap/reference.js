@@ -76,9 +76,48 @@ export const MY_BOARDS = {
   },
 };
 
-// A plate made from a DXF: rough price to have a 1.5 mm aluminium plate laser cut and shipped
-// to Australia. It's an estimate you overwrite with your quote.
-export const PLATE_FAB_ESTIMATE = { '60': 60, '65': 65, tkl: 80, alice: 75, other: 70 };
+// A plate made from a DXF: rough price to have a 1.5 mm plate laser cut and shipped within
+// Australia, by material. Estimates only (no shop publishes a price without a file): you
+// overwrite them with your quote. Stainless is James's preference (2026-12-20).
+export const PLATE_MATERIALS = [
+  { id: 'stainless', label: '304 stainless steel', est: { '60': 85, '65': 90, tkl: 110, alice: 100, other: 95 } },
+  { id: 'aluminium', label: '5052 aluminium', est: { '60': 60, '65': 65, tkl: 80, alice: 75, other: 70 } },
+  { id: 'brass', label: 'Brass', est: { '60': 120, '65': 130, tkl: 160, alice: 145, other: 140 } },
+];
+export const PLATE_FAB_ESTIMATE = PLATE_MATERIALS[0].est;
+
+// Who can help with a DynaCap plate (checked 20 Dec 2026). design: people who draw the plate
+// file; cut: laser cutters that take a DXF. Stainless: DynaCap housings clip into 1.5 mm plates
+// (1.2 mm with DynaCap gaskets), and the cutouts need a tight tolerance, so ask for 1.5 mm
+// 304 stainless with the cut lines as drawn (no kerf allowance added) and deburred edges.
+export const PLATE_HELP = {
+  design: [
+    { name: 'Cipulot\'s EC Plate Maker', where: 'Free, online', url: 'https://github.com/Cipulot/cipulot_ec-plate-maker',
+      what: 'Ready DynaCap-style DXFs for about 50 boards on Cipulot\'s universal EC PCBs. Start here: if your board is listed, no design is needed.' },
+    { name: 'Hade (via Keebz N Cables\' Discord)', where: 'Australia', url: 'https://www.keebzncables.com/products/cipulot-ec-pcbs-and-daughterboards',
+      what: 'Keebz N Cables says custom DynaCap/EC plates can be requested from Hade on their Discord. The closest option for a board that isn\'t on the plate maker.' },
+    { name: 'Cipulot (Luca Sevá)', where: 'Italy, by email or Discord', url: 'https://cipulot.squarespace.com',
+      what: 'Designs EC PCBs and the plate makers. Commissions for EC PCB design; ask about a plate for a board he doesn\'t list. cipulot@gmail.com, Discord "cipulot".' },
+    { name: 'Mechboards design and production', where: 'UK', url: 'https://mechboards.co.uk/pages/design-production-services',
+      what: 'CAD design of custom cases and plates, plus laser cutting. Email help@mechboards.co.uk with the board and the DynaCap plate spec.' },
+    { name: 'DIY from Cipulot\'s spec', where: 'Free', url: 'https://raw.githubusercontent.com/Cipulot/ec60x-plate-maker/main/EC_Plate_Specifications.pdf',
+      what: 'Cipulot\'s EC plate specification gives the DynaCap cutouts. Redraw your case\'s MX plate (from the maker\'s files or a measured plate) with those cutouts.' },
+  ],
+  cut: [
+    { name: 'Lasercorp', where: 'Sydney (North Richmond, NSW)', url: 'https://www.lasercorp.com.au/', stainless: true,
+      what: 'Instant price from a DXF (1:1, millimetres). 304 stainless up to 12 mm, no minimum order, ships Australia-wide. Offers tapping (and deburring) as an extra-cost add-on.' },
+    { name: 'O\'Brien Engineering', where: 'Sydney (Silverwater, NSW)', url: 'https://obrieneng.com.au/', stainless: true,
+      what: 'Upload a DXF for an instant quote, pick the material, thickness and finish. Tapping isn't listed: ask. (02) 9648 0488.' },
+    { name: 'Ferracut', where: 'Melbourne (Dandenong, VIC)', url: 'https://ferracut.com.au/', stainless: true,
+      what: 'Instant price from a DXF or DWG in under 30 seconds, stainless up to 12 mm, dispatched within 5 business days, ships Australia-wide. Tapping isn\'t listed: ask (store@magaholdings.com.au).' },
+    { name: 'JLCCNC sheet metal', where: 'China, ships to Australia', url: 'https://jlccnc.com/sheet-metal-fabrication', stainless: true,
+      what: '201 and 304 stainless in 1.5 mm, made in 2–5 business days. Likely cheaper than local cutters for one plate, but allow for shipping time. Deburred as standard; tapping isn\'t listed, so ask.' },
+    { name: 'Kerf', where: 'Melbourne', url: 'https://kerf.au/laser-cutting', stainless: false,
+      what: 'Instant DXF pricing, but its stainless starts at 3 mm (too thick for DynaCap), and new orders are paused until mid January. Fine for aluminium.' },
+    { name: 'Pantheon Keys', where: 'Singapore', url: 'https://pantheonkeys.com/products/custom-keyboard-plate-cutting-service', stainless: false,
+      what: 'A keyboard plate cutting service (aluminium SGD 49, brass SGD 64, plastics, carbon fibre). No stainless steel.' },
+  ],
+};
 
 // Shops in Australia first, then by how cheap shipping to Sydney usually is.
 export const SHOP_ORDER = ['keebzncables', 'dailyclack', 'ktechs', 'dynacap', 'cleverkeebs', 'cannonkeys', 'kbdfans', 'geon', 'prototypist', 'oblotzky', 'deskhero'];

@@ -4,7 +4,7 @@
 import { boards as myBoards } from '../data/boards/index.js';
 import { resolveKeys } from '../data/lib/layout.js';
 import { sizes } from '../data/planner/parts.js';
-import { PCB_FAMILIES, KITS, MY_BOARDS, PLATE_FAB_ESTIMATE, SHOP_ORDER } from '../data/dynacap/reference.js';
+import { PCB_FAMILIES, KITS, MY_BOARDS, PLATE_FAB_ESTIMATE, PLATE_MATERIALS, PLATE_HELP, SHOP_ORDER } from '../data/dynacap/reference.js';
 import {
   PART_TYPES, ASTRO_DOMES, DYNACAP_DOMES, countsFromKeys, countsFromPlateOptions, countsFromSize, needs, keysOf, toAUD, cheapest, nameScore, norm, boardFrom,
 } from './dynacap-lib.js';
@@ -46,9 +46,10 @@ const state = {
   auFirst: saved.auFirst ?? true,
   thinPlate: false,
   plateChoice: null, pcbChoice: null, plateFab: null,
+  material: saved.material ?? 'stainless',
 };
 const save = () => {
-  try { localStorage.setItem(STORE, JSON.stringify({ pick: state.pick, options: state.options, size: state.size, domeWeight: state.domeWeight, auFirst: state.auFirst })); } catch {}
+  try { localStorage.setItem(STORE, JSON.stringify({ pick: state.pick, options: state.options, size: state.size, domeWeight: state.domeWeight, auFirst: state.auFirst, material: state.material })); } catch {}
 };
 
 const items = () => data?.items ?? [];
@@ -296,7 +297,22 @@ function renderPlate(r) {
     kids.push(el('h3', {}, `DynaPaks for ${r.name}`), el('div', { class: 'offers' }, ...paks.slice(0, 6).map((o) => offerRow(o))));
     kids.push(el('p', { class: 'hint' }, 'Board-specific DynaPaks often include the plate and PCB; check the listing.'));
   }
+  kids.push(plateHelp(r, !!state.plateResult && state.plateResult.kind !== 'none'));
   box.replaceChildren(...kids);
+}
+
+// Who can design a DynaCap plate file and who can cut one (stainless first). Open by default
+// when there's no plate for the board.
+function plateHelp(r, havePlate) {
+  const item = (h) => el('li', {}, el('span', { class: 'hname' }, link(h.url, h.name), el('span', { class: 'hwhere' }, h.where),
+    h.stainless === true ? el('span', { class: 'tag ss' }, 'Stainless') : h.stainless === false ? el('span', { class: 'tag' }, 'No 1.5 mm stainless') : null),
+    el('span', { class: 'hint' }, h.what));
+  const box = el('details', { class: 'help', open: !havePlate },
+    el('summary', {}, havePlate ? 'Plate help: designers and laser cutters' : 'Get a plate made: who can design and cut one'),
+    el('h3', {}, 'Design the plate file'), el('ul', { class: 'hlist' }, ...PLATE_HELP.design.map(item)),
+    el('h3', {}, 'Cut it in stainless steel'), el('ul', { class: 'hlist' }, ...PLATE_HELP.cut.map(item)),
+    el('p', { class: 'hint' }, 'What to ask for: 1.5 mm 304 stainless (DynaCap housings clip into 1.5 mm; 1.2 mm needs DynaCap gaskets), the DXF cut as drawn at 1:1 in millimetres with no kerf allowance added, and deburred edges. The screw holes for the 2u and stabiliser housings must be tapped (threaded) for the DynaCap hardware kit's M2 screws (an M2.5 kit exists too: match the plate): say so when ordering, or tap them yourself with an M2 tap, slowly and with cutting fluid, as 1.5 mm stainless only gives a couple of threads. Send Cipulot\'s plate specification PDF with the file. Stainless is heavier and stiffer than aluminium, and a little louder.'));
+  return box;
 }
 
 function renderCounts(r) {
@@ -472,12 +488,15 @@ function renderCost(r) {
     rows.push(el('li', {}, el('span', { class: 'what' }, el('span', { class: 'kind' }, 'Plate'), link(pr.offer.url, titleOf(pr.offer)), el('span', { class: 'detail' }, `${shopName(pr.offer.shop)}${pr.offer.available ? '' : ' (sold out)'}`)), el('span', { class: 'amt' }, aud(a))));
     lines.push(`Plate: ${titleOf(pr.offer)} at ${shopName(pr.offer.shop)} ${aud(a)}`);
   } else if (pr?.kind === 'dxf') {
-    const est = state.plateFab ?? PLATE_FAB_ESTIMATE[pr.family] ?? PLATE_FAB_ESTIMATE.other;
+    const mat = PLATE_MATERIALS.find((m) => m.id === state.material) ?? PLATE_MATERIALS[0];
+    const est = state.plateFab ?? mat.est[pr.family] ?? mat.est.other;
     total += est;
     const amt = el('input', { type: 'number', min: '0', step: '1', inputmode: 'decimal', value: est, 'aria-label': 'Plate cutting cost' });
     amt.addEventListener('change', () => { state.plateFab = Number(amt.value) || 0; render(); });
-    rows.push(el('li', {}, el('span', { class: 'what' }, el('span', { class: 'kind' }, 'Plate'), el('span', {}, 'Laser cut from the DXF'), el('span', { class: 'detail' }, 'Estimate for 1.5 mm aluminium, cut and shipped: enter your quote')), el('span', { class: 'money' }, el('span', { class: 'cur' }, 'A$'), amt)));
-    lines.push(`Plate: laser cut from Cipulot's DXF, about ${aud(est)}`);
+    const matSel = el('select', { 'aria-label': 'Plate material' }, ...PLATE_MATERIALS.map((m) => el('option', { value: m.id, selected: m.id === mat.id }, m.label)));
+    matSel.addEventListener('change', () => { state.material = matSel.value; state.plateFab = null; save(); render(); });
+    rows.push(el('li', {}, el('span', { class: 'what' }, el('span', { class: 'kind' }, 'Plate'), el('span', {}, 'Laser cut from the DXF'), matSel, el('span', { class: 'detail' }, `Estimate for 1.5 mm ${mat.label.toLowerCase()}, cut and shipped in Australia: enter your quote`)), el('span', { class: 'money' }, el('span', { class: 'cur' }, 'A$'), amt)));
+    lines.push(`Plate: 1.5 mm ${mat.label} laser cut from Cipulot's DXF, about ${aud(est)}`);
   } else {
     missing++;
     rows.push(el('li', { class: 'missing' }, el('span', { class: 'what' }, el('span', { class: 'kind' }, 'Plate'), el('span', {}, 'No DynaCap plate available')), el('span', { class: 'amt' }, '–')));
