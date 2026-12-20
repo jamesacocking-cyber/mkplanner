@@ -101,3 +101,10 @@ input[type=color] { width: 40px; height: 28px; padding: 0 2px; border: 1px solid
 .versions button[aria-checked=true] { border-color: var(--link); box-shadow: 0 0 0 1px var(--link); }
 .versions canvas.thumb { width: 100%; height: auto; max-height: 120px; object-fit: contain; border-radius: 4px; background: var(--chip); display: block; }
 #styles > #styleOpts { grid-column: 1 / -1; margin: 4px 0 6px; }
+
+/* display faces for the cut-out scenes (SIL Open Font License, see fonts/display) */
+@font-face { font-family: "Fraunces"; src: url("../fonts/display/Fraunces-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("../fonts/display/Fraunces-Italic-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Fraunces Soft"; src: url("../fonts/display/FrauncesSoft-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Michroma"; src: url("../fonts/display/Michroma-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/display/SpaceGrotesk-Variable.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }

@@ -1,75 +1,70 @@
 {
   "edition": "2026-12",
   "title": "December 2026",
-  "notes": "First edition: five versions of each trend style.",
+  "notes": "Nine styles, five versions each. Every version is its own layout (a different composition), using that layout's own colours and words.",
   "styles": {
     "bloom": [
-      { "id": "sunset-scatter", "name": "Sunset scatter", "blurb": "Magenta to tangerine, flowers scattered in and out of focus.",
-        "bg": ["#2b0638", "#ff2e88", "#ff8a1f"], "petals": ["#ff2e88", "#ff5e3a", "#ffb31f", "#c13cff", "#ff7ad9"], "inner": "#fff1c2", "layout": "scatter" },
-      { "id": "orchid-halo", "name": "Orchid halo", "blurb": "Electric violet orchids ringed around the board.",
-        "bg": ["#12002e", "#6a00ff", "#ff4fd8"], "bgDir": "radial", "petals": ["#b14dff", "#ff4fd8", "#7c5cff", "#ff9ef0", "#4d7cff"], "inner": "#ffe3fb",
-        "shape": "pointed", "counts": [5, 6], "layout": "ring", "near": 7, "size": [0.1, 0.18], "halo": "#f2e6ff" },
-      { "id": "citrus-cascade", "name": "Citrus cascade", "blurb": "Daisies pouring in from opposite corners over jungle green.",
-        "bg": ["#003b2f", "#00a86b", "#e6ff3d"], "petals": ["#ffffff", "#ffd23f", "#ff9f1c", "#fff6d5", "#ffe066"], "inner": "#fffbe0",
-        "shape": "daisy", "counts": [16, 18, 20], "layout": "cascade", "near": 8, "size": [0.08, 0.26], "halo": "#fffbe0", "titleFont": "sans" },
-      { "id": "giant-bloom", "name": "Giant bloom", "blurb": "One oversized peach flower behind the board, soft pastel glow.",
-        "bg": ["#ffb3a7", "#ffd6c9", "#fff0e8"], "bgDir": "vertical", "glows": 3, "petals": ["#ff8a7a", "#ffb199", "#ff6f91", "#ffc2b4"], "inner": "#fff7ef",
-        "shape": "heart", "counts": [5, 6], "layout": "giant", "near": 3, "far": 4, "front": 2, "size": [0.08, 0.14], "halo": "#ffffff", "haloAlpha": 0.7, "bloom": 0.25, "text": "#7a2840" },
-      { "id": "midnight-garden", "name": "Midnight garden", "blurb": "Neon outlined petals glowing on deep navy, sparse and moody.",
-        "bg": ["#020616", "#0b1440", "#1a0b3a"], "glows": 3, "petals": ["#3df2ff", "#ff3df2", "#7a5cff", "#3dffb0"], "inner": "#ffffff",
-        "shape": "pointed", "counts": [6, 8, 12], "layout": "sparse", "near": 4, "far": 5, "front": 1, "size": [0.16, 0.3], "bokeh": 0.6, "neon": true,
-        "halo": "#7adfff", "haloAlpha": 0.3, "bloom": 0.45, "titleFont": "sans" }
+      {"id": "petal-storm", "name": "Petal storm", "blurb": "Magenta to tangerine, with flowers whirling in and out of focus.", "layout": "storm"},
+      {"id": "macro-bloom", "name": "Macro bloom", "blurb": "One giant flower filling the screen, up close like a macro lens, with dew drops.", "layout": "macro"},
+      {"id": "aura", "name": "Aura", "blurb": "Soft colour auras with heavy grain and a thin halo ring. Not a petal in sight.", "layout": "aura"},
+      {"id": "flower-field", "name": "Flower field", "blurb": "A flat graphic flower repeat with an arched window for the board.", "layout": "field"},
+      {"id": "neon-garden", "name": "Neon garden", "blurb": "Glowing line flowers and a neon sign at night.", "layout": "neon"}
     ],
     "noir": [
-      { "id": "signal-red", "name": "Signal red", "blurb": "Spotlit board on a gridded floor, red rim light, rain and a spec sheet.",
-        "neon": "#ff2a3d" },
-      { "id": "cyan-blueprint", "name": "Cyan blueprint", "blurb": "Technical drawing: blueprint grid and dimension lines measuring the board.",
-        "neon": "#00e1ff", "bg": ["#03121c", "#062033", "#020a10"], "floor": false, "grid": "blueprint", "cone": 0.4, "rain": 0, "reflection": 0,
-        "dims": true, "callouts": 4, "hazard": 0, "scan": 0.05, "tags": ["REV {id2} / GENERAL ARRANGEMENT", "PLATE / FR4", "MOUNT / GASKET", "SCALE 1:1"] },
-      { "id": "acid-lab", "name": "Acid lab", "blurb": "Specimen label, acid green rim, stacked hazard tape and vertical type.",
-        "neon": "#c8ff00", "bg": ["#0a0c08", "#12160e", "#050604"], "vertical": true, "hazard": 3, "rain": 0, "cone": 0.7,
-        "tags": ["SPECIMEN / {id4}", "CONTAINMENT / OK", "SAMPLE / TACTILE", "LAB {id2}"] },
-      { "id": "amber-rain", "name": "Amber rain", "blurb": "Wet street at night: heavy rain, amber streetlight and a long reflection.",
-        "neon": "#ffaa00", "bg": ["#0b0a0c", "#17130f", "#050403"], "rain": 1.6, "reflection": 0.35, "streetlight": true, "cone": 0.5,
-        "callouts": 2, "barcode": false, "tags": ["NIGHT SHIFT / {id3}", "SECTOR {id2}", "OFF DUTY"] },
-      { "id": "monochrome", "name": "Monochrome", "blurb": "Black and white board, white neon, a huge ghosted title. Minimal.",
-        "neon": "#ffffff", "bg": ["#000000", "#0a0a0a", "#000000"], "floor": false, "grid": "none", "rulers": false, "rain": 0, "cone": 1.2,
-        "reflection": 0, "rim": 0.5, "specBlock": false, "bigTitle": true, "callouts": 2, "hazard": 0, "barcode": false, "scan": 0, "mono": true, "frame": false,
-        "tags": ["NO. {id3}", "EDITION OF ONE"] }
+      {"id": "spotlight", "name": "Spotlight stage", "blurb": "A cold spotlight on wet concrete, with red neon and spec callouts.", "layout": "stage"},
+      {"id": "blueprint", "name": "Blueprint", "blurb": "The board drawn up as a technical blueprint, with a detail inset.", "layout": "blueprint"},
+      {"id": "spec-label", "name": "Spec label", "blurb": "An industrial rating plate with specs, warnings and a barcode.", "layout": "label"},
+      {"id": "cctv", "name": "CCTV feed", "blurb": "Night-vision security footage with tracking boxes and a second camera.", "layout": "cctv"},
+      {"id": "film-still", "name": "Film still", "blurb": "A rainy neo-noir film frame: bokeh, a teal grade and a subtitle.", "layout": "film"}
     ],
     "individual": [
-      { "id": "clash", "name": "Clash", "blurb": "Clashing colour fields, giant title, stickers, scribbles and tape.",
-        "base": "fields", "type": "giant" },
-      { "id": "zine", "name": "Zine", "blurb": "Photocopied newsprint, ransom-note title, red and black, torn notes.",
-        "base": "paper", "type": "ransom", "colours": ["#e10600", "#111111", "#f4efe6", "#e10600", "#111111", "#e10600"], "shuffleColours": false,
-        "patterns": 1, "notes": 3, "scribbles": 2, "stars": 1, "grain": 0.35, "boardFx": "hard", "word": "MY BOARD",
-        "phrases": ["ISSUE #01", "DIY OR DIE", "HAND BUILT", "NO RULES", "CUT + PASTE"], "starWords": ["#1", "DIY", "ME"] },
-      { "id": "sticker-bomb", "name": "Sticker bomb", "blurb": "Solid colour smothered in die-cut stickers, some over the board.",
-        "base": "solid", "type": "none", "colours": ["#2b2bff", "#ffe600", "#ff4fd8", "#00e08a", "#ff6a00", "#ffffff"], "shuffleColours": false,
-        "patterns": 0, "notes": 1, "scribbles": 0, "stars": 3, "stickers": 16, "tape": false, "arrow": false,
-        "starWords": ["1/1", "MINE", "LOUD", "THOCK", "ME!", "100%", "RARE", "GG"] },
-      { "id": "pattern-riot", "name": "Pattern riot", "blurb": "Four clashing patterns in quadrants with an outlined title.",
-        "base": "quadrants", "type": "outline", "colours": ["#ff3b30", "#ffe600", "#00b4ff", "#ff4fd8", "#00c853", "#ff7a00"],
-        "patterns": 0, "notes": 1, "scribbles": 2, "stars": 2 },
-      { "id": "self-portrait", "name": "Self portrait", "blurb": "Your title stacked down the screen over a bold gradient.",
-        "base": "gradient", "type": "stack", "colours": ["#ff2d55", "#ff9f0a", "#ffd60a", "#5e5ce6", "#ffffff", "#000000"], "shuffleColours": false,
-        "patterns": 0, "notes": 1, "scribbles": 1, "stars": 1, "tape": true, "arrow": true, "boardFx": "sticker", "ink": "#1a0010", "paper": "#fff3e0" }
+      {"id": "clash", "name": "Clash", "blurb": "Clashing colour fields, giant type and scribbled notes.", "layout": "clash"},
+      {"id": "zine", "name": "Zine", "blurb": "A photocopied zine page with ransom-note letters and staples.", "layout": "zine"},
+      {"id": "sticker-bomb", "name": "Sticker bomb", "blurb": "The board buried in stickers, edge to edge.", "layout": "bomb"},
+      {"id": "trading-card", "name": "Trading card", "blurb": "The board as a holo trading card, with stats and an ability.", "layout": "card"},
+      {"id": "self-portrait", "name": "Self portrait", "blurb": "Stacked colour bands, each word in a different typeface.", "layout": "portrait"}
     ],
     "cute": [
-      { "id": "desktop", "name": "Desktop", "blurb": "Retro OS windows on a pastel pixel grid, bubbles and the mascot.",
-        "pattern": "grid" },
-      { "id": "pixel-world", "name": "Pixel world", "blurb": "Pixel-art sky with a smiling sun, clouds and green hills.",
-        "bg": ["#9ad8ff", "#c9ecff", "#fff1f8"], "pattern": "none", "pixelLand": true, "mainWindow": false, "windows": 0, "bubbles": 0, "blobs": 0,
-        "colours": ["#ffd1e8", "#cdb4ff", "#9be8b0", "#bde0fe", "#fff3b0", "#ffc8a2"], "bubbleText": "good morning ☀", "hearts": 0.6 },
-      { "id": "candy-checker", "name": "Candy checker", "blurb": "Pink and cream checkerboard, bows, candy stars and hearts.",
-        "bg": ["#ffc2dc", "#ffd8e8", "#fff0f6"], "pattern": "checker", "patternAlpha": 0.9, "mainWindow": false, "windows": 1, "bubbles": 2,
-        "bows": 3, "stars": 4, "hearts": 1.4, "outline": "#fff7fb", "shadow": "#ff6fa8", "bubbleText": "so sweet ♡", "windowNames": ["candy.exe"] },
-      { "id": "bubble-pop", "name": "Bubble pop", "blurb": "Holographic gradient, chrome bubbles and sparkles. Very Y2K.",
-        "bg": ["#c9b6ff", "#a6f0ff", "#ffd1f5"], "pattern": "dots", "holo": true, "mainWindow": false, "windows": 1, "bubbles": 18, "blobs": 0,
-        "stars": 2, "hearts": 1.2, "bubbleText": "pop pop ✧", "windowNames": ["y2k_mode.exe"], "shadow": "#6a7bff" },
-      { "id": "kawaii-crew", "name": "Kawaii crew", "blurb": "A crowd of little blob friends cheering for your board.",
-        "bg": ["#fff3b0", "#ffd1e8", "#cdb4ff"], "pattern": "stripes", "patternAlpha": 0.5, "mainWindow": false, "windows": 0, "bubbles": 3,
-        "crowd": true, "bubbleText": "yaaay! ♡", "hearts": 1.2 }
+      {"id": "kawaii-desktop", "name": "Kawaii desktop", "blurb": "A pastel desktop of cute pop-up windows, bubbles and a chomping mascot.", "layout": "desktop"},
+      {"id": "pixel-world", "name": "Pixel world", "blurb": "A cute pixel-art game level with a found-item text box.", "layout": "pixel"},
+      {"id": "sticker-sheet", "name": "Sticker sheet", "blurb": "The board as a sticker on a kiss-cut kawaii sticker sheet.", "layout": "sheet"},
+      {"id": "y2k-chrome", "name": "Y2K chrome", "blurb": "Holographic gradients, liquid chrome blobs and bubbly lettering.", "layout": "chrome"},
+      {"id": "kawaii-crew", "name": "Kawaii crew", "blurb": "Little friends peeking over the board, on polka dots.", "layout": "crew"}
+    ],
+    "minimal": [
+      {"id": "gallery-wall", "name": "Gallery wall", "blurb": "The board alone on a warm white wall under a picture light.", "layout": "gallery"},
+      {"id": "swiss-grid", "name": "Swiss grid", "blurb": "A strict column grid, one red circle and huge lowercase type.", "layout": "swiss"},
+      {"id": "mono-dark", "name": "Mono dark", "blurb": "Near black, a soft overhead light and a whispered caption.", "layout": "dark"},
+      {"id": "colour-field", "name": "Colour field", "blurb": "Two flat colour fields meet at a horizon; the board throws a long shadow.", "layout": "horizon"},
+      {"id": "ma", "name": "Ma", "blurb": "Empty space on washi paper, with a red sun, vertical type and a seal.", "layout": "ma"}
+    ],
+    "brutal": [
+      {"id": "product-card", "name": "Product card", "blurb": "The board as a chunky shop listing, with chips, a price tag and a big button.", "layout": "product"},
+      {"id": "website-hero", "name": "Website hero", "blurb": "A loud landing page: nav bar, huge headline, buttons and a marquee.", "layout": "hero"},
+      {"id": "shapes", "name": "Shapes playground", "blurb": "Big flat shapes with thick outlines and hard shadows tumbling round the board.", "layout": "shapes"},
+      {"id": "grid-poster", "name": "Grid poster", "blurb": "A poster ruled into thick-bordered cells: big numbers, signs, swatches and the board.", "layout": "grid"},
+      {"id": "ticker-tape", "name": "Ticker tape", "blurb": "Crossing bands of loud repeated words, some behind the board and some across it.", "layout": "tape"}
+    ],
+    "serif": [
+      {"id": "magazine", "name": "Magazine cover", "blurb": "An editorial cover: a huge serif masthead the board overlaps, cover lines and a barcode.", "layout": "magazine"},
+      {"id": "groovy", "name": "Groovy sunset", "blurb": "Seventies rainbow arcs, wonky soft serif lettering with a drop shade, and daisies.", "layout": "groovy"},
+      {"id": "letterpress", "name": "Letterpress ad", "blurb": "A vintage print advert: ornate rules, the board inked like an engraving, and a coupon.", "layout": "ad"},
+      {"id": "paperback", "name": "Paperback", "blurb": "A worn vintage book cover: title label, ornaments, a price roundel and creased edges.", "layout": "paperback"},
+      {"id": "monogram", "name": "Monogram", "blurb": "One giant gilded initial on a rich ground, with flourishes and the board across its foot.", "layout": "monogram"}
+    ],
+    "bento": [
+      {"id": "bento-grid", "name": "Bento grid", "blurb": "The board as the hero tile of a bento grid, with tiles for its keys, switches, colours and sound.", "layout": "light"},
+      {"id": "frosted-glass", "name": "Frosted glass", "blurb": "Vivid colour orbs behind frosted glass, with music, battery and typing widgets.", "layout": "glass"},
+      {"id": "clay-toys", "name": "Clay toys", "blurb": "Claymorphism: the board on a puffy clay card among squishy toys.", "layout": "clay"},
+      {"id": "app-of-the-day", "name": "App of the day", "blurb": "An app store “Today” page with a story card for the board.", "layout": "today"},
+      {"id": "dashboard", "name": "Dashboard", "blurb": "Dark rounded widgets: the board connected, a typing chart, a key heatmap and a donut.", "layout": "dash"}
+    ],
+    "retro": [
+      {"id": "synthwave", "name": "Synthwave sunset", "blurb": "An outrun sunset: striped sun, neon mountains, a grid floor and chrome type.", "layout": "synthwave"},
+      {"id": "atomic-age", "name": "Atomic age", "blurb": "1950s Googie optimism: boomerangs, starbursts and a slanted sign.", "layout": "atomic"},
+      {"id": "mission-control", "name": "Mission control", "blurb": "The board in orbit over a blue planet, with telemetry and a mission patch.", "layout": "mission"},
+      {"id": "green-screen", "name": "Green screen", "blurb": "An old phosphor terminal with a boot log, a box-drawn window and scanlines.", "layout": "crt"},
+      {"id": "pulp-cover", "name": "Pulp cover", "blurb": "A 1950s pulp sci-fi cover: rays, a ringed planet, a rocket and a big headline.", "layout": "pulp"}
     ]
   }
 }
