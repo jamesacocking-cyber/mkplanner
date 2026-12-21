@@ -57,7 +57,7 @@ function sparkles(a, n, box, col = [255, 255, 255]) {
   ctx.restore();
 }
 function caption(a, colour, family, weight, style, shadow) {
-  const { ctx, W, H, u, title, sub } = a;
+  const { ctx, W, H, u } = a, title = a.t('Title', a.title), sub = a.t('Second line', a.sub);
   if (!title && !sub) return;
   const y = a.phone ? H * 0.9 : H - 80 * u, x = a.phone ? W / 2 : 80 * u, align = a.phone ? 'center' : 'left';
   if (title) text(ctx, title, x, y - (sub ? 46 * u : 0), { size: 130 * u, maxW: W * (a.phone ? 0.86 : 0.6), family, weight, style, colour, align, shadow });
@@ -160,8 +160,8 @@ const macro = {
     a.boards({ glow: { colour: [255, 240, 245], size: 50 * u, alpha: 0.8 }, shadow: { colour: shade(p0, -0.6), alpha: 0.4, blur: 40 * u, dy: 34 * u } });
     sparkles(a, 5 * a.dense, kb);
     const col = a.cols([v.text])[0];
-    if (a.title || a.sub) caption(a, col, a.fonts.serif, 400, 'italic');
-    else text(ctx, 'macro / no. 1', a.phone ? W / 2 : 80 * u, a.phone ? H * 0.93 : H - 70 * u, { size: 26 * u, family: a.fonts.mono, colour: col, alpha: 0.7, spacing: 0.1, align: a.phone ? 'center' : 'left' });
+    if (a.t('Title', a.title) || a.t('Second line', a.sub)) caption(a, col, a.fonts.serif, 400, 'italic');
+    else text(ctx, a.t('Corner label', 'macro / no. 1'), a.phone ? W / 2 : 80 * u, a.phone ? H * 0.93 : H - 70 * u, { size: 26 * u, family: a.fonts.mono, colour: col, alpha: 0.7, spacing: 0.1, align: a.phone ? 'center' : 'left' });
     a.bloom(0.2);
   },
 };
@@ -187,11 +187,11 @@ const aura = {
     ctx.setLineDash([2 * u, 10 * u]); circle(ctx, cx, cy, ringR * 1.12); ctx.stroke(); ctx.setLineDash([]);
     a.boards({ shadow: { colour: shade(cols[2], -0.3), alpha: 0.45, blur: 60 * u, dy: 40 * u }, glow: { colour: [255, 255, 255], size: 30 * u, alpha: 0.45 } });
     const top = clockLine(a) + 70 * u, pad = 70 * u, small = { size: 22 * u, family: a.fonts.mono, colour: ink, spacing: 0.18, alpha: 0.75 };
-    text(ctx, `${(a.title || v.word).toUpperCase()} — 0${1 + Math.floor(r() * 9)}`, pad, top, small);
-    text(ctx, 'SOFT FOCUS / WARM FIELD', W - pad, top, { ...small, align: 'right' });
-    text(ctx, a.sub ? a.sub.toUpperCase() : 'FEEL THE GLOW', pad, H - pad - (a.phone ? H * 0.05 : 0), small);
+    text(ctx, a.t('Top left', `${(a.title || v.word).toUpperCase()} — 0${1 + Math.floor(r() * 9)}`), pad, top, small);
+    text(ctx, a.t('Top right', 'SOFT FOCUS / WARM FIELD'), W - pad, top, { ...small, align: 'right' });
+    text(ctx, a.t('Bottom left', a.sub ? a.sub.toUpperCase() : 'FEEL THE GLOW'), pad, H - pad - (a.phone ? H * 0.05 : 0), small);
     ctx.fillStyle = css(ink, 0.6); ctx.fillRect(W - pad - 160 * u, H - pad - 8 * u - (a.phone ? H * 0.05 : 0), 160 * u, 1.5 * u);
-    if (a.wide) text(ctx, (a.title || v.word).toLowerCase(), cx, kb.y + kb.h + (H - kb.y - kb.h) * 0.55, { size: 54 * u, family: a.fonts.serif, style: 'italic', weight: 300, colour: ink, align: 'center', alpha: 0.85 });
+    if (a.wide) text(ctx, a.t('Word', (a.title || v.word).toLowerCase()), cx, kb.y + kb.h + (H - kb.y - kb.h) * 0.55, { size: 54 * u, family: a.fonts.serif, style: 'italic', weight: 300, colour: ink, align: 'center', alpha: 0.85 });
   },
 };
 
@@ -236,7 +236,8 @@ const field = {
       const t = range(r, 0, 1), side = i % 2, x = side ? win.x + win.w : win.x, y = win.y + win.h * (0.55 + t * 0.4);
       flatFlower(ctx, x + range(r, -20, 20) * u, y, s * range(r, 0.3, 0.4), 6, fls[i % fls.length], cen, r() * TAU, leaf);
     }
-    if (a.title) text(ctx, a.title, W / 2, a.wide ? H - 30 * u : H * 0.955, { size: 64 * u, maxW: W * 0.8, family: a.fonts.soft, weight: 800, colour: fc, align: 'center', stroke: [255, 255, 255], strokeWidth: 10 * u, strokeUnder: true });
+    const t1 = a.t('Title', a.title);
+    if (t1) text(ctx, t1, W / 2, a.wide ? H - 30 * u : H * 0.955, { size: 64 * u, maxW: W * 0.8, family: a.fonts.soft, weight: 800, colour: fc, align: 'center', stroke: [255, 255, 255], strokeWidth: 10 * u, strokeUnder: true });
   },
 };
 
@@ -269,12 +270,13 @@ const neon = {
     }
     for (let i = 0; i < 60 * a.dense; i++) { const [x, y] = freeSpot(a, 10 * u); ctx.fillStyle = css(pick(r, cols), range(r, 0.3, 0.9)); circle(ctx, x, y, range(r, 1, 3) * u); ctx.fill(); }
     a.boards({ rim: { colour: cols[1], size: 30 * u, alpha: 0.7 }, shadow: { colour: [0, 0, 0], alpha: 0.7, blur: 30 * u, dy: 20 * u }, reflection: { alpha: 0.18 } });
-    const word = a.title || v.word, sign = a.cols([v.sign])[0];
+    const word = a.t('Sign', a.title || v.word), sign = a.cols([v.sign])[0];
     const wy = a.wide ? Math.max(clockLine(a) + 150 * u, kb.y - 60 * u) : Math.min(H * 0.92, kb.y + kb.h + 170 * u);
     const sz = Math.min(fit(ctx, word, a.fonts.serif, W * 0.8, 150 * u, 400, 'italic'), 150 * u);
     text(ctx, word, W / 2, wy, { size: sz, family: a.fonts.serif, style: 'italic', weight: 400, colour: [255, 240, 250], align: 'center', shadow: { colour: sign, alpha: 1, blur: 40 * u } });
     text(ctx, word, W / 2, wy, { size: sz, family: a.fonts.serif, style: 'italic', weight: 400, colour: null, stroke: sign, strokeWidth: 2 * u, align: 'center' });
-    if (a.sub) text(ctx, a.sub.toUpperCase(), W / 2, wy + 60 * u, { size: 24 * u, family: a.fonts.mono, colour: cols[1], spacing: 0.3, align: 'center', shadow: { colour: cols[1], alpha: 1, blur: 14 * u } });
+    const s2 = a.t('Second line', a.sub);
+    if (s2) text(ctx, s2.toUpperCase(), W / 2, wy + 60 * u, { size: 24 * u, family: a.fonts.mono, colour: cols[1], spacing: 0.3, align: 'center', shadow: { colour: cols[1], alpha: 1, blur: 14 * u } });
     a.bloom(0.45);
   },
 };

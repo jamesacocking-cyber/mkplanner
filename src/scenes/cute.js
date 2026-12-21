@@ -85,20 +85,21 @@ const desktop = {
       circle(ctx, x, y, R); ctx.fill();
     }
     const placed = scatterBoxes(a, n(v.windows), () => [range(r, 260, 380) * u, range(r, 160, 240) * u], 30 * u);
+    const names = a.list('Window names', v.windowNames);
     placed.forEach((q, i) => {
-      cuteWindow(ctx, q.x, q.y, q.w, q.h, v.windowNames[i % v.windowNames.length], cols[(i + 2) % cols.length], u, px, ink);
+      cuteWindow(ctx, q.x, q.y, q.w, q.h, names[i % names.length], cols[(i + 2) % cols.length], u, px, ink);
       if (i % 2 === 0) {
-        text(ctx, 'loading cuteness...', q.x + 22 * u, q.y + 90 * u, { size: 18 * u, family: px, colour: ink });
+        text(ctx, a.t('Loading text', 'loading cuteness...'), q.x + 22 * u, q.y + 90 * u, { size: 18 * u, family: px, colour: ink });
         rrect(ctx, q.x + 22 * u, q.y + 108 * u, q.w - 44 * u, 28 * u, 8 * u); ctx.lineWidth = 3 * u; ctx.strokeStyle = css(ink); ctx.stroke();
         for (let k = 0; k < Math.floor((q.w - 60 * u) / (18 * u)); k++) { ctx.fillStyle = css(cols[0]); ctx.fillRect(q.x + 30 * u + k * 18 * u, q.y + 114 * u, 12 * u, 16 * u); }
       } else for (let k = 0; k < 3; k++) sprite(ctx, PIX.heart, q.x + 30 * u + k * 80 * u, q.y + 80 * u, 8 * u, [255, 110, 160]);
     });
     const pw = kb.w * 1.06, ph = kb.h * 1.1 + 44 * u;
-    cuteWindow(ctx, kb.x + (kb.w - pw) / 2, kb.y - 44 * u - kb.h * 0.05, pw, ph, (a.title || 'my_board.png').toLowerCase(), cols[1], u, px, ink);
+    cuteWindow(ctx, kb.x + (kb.w - pw) / 2, kb.y - 44 * u - kb.h * 0.05, pw, ph, a.t('Board window', (a.title || 'my_board.png').toLowerCase()), cols[1], u, px, ink);
     for (let i = 0; i < n(v.critters); i++) critter(ctx, range(r, 0.1, 0.9) * W, H - m * 0.06, m * range(r, 0.06, 0.08), cols[(i + 3) % cols.length], pick(r, ['cat', 'bear', 'plain']), ink, u);
     a.boards({ outline: { colour: [255, 255, 255], width: 12 * u }, shadow: { colour: [120, 80, 200], alpha: 0.45, blur: 40 * u, dy: 20 * u } });
     if (v.mascot && a.img.chomp) { const w = Math.min(kb.w * 0.28, m * 0.3), h = (w * 250) / 300; ctx.drawImage(a.img.chomp, Math.min(W - w, kb.x + kb.w - w * 0.55), Math.max(clockLine(a), kb.y - h * 0.62 - 40 * u), w, h); }
-    const t = a.sub || v.bubbleText;
+    const t = a.t('Speech bubble', a.sub || v.bubbleText);
     if (t) bubble(ctx, clamp(kb.x - 40 * u, 20 * u, W - 400 * u), Math.max(clockLine(a) + 20 * u, kb.y - 170 * u), t, u, ink, px);
     twinkles(a, 10 + a.dense * 8, [[255, 110, 160], [255, 255, 255], [160, 120, 255], [255, 200, 60]]);
   },
@@ -144,16 +145,16 @@ const pixel = {
     // HUD
     const hy = clockLine(a) + 30 * u;
     for (let i = 0; i < 5; i++) sprite(ctx, PIX.heart, 40 * u + i * px * 9, hy, px, i < 4 ? [255, 90, 140] : [255, 255, 255]);
-    text(ctx, 'LV 99', 40 * u, hy + px * 11, { size: 30 * u, family: pf, colour: ink, baseline: 'top' });
+    text(ctx, a.t('Level', 'LV 99'), 40 * u, hy + px * 11, { size: 30 * u, family: pf, colour: ink, baseline: 'top' });
     ctx.fillStyle = css(sunC); circle(ctx, W - 200 * u, hy + px * 3, px * 3); ctx.fill(); ctx.strokeStyle = css(ink); ctx.lineWidth = px * 0.6; ctx.stroke();
-    text(ctx, '× 104', W - 40 * u, hy + px * 3, { size: 34 * u, family: pf, colour: ink, align: 'right', baseline: 'middle' });
+    text(ctx, a.t('Coins', '× 104'), W - 40 * u, hy + px * 3, { size: 34 * u, family: pf, colour: ink, align: 'right', baseline: 'middle' });
     // the text box
     const bw = a.wide ? Math.min(W * 0.6, 1500 * u) : W * 0.9, bh = 170 * u, bx = (W - bw) / 2, by = H - bh - (a.phone ? H * 0.07 : 40 * u);
     ctx.fillStyle = css(ink); ctx.fillRect(bx - px, by - px, bw + px * 2, bh + px * 2);
     ctx.fillStyle = '#fff'; ctx.fillRect(bx, by, bw, bh); ctx.fillStyle = css(ink); ctx.fillRect(bx + px, by + px, bw - px * 2, bh - px * 2);
     ctx.fillStyle = '#fff'; ctx.fillRect(bx + px * 2, by + px * 2, bw - px * 4, bh - px * 4); ctx.fillStyle = css(mix(ink, [255, 255, 255], 0.1)); ctx.fillRect(bx + px * 3, by + px * 3, bw - px * 6, bh - px * 6);
-    text(ctx, `★ You found ${a.title || 'a new keyboard'}!`, bx + px * 6, by + bh * 0.38, { size: 34 * u, maxW: bw - px * 14, family: pf, colour: [255, 255, 255], baseline: 'middle' });
-    text(ctx, a.sub || v.line, bx + px * 6, by + bh * 0.7, { size: 28 * u, maxW: bw - px * 14, family: pf, colour: [255, 230, 120], baseline: 'middle' });
+    text(ctx, a.t('Message', `★ You found ${a.title || 'a new keyboard'}!`), bx + px * 6, by + bh * 0.38, { size: 34 * u, maxW: bw - px * 14, family: pf, colour: [255, 255, 255], baseline: 'middle' });
+    text(ctx, a.t('Message line 2', a.sub || v.line), bx + px * 6, by + bh * 0.7, { size: 28 * u, maxW: bw - px * 14, family: pf, colour: [255, 230, 120], baseline: 'middle' });
     ctx.fillStyle = '#fff'; poly(ctx, [[bx + bw - px * 7, by + bh - px * 7], [bx + bw - px * 3, by + bh - px * 7], [bx + bw - px * 5, by + bh - px * 4]]); ctx.fill();
   },
 };
@@ -205,7 +206,7 @@ const sheet = {
     ctx.save(); ctx.translate(s.x + s.w / 2, s.y + s.h / 2); ctx.rotate(-0.012); ctx.translate(-(s.x + s.w / 2), -(s.y + s.h / 2));
     ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 30 * u; ctx.shadowOffsetY = 12 * u;
     rrect(ctx, s.x, s.y, s.w, s.h, 30 * u); ctx.fillStyle = css(sh); ctx.fill(); ctx.restore();
-    text(ctx, v.header, s.x + 50 * u, s.y + 60 * u, { size: 24 * u, maxW: s.w - 260 * u, family: pf, colour: ink });
+    text(ctx, a.t('Header', v.header), s.x + 50 * u, s.y + 60 * u, { size: 24 * u, maxW: s.w - 260 * u, family: pf, colour: ink });
     for (let i = 0; i < 3; i++) sprite(ctx, PIX.heart, s.x + s.w - 150 * u + i * 40 * u, s.y + 42 * u, 4 * u, [255, 110, 160]);
     // small stickers in the space around the board, one already peeled off
     const slots = [], cell = Math.min(s.w, s.h) * (a.wide ? 0.2 : 0.17);
@@ -217,7 +218,7 @@ const sheet = {
     shuffle(r, slots).forEach(([x, y], i) => {
       const kind = kinds[i % kinds.length], col = cols[i % cols.length], R = cell * (kind === 'word' ? 0.3 : 0.4);
       if (i === 3) { ctx.save(); ctx.translate(x, y); heart(ctx, 0, R * 0.08, R * 2.1); ctx.fillStyle = css(shade(sh, -0.06)); ctx.fill(); ctx.setLineDash([4 * u, 6 * u]); ctx.lineWidth = 2 * u; ctx.strokeStyle = css(ink, 0.25); ctx.stroke(); ctx.restore(); return; }
-      cuteSticker(ctx, x, y, R, kind, col, { ink, u, family: pf, word: pick(r, v.words), rot: range(r, -0.2, 0.2), r });
+      cuteSticker(ctx, x, y, R, kind, col, { ink, u, family: pf, word: pick(r, a.list('Sticker words', v.words)), rot: range(r, -0.2, 0.2), r });
     });
     a.boards({ outline: [{ colour: [255, 255, 255], width: 16 * u }, { colour: [150, 130, 170], width: 17.5 * u }], shadow: { colour: [90, 60, 120], alpha: 0.25, blur: 10 * u, dy: 5 * u } });
     // the board sticker's corner lifts
@@ -258,12 +259,13 @@ const chrome = {
     a.boards({ glow: { colour: [255, 255, 255], size: 40 * u, alpha: 0.8 }, shadow: { colour: ink, alpha: 0.3, blur: 40 * u, dy: 30 * u } });
     ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 8 * u; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(bx, by, br * 0.92, br * 0.64, 0, Math.PI * 1.15, Math.PI * 1.4); ctx.stroke();
     // chrome lettering
-    const word = a.title || v.word, ty = a.wide ? kb.y - 40 * u : clockLine(a) + H * 0.12;
+    const word = a.t('Word', a.title || v.word), ty = a.wide ? kb.y - 40 * u : clockLine(a) + H * 0.12;
     const size = Math.min(fit(ctx, word, a.fonts.soft, W * 0.84, a.wide ? H * 0.2 : H * 0.075, 900), a.wide ? (ty - 50 * u) * 0.9 : H);
     const o = { size, family: a.fonts.soft, weight: 900, align: 'center', baseline: 'alphabetic' };
     text(ctx, word, W / 2 + 6 * u, ty + 10 * u, { ...o, colour: tint, stroke: ink, strokeWidth: 10 * u, strokeUnder: true });
     text(ctx, word, W / 2, ty, { ...o, colour: chromeFill(ctx, ty - size * 0.8, ty + size * 0.1, tint), stroke: ink, strokeWidth: 3 * u });
-    if (a.sub) text(ctx, a.sub, W / 2, ty + size * 0.45, { size: 30 * u, family: a.fonts.pixel, colour: ink, align: 'center' });
+    const s2 = a.t('Second line', a.sub);
+    if (s2) text(ctx, s2, W / 2, ty + size * 0.45, { size: 30 * u, family: a.fonts.pixel, colour: ink, align: 'center' });
     for (let i = 0; i < 14 * a.dense; i++) { const [x, y] = freeSpot(a, 20 * u); ctx.save(); ctx.shadowColor = '#fff'; ctx.shadowBlur = 12 * u; ctx.fillStyle = '#fff'; sparkle(ctx, x, y, range(r, 10, 30) * u); ctx.fill(); ctx.restore(); }
     for (let i = 0; i < 3; i++) { // butterflies
       const [x, y] = freeSpot(a, 40 * u), s = range(r, 30, 50) * u;
@@ -304,11 +306,12 @@ const crew = {
       critter(ctx, x, a.wide ? kb.y + kb.h - big * 1.2 : gy + big * 0.2, big, col, k ? 'bunny' : 'cat', ink, u, { long: 1.2, happy: !!k });
       ctx.fillStyle = css(col); ctx.strokeStyle = css(ink); ctx.lineWidth = big * 0.07; ctx.beginPath(); ctx.ellipse(x + (k ? -1 : 1) * big * 1.05, (a.wide ? kb.y + kb.h - big * 1.2 : gy + big * 0.2) - big * 0.35, big * 0.18, big * 0.3, (k ? 1 : -1) * 0.6, 0, TAU); ctx.fill(); ctx.stroke();
     });
-    const says = a.sub ? [a.sub, ...v.says.slice(1)] : v.says;
+    const says = a.list('Speech bubbles', a.sub ? [a.sub, ...v.says.slice(1)] : v.says);
     const b1y = Math.max(clockLine(a) + 30 * u, kb.y - R * 2.6 - 70 * u);
     bubble(ctx, clamp(spots[0] - 40 * u, 20 * u, W - 420 * u), b1y, says[0], u, ink, pf, 28);
-    if (spots.length > 2) bubble(ctx, clamp(spots[spots.length - 1] - 260 * u, 20 * u, W - 320 * u), b1y + 40 * u, says[1], u, ink, pf, 28, 'right');
-    if (a.title) text(ctx, a.title, W / 2, Math.min(H - 60 * u - (a.phone ? H * 0.05 : 0), kb.y + kb.h + 120 * u), { size: 56 * u, maxW: W * 0.8, family: a.fonts.soft, weight: 800, colour: ink, align: 'center' });
+    if (spots.length > 2) bubble(ctx, clamp(spots[spots.length - 1] - 260 * u, 20 * u, W - 320 * u), b1y + 40 * u, says[1 % says.length], u, ink, pf, 28, 'right');
+    const t1 = a.t('Title', a.title);
+    if (t1) text(ctx, t1, W / 2, Math.min(H - 60 * u - (a.phone ? H * 0.05 : 0), kb.y + kb.h + 120 * u), { size: 56 * u, maxW: W * 0.8, family: a.fonts.soft, weight: 800, colour: ink, align: 'center' });
     twinkles(a, 10 + 8 * a.dense, [[255, 110, 160], [255, 255, 255], [160, 120, 255]], 0.3);
   },
 };

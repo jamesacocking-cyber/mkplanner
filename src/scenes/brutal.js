@@ -50,22 +50,22 @@ const product = {
     ctx.fillStyle = css(ink); if (a.wide) ctx.fillRect(img.x + img.w - 3 * u, img.y, 6 * u, img.h); else ctx.fillRect(img.x, img.y + img.h - 3 * u, img.w, 6 * u);
     rrect(ctx, c.x, c.y, c.w, c.h, 18 * u); ctx.lineWidth = 6 * u; ctx.strokeStyle = css(ink); ctx.stroke();
     a.boards({ hard: { colour: ink, dx: 14 * u, dy: 14 * u } });
-    burst(ctx, img.x + 90 * u, img.y + 90 * u, 70 * u, cols[3], ink, u, 'NEW!', g);
+    burst(ctx, img.x + 90 * u, img.y + 90 * u, 70 * u, cols[3], ink, u, a.t('Badge', 'NEW!'), g);
     const info = a.wide ? { x: img.x + img.w + 50 * u, y: c.y + 50 * u, w: c.w - img.w - 100 * u } : { x: c.x + 40 * u, y: img.y + img.h + 40 * u, w: c.w - 80 * u };
     let x = info.x, y = info.y;
-    v.chips.forEach((t, i) => { x += chip(ctx, x, y, t, [cols[1], cols[2], [255, 255, 255]][i % 3], ink, u, g) + 14 * u; });
+    a.list('Chips', v.chips).forEach((t, i) => { x += chip(ctx, x, y, t, [cols[1], cols[2], [255, 255, 255]][i % 3], ink, u, g) + 14 * u; });
     y += 90 * u;
-    const name = a.title || 'Pangea', ns = fit(ctx, name, g, info.w, a.wide ? 150 * u : 120 * u, 700, 'normal', -0.03);
+    const name = a.t('Name', a.title || 'Pangea'), ns = fit(ctx, name, g, info.w, a.wide ? 150 * u : 120 * u, 700, 'normal', -0.03);
     text(ctx, name, info.x - 4 * u, y + ns * 0.8, { size: ns, family: g, weight: 700, colour: ink, spacing: -0.03 }); y += ns * 0.95;
-    text(ctx, a.sub || v.blurb2, info.x, y + 30 * u, { size: 30 * u, maxW: info.w, family: g, weight: 500, colour: ink, alpha: 0.8 }); y += 70 * u;
+    text(ctx, a.t('Description', a.sub || v.blurb2), info.x, y + 30 * u, { size: 30 * u, maxW: info.w, family: g, weight: 500, colour: ink, alpha: 0.8 }); y += 70 * u;
     for (let i = 0; i < 5; i++) { ctx.fillStyle = css(cols[3]); star(ctx, info.x + 20 * u + i * 46 * u, y + 18 * u, 20 * u, 9 * u, 5); ctx.fill(); ctx.lineWidth = 3 * u; ctx.strokeStyle = css(ink); ctx.stroke(); }
-    text(ctx, '4.9 (1,024)', info.x + 250 * u, y + 28 * u, { size: 24 * u, family: g, weight: 700, colour: ink }); y += 80 * u;
-    const pw = measure(ctx, v.price, 64 * u, g, 700) + 30 * u;
+    text(ctx, a.t('Rating', '4.9 (1,024)'), info.x + 250 * u, y + 28 * u, { size: 24 * u, maxW: info.w - 250 * u, family: g, weight: 700, colour: ink }); y += 80 * u;
+    const price = a.t('Price', v.price), pw = measure(ctx, price, 64 * u, g, 700) + 30 * u;
     ctx.fillStyle = css(cols[2]); ctx.fillRect(info.x - 10 * u, y + 2 * u, pw, 62 * u);
-    text(ctx, v.price, info.x + 5 * u, y + 56 * u, { size: 64 * u, family: g, weight: 700, colour: ink }); y += 100 * u;
+    text(ctx, price, info.x + 5 * u, y + 56 * u, { size: 64 * u, family: g, weight: 700, colour: ink }); y += 100 * u;
     const bh = 96 * u, bwid = Math.min(info.w - bh - 30 * u, 560 * u);
-    button(ctx, { x: info.x, y, w: bwid, h: bh }, v.cta, cols[3], ink, u, g);
-    button(ctx, { x: info.x + bwid + 26 * u, y, w: bh, h: bh }, '♡', [255, 255, 255], ink, u, g);
+    button(ctx, { x: info.x, y, w: bwid, h: bh }, a.t('Button', v.cta), cols[3], ink, u, g);
+    button(ctx, { x: info.x + bwid + 26 * u, y, w: bh, h: bh }, a.t('Small button', '♡'), [255, 255, 255], ink, u, g);
     cursor(ctx, info.x + bwid * 0.78, y + bh * 0.55, 64 * u, ink);
   },
 };
@@ -85,21 +85,21 @@ const hero = {
     ctx.fillStyle = css(bg); ctx.fillRect(0, 0, W, H);
     const M = 60 * u, ny = a.phone ? clockLine(a) : 40 * u, nh = 96 * u;
     ctx.fillStyle = css(ink); ctx.fillRect(0, ny + nh, W, 5 * u);
-    const lw = measure(ctx, v.logo, 34 * u, g, 700) + 40 * u;
+    const logo = a.t('Logo', v.logo), lw = measure(ctx, logo, 34 * u, g, 700) + 40 * u;
     ctx.fillRect(M, ny + 18 * u, lw, nh - 36 * u);
-    text(ctx, v.logo, M + 20 * u, ny + nh / 2 + 2 * u, { size: 34 * u, family: g, weight: 700, colour: bg, baseline: 'middle' });
+    text(ctx, logo, M + 20 * u, ny + nh / 2 + 2 * u, { size: 34 * u, family: g, weight: 700, colour: bg, baseline: 'middle' });
     if (a.wide) {
-      v.links.forEach((t, i) => text(ctx, t, M + lw + 80 * u + i * 160 * u, ny + nh / 2 + 2 * u, { size: 26 * u, family: g, weight: 500, colour: ink, baseline: 'middle' }));
-      button(ctx, { x: W - M - 220 * u, y: ny + 16 * u, w: 210 * u, h: nh - 40 * u }, 'Sign up', cols[1], ink, u, g);
+      a.list('Menu', v.links).forEach((t, i) => text(ctx, t, M + lw + 80 * u + i * 160 * u, ny + nh / 2 + 2 * u, { size: 26 * u, family: g, weight: 500, colour: ink, baseline: 'middle' }));
+      button(ctx, { x: W - M - 220 * u, y: ny + 16 * u, w: 210 * u, h: nh - 40 * u }, a.t('Sign-up button', 'Sign up'), cols[1], ink, u, g);
     } else {
       slab(ctx, { x: W - M - 70 * u, y: ny + 16 * u, w: 64 * u, h: 64 * u }, [255, 255, 255], ink, u, { bw: 4, sh: 5, r: 10 });
       ctx.fillStyle = css(ink); for (let i = 0; i < 3; i++) ctx.fillRect(W - M - 54 * u, ny + 32 * u + i * 13 * u, 32 * u, 5 * u);
     }
     slab(ctx, blk, cols[0], ink, u, { bw: 6, sh: 20, r: 20 });
     a.boards({ hard: { colour: ink, dx: 12 * u, dy: 12 * u }, outline: { colour: ink, width: 3 * u } });
-    burst(ctx, blk.x + blk.w - 40 * u, blk.y + 30 * u, 74 * u, cols[2], ink, u, '★ 4.9', g, 0.2);
+    burst(ctx, blk.x + blk.w - 40 * u, blk.y + 30 * u, 74 * u, cols[2], ink, u, a.t('Badge', '★ 4.9'), g, 0.2);
     cursor(ctx, kb.x + kb.w * 0.7, kb.y + kb.h * 0.62, 70 * u, ink);
-    const words = a.title ? [a.title] : v.headline;
+    const words = a.list('Headline', a.title ? [a.title] : v.headline);
     const hx = M, hs = a.wide ? Math.min(fit(ctx, words.join(' '), g, W * 0.4, H * 0.2, 700, 'normal', -0.04), H * 0.2) : Math.min(H * 0.07, fit(ctx, words.join(' '), g, W - 2 * M, H * 0.07, 700));
     let hy = a.wide ? H * 0.22 + hs * 0.85 : ny + nh + 50 * u + hs * 0.85;
     const lines2 = a.wide ? words : [words.join(' ')];
@@ -108,16 +108,16 @@ const hero = {
       if (i === lines2.length - 1) { ctx.fillStyle = css(cols[2]); ctx.fillRect(hx - 10 * u, hy - hs * 0.62, w + 20 * u, hs * 0.66); }
       text(ctx, t, hx, hy, { size: hs, family: g, weight: 700, colour: ink, spacing: -0.04 }); hy += hs * 0.95;
     });
-    const base = hy - hs * 0.95 + 80 * u, pl = wrap(ctx, a.sub || v.para, a.wide ? W * 0.32 : W - 2 * M, 30 * u, g, 500);
+    const base = hy - hs * 0.95 + 80 * u, pl = wrap(ctx, a.t('Paragraph', a.sub || v.para), a.wide ? W * 0.32 : W - 2 * M, 30 * u, g, 500);
     pl.forEach((t, i) => text(ctx, t, hx, base + i * 40 * u, { size: 30 * u, family: g, weight: 500, colour: ink, alpha: 0.8 }));
     const by = a.wide ? base + 40 * u + pl.length * 40 * u : blk.y + blk.h + 50 * u;
-    button(ctx, { x: hx, y: by, w: 300 * u, h: 90 * u }, 'Shop now →', ink, ink, u, g, cols[1]);
-    button(ctx, { x: hx + 330 * u, y: by, w: 280 * u, h: 90 * u }, 'Learn more', [255, 255, 255], ink, u, g);
+    button(ctx, { x: hx, y: by, w: 300 * u, h: 90 * u }, a.t('Main button', 'Shop now →'), ink, ink, u, g, cols[1]);
+    button(ctx, { x: hx + 330 * u, y: by, w: 280 * u, h: 90 * u }, a.t('Second button', 'Learn more'), [255, 255, 255], ink, u, g);
     // marquee band
     const mh = 86 * u, my = H - mh - (a.phone ? H * 0.06 : 40 * u);
     ctx.save(); ctx.translate(W / 2, my + mh / 2); ctx.rotate(-0.02);
     ctx.fillStyle = css(ink); ctx.fillRect(-W, -mh / 2, W * 2, mh);
-    const t = v.marquee.map((s) => `${s}  ✶  `).join(''), tw = measure(ctx, t, mh * 0.42, g, 700, 'normal', 0.04);
+    const t = a.list('Ticker', v.marquee).map((s) => `${s}  ✶  `).join(''), tw = measure(ctx, t, mh * 0.42, g, 700, 'normal', 0.04);
     for (let x = -W * 0.6 - range(r, 0, tw); x < W * 0.6; x += tw) text(ctx, t, x, 3 * u, { size: mh * 0.42, family: g, weight: 700, colour: cols[2], baseline: 'middle', spacing: 0.04 });
     ctx.restore();
   },
@@ -160,7 +160,8 @@ const shapes = {
     const sq = (c, w) => { ctx.strokeStyle = css(c); ctx.lineWidth = w; ctx.beginPath(); const x0 = a.wide ? W * 0.02 : W * 0.05, y0 = a.wide ? H * 0.52 : H * 0.95; for (let k = 0; k <= 60; k++) { const t = k / 60; ctx.lineTo(x0 + t * (a.wide ? W * 0.18 : W * 0.5), y0 + Math.sin(t * TAU * 2.5) * m * 0.03); } ctx.stroke(); };
     sq(ink, 34 * u); sq(cols[2], 22 * u);
     a.boards({ outline: { colour: ink, width: 5 * u }, hard: { colour: ink, dx: 16 * u, dy: 16 * u } });
-    if (a.title) text(ctx, upper(a.title), W / 2, a.wide ? H * 0.95 : H * 0.42, { size: 48 * u, maxW: W * 0.7, family: a.fonts.grotesk, weight: 700, colour: ink, align: 'center' });
+    const cap = a.t('Caption', a.title);
+    if (cap) text(ctx, upper(cap), W / 2, a.wide ? H * 0.95 : H * 0.42, { size: 48 * u, maxW: W * 0.7, family: a.fonts.grotesk, weight: 700, colour: ink, align: 'center' });
   },
 };
 
@@ -189,16 +190,16 @@ const gridPoster = {
       const fill = c.k === 'board' ? cols[2] : c.k === 'text' ? [255, 255, 255] : c.k === 'number' ? cols[5] : order[i % order.length];
       ctx.fillStyle = css(fill); ctx.fillRect(c.x, c.y, c.w, c.h);
       const fg = inkOn(fill, ink, [255, 255, 255]), cx = c.x + c.w / 2, cy = c.y + c.h / 2, m = Math.min(c.w, c.h);
-      if (c.k === 'number') text(ctx, v.number, cx, cy + m * 0.04, { size: fit(ctx, v.number, g, c.w * 0.84, m * 0.7, 700, 'normal', -0.05), family: g, weight: 700, colour: fg, align: 'center', baseline: 'middle', spacing: -0.05 });
-      else if (c.k === 'word') text(ctx, upper(a.title || v.word), cx, cy + m * 0.04, { size: fit(ctx, upper(a.title || v.word), g, c.w * 0.88, m * 0.62, 700, 'normal', -0.03), family: g, weight: 700, colour: fg, align: 'center', baseline: 'middle', spacing: -0.03 });
-      else if (c.k === 'side') text(ctx, v.side, cx, cy, { size: fit(ctx, v.side, g, c.h * 0.86, c.w * 0.62, 700), family: g, weight: 700, colour: fg, align: 'center', baseline: 'middle', rotate: -Math.PI / 2 });
+      if (c.k === 'number') text(ctx, a.t('Number', v.number), cx, cy + m * 0.04, { size: fit(ctx, a.t('Number', v.number), g, c.w * 0.84, m * 0.7, 700, 'normal', -0.05), family: g, weight: 700, colour: fg, align: 'center', baseline: 'middle', spacing: -0.05 });
+      else if (c.k === 'word') text(ctx, upper(a.t('Word', a.title || v.word)), cx, cy + m * 0.04, { size: fit(ctx, upper(a.t('Word', a.title || v.word)), g, c.w * 0.88, m * 0.62, 700, 'normal', -0.03), family: g, weight: 700, colour: fg, align: 'center', baseline: 'middle', spacing: -0.03 });
+      else if (c.k === 'side') text(ctx, a.t('Side word', v.side), cx, cy, { size: fit(ctx, a.t('Side word', v.side), g, c.h * 0.86, c.w * 0.62, 700), family: g, weight: 700, colour: fg, align: 'center', baseline: 'middle', rotate: -Math.PI / 2 });
       else if (c.k === 'circle') { ctx.fillStyle = css(fg); circle(ctx, cx, cy, m * 0.32); ctx.fill(); ctx.fillStyle = css(fill); circle(ctx, cx, cy, m * 0.14); ctx.fill(); }
       else if (c.k === 'arrow') { ctx.save(); ctx.translate(cx, cy); ctx.rotate(-Math.PI / 4); ctx.fillStyle = css(fg); poly(ctx, [[-m * 0.34, -m * 0.09], [m * 0.08, -m * 0.09], [m * 0.08, -m * 0.24], [m * 0.36, 0], [m * 0.08, m * 0.24], [m * 0.08, m * 0.09], [-m * 0.34, m * 0.09]]); ctx.fill(); ctx.restore(); }
       else if (c.k === 'hazard') hazard(ctx, c.x, c.y, c.w, c.h, cols[0], ink, 30 * u);
-      else if (c.k === 'swatch') { const sw = a.boardCols(5); sw.forEach((s, k) => { ctx.fillStyle = css(s); ctx.fillRect(c.x + (c.w / 5) * k, c.y, c.w / 5 + 1, c.h); }); text(ctx, 'FROM THE BOARD', c.x + 24 * u, c.y + c.h - 24 * u, { size: 18 * u, family: g, weight: 700, colour: inkOn(sw[0], ink, [255, 255, 255]), spacing: 0.08 }); }
+      else if (c.k === 'swatch') { const sw = a.boardCols(5); sw.forEach((s, k) => { ctx.fillStyle = css(s); ctx.fillRect(c.x + (c.w / 5) * k, c.y, c.w / 5 + 1, c.h); }); text(ctx, a.t('Swatch label', 'FROM THE BOARD'), c.x + 24 * u, c.y + c.h - 24 * u, { size: 18 * u, family: g, weight: 700, colour: inkOn(sw[0], ink, [255, 255, 255]), spacing: 0.08 }); }
       else if (c.k === 'text') {
-        text(ctx, upper(a.sub || 'No. 01 — Keyboard'), c.x + 30 * u, c.y + 54 * u, { size: 30 * u, maxW: c.w - 60 * u, family: g, weight: 700, colour: ink });
-        wrap(ctx, v.para, c.w - 60 * u, 24 * u, g, 500).slice(0, 4).forEach((t, k) => text(ctx, t, c.x + 30 * u, c.y + 100 * u + k * 32 * u, { size: 24 * u, family: g, weight: 500, colour: ink, alpha: 0.85 }));
+        text(ctx, upper(a.t('Heading', a.sub || 'No. 01 — Keyboard')), c.x + 30 * u, c.y + 54 * u, { size: 30 * u, maxW: c.w - 60 * u, family: g, weight: 700, colour: ink });
+        wrap(ctx, a.t('Paragraph', v.para), c.w - 60 * u, 24 * u, g, 500).slice(0, 4).forEach((t, k) => text(ctx, t, c.x + 30 * u, c.y + 100 * u + k * 32 * u, { size: 24 * u, family: g, weight: 500, colour: ink, alpha: 0.85 }));
       } else if (c.k === 'board') checker(ctx, c.x, c.y, c.w, c.h, 40 * u, mix(fill, [255, 255, 255], 0.12));
     });
     a.boards({ hard: { colour: ink, dx: 14 * u, dy: 14 * u } });
@@ -218,7 +219,7 @@ const tape = {
     const bg = a.cols([v.bg])[0], cols = a.cols(v.colours), ink = rgb(v.ink);
     ctx.fillStyle = css(bg); ctx.fillRect(0, 0, W, H);
     dots(ctx, 0, 0, W, H, 34 * u, mix(bg, [255, 255, 255], 0.25), () => 0.14);
-    const bh = (a.wide ? 96 : 84) * u, words = a.title ? [upper(a.title), ...v.words.slice(1)] : v.words;
+    const bh = (a.wide ? 96 : 84) * u, words = a.list('Words', a.title ? [upper(a.title), ...v.words.slice(1)] : v.words);
     const band = (cx, cy, ang, fill, k) => {
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
       const L = Math.hypot(W, H) * 1.2;

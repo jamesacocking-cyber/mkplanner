@@ -28,31 +28,32 @@ const magazine = {
     const { ctx, W, H, u, r, v, kb, frame: { mtop, msize } } = a, serif = a.fonts.serif, sans = a.fonts.sans;
     const [b0, b1] = a.cols(v.bg), mast = a.cols([v.mast])[0], acc = a.cols([v.accent])[0];
     ctx.fillStyle = radial(ctx, kb.x + kb.w / 2, kb.y + kb.h * 0.4, 0, Math.hypot(W, H) * 0.7, [[0, shade(b0, 0.12)], [0.5, b0], [1, b1]]); ctx.fillRect(0, 0, W, H);
-    const word = upper(a.title || v.masthead), size = fit(ctx, word, serif, W * 0.94, msize, 900, 'normal', -0.03);
+    const word = upper(a.t('Masthead', a.title || v.masthead)), size = fit(ctx, word, serif, W * 0.94, msize, 900, 'normal', -0.03);
     text(ctx, word, W / 2, mtop + size * 0.8, { size, family: serif, weight: 900, colour: mast, align: 'center', spacing: -0.03 });
-    const d = new Date(), il = `NO. ${String(d.getMonth() + 1).padStart(2, '0')}  —  ${MONTHS[d.getMonth()]} ${d.getFullYear()}  —  ${v.issue}`;
+    const d = new Date(), il = a.t('Issue line', `NO. ${String(d.getMonth() + 1).padStart(2, '0')}  —  ${MONTHS[d.getMonth()]} ${d.getFullYear()}  —  ${v.issue}`);
     const iy = a.wide ? 52 * u : mtop + size * 0.97, iw = measure(ctx, il, 18 * u, sans, 600, 'normal', 0.2); // under the masthead, or above it where the board covers its foot
     text(ctx, il, W / 2, iy, { size: 18 * u, family: sans, weight: 600, colour: mast, align: 'center', spacing: 0.2 });
     ctx.fillStyle = css(mast); ctx.fillRect(W / 2 - iw / 2 - 160 * u, iy - 7 * u, 130 * u, 2 * u); ctx.fillRect(W / 2 + iw / 2 + 30 * u, iy - 7 * u, 130 * u, 2 * u);
     a.boards({ shadow: { colour: shade(b1, -0.6), alpha: 0.5, blur: 40 * u, dy: 30 * u } });
-    const L = v.lines;
+    const names = [['Big number', 'Cover line 1'], ['Cover line 2', 'Cover line 2 small'], ['Cover line 3 lead', 'Cover line 3']];
+    const L = (i, j) => a.t(names[i][j], i === 2 && j === 1 ? a.sub || v.lines[2][1] : v.lines[i][j]);
     if (a.wide) {
       let y = mtop + size + 100 * u; const x = 60 * u, cw = Math.max(kb.x - 120 * u, W * 0.2);
-      text(ctx, L[0][0], x, y + 110 * u, { size: 170 * u, family: serif, weight: 900, style: 'italic', colour: acc });
-      text(ctx, L[0][1], x, y + 160 * u, { size: 34 * u, maxW: cw, family: serif, style: 'italic', weight: 500, colour: mast }); y += 250 * u;
-      text(ctx, L[1][0], x, y + 40 * u, { size: 56 * u, maxW: cw, family: serif, weight: 800, colour: mast });
-      text(ctx, L[1][1], x, y + 80 * u, { size: 17 * u, maxW: cw, family: sans, weight: 600, colour: mast, spacing: 0.15 }); y += 140 * u;
-      text(ctx, `${L[2][0]} ${a.sub || L[2][1]}`, x, y + 30 * u, { size: 32 * u, maxW: cw, family: serif, style: 'italic', weight: 400, colour: mast });
+      text(ctx, L(0, 0), x, y + 110 * u, { size: 170 * u, family: serif, weight: 900, style: 'italic', colour: acc });
+      text(ctx, L(0, 1), x, y + 160 * u, { size: 34 * u, maxW: cw, family: serif, style: 'italic', weight: 500, colour: mast }); y += 250 * u;
+      text(ctx, L(1, 0), x, y + 40 * u, { size: 56 * u, maxW: cw, family: serif, weight: 800, colour: mast });
+      text(ctx, L(1, 1), x, y + 80 * u, { size: 17 * u, maxW: cw, family: sans, weight: 600, colour: mast, spacing: 0.15 }); y += 140 * u;
+      text(ctx, `${L(2, 0)} ${L(2, 1)}`, x, y + 30 * u, { size: 32 * u, maxW: cw, family: serif, style: 'italic', weight: 400, colour: mast });
     } else {
       const y = kb.y + kb.h + 90 * u;
-      text(ctx, `${L[0][0]} ${L[0][1]}`, W / 2, y, { size: 40 * u, maxW: W * 0.86, family: serif, weight: 800, style: 'italic', colour: acc, align: 'center' });
-      text(ctx, L[1][0], W / 2, y + 62 * u, { size: 34 * u, maxW: W * 0.86, family: serif, weight: 800, colour: mast, align: 'center' });
-      text(ctx, `${L[2][0]} ${a.sub || L[2][1]}`, W / 2, y + 108 * u, { size: 26 * u, maxW: W * 0.86, family: serif, style: 'italic', colour: mast, align: 'center' });
+      text(ctx, `${L(0, 0)} ${L(0, 1)}`, W / 2, y, { size: 40 * u, maxW: W * 0.86, family: serif, weight: 800, style: 'italic', colour: acc, align: 'center' });
+      text(ctx, L(1, 0), W / 2, y + 62 * u, { size: 34 * u, maxW: W * 0.86, family: serif, weight: 800, colour: mast, align: 'center' });
+      text(ctx, `${L(2, 0)} ${L(2, 1)}`, W / 2, y + 108 * u, { size: 26 * u, maxW: W * 0.86, family: serif, style: 'italic', colour: mast, align: 'center' });
     }
     const bw = 220 * u, bh = 130 * u, bx = W - bw - 50 * u, by = H - bh - (a.phone ? H * 0.06 : 40 * u);
     ctx.fillStyle = '#fff'; ctx.fillRect(bx, by, bw, bh); barcode(ctx, bx + 14 * u, by + 14 * u, bw - 28 * u, bh * 0.6, r, [0, 0, 0]);
-    text(ctx, v.price, bx + 14 * u, by + bh - 14 * u, { size: 20 * u, family: sans, weight: 700, colour: [0, 0, 0] });
-    text(ctx, String(d.getMonth() + 1).padStart(2, '0'), bx + bw - 14 * u, by + bh - 14 * u, { size: 20 * u, family: sans, weight: 700, colour: [0, 0, 0], align: 'right' });
+    text(ctx, a.t('Price', v.price), bx + 14 * u, by + bh - 14 * u, { size: 20 * u, maxW: bw * 0.6 - 14 * u, family: sans, weight: 700, colour: [0, 0, 0] });
+    text(ctx, a.t('Issue number', String(d.getMonth() + 1).padStart(2, '0')), bx + bw - 14 * u, by + bh - 14 * u, { size: 20 * u, maxW: bw * 0.3, family: sans, weight: 700, colour: [0, 0, 0], align: 'right' });
     grain(ctx, W, H, 0.06, 'overlay', 2);
   },
 };
@@ -77,12 +78,13 @@ const groovy = {
     if (a.wide) for (const s of [-1, 1]) for (let i = 0; i < n; i++) { ctx.fillStyle = css(arcs[i]); const x0 = s < 0 ? 0 : W, w = W * 0.14; ctx.fillRect(s < 0 ? x0 : x0 - w, H * 0.62 + i * H * 0.075, w, H * 0.075); }
     for (let i = 0; i < v.daisies * a.dense; i++) { const t = range(r, 0, 1), x = t * W, y = range(r, a.phone ? clockLine(a) : 0.05 * H, (a.wide ? 0.45 : 0.5) * H); if (Math.hypot(x - cx, y - cy) < R1 + 40 * u) continue; daisy(ctx, x, y, range(r, 26, 52) * u, [255, 252, 245], arcs[3], r() * TAU); }
     a.boards({ shadow: { colour: arcs[0], alpha: 0.4, blur: 30 * u, dy: 22 * u } });
-    const word = a.title || v.word, top = a.wide ? 80 * u : clockLine(a) + 40 * u;
+    const word = a.t('Word', a.title || v.word), top = a.wide ? 80 * u : clockLine(a) + 40 * u;
     const size = fit(ctx, word, soft, W * (a.wide ? 0.62 : 0.86), a.wide ? Math.min(H * 0.26, kb.y - top - 20 * u) : H * 0.1, 900, 'normal', -0.02);
     const ty = top + size * 0.8;
     for (let k = 14; k > 0; k--) text(ctx, word, W / 2 + k * 0.9 * u, ty + k * 0.9 * u, { size, family: soft, weight: 900, colour: sh, align: 'center', spacing: -0.02 });
     text(ctx, word, W / 2, ty, { size, family: soft, weight: 900, colour: letter, align: 'center', spacing: -0.02, stroke: sh, strokeWidth: 4 * u });
-    if (a.sub) text(ctx, a.sub, W / 2, ty + size * 0.4, { size: 34 * u, family: a.fonts.serif, style: 'italic', colour: sh, align: 'center' });
+    const sub2 = a.t('Second line', a.sub);
+    if (sub2) text(ctx, sub2, W / 2, ty + size * 0.4, { size: 34 * u, family: a.fonts.serif, style: 'italic', colour: sh, align: 'center' });
   },
 };
 
@@ -104,28 +106,28 @@ const ad = {
     for (const [x, y] of [[M + 7 * u, top + 7 * u], [W - M - 7 * u, top + 7 * u], [M + 7 * u, H - M - 7 * u], [W - M - 7 * u, H - M - 7 * u]]) { ctx.fillStyle = css(paper); circle(ctx, x, y, 14 * u); ctx.fill(); ctx.fillStyle = css(ink); poly(ctx, [[x, y - 11 * u], [x + 11 * u, y], [x, y + 11 * u], [x - 11 * u, y]]); ctx.fill(); }
     const hx = a.wide ? M + 70 * u : W / 2, align = a.wide ? 'left' : 'center', hw = a.wide ? W * 0.55 : W - 2 * M - 80 * u;
     let y = top + 110 * u;
-    text(ctx, v.kicker, hx, y, { size: 44 * u, family: serif, style: 'italic', weight: 500, colour: ink, align }); y += 20 * u;
-    const head = upper(a.title || v.headline), hs = fit(ctx, head, serif, hw, a.wide ? H * 0.17 : H * 0.06, 900, 'normal', -0.01);
+    text(ctx, a.t('Kicker', v.kicker), hx, y, { size: 44 * u, maxW: hw, family: serif, style: 'italic', weight: 500, colour: ink, align }); y += 20 * u;
+    const head = upper(a.t('Headline', a.title || v.headline)), hs = fit(ctx, head, serif, hw, a.wide ? H * 0.17 : H * 0.06, 900, 'normal', -0.01);
     text(ctx, head, hx, y + hs * 0.82, { size: hs, family: serif, weight: 900, colour: ink, align, spacing: -0.01 }); y += hs * 0.82 + 56 * u;
-    text(ctx, a.sub || v.tagline, hx, y, { size: 34 * u, maxW: hw, family: serif, style: 'italic', colour: ink, align });
+    text(ctx, a.t('Tagline', a.sub || v.tagline), hx, y, { size: 34 * u, maxW: hw, family: serif, style: 'italic', colour: ink, align });
     a.boards({ look: { kind: 'duotone', colours: [ink, paper], contrast: 1.35 }, blend: 'multiply' });
     const bx = kb.x + kb.w * 0.93, by = kb.y + kb.h * 0.05;
     ctx.save(); ctx.translate(bx, by); ctx.rotate(0.2); star(ctx, 0, 0, 90 * u, 70 * u, 18); ctx.fillStyle = css(spot); ctx.fill();
-    text(ctx, v.burst, 0, 12 * u, { size: 42 * u, family: serif, weight: 900, colour: paper, align: 'center' }); ctx.restore();
+    text(ctx, a.t('Badge', v.burst), 0, 12 * u, { size: 42 * u, maxW: 140 * u, family: serif, weight: 900, colour: paper, align: 'center' }); ctx.restore();
     // copy and coupon
     const col = a.wide ? { x: W * 0.66, y: top + 120 * u, w: W * 0.28 } : { x: M + 50 * u, y: kb.y + kb.h + 70 * u, w: W - 2 * M - 100 * u };
     let cy = col.y;
     ornament(ctx, col.x + col.w / 2, cy, col.w * 0.7, ink, u); cy += 50 * u;
-    cy += paragraph(ctx, v.copy, col.x, cy, col.w, { size: 26 * u, family: serif, colour: ink, lineHeight: 1.45 }) + 20 * u;
+    cy += paragraph(ctx, a.t('Copy', v.copy), col.x, cy, col.w, { size: 26 * u, family: serif, colour: ink, lineHeight: 1.45 }) + 20 * u;
     if (a.wide || H - cy > 360 * u) {
       const ch = 220 * u;
       ctx.setLineDash([10 * u, 8 * u]); ctx.lineWidth = 2 * u; ctx.strokeRect(col.x, cy, col.w, ch); ctx.setLineDash([]);
-      text(ctx, '✂  CUT HERE', col.x + 10 * u, cy - 10 * u, { size: 16 * u, family: a.fonts.sans, weight: 600, colour: ink, spacing: 0.2 });
-      text(ctx, 'Send for our free catalogue', col.x + col.w / 2, cy + 50 * u, { size: 28 * u, maxW: col.w - 40 * u, family: serif, weight: 700, colour: ink, align: 'center' });
-      for (const [i, lab] of ['Name', 'Address'].entries()) { text(ctx, lab, col.x + 24 * u, cy + 110 * u + i * 56 * u, { size: 20 * u, family: serif, style: 'italic', colour: ink }); ctx.fillStyle = css(ink); ctx.fillRect(col.x + 120 * u, cy + 112 * u + i * 56 * u, col.w - 150 * u, 1.5 * u); }
+      text(ctx, a.t('Coupon top', '✂  CUT HERE'), col.x + 10 * u, cy - 10 * u, { size: 16 * u, maxW: col.w - 20 * u, family: a.fonts.sans, weight: 600, colour: ink, spacing: 0.2 });
+      text(ctx, a.t('Coupon', 'Send for our free catalogue'), col.x + col.w / 2, cy + 50 * u, { size: 28 * u, maxW: col.w - 40 * u, family: serif, weight: 700, colour: ink, align: 'center' });
+      for (const [i, lab] of a.list('Coupon fields', ['Name', 'Address']).entries()) { text(ctx, lab, col.x + 24 * u, cy + 110 * u + i * 56 * u, { size: 20 * u, family: serif, style: 'italic', colour: ink }); ctx.fillStyle = css(ink); ctx.fillRect(col.x + 120 * u, cy + 112 * u + i * 56 * u, col.w - 150 * u, 1.5 * u); }
       cy += ch + 40 * u;
     }
-    text(ctx, 'Ask for it by name.', a.wide ? col.x + col.w / 2 : W / 2, a.wide ? Math.min(cy + 30 * u, H - M - 60 * u) : H - M - 50 * u, { size: 36 * u, family: serif, style: 'italic', weight: 700, colour: spot, align: 'center' });
+    text(ctx, a.t('Sign-off', 'Ask for it by name.'), a.wide ? col.x + col.w / 2 : W / 2, a.wide ? Math.min(cy + 30 * u, H - M - 60 * u) : H - M - 50 * u, { size: 36 * u, maxW: a.wide ? col.w : W - 2 * M - 80 * u, family: serif, style: 'italic', weight: 700, colour: spot, align: 'center' });
   },
 };
 
@@ -151,20 +153,20 @@ const paperback = {
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 10 * u; ctx.shadowOffsetY = 4 * u;
     rrect(ctx, lab.x, lab.y, lab.w, lab.h, 14 * u); ctx.fillStyle = css(label); ctx.fill(); ctx.restore();
     ctx.strokeStyle = css(ink); ctx.lineWidth = 2 * u; rrect(ctx, lab.x + 14 * u, lab.y + 14 * u, lab.w - 28 * u, lab.h - 28 * u, 8 * u); ctx.stroke();
-    const cx = lab.x + lab.w / 2, title = a.title || v.title, lines = wrap(ctx, title, lab.w * 0.8, a.wide ? 96 * u : 64 * u, serif, 600, 'italic');
+    const cx = lab.x + lab.w / 2, title = a.t('Book title', a.title || v.title), lines = wrap(ctx, title, lab.w * 0.8, a.wide ? 96 * u : 64 * u, serif, 600, 'italic');
     const ts = Math.min(a.wide ? 96 * u : 64 * u, ...lines.map((t) => fit(ctx, t, serif, lab.w * 0.84, a.wide ? 96 * u : 64 * u, 600, 'italic')));
     const blockH = 30 * u + 50 * u + lines.length * ts * 1.08 + 50 * u + 30 * u, y0 = lab.y + (lab.h - blockH) / 2;
-    text(ctx, upper(a.sub || v.author), cx, y0 + 24 * u, { size: 22 * u, maxW: lab.w * 0.8, family: a.fonts.sans, weight: 600, colour: ink, align: 'center', spacing: 0.3 });
+    text(ctx, upper(a.t('Author', a.sub || v.author)), cx, y0 + 24 * u, { size: 22 * u, maxW: lab.w * 0.8, family: a.fonts.sans, weight: 600, colour: ink, align: 'center', spacing: 0.3 });
     ornament(ctx, cx, y0 + 56 * u, lab.w * 0.5, ink, u);
     lines.forEach((t, i) => text(ctx, t, cx, y0 + 80 * u + ts * 0.85 + i * ts * 1.08, { size: ts, family: serif, weight: 600, style: 'italic', colour: ink, align: 'center' }));
     const oy = y0 + 80 * u + lines.length * ts * 1.08 + 30 * u;
     ornament(ctx, cx, oy, lab.w * 0.5, ink, u);
-    text(ctx, v.kind, cx, oy + 44 * u, { size: 18 * u, family: a.fonts.sans, weight: 600, colour: ink, align: 'center', spacing: 0.4 });
+    text(ctx, a.t('Kind', v.kind), cx, oy + 44 * u, { size: 18 * u, maxW: lab.w * 0.9, family: a.fonts.sans, weight: 600, colour: ink, align: 'center', spacing: 0.4 });
     a.boards({ contact: { alpha: 0.4, spread: 0.5, height: 0.08, colour: shade(cover, -0.7) }, shadow: { colour: shade(cover, -0.7), alpha: 0.35, blur: 20 * u, dy: 18 * u } });
     const px = W - 130 * u, py = H - 130 * u - (a.phone ? H * 0.05 : 0);
     ctx.fillStyle = css(label); circle(ctx, px, py, 70 * u); ctx.fill(); ctx.strokeStyle = css(ink); ctx.lineWidth = 2 * u; circle(ctx, px, py, 60 * u); ctx.stroke();
-    text(ctx, v.price, px, py + 12 * u, { size: 40 * u, family: serif, weight: 700, colour: ink, align: 'center' });
-    text(ctx, upper(v.series), W - 60 * u, a.phone ? clockLine(a) - 20 * u : 60 * u, { size: 20 * u, family: a.fonts.sans, weight: 600, colour: label, align: 'right', spacing: 0.3 });
+    text(ctx, a.t('Price', v.price), px, py + 12 * u, { size: 40 * u, maxW: 110 * u, family: serif, weight: 700, colour: ink, align: 'center' });
+    text(ctx, upper(a.t('Series', v.series)), W - 60 * u, a.phone ? clockLine(a) - 20 * u : 60 * u, { size: 20 * u, family: a.fonts.sans, weight: 600, colour: label, align: 'right', spacing: 0.3 });
   },
 };
 
@@ -178,7 +180,7 @@ const monogram = {
     const bg = a.cols([v.bg])[0], gold = a.cols(v.gold);
     ctx.fillStyle = radial(ctx, W / 2, H * 0.45, 0, Math.hypot(W, H) * 0.6, [[0, shade(bg, 0.18)], [1, shade(bg, -0.45)]]); ctx.fillRect(0, 0, W, H);
     grain(ctx, W, H, 0.07, 'overlay', 3);
-    const L = upper((a.title || v.letter).trim()[0] ?? 'K'), size = a.wide ? H * 1.05 : W * 1.05, base = a.wide ? H * 0.9 : clockLine(a) + size * 0.82;
+    const L = upper(a.t('Letter', (a.title || v.letter).trim().slice(0, 1) || 'K').trim().slice(0, 1)), size = a.wide ? H * 1.05 : W * 1.05, base = a.wide ? H * 0.9 : clockLine(a) + size * 0.82;
     const gfill = linear(ctx, 0, base - size * 0.75, 0, base, [gold[0], gold[1], gold[2], gold[3]]);
     ctx.strokeStyle = css(gold[1], 0.45); ctx.lineWidth = 2 * u; ctx.lineCap = 'round';
     for (let i = 0; i < 8; i++) { // flourishes
@@ -190,8 +192,8 @@ const monogram = {
     text(ctx, L, W / 2, base, { size, family: serif, weight: 800, colour: null, stroke: gold[3], strokeWidth: 3 * u, align: 'center' });
     a.boards({ glow: { colour: gold[0], size: 40 * u, alpha: 0.35 }, shadow: { alpha: 0.6, blur: 40 * u, dy: 26 * u } });
     const y = H - (a.phone ? H * 0.06 : 60 * u), o = { size: 18 * u, family: a.fonts.sans, weight: 600, colour: gold[0], spacing: 0.35 };
-    text(ctx, `${v.est} ${new Date().getFullYear()}`, 70 * u, y, o);
-    text(ctx, upper(a.sub || v.collection), W - 70 * u, y, { ...o, align: 'right' });
+    text(ctx, a.t('Established', `${v.est} ${new Date().getFullYear()}`), 70 * u, y, o);
+    text(ctx, upper(a.t('Collection', a.sub || v.collection)), W - 70 * u, y, { ...o, align: 'right' });
     ctx.fillStyle = css(gold[0], 0.6); ctx.fillRect(70 * u, y - 34 * u, W - 140 * u, 1.2 * u);
   },
 };

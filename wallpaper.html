@@ -51,6 +51,8 @@
           <div class="group-head"><h2>Photos</h2><label class="btn small">Add<input type="file" accept="image/*" multiple hidden data-add></label></div>
           <ul class="thumbs" id="thumbs"></ul>
           <p class="note" id="thumbNote">Tick the photos to use. Scenes cut out up to four, Collage and Prints use all ticked photos, the other photo styles use the first.</p>
+          <label class="check scene-only"><input type="checkbox" id="upscale"> <span>Sharpen small photos with AI</span></label>
+          <p class="note scene-only">A board from a small photo is redrawn 4× bigger on your graphics card, once. Nothing is uploaded.</p>
         </div>
 
         <div class="group">
@@ -99,7 +101,8 @@
               <option value="mono">Monospace</option>
             </select>
           </label>
-          <p class="note" id="sceneNote" hidden>Cut-out scenes set your title and second line into the design.</p>
+          <p class="note" id="sceneNote" hidden>Cut-out scenes set your title and second line into the design. Every other word and number in a scene can be changed below.</p>
+          <div class="scene-text" id="sceneText" hidden></div>
           <label class="row overlay-only"><span>Place</span>
             <select id="textPos">
               <option value="bl">Bottom left</option>
