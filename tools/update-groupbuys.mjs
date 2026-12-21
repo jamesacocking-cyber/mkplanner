@@ -2,8 +2,8 @@
 //   - Geekhack's "Group Buys and Preorders" board (board 70): every thread, its dates, kits and
 //     prices, vendors (with the Oceania one picked out), stage (live, production, shipping ...)
 //     and the organiser's latest update;
-//   - Communikeys (communikeys.xyz): its group buys once they open, and the designs on its
-//     Workbench that are still gathering feedback;
+//   - Communikeys (communikeys.xyz): its group buys once they open;
+//   - Alexotos' tracker data, KeyAtlas' group buy list, GMK's own shop and the vendors' Shopify stores;
 //   - AUD exchange rates (European Central Bank, via frankfurter.dev).
 //
 // Geekhack is read through its feeds (one for new threads, one for new posts), then the first
@@ -16,7 +16,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseTitle, parseDates, parseKits, statusHint, viewerSetFor, layoutOf, inScope, matchKey, cleanName, currencyOf, MY_PROFILES } from '../src/groupbuys-lib.js';
+import { parseTitle, parseDates, parseKits, statusHint, viewerSetFor, layoutOf, inScope, matchKey, cleanName, currencyOf, onTracker } from '../src/groupbuys-lib.js';
 
 const OUT = fileURLToPath(new URL('../data/groupbuys/groupbuys.json', import.meta.url));
 const GH = 'https://geekhack.org/index.php';
@@ -221,12 +221,18 @@ export const SHOPS = [
   { id: 'klc', name: 'KLC', url: 'https://klc-playground.com', region: 'KR', currency: 'USD' },
   { id: 'ilumkb', name: 'iLumkb', url: 'https://ilumkb.com', region: 'SG', currency: 'SGD' },
   { id: 'qwertyqop', name: 'qwertyqop', url: 'https://qwertyqop.com', region: 'SG', currency: 'SGD' },
+  // added 2026-12-21
+  { id: 'machina', name: 'Machina', url: 'https://machina.mx', region: 'HK', currency: 'USD' },
+  { id: 'nuxros', name: 'Nuxros', url: 'https://nuxroskb.store', region: 'VN', currency: 'USD' },
+  { id: 'thocc', name: 'Thocc Exchange', url: 'https://thoccexchange.com', region: 'UK', currency: 'GBP' },
+  // its whole feed is 3.8 MB; these two collections hold its group buys
+  { id: 'zfrontier', name: 'zFrontier', url: 'https://en.zfrontier.com', region: 'HK', currency: 'USD',
+    feeds: ['/collections/groupbuy/products.json?limit=250', '/collections/pre-order/products.json?limit=250'] },
 ];
 // Named sources with nothing this script can read, said on the page so they aren't silently missing.
 export const UNREADABLE = [
-  ['GMK', 'its own shop has no product feed; its sets come in through the other shops, Alexotos and KeyAtlas'],
-  ['Machina, Nuxros, Keyspensory and Show Labs', 'no shop site found that can be read (missing, parked or blocked)'],
-  ['zFrontier', 'an app with no readable listing'],
+  ['Keyspensory', 'it sells pre-orders and in-stock boards rather than group buys, and its catalogue is only at an /api/ address its robots.txt asks bots to stay out of'],
+  ['Show Labs', 'its site turns away automated requests'],
   ['KeycapLendar', 'an app whose data can’t be read without signing in'],
   ['Reddit', 'refuses requests from GitHub’s servers'],
 ];
@@ -253,7 +259,7 @@ function describe(name, { category, extra = '' } = {}) {
     && !/\bkeyboard kit\b|\bbarebones?\b/i.test(name);
   // "SENSY Seal80 DCS Night Special Edition Barebone Kit" is a board named after a DCS set, not keycaps
   const board = !caps && layoutOf(name) && /\b(barebones?|keyboard)\b/i.test(name);
-  const cat = parts ? 'parts' : board ? 'keyboards' : category ?? p.category;
+  const cat = parts ? 'parts' : board ? 'keyboards' : caps && !category ? 'keycaps' : category ?? p.category;
   return {
     name: p.name || cleanName(name),
     profile: cat === 'keycaps' ? p.profile : null,
@@ -306,6 +312,13 @@ function partsProductRows(p, shop) {
   })).map((r) => (r.type === 'kit' ? { ...r, type: 'other' } : r));
 }
 
+// What a shop calls a listing: its title first ("[GB] ...", "[Pre-order] ..."), then its tags.
+export function shopKind(title, tags = '') {
+  if (/group[\s-]?buy|\[gb\]|\(gb\)|\bgb\b/i.test(title)) return 'GB';
+  if (/pre[\s-]?orders?|preorder/i.test(title)) return 'Pre-order';
+  return /pre[\s-]?orders?|preorder/i.test(tags) && !/group[\s-]?buy|\bgb\b/i.test(tags) ? 'Pre-order' : 'GB';
+}
+
 // A Shopify shop's group buys and pre-orders.
 const ADDON = /down ?payment|\[extras|\bextras? (?:pre-?order|run)|artisans?\b|\b\d?\s*pack\b|accent pack/i;
 
@@ -322,7 +335,7 @@ export function shopRecords(shop, products, now = new Date()) {
       continue;
     }
     if (now - new Date(p.published_at ?? p.created_at ?? 0) > 400 * 864e5) continue;
-    if (!GBISH.test(`${p.title} ${tags} ${type}`)) continue;
+    if (!GBISH.test(`${p.title} ${tags} ${type}`) || /\b(?:in[\s-]?stock|instock)\b/i.test(p.title)) continue;
     // Down payments, extras runs, artisans and small packs are add-ons, not group buys of their own.
     if (ADDON.test(p.title)) continue;
     const d = describe(p.title, { category: /keycap/i.test(type) ? 'keycaps' : undefined, extra: `${type} ${tags}` });
@@ -339,7 +352,7 @@ export function shopRecords(shop, products, now = new Date()) {
     out.push({
       source: `shop:${shop.id}`, ...d, title: p.title,
       ...(d.category === 'keyboards' && prices.length ? { parts: kitParts(p, shop, prices) } : {}),
-      kind: /pre-?order|preorder/i.test(`${p.title} ${tags}`) ? 'Pre-order' : 'GB',
+      kind: shopKind(p.title, tags),
       status: available ? 'live' : 'closed',
       ...dates, eta: post.eta, image: p.images?.[0]?.src ?? null,
       postedAt: day(p.published_at),
@@ -406,6 +419,40 @@ export function keyAtlasRecords(projects) {
     });
   }
   return out;
+}
+
+// GMK's own shop (Shopware 6). Its Group Buys category is alphabetical, 12 to a page, with no dates or stock,
+// so the newest products (GMK numbers count up) are opened: each page says "Group buy: Nov. 20th - Dec. 20th
+// 2026" and shows a buy button only while its kits can be ordered.
+export const GMK_GROUP_BUYS = 'https://www.gmk.net/shop/en/group-buys/';
+export function gmkListing(html) {
+  const products = [];
+  for (const box of String(html).split('class="card product-box').slice(1)) {
+    const url = box.match(/href="(https:\/\/www\.gmk\.net\/shop\/en\/[^"]+)"/)?.[1];
+    const name = box.match(/title="([^"]+)"/)?.[1];
+    if (!url || !name) continue;
+    const price = box.match(/class="product-price[^"]*">\s*€\s*([\d.,]+)/)?.[1];
+    products.push({ name: decode(name).replace(/\s+/g, ' ').trim(), url, number: Number(url.match(/\/gmk(\d+)$/i)?.[1]) || null,
+      price: price ? Number(price.replace(/,/g, '')) : null });
+  }
+  const pages = Math.max(1, ...[...String(html).matchAll(/[?&]p=(\d+)/g)].map((m) => Number(m[1])));
+  return { products, pages };
+}
+export function gmkRecord(product, html, now = new Date()) {
+  const text = htmlToText(html);
+  const gb = text.match(/Group buy:\s*([^\n]{0,60}?\d{4})/i);
+  const { start, end } = gb ? parseDates(gb[1], now) : { start: null, end: null };
+  const available = /class="[^"]*\bbtn-buy\b/.test(html);
+  const today = now.toISOString().slice(0, 10);
+  return {
+    source: 'shop:gmk', ...describe(product.name, { category: 'keycaps' }), title: product.name,
+    kind: /pre-?order/i.test(product.name) ? 'Pre-order' : 'GB',
+    status: start && start > today ? 'upcoming' : available ? 'live' : 'closed',
+    ...saneDates(start, end),
+    eta: text.match(/Available from\s+(Q[1-4]\s*\/\s*\d{4}|[A-Z][a-z]+\.?\s+\d{4})/i)?.[1].replace(/\s*\/\s*/, ' ') ?? null,
+    image: [html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/)?.[1]].find((u) => u && !/placeholder/i.test(u)) ?? null,
+    listing: { shop: 'GMK', region: 'DE', url: product.url, price: product.price, currency: 'EUR', available },
+  };
 }
 
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -599,7 +646,6 @@ async function main() {
   let sets = null;
   try { sets = (await import('../data/sets/gmk.js')).gmkSets; } catch { /* viewer data missing */ }
   const items = new Map((previous?.items ?? []).map((i) => [i.id, i]));
-  let workbench = previous?.workbench ?? [];
   let fx = previous?.fx ?? null;
   let pendingRecords = null;
   let sourcesRead = previous?.sourcesRead ?? [];
@@ -658,9 +704,7 @@ async function main() {
         items.set(g.id, { ...prev, ...g, source: 'communikeys', title: g.name, profile: ckProfile(g.tag), category: 'keycaps',
           status: prev?.status ?? 'live', firstSeen: prev?.firstSeen ?? now.toISOString().slice(0, 10) });
       }
-      const wb = parseCommunikeys(await get('https://communikeys.xyz/workbench'), 'workbench');
-      if (wb.length) workbench = wb.map((w) => ({ ...w, profile: ckProfile(w.tag) })).filter((w) => MY_PROFILES.includes(w.profile));
-      console.log(`Communikeys: ${gbs.length} group buys, ${wb.length} workbench designs.`);
+      console.log(`Communikeys: ${gbs.length} group buys.`);
     } catch (e) { console.warn(`  communikeys: ${e.message}`); }
 
     // 3. Alexotos, KeyAtlas and the shops
@@ -680,11 +724,28 @@ async function main() {
     } catch (e) { console.warn(`  keyatlas: ${e.message}`); }
     for (const shop of SHOPS) {
       try {
-        const { products } = JSON.parse(await get(`${shop.url}/products.json?limit=250`, 'application/json'));
-        take(`shop:${shop.id}`, shopRecords(shop, products, now));
+        const products = new Map();
+        for (const path of shop.feeds ?? ['/products.json?limit=250']) {
+          for (const p of JSON.parse(await get(`${shop.url}${path}`, 'application/json')).products ?? []) products.set(p.id, p);
+          await sleep(800);
+        }
+        take(`shop:${shop.id}`, shopRecords(shop, [...products.values()], now));
       } catch (e) { console.warn(`  ${shop.name}: ${e.message}`); }
-      await sleep(800);
     }
+    try {
+      const first = gmkListing(await get(GMK_GROUP_BUYS));
+      const products = [...first.products];
+      for (let page = 2; page <= Math.min(first.pages, 15); page++) {
+        await sleep(1500);
+        products.push(...gmkListing(await get(`${GMK_GROUP_BUYS}?p=${page}`)).products);
+      }
+      const recs = [];
+      for (const p of products.filter((x) => x.number).sort((a, b) => b.number - a.number).slice(0, 10)) {
+        await sleep(1500);
+        recs.push(gmkRecord(p, await get(p.url), now));
+      }
+      if (recs.length) take('shop:gmk', recs);
+    } catch (e) { console.warn(`  gmk: ${e.message}`); }
     sourcesRead = [...read];
     pendingRecords = records;
 
@@ -695,13 +756,12 @@ async function main() {
   if (pendingRecords) all = mergeRecords(all, pendingRecords, new Set(sourcesRead), now);
   const list = [...all.values()].map((i) => enrich(i, sets)).filter(inScope)
     .sort((a, b) => String(b.lastPostAt ?? b.postedAt).localeCompare(String(a.lastPostAt ?? a.postedAt)));
-  workbench = workbench.filter((w) => MY_PROFILES.includes(w.profile));
-  const data = { checkedAt: now.toISOString(), fx, sourcesRead, unreadable: UNREADABLE.map(([name, why]) => ({ name, why })), items: list, workbench };
+  const data = { checkedAt: now.toISOString(), fx, sourcesRead, unreadable: UNREADABLE.map(([name, why]) => ({ name, why })), items: list };
   const strip = (d) => d && JSON.stringify({ ...d, checkedAt: null });
   if (previous && strip(previous) === strip(data)) { console.log(`No changes (${list.length} group buys).`); return; }
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(data, null, 1) + '\n');
-  console.log(`${list.length} group buys, ${workbench.length} Communikeys workbench designs saved.`);
+  console.log(`${list.length} group buys saved, ${list.filter((i) => onTracker(i, now)).length} of them listed on the page.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

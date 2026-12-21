@@ -6,7 +6,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **Wallpaper creator** (`wallpaper.html`): make desktop and phone wallpapers from photos of my boards. See [Wallpaper creator](#wallpaper-creator).
 - **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
 - **Dynacap builds** (`dynacap.html`): for one of my boards or any board I search for, whether there's a DynaCap plate file, how many housings it needs, which EC PCB fits and where it's in stock, and the cost of the DynaCap parts, plate and PCB in AUD. See [Dynacap builds](#dynacap-builds).
-- **Group buy tracker** (`groupbuys.html`): GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas and vendor stores, with dates, prices in AUD, where to buy and the organiser's latest update. See [Group buy tracker](#group-buy-tracker).
+- **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with dates, prices in AUD, where to buy and the organiser's latest update. See [Group buy tracker](#group-buy-tracker).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
 **Profiles:** GMK (Cherry), MTNU, PBS (Penguin Belly Slide), Signature Plastics DCS.
@@ -101,24 +101,35 @@ The page groups bottom-out forces into Milktooth-style weight tiers (`src/weight
 
 `groupbuys.html` covers only **GMK keycaps (CYL and MTNU), DCS keycaps, and TKL (including 80%) and 60% keyboards**. Everything else is dropped when the data is fetched.
 
+The page lists only **group buys that are open or about to open, and interest checks**. It leaves out:
+
+- pre-orders (also ones with a closing date), extras and in-stock listings;
+- buys that have closed, are in production, are shipping, are complete or were cancelled;
+- Geekhack threads whose stage can't be told, once they are more than 30 days old.
+
+`onTracker(item)` in `src/groupbuys-lib.js` is that rule; the data file still holds everything that was read, with each item's `kind` (`GB`, `IC`, `Pre-order`, `Extras`, `In stock`) and stage, so other pages (the build planner) can use the same rule.
+
 Sources:
 
 - Geekhack's [Group Buys and Preorders](https://geekhack.org/index.php?board=70.0) board: dates, kits, vendors and the stage from each thread, plus the organiser's newest post.
-- [Communikeys](https://communikeys.xyz): group buys and the Workbench designs (GMK CYL, GMK MTNU and SP DCS only).
+- [Communikeys](https://communikeys.xyz/group-buys): its group buys (GMK CYL, GMK MTNU and SP DCS only).
 - [Alexotos' group buy tracker](https://alexotos.com/group-buy-tracker), from the data file it publishes on GitHub (`alexotos/group-buy-radar`).
 - [KeyAtlas](https://keyatlas.io/projects?status=GROUP_BUY): the first three pages of its group buy list (its `/api/` is off limits in robots.txt, so the page is read, 10 s apart as it asks).
-- Vendor stores' product feeds (group buy and pre-order products only): Keebz N Cables, SwitchKeys, SoupKeys, Bowl Keyboards, Omnitype, NovelKeys, Sneakbox, Mode Designs, Merisi Works, jjw, Oblotzky Industries, KBDfans, Qwertykeys, Swagkeys, Geon, KLC, iLumkb and qwertyqop.
-- Not readable: GMK's own shop (no product feed), Toro Studio, Machina, Nuxros, Keyspensory and Show Labs (no readable shop site found), zFrontier and KeycapLendar (apps), Reddit (refuses GitHub's servers). Their group buys still appear when one of the other sources lists them.
+- [GMK's shop](https://www.gmk.net/shop/en/group-buys/): it has no product feed, so the group buy category pages are read for names, prices and links, then the pages of the ten newest sets (by GMK number) for the "Group buy: … " dates, the "Available from" ETA and whether they can still be ordered. 1.5 s between pages.
+- Vendor stores' product feeds (group buy and pre-order products only): Keebz N Cables, SwitchKeys, SoupKeys, Toro Studio, Bowl Keyboards, Omnitype, NovelKeys, Sneakbox, Mode Designs, Merisi Works, jjw, Oblotzky Industries, KBDfans, Qwertykeys, Swagkeys, Geon, KLC, Machina, Nuxros, Thocc Exchange, zFrontier (its group buy and pre-order collections, as its full feed is 3.8 MB), iLumkb and qwertyqop.
+- Not readable: Keyspensory (it sells pre-orders and in-stock boards rather than group buys, and its catalogue is only at an `/api/` address its robots.txt asks bots to stay out of), Show Labs (turns away automated requests), KeycapLendar (an app whose data needs a sign-in), Reddit (refuses GitHub's servers). Their group buys still appear when one of the other sources lists them.
+
+A shop listing is a pre-order when its title says so (or only its tags do and nothing says group buy); in-stock listings are skipped. For a set several sources list, the stage and kind come from the first source in this order: Alexotos, KeyAtlas, the shops, GMK.
 
 Each TKL and 60% board also gets a `parts` list for the build planner: `{ type: 'kit' | 'plate' | 'pcb' | 'other', name, price, currency, source, shop, region, url, available, inKit }`, from the kits in its group buy post or tracker (`source: 'kits'`), the plate and PCB choices on a shop's kit page (`inKit: true`, priced as the extra over the kit's cheapest price) and the plates, PCBs and spares a shop sells on their own. `layout` is `'TKL'` or `'60%'`; use `statusNow()` from `src/groupbuys-lib.js` for the current stage and `toAUD()` with the file's `fx` for prices in AUD.
 
 The same set from several sources becomes one card (matched on profile, name and round), and each shop's listing goes in its **Where to buy** list with its price in AUD, Oceania shops first. A shop that can't be read on a day keeps its previous listing.
 
-- **Show**: Current (open, interest checks, plus closed buys still in production or shipping), Open now, Finished (complete or cancelled), All. Buttons for GMK CYL, GMK MTNU, DCS, TKL and 60%.
-- Each card has the stage (Upcoming, Live with a countdown, Interest check, GB closed, In production, Shipping, Complete, Cancelled), the dates, the base kit price in AUD with the original price, the Oceania vendors, the ETA, the organiser's newest post, every kit, where to buy, and **Preview in 3D** when the 3D viewer has that GMK colourway.
-- **☆ Follow** a set or a Workbench design and use **★ Following** to see only those. Follows are saved in the browser.
+- Buttons for GMK CYL, GMK MTNU, DCS, TKL and 60%; sort by closing date, latest activity, newest or base kit price.
+- Each card has the stage (Upcoming, Live with a countdown, Interest check), the dates, the base kit price in AUD with the original price, the Oceania vendors, the ETA, the organiser's newest post, every kit, where to buy, and **Preview in 3D** when the 3D viewer has that GMK colourway.
+- **☆ Follow** a set and use **★ Following** to see only those. Follows are saved in the browser.
 
-`.github/workflows/groupbuys.yml` runs `tools/update-groupbuys.mjs` every morning (7:37 am Sydney in summer). It reads Geekhack's feeds for threads with new posts (at most 40 threads a run), Communikeys, Alexotos, KeyAtlas and each store, then merges them. Anything it can't read keeps its previous value. `npm run groupbuys -- --offline` re-derives names, profiles, sizes and 3D viewer matches without fetching.
+`.github/workflows/groupbuys.yml` runs `tools/update-groupbuys.mjs` every morning (7:37 am Sydney in summer). It reads Geekhack's feeds for threads with new posts (at most 40 threads a run), Communikeys, Alexotos, KeyAtlas, each store and GMK's pages, then merges them. Anything it can't read keeps its previous value. `npm run groupbuys -- --offline` re-derives names, profiles, sizes and 3D viewer matches without fetching.
 
 `tools/test-groupbuys.mjs` (part of `npm test`) checks the parsing and merging against real pages and feeds saved in `tools/fixtures/groupbuys`.
 

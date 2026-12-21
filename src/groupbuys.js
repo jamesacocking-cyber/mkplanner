@@ -1,5 +1,5 @@
 // Renders data/groupbuys/groupbuys.json (written by tools/update-groupbuys.mjs).
-import { STATUSES, OPEN, UNDERWAY, DONE, statusNow, toAUD, baseKit, isOceania } from './groupbuys-lib.js';
+import { STATUSES, statusNow, toAUD, baseKit, isOceania, onTracker } from './groupbuys-lib.js';
 import { TAGS, itemNeedle, mentions } from './discord-lib.js';
 
 const $ = (id) => document.getElementById(id);
@@ -22,13 +22,11 @@ const kindOf = (i) => (i.category === 'keycaps' ? i.profile : i.layout);
 const storedKinds = () => { const k = (params.get('kinds')?.split(',') ?? load(STORE.kinds, KIND_IDS)).filter((x) => KIND_IDS.includes(x)); return k.length ? k : KIND_IDS; };
 
 const state = {
-  show: ['current', 'open', 'done', 'all'].includes(params.get('show')) ? params.get('show') : 'current',
   q: params.get('q') ?? '',
   sort: params.get('sort') ?? 'closing',
   following: params.get('following') === '1',
   kinds: new Set(storedKinds()),
   follow: new Set(load(STORE.follow, [])),
-  wbAll: false,
   dcTag: 'all',
   dcShown: 3,
 };
@@ -107,7 +105,7 @@ function card(i, rerender) {
         el('td', {}, v.url ? el('a', { href: v.url, target: '_blank', rel: 'noopener' }, v.name) : v.name, v.available === false ? el('span', { class: 'reg' }, ' sold out') : null),
         el('td', { class: 'num' }, v.price ? `from ${audText(v)}` : ''))))) : null)
     : null;
-  return el('article', { class: `sw gb${DONE.includes(s) ? ' finished' : ''}` },
+  return el('article', { class: 'sw gb' },
     star(i.id, rerender),
     el('a', { class: 'pic', href: i.url, target: '_blank', rel: 'noopener', tabindex: '-1' }, pic),
     el('div', { class: 'body' },
@@ -189,7 +187,7 @@ function renderDiscord(data) {
         el('a', { href: a.url, target: '_blank', rel: 'noopener' }, 'Open in Discord ↗'),
         ...a.links.filter((u) => !/discord\.(com|gg)/.test(u)).slice(0, 2).map((u) => { let h = u; try { h = new URL(u).hostname.replace(/^www\./, ''); } catch { /* keep */ } return el('a', { href: u, target: '_blank', rel: 'noopener' }, `${h} ↗`); }),
         a.pictures ? el('span', { class: 'also' }, `${a.pictures} picture${a.pictures > 1 ? 's' : ''} in Discord`) : null,
-        items.length ? el('span', { class: 'also' }, 'On the tracker: ', ...items.slice(0, 3).flatMap((i, n) => [n ? ', ' : null, el('a', { href: `?q=${encodeURIComponent(i.name)}&show=all` }, i.name)])) : null));
+        items.length ? el('span', { class: 'also' }, 'On the tracker: ', ...items.slice(0, 3).flatMap((i, n) => [n ? ', ' : null, el('a', { href: `?q=${encodeURIComponent(i.name)}` }, i.name)])) : null));
   }) : [el('div', { class: 'empty' }, 'No announcements match.')]));
   $('dc-more').hidden = list.length <= state.dcShown;
   $('dc-more').textContent = `Show more (${list.length - state.dcShown} left)`;
@@ -222,22 +220,20 @@ function sourceLinks(i) {
   return links;
 }
 
-const showMatch = (s) => ({ current: [...OPEN, ...UNDERWAY, 'ic', 'unknown'], open: OPEN, done: DONE, all: Object.keys(STATUSES) }[state.show].includes(s));
-
 function render(data) {
   const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
   const hay = (i) => [i.name, i.title, i.designer, i.starter, i.profile, i.layout, i.eta, ...(i.vendors ?? []).map((v) => `${v.name} ${v.region}`), ...(i.listings ?? []).map((v) => `${v.shop} ${v.region}`)].join(' ').toLowerCase();
   const list = data.items.filter((i) =>
     (!state.following || state.follow.has(i.id)) &&
     (state.following || state.kinds.has(kindOf(i))) &&
-    showMatch(statusNow(i, now)) &&
     words.every((w) => hay(i).includes(w)));
-  const order = (i) => { const s = statusNow(i, now); return OPEN.includes(s) ? 0 : s === 'ic' ? 1 : UNDERWAY.includes(s) ? 2 : s === 'unknown' ? 3 : 4; };
+  // open first, closing soonest; then opening soon, soonest first; then interest checks
+  const order = (i) => ['live', 'upcoming', 'ic', 'unknown'].indexOf(statusNow(i, now));
   const ending = (i) => (statusNow(i, now) === 'upcoming' ? i.start : i.end) ?? '9999';
   const activity = (i) => String(i.update?.date > (i.lastPostAt ?? '') ? i.update.date : i.lastPostAt ?? i.postedAt ?? '');
   const price = (i) => { const b = baseKit(i.kits); return b ? aud(b) ?? Infinity : Infinity; };
   const by = {
-    closing: (a, b) => order(a) - order(b) || (order(a) === 0 ? ending(a).localeCompare(ending(b)) : activity(b).localeCompare(activity(a))),
+    closing: (a, b) => order(a) - order(b) || (order(a) <= 1 ? ending(a).localeCompare(ending(b)) : activity(b).localeCompare(activity(a))),
     update: (a, b) => activity(b).localeCompare(activity(a)),
     new: (a, b) => String(b.postedAt).localeCompare(String(a.postedAt)),
     price: (a, b) => price(a) - price(b),
@@ -247,56 +243,22 @@ function render(data) {
   $('grid').replaceChildren(...list.map((i) => card(i, rerender)));
   if (!list.length) {
     $('grid').replaceChildren(el('div', { class: 'empty' }, state.following && !state.follow.size
-      ? 'You’re not following anything yet. Tap ☆ on a group buy or a Communikeys design to follow it.'
-      : state.show === 'open' ? 'No group buys of these kinds are open right now. Try All, or turn on another kind.' : 'Nothing matches.'));
+      ? 'You’re not following anything yet. Tap ☆ on a group buy to follow it.'
+      : state.following ? 'Nothing you follow is open right now.'
+      : state.q ? 'Nothing matches.' : 'No group buys of these kinds are open right now. Turn on another kind above.'));
   }
-  for (const b of document.querySelectorAll('[data-show]')) b.setAttribute('aria-pressed', String(b.dataset.show === state.show));
   for (const b of document.querySelectorAll('[data-kind]')) b.setAttribute('aria-pressed', String(state.kinds.has(b.dataset.kind)));
   $('following').setAttribute('aria-pressed', String(state.following));
   $('following-n').textContent = String(state.follow.size);
-  renderWorkbench(data);
   renderDiscord(data);
 
   const q = new URLSearchParams();
-  if (state.show !== 'current') q.set('show', state.show);
   if (state.q) q.set('q', state.q);
   if (state.sort !== 'closing') q.set('sort', state.sort);
   if (state.following) q.set('following', '1');
   if (params.get('theme')) q.set('theme', params.get('theme'));
   try { history.replaceState(null, '', q.size ? '?' + q : location.pathname); } catch { /* sandboxed */ }
   save(STORE.kinds, [...state.kinds]);
-}
-
-function renderWorkbench(data) {
-  const wb = data.workbench ?? [];
-  if (!wb.length) { $('ck').hidden = true; return; }
-  $('ck').hidden = false;
-  const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const list = wb.filter((w) =>
-    (state.following ? state.follow.has(w.id) : state.kinds.has(w.profile)) &&
-    words.every((x) => `${w.name} ${w.designer} ${w.tag} ${w.pitch ?? ''}`.toLowerCase().includes(x)))
-    .sort((a, b) => (state.follow.has(b.id) - state.follow.has(a.id)) || (b.back ?? 0) - (a.back ?? 0) || (b.comments ?? 0) - (a.comments ?? 0));
-  const openCk = data.items.filter((i) => i.source === 'communikeys').length;
-  $('ck-summary').textContent = `${openCk ? `${openCk} Communikeys group buys are listed above. ` : 'No Communikeys group buys have opened yet. '}`
-    + `These ${list.length} designs in your chosen profiles are gathering feedback, most wanted first.`;
-  const shown = state.wbAll ? list : list.slice(0, 12);
-  const rerender = () => render(data);
-  $('wb').replaceChildren(...shown.map((w) => {
-    const pic = w.image ? el('img', { src: w.image, alt: w.name, loading: 'lazy', referrerpolicy: 'no-referrer' }) : el('span', { class: 'meta' }, w.tag ?? '');
-    if (w.image) pic.addEventListener('error', () => pic.replaceWith(el('span', { class: 'meta' }, w.tag ?? '')));
-    return el('article', { class: 'wbc' },
-      star(w.id, rerender),
-      el('a', { class: 'pic', href: w.url, target: '_blank', rel: 'noopener', tabindex: '-1' }, pic),
-      el('div', { class: 'body' },
-        el('h3', {}, el('a', { href: w.url, target: '_blank', rel: 'noopener', title: w.pitch ?? null }, w.name)),
-        el('div', { class: 'meta' },
-          w.tag && el('span', {}, w.tag.replace(/^GMKCYL$/, 'GMK CYL').replace(/^GMKMTNU$/, 'GMK MTNU').replace(/^SPDCS$/, 'SP DCS')),
-          w.designer && el('span', {}, '@' + w.designer),
-          w.rev && el('span', {}, `Rev ${w.rev}`)),
-        el('div', { class: 'meta' }, `${w.back ?? 0} would back · ${w.comments ?? 0} comments`)));
-  }));
-  $('wb-more').hidden = state.wbAll || list.length <= 12;
-  $('wb-more').textContent = `Show all ${list.length}`;
 }
 
 function kindButtons(data) {
@@ -335,12 +297,16 @@ async function main() {
     return;
   }
   fx = data.fx;
+  // only group buys that are open or about to open, and interest checks (see onTracker)
+  data.items = data.items.filter((i) => onTracker(i, now));
   const st = data.items.map((i) => statusNow(i, now));
-  const open = data.items.filter((i) => OPEN.includes(statusNow(i, now)));
-  const caps = open.filter((i) => i.category === 'keycaps').length;
-  const soon = open.filter((i) => i.end && daysUntil(i.end) <= 7).length;
-  $('summary').textContent = `${open.length} group buys and pre-orders open now (${caps} GMK and DCS keycap sets, ${open.length - caps} TKL and 60% keyboards${soon ? `; ${soon} closing within a week` : ''}), `
-    + `${st.filter((s) => s === 'ic').length} interest checks, ${st.filter((s) => UNDERWAY.includes(s)).length} closed and in production or shipping. Checked ${fmt(data.checkedAt.slice(0, 10))}.`;
+  const live = data.items.filter((i) => statusNow(i, now) === 'live');
+  const caps = live.filter((i) => i.category === 'keycaps').length;
+  const soon = live.filter((i) => i.end && daysUntil(i.end) <= 7).length;
+  const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  $('summary').textContent = `${count(live.length, 'group buy')} open now (${count(caps, 'keycap set')} and ${count(live.length - caps, 'keyboard')}${soon ? `; ${soon} closing within a week` : ''}), `
+    + `${st.filter((s) => s === 'upcoming').length} opening soon and ${count(st.filter((s) => s === 'ic').length, 'interest check')}. `
+    + `Pre-orders, and buys that have closed or are in production or shipping, aren’t listed. Checked ${fmt(data.checkedAt.slice(0, 10))}.`;
   sourcesNote(data);
   $('fx').textContent = fx?.perAUD
     ? `Prices are converted to Australian dollars at the European Central Bank's rate for ${fmt(fx.date)} (1 AUD = ${fx.perAUD.USD.toFixed(4)} USD = ${fx.perAUD.EUR.toFixed(4)} EUR), before shipping, GST and card fees.`
@@ -353,9 +319,7 @@ async function main() {
   $('q').addEventListener('input', (e) => { state.q = e.target.value; render(data); });
   $('sort').addEventListener('change', (e) => { state.sort = e.target.value; render(data); });
   $('following').addEventListener('click', () => { state.following = !state.following; render(data); });
-  $('wb-more').addEventListener('click', () => { state.wbAll = true; render(data); });
   $('dc-more').addEventListener('click', () => { state.dcShown += 12; renderDiscord(data); });
-  for (const b of document.querySelectorAll('[data-show]')) b.addEventListener('click', () => { state.show = b.dataset.show; render(data); });
   render(data);
 }
 // Which sources were read, and which can't be (with the reason).
@@ -363,7 +327,7 @@ function sourcesNote(data) {
   const read = data.sourcesRead ?? [];
   const shops = read.filter((x) => x.startsWith('shop:')).length;
   const out = (data.unreadable ?? []).map((u) => `${u.name} (${u.why})`);
-  $('sources').textContent = `${shops ? `Also read from ${shops} vendor stores' group buy and pre-order listings. ` : ''}`
+  $('sources').textContent = `${shops ? `Also read from ${shops} vendor stores' group buy listings. ` : ''}`
     + (out.length ? `Not read: ${out.join('; ')}. Their group buys still show up when Alexotos, KeyAtlas or Geekhack lists them.` : '');
 }
 

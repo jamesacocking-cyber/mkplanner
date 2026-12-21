@@ -230,5 +230,41 @@ assert.deepEqual([...fresh.values()].map((i) => [i.name, i.firstSeen]), [['MM St
 assert.equal(parseTitle('[GB] Wired In Sonoma - Alu + Steel/Copper 65% | 4 Colorways | LIVE til Jul 31', new Date('2026-07-07T00:00:00Z')).end, '2026-07-31');
 assert.equal(statusNow({ source: 'geekhack', status: 'live', start: null, end: null, postedAt: '2026-07-07' }, today), 'closed', 'live with no end date, 5 months on');
 assert.equal(statusNow({ source: 'geekhack', status: 'live', start: null, end: null, postedAt: '2026-12-01' }, today), 'live');
-assert.equal(statusNow({ source: 'shop:knc', status: 'live', start: null, end: null, postedAt: '2026-07-07' }, today), 'live', 'shops say when they stop selling');
+// shops leave old group buy pages up for backorders (KBDfans' GMK CYL Gonzales, GB from May 2026, still "live" in December)
+assert.equal(statusNow({ source: 'shop:kbdfans', sources: ['shop:kbdfans'], status: 'live', start: null, end: null, postedAt: '2026-04-13' }, today), 'closed', 'shop page with no dates, 8 months on');
+assert.equal(statusNow({ source: 'shop:klc', sources: ['shop:klc'], status: 'live', start: null, end: null, postedAt: '2026-12-01' }, today), 'live', 'new shop page');
+assert.equal(statusNow({ source: 'shop:knc', sources: ['shop:knc', 'shop:kbdfans'], status: 'live', start: '2026-12-15', end: null, postedAt: '2026-08-01' }, today), 'live', 'started this month');
+assert.equal(statusNow({ source: 'alexotos', sources: ['alexotos', 'shop:kbdfans'], status: 'live', start: null, end: null, postedAt: '2026-04-13' }, today), 'live', 'a tracker still lists it');
+assert.equal(statusNow({ source: 'shop:knc', sources: ['shop:knc'], status: 'live', start: null, end: '2027-01-10', postedAt: '2026-07-07' }, today), 'live', 'has an end date');
+
+// what the page lists (James, 2026-12-21): open or upcoming group buys and interest checks only
+import { onTracker } from '../src/groupbuys-lib.js';
+import { shopKind, gmkListing, gmkRecord } from './update-groupbuys.mjs';
+const on = (x) => onTracker({ category: 'keycaps', profile: 'GMK', ...x }, today);
+assert.ok(on({ kind: 'GB', status: 'live', end: '2026-12-27' }));
+assert.ok(on({ kind: 'GB', status: 'live', start: '2027-01-05' }), 'opening soon');
+assert.ok(on({ kind: 'IC', status: 'ic' }), 'interest check');
+assert.ok(!on({ kind: 'Pre-order', status: 'live', end: '2026-12-27' }), 'pre-orders are left out');
+assert.ok(!on({ kind: 'Extras', status: 'live' }));
+assert.ok(!on({ kind: 'GB', status: 'live', end: '2026-12-10' }), 'closed by its end date');
+for (const status of ['closed', 'production', 'shipping', 'complete', 'cancelled']) assert.ok(!on({ kind: 'GB', status }), status);
+assert.ok(on({ kind: 'GB', status: 'unknown', source: 'geekhack', postedAt: '2026-12-10' }), 'a new thread whose dates couldn’t be read');
+assert.ok(!on({ kind: 'GB', status: 'unknown', source: 'geekhack', postedAt: '2026-09-10' }));
+assert.deepEqual(['[Pre-Order] GMK CYL 3077', '[GB] Class60 V2', 'GMK CYL Pilot', 'Group Buy - Sho Labs HHKB Aluminium Keycaps'].map((t) => shopKind(t, '')), ['Pre-order', 'GB', 'GB', 'GB']);
+assert.equal(shopKind('GMK CYL Pilot', 'pre-order'), 'Pre-order');
+assert.equal(shopKind('GMK CYL Pilot', 'group buy, pre-order'), 'GB');
+const thocc = shopRecords(SHOPS.find((x) => x.id === 'thocc'), [
+  { id: 5, title: 'Group Buy - Sho Labs HHKB Aluminium Keycaps', handle: 'sho', published_at: '2026-11-09', tags: [], options: [], variants: [{ price: '95.00', available: true }] },
+  { id: 6, title: 'GMK CYL Salamander Group Buy', handle: 'sal', published_at: '2026-10-09', tags: [], options: [], variants: [{ price: '120.00', available: true }] },
+  { id: 7, title: '[In Stock] GMK CYL Boneyard R2', handle: 'bone', published_at: '2026-10-09', tags: ['group buy'], options: [], variants: [{ price: '120.00', available: true }] },
+], today);
+assert.deepEqual(thocc.map((r) => [r.name, r.category, r.profile]), [['Sho Labs HHKB Aluminium', 'keycaps', null], ['GMK CYL Salamander', 'keycaps', 'GMK']], 'keycaps for an HHKB aren’t a 60% board; in-stock sales are skipped');
+
+// GMK's own shop (saved 21 Dec 2026, trimmed)
+const gmk = gmkListing(await readFile(new URL('gmk-group-buys.html', dir), 'utf8'));
+assert.equal(gmk.pages, 9);
+assert.deepEqual(gmk.products.map((x) => [x.name, x.number, x.price]), [['GMK CYL 2 Pack Add-on Kit Keycaps', 10116, 24.37], ['GMK CYL 3077 Keycaps', 10152, 14], ['GMK CYL ADA Keycaps', 10060, 139]]);
+const g3077 = gmkRecord(gmk.products[1], await readFile(new URL('gmk-product.html', dir), 'utf8'), new Date('2026-12-21T00:00:00Z'));
+assert.deepEqual([g3077.name, g3077.profile, g3077.kind, g3077.start, g3077.end, g3077.eta, g3077.status, g3077.listing.available, g3077.listing.currency],
+  ['GMK CYL 3077', 'GMK', 'GB', '2026-11-20', '2026-12-20', 'Q3 2027', 'closed', false, 'EUR']);
 console.log('Sources and merging OK.');

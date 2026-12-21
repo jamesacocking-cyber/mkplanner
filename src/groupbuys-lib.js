@@ -63,6 +63,7 @@ export function cleanName(title) {
   s = s.replace(/\s*[[(]\s*(?:group[\s-]?buy|gb|pre[\s-]?orders?|preorder)\s*[\])]\s*/gi, ' ');
   s = s.replace(/^\s*(?:group[\s-]?buy|gb|pre[\s-]?order)\s*[:–-]\s*/i, '');
   if (/^GMK\b/i.test(s) && /\(CYL\)/i.test(s)) s = s.replace(/\s*\(CYL\)/i, '').replace(/^GMK\s+/i, 'GMK CYL ');
+  s = s.replace(/\s*[-–|]?\s*\b(?:group[\s-]?buy|pre[\s-]?order)\s*$/i, '');
   s = s.replace(/\s+(?:keycaps?|keycap set)\b(?=\s+R\d)/i, '');
   s = s.replace(/\s+(?:keycaps?|keycap set|keyboard kit|keyboard|barebones? kit|kit)\s*$/i, '');
   return s.replace(/\s+/g, ' ').trim();
@@ -268,12 +269,25 @@ export function statusNow(item, now = new Date()) {
   if ((s === 'live' || s === 'unknown' || s === 'upcoming') && item.start && item.start > today) s = 'upcoming';
   else if ((s === 'live' || s === 'upcoming' || s === 'unknown') && item.end && item.end < today) s = 'closed';
   else if ((s === 'upcoming' || s === 'unknown') && item.start && item.start <= today && (!item.end || item.end >= today)) s = 'live';
-  // A Geekhack thread still titled "live", with no end date and started two months ago, has almost certainly closed.
-  if (s === 'live' && !item.end && item.source === 'geekhack' && item.kind !== 'Pre-order' && (item.sources ?? ['geekhack']).every((x) => x === 'geekhack')) {
+  // A Geekhack thread still titled "live", or a shop page still titled group buy, with no end date and no tracker
+  // listing it, that started two months ago has almost certainly closed: shops leave old group buy pages up for
+  // backorders and extras (KBDfans' GMK CYL Gonzales opened in May 2026; KLC's Stinga 60 was a 48-hour raffle).
+  const own = (x) => x === 'geekhack' || String(x).startsWith('shop:');
+  if (s === 'live' && !item.end && item.kind !== 'Pre-order' && (item.sources ?? [item.source]).every(own)) {
     const began = item.start ?? item.postedAt;
     if (began && (now - new Date(began)) / 864e5 > 60) s = 'closed';
   }
   return s;
+}
+// What the tracker lists (James, 2026-12-21): group buys that are open or about to open, and interest checks.
+// Not pre-orders, extras or in-stock sales, and nothing that has closed, is in production or shipping, or is
+// finished or cancelled. A Geekhack thread whose stage can't be read counts while it's under a month old.
+const NOT_GROUP_BUYS = ['Pre-order', 'Extras', 'In stock'];
+export function onTracker(item, now = new Date()) {
+  if (NOT_GROUP_BUYS.includes(item.kind)) return false;
+  const s = statusNow(item, now);
+  if (s === 'unknown') return !!item.postedAt && (now - new Date(item.postedAt)) / 864e5 <= 30;
+  return s === 'upcoming' || s === 'live' || s === 'ic';
 }
 export const OPEN = ['upcoming', 'live'];
 export const SOON = ['ic'];

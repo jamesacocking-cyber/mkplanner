@@ -28,7 +28,6 @@
 .st.complete { color: var(--st-complete); background: var(--st-complete-bg); }
 .st.cancelled { color: var(--st-cancelled); background: var(--st-cancelled-bg); }
 .gb { position: relative; }
-.gb.finished { opacity: .72; }
 .gb .when { font-weight: 600; color: var(--text); }
 .gb .when.soon { color: var(--st-cancelled); }
 .gb h2 { padding-right: 34px; }
@@ -60,15 +59,6 @@ details.more td.reg { color: var(--muted); white-space: nowrap; }
 .follow-filter[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .follow-filter[aria-pressed=true] .n { color: inherit; opacity: .7; }
 h2.section { font-size: 19px; margin: 36px 0 4px; }
-.wb { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
-.wbc { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-.wbc .pic { aspect-ratio: 16 / 9; background: var(--panel); display: grid; place-items: center; }
-.wbc .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.wbc .body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; }
-.wbc h3 { font-size: 15px; margin: 0; padding-right: 30px; }
-.wbc h3 a { color: inherit; text-decoration: none; }
-.wbc .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 8px; }
-.wbc .star { width: 28px; height: 28px; font-size: 15px; top: 6px; right: 6px; }
 
 /* Where to buy: one row per shop, Oceania first */
 .gb .more table.buy td:first-child { width: 4.5em; }
