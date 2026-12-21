@@ -70,7 +70,7 @@
         </div>
         <div class="body">
           <h2>Group buy tracker</h2>
-          <p>GMK CYL, GMK MTNU and DCS keycaps, and TKL and 60% keyboards, gathered every morning from Geekhack, Communikeys, Alexotos, KeyAtlas and the vendor stores: closing dates, prices in AUD, where to buy and shipping updates.</p>
+          <p>Open and upcoming group buys for GMK CYL, GMK MTNU and DCS keycaps and TKL and 60% keyboards, gathered every morning from Geekhack, Alexotos, KeyAtlas, GMK and the vendor stores: closing dates, prices in AUD and where to buy.</p>
           <div class="latest" id="gb-latest"></div>
         </div>
       </a>
@@ -148,12 +148,15 @@
     } catch { /* not fetched yet */ }
     // Group buys in the tracker's scope that are open now, soonest to close first.
     try {
-      const { statusNow, inScope } = await import('./src/groupbuys-lib.js');
+      const { statusNow, inScope, onTracker } = await import('./src/groupbuys-lib.js');
       const data = await (await fetch('data/groupbuys/groupbuys.json', { cache: 'no-cache' })).json();
-      const open = data.items.filter((i) => inScope(i) && ['live', 'upcoming'].includes(statusNow(i)))
+      const listed = data.items.filter((i) => inScope(i) && onTracker(i));
+      const open = listed.filter((i) => statusNow(i) === 'live')
         .sort((a, b) => String(a.end ?? '9').localeCompare(String(b.end ?? '9')));
+      const soon = listed.filter((i) => statusNow(i) === 'upcoming').length;
       const box = document.getElementById('gb-latest');
-      box.textContent = open.length ? `${open.length} open now:` : 'Nothing open right now.';
+      box.textContent = open.length ? `${open.length} open now${soon ? `, ${soon} opening soon` : ''}. Closing soonest:`
+        : soon ? `Nothing open right now, ${soon} opening soon.` : 'Nothing open right now.';
       const ul = document.createElement('ul');
       for (const i of open.slice(0, 3)) {
         const li = document.createElement('li');
