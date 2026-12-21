@@ -16,7 +16,9 @@ const crosspost = {
   attachments: [{ filename: 'render.png', content_type: 'image/png', url: 'https://cdn.discordapp.com/attachments/1/2/render.png?ex=1' }],
   message_reference: { type: 1, guild_id: '700', channel_id: '701', message_id: '702' },
 };
-const typedHere = { ...crosspost, id: '1310000000000000002', flags: 0, author: { id: '5', username: 'james' }, message_reference: undefined, content: 'my own note' };
+const typedHere = { ...crosspost, id: '1310000000000000002', flags: 0, webhook_id: undefined, author: { id: '5', username: 'james' }, message_reference: undefined, content: 'my own note' };
+const relayBot = { ...typedHere, id: '1310000000000000004', author: { id: '77', username: 'MEE6', bot: true }, content: 'GMK CYL Neon Vice restock today', guild_id: undefined };
+const followNotice = { ...crosspost, id: '1310000000000000005', type: 12, content: 'Keebz N Cables #announcements' };
 const embedOnly = { ...crosspost, id: '1310000000000000003', timestamp: '2026-12-18T10:00:00+00:00', author: { username: 'Mode Designs #news' }, content: '', attachments: [], embeds: [{ type: 'rich', title: '[IC] Mode Sonnet R3', description: 'Interest check is live', thumbnail: { url: 'https://media.discordapp.net/x.png' } }] };
 
 const a = toAnnouncement(crosspost, { 555: 'gb-info' });
@@ -30,6 +32,12 @@ assert.deepEqual(a.links, ['https://keebzncables.com/products/gmk-neon-vice']);
 assert.equal(a.image, 'https://cdn.shopify.com/s/files/neon.jpg', 'a shop image that lasts, not the expiring Discord attachment');
 assert.equal(a.pictures, 1);
 assert.equal(toAnnouncement(typedHere), null, 'messages typed in the server itself are never kept');
+
+const c = toAnnouncement(relayBot, {}, { guild: '800', channel: '801' });
+assert.equal(c?.server, 'MEE6', 'a relay bot\'s posts count');
+assert.equal(c.url, 'https://discord.com/channels/800/801/1310000000000000004');
+assert.equal(toAnnouncement(relayBot, {}, {}, '77'), null, 'never our own bot');
+assert.equal(toAnnouncement(followNotice), null, '"X followed this channel" notices are skipped');
 
 const b = toAnnouncement(embedOnly);
 assert.equal(b.title, '[IC] Mode Sonnet R3');
@@ -59,6 +67,7 @@ assert.ok(!mentions(b, oneWord), 'a one-word set name needs "GMK" in the text to
 
 // the reading loop, with a fake Discord
 const routes = {
+  '/users/@me': { id: '42' },
   '/users/@me/guilds': [{ id: '1' }],
   '/guilds/1/channels': [{ id: '10', type: 0, name: 'feed' }, { id: '11', type: 2, name: 'voice' }, { id: '12', type: 5, name: 'locked' }],
   '/channels/10/messages?limit=100': [crosspost, typedHere, embedOnly],

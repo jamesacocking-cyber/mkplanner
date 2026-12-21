@@ -38,10 +38,17 @@ export function sourceOf(author) {
 const MEDIA_HOST = /(^|\.)(discordapp\.(com|net)|discord\.com)$/i;
 const isLasting = (u) => { try { const h = new URL(u).hostname; return /^https:/.test(u) && !MEDIA_HOST.test(h); } catch { return false; } };
 
-// One Discord message → one saved announcement, or null if it isn't one (only messages that
-// arrive from a followed channel count, so anything typed in the server itself stays private).
-export function toAnnouncement(m, channels = {}) {
-  if (!m || !((m.flags ?? 0) & IS_CROSSPOST) || !m.message_reference?.message_id) return null;
+// Is this message relayed into the server rather than typed there by a person? Followed channels
+// post as webhooks with the crosspost flag; relay bots and other webhooks also count.
+export const isRelayed = (m, selfId = null) =>
+  Boolean(m) && ![7, 12, 18].includes(m.type ?? 0) && // joins, "X followed Y", thread notices
+  (Boolean((m.flags ?? 0) & IS_CROSSPOST) || Boolean(m.webhook_id) || (Boolean(m.author?.bot) && m.author?.id !== selfId));
+
+// One Discord message → one saved announcement, or null if it isn't one (only messages relayed
+// into the server count, so anything a person types in the server itself stays private).
+// `where` is the server and channel it was read from, for a link when it has no original.
+export function toAnnouncement(m, channels = {}, where = {}, selfId = null) {
+  if (!isRelayed(m, selfId)) return null;
   const { server, channel } = sourceOf(m.author);
   const parts = [plainText(m.content, channels)];
   let title = null;
@@ -69,7 +76,9 @@ export function toAnnouncement(m, channels = {}) {
     links,
     image,
     pictures,
-    url: `https://discord.com/channels/${ref.guild_id}/${ref.channel_id}/${ref.message_id}`,
+    url: ref?.message_id && ref.guild_id
+      ? `https://discord.com/channels/${ref.guild_id}/${ref.channel_id}/${ref.message_id}`
+      : `https://discord.com/channels/${where.guild ?? m.guild_id ?? '@me'}/${where.channel ?? m.channel_id}/${m.id}`,
   };
 }
 
