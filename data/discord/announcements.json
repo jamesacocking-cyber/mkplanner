@@ -1,5 +1,26 @@
 {
- "checkedAt": "2026-12-20T06:56:59.173Z",
- "servers": [],
- "items": []
+ "checkedAt": "2026-12-21T16:27:51.044Z",
+ "servers": [
+  "NovelKeys"
+ ],
+ "items": [
+  {
+   "id": "1584584893936050326",
+   "at": "2026-12-21T14:54:38.878000+00:00",
+   "edited": null,
+   "server": "NovelKeys",
+   "channel": "product-news",
+   "title": "GMK CYL Ghostship",
+   "text": "@Product News Happy monday friends!\n\nGMK CYL Ghostship ends today so be sure to snag it! https://novelkeys.com/products/gmk-cyl-ghostship\n\nThe off-white on the Alphas is a GMK pre-matched SP GSL color, while the MOD are custom colors—light green is RAL 150 80 30 and dark green is RAL 170 20 15. We are currently waiting for sample confirmation, which should be completed before the end of the GB.",
+   "tags": [
+    "Group buy"
+   ],
+   "links": [
+    "https://novelkeys.com/products/gmk-cyl-ghostship"
+   ],
+   "image": null,
+   "pictures": 0,
+   "url": "https://discord.com/channels/973588317801177128/973641599600955453/1584584473222054092"
+  }
+ ]
 }
