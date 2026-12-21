@@ -36,6 +36,7 @@ export async function api(path, token, fetchImpl = fetch) {
 // Reads every channel the bot can see in every server it's in. Returns the announcements and a
 // note per channel (how many it read, or why it couldn't).
 export async function readAll(token, fetchImpl = fetch) {
+  const me = await api('/users/@me', token, fetchImpl);
   const guilds = await api('/users/@me/guilds', token, fetchImpl);
   const found = [];
   const channelsRead = [];
@@ -45,11 +46,14 @@ export async function readAll(token, fetchImpl = fetch) {
     for (const c of channels.filter((c) => TEXT_CHANNELS.has(c.type))) {
       try {
         const messages = await api(`/channels/${c.id}/messages?limit=100`, token, fetchImpl);
-        const list = messages.map((m) => toAnnouncement(m, names)).filter(Boolean);
+        const list = messages.map((m) => toAnnouncement(m, names, { guild: g.id, channel: c.id }, me.id)).filter(Boolean);
         // Message Content intent off: messages arrive with no words at all
         const blank = messages.filter((m) => m.flags & 2 && !m.content && !(m.embeds ?? []).length && !(m.attachments ?? []).length).length;
         found.push(...list);
-        channelsRead.push({ channel: c.id, messages: messages.length, announcements: list.length, blank });
+        channelsRead.push({ channel: c.id, messages: messages.length, announcements: list.length, blank,
+          crossposts: messages.filter((m) => m.flags & 2).length, webhooks: messages.filter((m) => m.webhook_id).length,
+          bots: messages.filter((m) => m.author?.bot).length, follows: messages.filter((m) => m.type === 12).length,
+          newest: messages[0]?.timestamp?.slice(0, 16) ?? null });
       } catch (e) {
         if (e.status !== 403 && e.status !== 404) throw e;
         channelsRead.push({ channel: c.id, error: e.status === 403 ? 'no access' : 'not found' });
@@ -78,6 +82,9 @@ async function main() {
   if (!guilds) console.log('::warning::The bot isn’t in any server yet. Open the invite link from the Developer Portal (OAuth2 → URL Generator) and add it to your server.');
   const blank = channelsRead.reduce((n, c) => n + (c.blank ?? 0), 0);
   if (blank && !found.length) console.log('::warning::Followed messages arrived without their text. Turn on Message Content Intent on the bot’s page in the Developer Portal.');
+  channelsRead.forEach((c, n) => console.log(c.error
+    ? `  channel ${n + 1}: ${c.error}`
+    : `  channel ${n + 1}: ${c.messages} messages (newest ${c.newest ?? 'none'}), ${c.crossposts} from followed channels, ${c.webhooks} by webhooks, ${c.bots} by bots, ${c.follows} "followed" notices, ${c.blank} without text → ${c.announcements} kept`));
   const noAccess = channelsRead.filter((c) => c.error).length;
   console.log(`Read ${channelsRead.length - noAccess} channels in ${guilds} server(s)${noAccess ? ` (${noAccess} it can't see)` : ''}: ${found.length} followed announcements.`);
 
