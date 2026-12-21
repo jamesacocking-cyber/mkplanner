@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-21T19:05:06.319Z",
+ "checkedAt": "2026-12-21T21:55:30.042Z",
  "seededOn": "2026-12-16",
- "count": 296,
+ "count": 297,
  "fx": {
   "AUD": 1.5426,
   "rates": {
@@ -21,8 +21,8 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T19:05:06.319Z",
-   "count": 50
+   "checkedAt": "2026-12-21T21:55:30.042Z",
+   "count": 51
   },
   "knc": {
    "name": "Keebz N Cables",
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T19:05:06.319Z",
+   "checkedAt": "2026-12-21T21:55:30.042Z",
    "count": 19
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T19:05:06.319Z",
+   "checkedAt": "2026-12-21T21:55:30.042Z",
    "count": 5
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T19:05:06.319Z",
+   "checkedAt": "2026-12-21T21:55:30.042Z",
    "count": 11
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T19:05:06.319Z",
+   "checkedAt": "2026-12-21T21:55:30.042Z",
    "count": 71
   },
   "milktooth": {
@@ -76,7 +76,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T19:05:06.319Z",
+   "checkedAt": "2026-12-21T21:55:30.042Z",
    "count": 140
   }
  },
@@ -859,6 +859,50 @@
   ]
  },
  "items": [
+  {
+   "id": "unikeys:12854990635326",
+   "shop": "unikeys",
+   "name": "BSUN Bunny",
+   "title": "BSUN Bunny Tactile Switch Factory Lubed (10PCS)",
+   "vendor": "BSUN",
+   "url": "https://unikeyboards.com/products/bsun-bunny-tactile-switch-factory-lubed-10pcs",
+   "image": null,
+   "price": 3.5,
+   "currency": "USD",
+   "pack": 10,
+   "available": false,
+   "preorder": false,
+   "publishedAt": "2026-12-21T16:07:37-05:00",
+   "specs": {
+    "type": "Tactile (full-range, crisp tactile bump)",
+    "manufacturer": "BSUN",
+    "stem": "POM",
+    "topHousing": "PC",
+    "bottomHousing": "PA66 nylon with 30% fiberglass",
+    "actuationForce": "35 ± 5 gf (40 gf bottom-out) / 45 ± 5 gf (50 gf bottom-out)",
+    "bottomOutForce": "40 ± 5 gf / 50 ± 5 gf",
+    "preTravel": "2.0 ± 0.3 mm",
+    "totalTravel": "3.2 ± 0.3 mm",
+    "lube": "Yes"
+   },
+   "overview": "35 ± 5 gf (40 gf bottom-out) / 45 ± 5 gf (50 gf bottom-out) actuation, 40 ± 5 gf / 50 ± 5 gf bottom-out, 2.0 ± 0.3 mm pre-travel, 3.2 ± 0.3 mm total travel. POM stem, PC top / PA66 nylon with 30% fiberglass bottom housing. Factory lubed. Designed by QVQ Studio and manufactured by BSUN, the Bunny is a factory-lubed tactile switch with a crisp, full-range tactile bump. It features a POM stem, a PC top housing, and a PA66 nylon bottom housing reinforced with 30% fiberglass. Choose between the 40…",
+   "videos": [],
+   "pageVideos": [],
+   "rating": null,
+   "writeup": null,
+   "stock": {
+    "level": "out",
+    "qty": 0
+   },
+   "stockLog": [
+    {
+     "at": "2026-12-21T21",
+     "level": "out",
+     "qty": 0
+    }
+   ],
+   "firstSeen": "2026-12-21"
+  },
   {
    "id": "milktooth:carrot",
    "shop": "milktooth",
@@ -4312,7 +4356,7 @@
     "stem": "POM",
     "spring": "22mm single-stage Korean spring"
    },
-   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
+   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
    "videos": [
     {
      "id": "SIjIUU_9f0k",
@@ -5622,7 +5666,7 @@
     "stem": "POM",
     "spring": "18mm spring"
    },
-   "overview": "38g actuation, 53g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm spring spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
+   "overview": "38g actuation, 53g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm spring spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5664,7 +5708,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
+   "overview": "55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5926,7 +5970,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "53g actuation, 65g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
+   "overview": "53g actuation, 65g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5969,7 +6013,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "45g actuation, 55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
+   "overview": "45g actuation, 55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6012,7 +6056,7 @@
     "stem": "pom",
     "spring": "Stainless steel"
    },
-   "overview": "45g actuation, 65g bottom-out, 4mm total travel. Pom stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
+   "overview": "45g actuation, 65g bottom-out, 4mm total travel. Pom stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6055,7 +6099,7 @@
     "stem": "pom",
     "spring": "Stainless steel"
    },
-   "overview": "55g actuation, 65g bottom-out, 4mm total travel. Pom stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
+   "overview": "55g actuation, 65g bottom-out, 4mm total travel. Pom stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6140,7 +6184,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "45g actuation, 4mm total travel. POM stem, Ly top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
+   "overview": "45g actuation, 4mm total travel. POM stem, Ly top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6182,7 +6226,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "55g actuation, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
+   "overview": "55g actuation, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6273,7 +6317,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "50g actuation, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
+   "overview": "50g actuation, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6358,7 +6402,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "55g actuation, 3.3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
+   "overview": "55g actuation, 3.3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6637,7 +6681,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
+   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
    "videos": [
     {
      "id": "2G7Zby7Tysg",
@@ -8077,7 +8121,7 @@
    "vendor": "Huano",
    "url": "https://www.keebzncables.com/products/huano-sakura-v2-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/SakuraTactile1_msr9ozxw.avif?v=1793935021",
-   "price": 4.9,
+   "price": 4.91,
    "currency": "AUD",
    "pack": null,
    "available": true,
@@ -8130,7 +8174,7 @@
    "vendor": "F-ROW",
    "url": "https://www.keebzncables.com/products/f-row-hollow-tips-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSC00989.jpg?v=1790666756",
-   "price": 18.86,
+   "price": 18.87,
    "currency": "AUD",
    "pack": 35,
    "available": true,
@@ -9146,7 +9190,7 @@
    "vendor": "HMX",
    "url": "https://www.keebzncables.com/products/hmx-firecracker-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_8305_8b074079-f1a2-4105-b424-dcb8720514d5.jpg?v=1761725902",
-   "price": 4.9,
+   "price": 4.91,
    "currency": "AUD",
    "pack": null,
    "available": true,
@@ -9949,7 +9993,7 @@
    "vendor": "HMX",
    "url": "https://www.keebzncables.com/products/hmx-longjing-s-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSF3558.webp?v=1771571717",
-   "price": 4.45,
+   "price": 4.46,
    "currency": "AUD",
    "pack": null,
    "available": false,
@@ -10003,7 +10047,7 @@
    "vendor": "Gateron",
    "url": "https://www.keebzncables.com/products/gateron-pom-banana-smoothie-heavy-tactile-switches-1",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/quality_q_100_6_76392de6-8f26-4987-96b8-b79109e53074.webp?v=1771570741",
-   "price": 4.9,
+   "price": 4.91,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -10401,13 +10445,18 @@
    "writeup": null,
    "stock": {
     "level": "low",
-    "qty": 29
+    "qty": 28
    },
    "stockLog": [
     {
      "at": "2026-12-18T09",
      "level": "low",
      "qty": 29
+    },
+    {
+     "at": "2026-12-21T21",
+     "level": "low",
+     "qty": 28
     }
    ],
    "firstSeen": "2026-12-16"
