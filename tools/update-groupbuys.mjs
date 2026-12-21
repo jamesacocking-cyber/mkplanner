@@ -204,6 +204,8 @@ export const SHOPS = [
   { id: 'knc', name: 'Keebz N Cables', url: 'https://keebzncables.com', region: 'AU', currency: 'AUD' },
   { id: 'switchkeys', name: 'SwitchKeys', url: 'https://switchkeys.com.au', region: 'AU', currency: 'AUD' },
   { id: 'soupkeys', name: 'SoupKeys', url: 'https://www.soupkeys.com', region: 'AU', currency: 'AUD' },
+  // Toro Studio's shop (found 2026-12-21 through its Discord, which doesn't publish its group buy posts to followers)
+  { id: 'toro', name: 'Toro Studio', url: 'https://torokeeb.store', region: 'AU', currency: 'AUD' },
   { id: 'bowl', name: 'Bowl Keyboards', url: 'https://bowlkeyboards.com', region: 'US', currency: 'USD' },
   { id: 'omnitype', name: 'Omnitype', url: 'https://omnitype.com', region: 'US', currency: 'USD' },
   { id: 'novelkeys', name: 'NovelKeys', url: 'https://novelkeys.com', region: 'US', currency: 'USD' },
@@ -223,7 +225,7 @@ export const SHOPS = [
 // Named sources with nothing this script can read, said on the page so they aren't silently missing.
 export const UNREADABLE = [
   ['GMK', 'its own shop has no product feed; its sets come in through the other shops, Alexotos and KeyAtlas'],
-  ['Toro Studio, Machina, Nuxros, Keyspensory and Show Labs', 'no shop site found that can be read (missing, parked or blocked)'],
+  ['Machina, Nuxros, Keyspensory and Show Labs', 'no shop site found that can be read (missing, parked or blocked)'],
   ['zFrontier', 'an app with no readable listing'],
   ['KeycapLendar', 'an app whose data can’t be read without signing in'],
   ['Reddit', 'refuses requests from GitHub’s servers'],
