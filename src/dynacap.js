@@ -472,7 +472,7 @@ function renderDomes(r) {
   const note = astroOf(state.domeWeight)
     ? el('p', { class: 'hint' }, state.system === 'metapulse' ? 'Astro Domes are EC dome strips for Topre-style (OEM) housings, which is what MetaPulse housings are, but MetaKeebs doesn\'t list them as tested. Astro weights are measured at the tactile peak without a spring.' : 'Astro Domes are EC dome strips for Topre-style boards. DynaCap says any dome with a flat floor should seat in its housings, and Keebz N Cables has a review from a DynaCap build, but DynaCap hasn\'t tested them. That reviewer lubed the springs and used silencing rings, since the domes have less preload than stock ones. Astro weights are measured at the tactile peak without a spring.')
     : null;
-  $('domes').replaceChildren(el('div', { class: 'dlist' }, ...rows), note);
+  $('domes').replaceChildren(...[el('div', { class: 'dlist' }, ...rows), note].filter(Boolean));
 }
 
 // ---------- cost
