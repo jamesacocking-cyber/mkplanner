@@ -24,7 +24,6 @@ const PHOTO_MAX_PIXELS = 2.6e6; // path-traced pixels per frame; keeps retina sc
 const params = new URLSearchParams(location.search);
 const state = {
   boardId: params.get('board') ?? boards[0].id,
-  profileId: params.get('profile') ?? profiles[0].id,
   legends: params.get('legends') !== '0',
   // GMK CYL Prussian Alert kits on the board: the alphas (Base or Cyrillic) and the alert keys
   setId: keycapSets.some((s) => s.id === params.get('set')) ? params.get('set') : keycapSets[0].id,
@@ -92,7 +91,8 @@ let deskmatGroup = null;
 // ---------------------------------------------------------------- lookups
 const currentBoard = () => boards.find((b) => b.id === state.boardId) ?? boards[0];
 const currentSet = () => keycapSets.find((s) => s.id === state.setId) ?? keycapSets[0];
-const currentProfile = () => profiles.find((p) => p.id === state.profileId) ?? profiles[0];
+// the keycap shape is the set's own (GMK sets are GMK CYL, Cherry profile)
+const currentProfile = () => profiles.find((p) => p.id === currentSet().profile) ?? profiles[0];
 const currentLighting = () => lightingPresets[state.lighting] ?? lightingPresets[DEFAULT_LIGHTING];
 
 // ---------------------------------------------------------------- lighting
@@ -773,7 +773,7 @@ function updateCapsTable(board, profile, keys) {
   $('caps').innerHTML =
     `<div class="caps-total">${keys.filter((k) => !k.blocked).length} caps</div>` +
     rows.map(([s, n]) => `<div><span>${s.replace(' x', ' × ').replace('x2u', '2u tall')}</span><b>${n}</b></div>`).join('');
-  $('profile-notes').textContent = `${profile.manufacturer} · ${profile.material}. ${profile.confidence}`;
+  $('profile-notes').textContent = `Profile: ${profile.name} · ${profile.material}.`;
 }
 
 // Light / dark page theme. The claude.ai viewer may set data-theme on the root to match the
@@ -811,7 +811,6 @@ function watchTheme() {
 
 function initUI() {
   fillSelect($('board'), boards.map((b) => [b.id, b.name]), state.boardId);
-  fillSelect($('profile'), profiles.map((p) => [p.id, p.name]), state.profileId);
   fillSelect($('lighting'), Object.entries(lightingPresets).map(([id, p]) => [id, p.name]), state.lighting);
   fillSelect($('scene'), Object.entries(scenes).map(([id, sc]) => [id, sc.name]), state.scene);
   fillSelect($('deskmat'), Object.entries(deskmats).map(([id, m]) => [id, m.name]), state.deskmat);
@@ -820,7 +819,6 @@ function initUI() {
   $('legends').checked = state.legends;
 
   $('board').addEventListener('change', (e) => { state.boardId = e.target.value; buildBoardUI(); build(); setView('angled'); });
-  $('profile').addEventListener('change', (e) => { state.profileId = e.target.value; build(); });
   $('set').addEventListener('change', (e) => { state.setId = e.target.value; setKitUI(); build(); });
   $('legends').addEventListener('change', (e) => { state.legends = e.target.checked; build(); });
   $('lighting').addEventListener('change', (e) => { state.lighting = e.target.value; applyLighting(); });

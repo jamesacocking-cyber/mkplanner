@@ -23,7 +23,8 @@ export const prussianAlert = {
   name: 'GMK CYL Prussian Alert',
   designer: 'GTour',
   year: '2026',
-  profile: 'GMK CYL (Cherry), 1.5 mm doubleshot ABS',
+  // keycap profile (data/profiles): the set's own shape, not a viewer choice
+  profile: 'gmk-cherry',
   links: {
     page: 'https://oblotzky.industries/products/gmk-cyl-prussian-alert',
     gb: 'https://geekhack.org/index.php?topic=126687.0',
