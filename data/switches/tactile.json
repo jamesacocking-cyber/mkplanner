@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T04:10:13.026Z",
+ "checkedAt": "2026-12-21T07:42:16.710Z",
  "seededOn": "2026-12-16",
  "count": 296,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T04:10:13.026Z",
+   "checkedAt": "2026-12-21T07:42:16.710Z",
    "count": 50
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T04:10:13.026Z",
+   "checkedAt": "2026-12-21T07:42:16.710Z",
    "count": 19
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T04:10:13.026Z",
+   "checkedAt": "2026-12-21T07:42:16.710Z",
    "count": 5
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T04:10:13.026Z",
+   "checkedAt": "2026-12-21T07:42:16.710Z",
    "count": 11
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T04:10:13.026Z",
+   "checkedAt": "2026-12-21T07:42:16.710Z",
    "count": 71
   },
   "milktooth": {
@@ -76,7 +76,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T04:10:13.026Z",
+   "checkedAt": "2026-12-21T07:42:16.710Z",
    "count": 140
   }
  },
@@ -8077,7 +8077,7 @@
    "vendor": "Huano",
    "url": "https://www.keebzncables.com/products/huano-sakura-v2-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/SakuraTactile1_msr9ozxw.avif?v=1793935021",
-   "price": 4.9,
+   "price": 4.89,
    "currency": "AUD",
    "pack": null,
    "available": true,
@@ -8130,7 +8130,7 @@
    "vendor": "F-ROW",
    "url": "https://www.keebzncables.com/products/f-row-hollow-tips-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSC00989.jpg?v=1790666756",
-   "price": 18.83,
+   "price": 18.82,
    "currency": "AUD",
    "pack": 35,
    "available": true,
@@ -9146,7 +9146,7 @@
    "vendor": "HMX",
    "url": "https://www.keebzncables.com/products/hmx-firecracker-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_8305_8b074079-f1a2-4105-b424-dcb8720514d5.jpg?v=1761725902",
-   "price": 4.9,
+   "price": 4.89,
    "currency": "AUD",
    "pack": null,
    "available": true,
@@ -9949,7 +9949,7 @@
    "vendor": "HMX",
    "url": "https://www.keebzncables.com/products/hmx-longjing-s-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSF3558.webp?v=1771571717",
-   "price": 4.45,
+   "price": 4.44,
    "currency": "AUD",
    "pack": null,
    "available": false,
@@ -10003,7 +10003,7 @@
    "vendor": "Gateron",
    "url": "https://www.keebzncables.com/products/gateron-pom-banana-smoothie-heavy-tactile-switches-1",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/quality_q_100_6_76392de6-8f26-4987-96b8-b79109e53074.webp?v=1771570741",
-   "price": 4.9,
+   "price": 4.89,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -10109,7 +10109,7 @@
    "vendor": "",
    "url": "https://www.keebzncables.com/products/knc-exclusives-2nd-edition",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/PXL_20260120_044010046_61562df8-fc86-41c0-bfd8-5094741fa13e.jpg?v=1768892740",
-   "price": 3.77,
+   "price": 3.76,
    "currency": "AUD",
    "pack": null,
    "available": true,
@@ -11110,7 +11110,7 @@
    "vendor": "Invokeys",
    "url": "https://www.keebzncables.com/products/invokeys-goji-reserve-light-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/FullSizeRender_d00e6118-bd8f-4689-b614-156609574d2f.jpg?v=1759838311",
-   "price": 11.3,
+   "price": 11.29,
    "currency": "AUD",
    "pack": 18,
    "available": true,
@@ -11173,7 +11173,7 @@
    "vendor": "Cherry",
    "url": "https://www.keebzncables.com/products/cherry-brown-mx2a-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/cherry-keyboard-switches-default-title-cherry-hyperglide-mx-brown-tactile-switches-47015748075829.jpg?v=1745914609",
-   "price": 3.77,
+   "price": 3.76,
    "currency": "AUD",
    "pack": null,
    "available": true,
