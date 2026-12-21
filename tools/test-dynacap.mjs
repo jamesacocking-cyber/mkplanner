@@ -154,3 +154,27 @@ assert.equal(classify(P('Astro Domes by BlindAssassin'), V('Lean')).weight, 'ast
 assert.equal(classify(P('Astro Domes by BlindAssassin'), V('Astro Dome sample Pack')).sample, true);
 assert.equal(classify(P('DynaCap™ DOEMS'), V('Light')).brand, 'dynacap');
 console.log('Astro Domes OK');
+// MetaPulse
+const MP = (v) => classify(P('MetaPulse EC Parts'), V(v));
+assert.deepEqual([MP('1U Slider Pack - Standard MX - 10PCS').type, MP('1U Slider Pack - Standard MX - 10PCS').stem, MP('1U Slider Pack - Standard MX - 10PCS').pack], ['slider1u', 'mx', 10]);
+assert.equal(MP('1U Slider Pack - HHKB Integrated/Realforce MX - 10PCS'), null);
+assert.equal(MP('1U Housings - 10PCS').type, 'housing1u');
+assert.equal(MP('2U Housings - 4PCS').pack, 4);
+assert.equal(MP('2U Slider - Standard- OEM - 4PCS').stem, 'oem');
+assert.equal(MP('2U Wire - 4PCS').type, 'wire2u');
+assert.equal(MP('3U Wire-4pcs').size, 3);
+assert.deepEqual(MP('Spacebar Wire - 1 Pack (6u+6.25u+7u)').sizes, [6, 6.25, 7]);
+assert.equal(MP('Spacebar Housings and Sliders - MX - 2 Sets').type, 'stab');
+assert.equal(MP('Springs - 100 PCS').pack, 100);
+assert.equal(MP('Silencing Rings - 1 pack').type, 'rings');
+assert.equal(MP('1U Housings - 10PCS').brand, 'metapulse');
+const mpd = classify(P('MetaPulse Dome'), V('RS-55g-Version B / 70pcs'));
+assert.equal(mpd.weight, 'mp-rs-55b'); assert.equal(mpd.pack, 70);
+assert.equal(classify(P('MetaPulse Dome'), V('BS-40g / 23pcs')).weight, 'mp-bs-40');
+assert.equal(classify(P('MetaPulse Bundle'), V('60-65% / MX / RS-30g')).kind, '6065');
+assert.equal(classify(P('EM60% / GH60 EC PCB V2', { metakeebs: true }), V('Only Main Board/No DB')).type, 'pcb');
+assert.equal(classify(P('DynaCap™ 1u Housings'), V('Bone')).brand, 'dynacap');
+const mpNeeds = needs(sixty, { system: 'metapulse' });
+assert.ok(mpNeeds.some((n) => n.type === 'wire2u'));
+assert.ok(!mpNeeds.some((n) => n.type === 'screws'));
+console.log('MetaPulse OK');

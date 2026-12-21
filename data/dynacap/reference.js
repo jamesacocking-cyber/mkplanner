@@ -120,4 +120,4 @@ export const PLATE_HELP = {
 };
 
 // Shops in Australia first, then by how cheap shipping to Sydney usually is.
-export const SHOP_ORDER = ['keebzncables', 'dailyclack', 'ktechs', 'dynacap', 'cleverkeebs', 'cannonkeys', 'kbdfans', 'geon', 'prototypist', 'oblotzky', 'deskhero'];
+export const SHOP_ORDER = ['keebzncables', 'dailyclack', 'ktechs', 'metakeebs', 'dynacap', 'cleverkeebs', 'cannonkeys', 'divinikey', 'unikeys', 'kbdfans', 'geon', 'prototypist', 'oblotzky', 'monacokeys', 'deskhero'];
