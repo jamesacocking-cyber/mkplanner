@@ -15,14 +15,14 @@ Personal keyboard tools. `index.html` is the hub that links them:
 ## Plan
 
 1. **Reference data** (done): accurate layouts, case details and keycap profile shapes, in `data/`.
-2. **3D viewer** (done): pick a board, profile, set, scene, desk mat and lighting; rotate the model; render a path-traced photo.
+2. **3D viewer** (done): pick a board, set, scene, desk mat and lighting; rotate the model; render a path-traced photo.
 3. **Keycap sets from images**: map each set's kits to each board's keys and flag gaps (the base kit colours are in already).
 4. **Save and compare** sets.
 
 ## Using the viewer
 
 - **Keyboard** and, for the Constellation, **accent and plate colours** (brass, red, blue, green, lilac; plates default to black anodised on every board).
-- **Keycap profile** and **Keycap set**: GMK CYL Prussian Alert or Analog Dreams R3, each with its own kit pickers. For Prussian Alert, pick the alphas (Base kit or Cyrillic Alphas kit) and the number row (the Base kit's blue alert keys or the Alertless kit). The kit list shows how many caps of each kit the board uses.
+- **Keycap set**: GMK CYL Prussian Alert or Analog Dreams R3, each with its own kit pickers. There is no profile picker: each set is drawn in its own profile (both are GMK CYL, Cherry profile), set by `profile` in its file under `data/sets/`. For Prussian Alert, pick the alphas (Base kit or Cyrillic Alphas kit) and the number row (the Base kit's blue alert keys or the Alertless kit). The kit list shows how many caps of each kit the board uses.
 - **Scene**: a seamless studio backdrop, or one of four minimalist home offices (light oak, walnut and plaster, white, evening dark oak) with a desk, wall, monitor and a few objects. Each office picks a matching lighting preset, which you can change.
 - **Desk mat**: 900 × 450 mm, matte cloth with a stitched edge, in six pastels.
 - **Lighting**: studio softboxes (light or dark backdrop), daylight window, warm desk lamp, soft overcast, night with RGB accents, golden hour.
@@ -31,7 +31,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **Dark mode / Light mode** switches the page theme (remembered); with a studio scene the backdrop follows it.
 - On a phone the 3D view stays pinned at the top and the controls scroll underneath.
 
-URL parameters: `board` (`pangea-fullsize`, `neo65`, `constellation`), `profile` (`gmk-cherry`, `mtnu`, `pbs`, `dcs`), `set` (a set id, e.g. `olivia`), `scene` (`studio`, `oak`, `walnut`, `white`, `evening`), `mat` (`none`, `pink`, `peach`, `butter`, `mint`, `blue`, `lavender`), `light` (a preset id), `accent` / `plate` (Constellation), `legends=0`, `view` (`angled`, `top`, `front`, `side`, `bottom`), `theme` (`light`, `dark`), `photo=1`.
+URL parameters: `board` (`pangea-fullsize`, `neo65`, `constellation`), `set` (`prussian-alert`, `analog-dreams-r3`), the set's kit picks (`alphas`, `alerts`, `accent`), `scene` (`studio`, `oak`, `walnut`, `white`, `evening`), `mat` (`none`, `pink`, `peach`, `butter`, `mint`, `blue`, `lavender`), `light` (a preset id), `accent` / `plate` (Constellation), `legends=0`, `view` (`angled`, `top`, `front`, `side`, `bottom`), `theme` (`light`, `dark`), `photo=1`.
 
 ## Data
 
