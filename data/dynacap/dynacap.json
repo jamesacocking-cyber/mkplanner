@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T01:59:23.570Z",
+ "checkedAt": "2026-12-21T07:58:00.032Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93383,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2026-12-21T01:58:26.543Z",
+  "checkedAt": "2026-12-21T07:57:18.991Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -850,7 +850,7 @@
    "ok": true,
    "products": 285,
    "listings": 31,
-   "checkedAt": "2026-12-21T01:58:27.470Z"
+   "checkedAt": "2026-12-21T07:57:20.343Z"
   },
   {
    "id": "dailyclack",
@@ -861,7 +861,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2026-12-21T01:58:32.192Z"
+   "checkedAt": "2026-12-21T07:57:24.621Z"
   },
   {
    "id": "dynacap",
@@ -872,7 +872,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2026-12-21T01:58:32.635Z"
+   "checkedAt": "2026-12-21T07:57:24.861Z"
   },
   {
    "id": "cleverkeebs",
@@ -883,7 +883,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2026-12-21T01:58:32.815Z"
+   "checkedAt": "2026-12-21T07:57:25.097Z"
   },
   {
    "id": "cannonkeys",
@@ -894,7 +894,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2026-12-21T01:58:38.613Z"
+   "checkedAt": "2026-12-21T07:57:28.754Z"
   },
   {
    "id": "ktechs",
@@ -905,7 +905,7 @@
    "ok": true,
    "products": 1414,
    "listings": 69,
-   "checkedAt": "2026-12-21T01:58:47.114Z"
+   "checkedAt": "2026-12-21T07:57:32.444Z"
   },
   {
    "id": "prototypist",
@@ -916,7 +916,7 @@
    "ok": true,
    "products": 4314,
    "listings": 80,
-   "checkedAt": "2026-12-21T01:59:10.316Z"
+   "checkedAt": "2026-12-21T07:57:50.821Z"
   },
   {
    "id": "oblotzky",
@@ -927,7 +927,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2026-12-21T01:59:12.349Z"
+   "checkedAt": "2026-12-21T07:57:52.805Z"
   },
   {
    "id": "geon",
@@ -938,7 +938,7 @@
    "ok": true,
    "products": 146,
    "listings": 0,
-   "checkedAt": "2026-12-21T01:59:12.767Z"
+   "checkedAt": "2026-12-21T07:57:53.033Z"
   },
   {
    "id": "deskhero",
@@ -949,7 +949,7 @@
    "ok": true,
    "products": 1339,
    "listings": 35,
-   "checkedAt": "2026-12-21T01:59:21.534Z"
+   "checkedAt": "2026-12-21T07:57:58.062Z"
   },
   {
    "id": "kbdfans",
@@ -960,7 +960,7 @@
    "ok": true,
    "products": 444,
    "listings": 23,
-   "checkedAt": "2026-12-21T01:59:23.570Z"
+   "checkedAt": "2026-12-21T07:58:00.032Z"
   }
  ],
  "items": [
@@ -970,7 +970,7 @@
    "product": "[Pre-Order] Extra DC65 EC Kohaku PCB",
    "variant": null,
    "url": "https://www.keebzncables.com/products/dc65-ec-kohaku-pcb",
-   "price": 76.77,
+   "price": 76.79,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -984,7 +984,7 @@
    "product": "[Pre-order] Integrated 60/65% DynaPak",
    "variant": "7U Spacebar",
    "url": "https://www.keebzncables.com/products/integrated-60-65-dynapak?variant=68584153710901",
-   "price": 131.71,
+   "price": 131.75,
    "currency": "AUD",
    "available": true,
    "type": "dynapak",
@@ -1025,7 +1025,7 @@
    "product": "Dynacap Hardware Kit",
    "variant": null,
    "url": "https://www.keebzncables.com/products/dynacap-hardware-kit",
-   "price": 6.77,
+   "price": 6.78,
    "currency": "AUD",
    "available": true,
    "type": "screws",
@@ -1038,7 +1038,7 @@
    "product": "Dynacap DOEMS",
    "variant": "Light (35g)",
    "url": "https://www.keebzncables.com/products/dynacap-doems?variant=51918942994741",
-   "price": 9.78,
+   "price": 9.79,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1053,7 +1053,7 @@
    "product": "Dynacap DOEMS",
    "variant": "Medium (45g)",
    "url": "https://www.keebzncables.com/products/dynacap-doems?variant=51918943093045",
-   "price": 9.78,
+   "price": 9.79,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1068,7 +1068,7 @@
    "product": "Dynacap DOEMS",
    "variant": "Heavy (55g)",
    "url": "https://www.keebzncables.com/products/dynacap-doems?variant=51918943191349",
-   "price": 9.78,
+   "price": 9.79,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1111,7 +1111,7 @@
    "product": "Cipulot EC TKL X PCB",
    "variant": "EC TKL X SE",
    "url": "https://www.keebzncables.com/products/cipulot-ec-tkl-x-pcb?variant=52786119770421",
-   "price": 60.96,
+   "price": 60.98,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -1125,7 +1125,7 @@
    "product": "Cipulot EC 65X PCB",
    "variant": "EC65X PCB",
    "url": "https://www.keebzncables.com/products/cipulot-ec-65x-pcb?variant=52786118983989",
-   "price": 41.4,
+   "price": 41.41,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -1139,7 +1139,7 @@
    "product": "Cipulot EC Alice X PCB",
    "variant": "EC Alice X",
    "url": "https://www.keebzncables.com/products/cipulot-ec-alice-x-pcb?variant=52786117607733",
-   "price": 60.96,
+   "price": 60.98,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -1392,7 +1392,7 @@
    "product": "DynaCap 60/65% DynaPak Bundle",
    "variant": null,
    "url": "https://www.keebzncables.com/products/60-65-dynacap-bundle",
-   "price": 141.5,
+   "price": 141.53,
    "currency": "AUD",
    "available": true,
    "type": "dynapak",
@@ -1407,7 +1407,7 @@
    "product": "Cipulot EC 60X-SE PCBs and Bundles",
    "variant": "EC60X-SE PCB",
    "url": "https://www.keebzncables.com/products/cipulot-ec-pcbs-and-daughterboards?variant=51233368899893",
-   "price": 60.96,
+   "price": 60.98,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -4744,7 +4744,7 @@
    "product": "Kohaku Dynacap EC Plate Kit (Group Buy)",
    "variant": "Kohaku Dynacap EC Plate Kit - Split Backspace",
    "url": "https://prototypist.net/products/kohaku-dynacap-ec-plate-kit-group-buy?variant=57675515691386",
-   "price": 202,
+   "price": 201,
    "currency": "GBP",
    "available": true,
    "type": "plate",
@@ -4758,7 +4758,7 @@
    "product": "Kohaku Dynacap EC Plate Kit (Group Buy)",
    "variant": "Kohaku Dynacap EC Plate Kit - Full Backspace",
    "url": "https://prototypist.net/products/kohaku-dynacap-ec-plate-kit-group-buy?variant=57675515724154",
-   "price": 202,
+   "price": 201,
    "currency": "GBP",
    "available": true,
    "type": "plate",
@@ -5371,7 +5371,7 @@
    "product": "Gehirn60 Keyboard Kit Addons (Group Buy)",
    "variant": "DynaCap® DynaPak",
    "url": "https://prototypist.net/products/group-buy-gehirn60-keyboard-kit-addons?variant=56481674133882",
-   "price": 189,
+   "price": 188,
    "currency": "GBP",
    "available": false,
    "type": "dynapak",
