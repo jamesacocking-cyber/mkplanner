@@ -134,13 +134,18 @@ Setup: create an application in the Discord Developer Portal, turn on **Message 
 
 - **Photos**: add, drop or paste them; tick the ones to use and move one to the front. *Try with sample renders* loads three renders from the 3D viewer (`src/img/wallpaper-samples/`).
 - **Screens**: ultrawide 3440 × 1440 and 2560 × 1080, 32:9 5120 × 1440, 4K, QHD, 5K, MacBook Pro 14", recent iPhones, Pixel Pro XL and Galaxy S25 Ultra, or a custom size. Phone sizes can show a lock screen clock in the preview (it isn't in the file).
-- **Cut-out scenes**: each ticked photo (up to four) is deep etched in the browser with IMG.LY's open-source background remover (`vendor/background-removal/`, AGPL; the ISNet model, about 80 MB, downloads once from IMG.LY's CDN and is cached; the cut-out is saved with the photo). The boards are then set into a generated scene, code in `src/wallpaper-scenes.js`:
-  - *Hyper bloom*: oversized glowing flowers in soft and sharp focus, bokeh and a light bloom (moods: sunset magenta, electric orchid, citrus jungle).
-  - *Neo noir micro industrial*: dark drafting grid, spotlight, neon rim light and floor reflection, rain, micro type spec block, callouts, barcode and hazard tape.
-  - *Hyper individualism*: clashing colour fields, giant title type, pattern panels, torn notes, marker scribbles, starbursts and die-cut sticker boards with tape.
-  - *Digi-cute*: pastel pixel grid, retro OS windows, chrome bubbles, pixel hearts, blob faces, the mascot and a speech bubble.
-  Each style comes in **five versions per monthly edition** (`data/wallpaper/editions/<YYYY-MM>.json`, listed in `index.json`; older editions stay selectable). A version is a set of parameters for its style; see [docs/wallpaper-editions.md](docs/wallpaper-editions.md). A scheduled run designs the next month's edition on the 1st and opens a pull request.
-  Every scene has board size and tilt, version colours or colours from the board, a decoration amount, and Shuffle for a new layout. The selected board has corner handles to resize it and a round handle to turn it (desktop and touch). The title and second line are set into the design. Drag a board to move it, scroll or pinch to resize, Shift + scroll to tilt.
+- **Cut-out scenes**: each ticked photo (up to four) is deep etched in the browser with IMG.LY's open-source background remover (`vendor/background-removal/`, AGPL; the ISNet model, about 80 MB, downloads once from IMG.LY's CDN and is cached; the cut-out is saved with the photo, and a tilted photo is straightened automatically). The boards are then set into a generated scene in one of nine styles, each with five completely different layouts (code in `src/scenes/`, one module per style):
+  - *Hyper bloom*: petal storm, macro bloom, aura glow, flower field, neon garden.
+  - *Neo noir micro industrial*: spotlight stage, blueprint, spec label, CCTV feed, film still.
+  - *Hyper individualism*: clash, zine, sticker bomb, trading card, self portrait.
+  - *Digi-cute*: kawaii desktop, pixel world, sticker sheet, Y2K chrome, kawaii crew.
+  - *Minimalism*: gallery wall, Swiss grid, mono dark, colour field, ma.
+  - *Neo-brutalism*: product card, website hero, shapes playground, grid poster, ticker tape.
+  - *Retro serif*: magazine cover, groovy sunset, letterpress ad, paperback, monogram.
+  - *Rounded UI / bento*: bento grid, frosted glass, clay toys, app of the day, dashboard.
+  - *Retrofuturism*: synthwave sunset, atomic age, mission control, green screen, pulp cover.
+  Each style comes in **five versions per monthly edition** (`data/wallpaper/editions/<YYYY-MM>.json`, listed in `index.json`; older editions stay selectable), and the five versions of a style are always five different layouts. See [docs/wallpaper-editions.md](docs/wallpaper-editions.md). A scheduled run designs the next month's edition on the 1st, adding at least one new layout per style, and opens a pull request.
+  Every scene has board size and tilt, version colours or colours from the board, a decoration amount, and Shuffle for a new layout. The selected board has corner handles to resize it and a round handle to turn it (desktop and touch), and each board keeps its own place, size and turn in every version. The title and second line are set into the design. Drag a board to move it, scroll or pinch to resize, Shift + scroll to tilt.
 - **Photo styles**: Full bleed, Floating (photo on a blurred, glowing or plain backdrop), Collage (all ticked photos, laid out to suit their shapes), Prints (scattered instant-camera prints, shuffle for a new arrangement), Keycap mosaic, Halftone, Palette card (photo and its colour swatches with hex codes).
 - **Colour**: a palette is pulled from the first photo; pick its accent. Grades (vivid, faded film, warm, cool, black and white, duotone), vignette and grain.
 - **Text**: title and second line in Helvetica, the GMK legend font (OpenCherry) or monospace.
