@@ -12,12 +12,14 @@
     (() => {
       const q = new URLSearchParams(location.search).get('theme');
       let t = q === 'dark' || q === 'light' ? q : null;
-      try { t = t ?? localStorage.getItem('mkplanner-theme'); } catch {}
-      t = t ?? 'dark'; // dark by default (James, 2026-12-18)
+      try { t = t ?? localStorage.getItem('mkplanner-theme-v2'); } catch {}
+      t = t ?? 'light'; // light with black text by default (James, 2026-12-21)
       document.documentElement.dataset.theme = t;
     })();
   </script>
   <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/nav.css">
+  <script src="src/nav.js"></script>
   <script type="importmap">
     {
       "imports": {

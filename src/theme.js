@@ -5,7 +5,7 @@ const label = () => { button.textContent = root.dataset.theme === 'dark' ? 'Ligh
 button.addEventListener('click', () => {
   const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
   root.dataset.theme = t;
-  try { localStorage.setItem('mkplanner-theme', t); } catch { /* storage unavailable */ }
+  try { localStorage.setItem('mkplanner-theme-v2', t); } catch { /* storage unavailable */ }
   label();
 });
 label();

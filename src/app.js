@@ -780,7 +780,7 @@ function updateCapsTable(board, profile, keys) {
 // app; a choice made with the in-page toggle wins over that. A studio backdrop follows the
 // theme, so the whole screen matches.
 const root = document.documentElement;
-let chosenTheme = (() => { try { return localStorage.getItem('mkplanner-theme'); } catch { return null; } })();
+let chosenTheme = (() => { try { return localStorage.getItem('mkplanner-theme-v2'); } catch { return null; } })();
 function syncTheme() {
   const theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
   $('theme').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
@@ -793,7 +793,7 @@ function syncTheme() {
 }
 function setTheme(theme) {
   chosenTheme = theme;
-  try { localStorage.setItem('mkplanner-theme', theme); } catch { /* storage unavailable */ }
+  try { localStorage.setItem('mkplanner-theme-v2', theme); } catch { /* storage unavailable */ }
   if (root.dataset.theme !== theme) root.dataset.theme = theme; // the observer syncs the rest
   else syncTheme();
 }

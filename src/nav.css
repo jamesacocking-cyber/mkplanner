@@ -1,0 +1,63 @@
+/* Site navigation (src/nav.js): orange sidebar on desktop, orange top bar with a hamburger
+   dropdown on phones and narrow windows. Black text on the orange in both light and dark mode. */
+:root { --nav-w: 232px; --nav-h: 58px; --nav-bg: #f26b1d; --nav-ink: #0d0d0d; }
+
+.sitenav { font-family: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif; background: var(--nav-bg); color: var(--nav-ink); z-index: 40; }
+.sitenav a { color: var(--nav-ink); text-decoration: none; }
+.sitenav-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sitenav-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 21px; letter-spacing: -0.03em; }
+.sitenav-brand img { width: 40px; height: auto; }
+.sitenav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.sitenav li a {
+  display: flex; align-items: baseline; gap: 12px; padding: 10px 12px; border-radius: 8px;
+  font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2;
+}
+.sitenav li a .n { font: 600 11px/1 "Geist Mono", ui-monospace, Menlo, monospace; letter-spacing: .06em; opacity: .6; }
+.sitenav li a:hover { background: rgb(0 0 0 / .1); }
+.sitenav li a[aria-current="page"] { background: var(--nav-ink); color: var(--nav-bg); }
+.sitenav li a[aria-current="page"] .n { opacity: .8; }
+.sitenav a:focus-visible, .sitenav button:focus-visible { outline: 2px solid var(--nav-ink); outline-offset: 2px; }
+.sitenav-foot { margin-top: auto; padding: 16px 12px 4px; border-top: 1px solid rgb(0 0 0 / .18); }
+.sitenav .theme-toggle, .sitenav button.theme-toggle {
+  width: 100%; padding: 8px 12px; border: 1.5px solid var(--nav-ink) !important; border-radius: 8px;
+  background: transparent !important; color: var(--nav-ink) !important; font: 600 12px/1.2 "Geist Mono", ui-monospace, Menlo, monospace;
+  letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+}
+.sitenav .theme-toggle:hover { background: rgb(0 0 0 / .1) !important; }
+.sitenav-burger {
+  display: none; width: 44px; height: 44px; padding: 11px 10px; border: 0; border-radius: 8px; background: transparent;
+  cursor: pointer; flex-direction: column; justify-content: space-between;
+}
+.sitenav-burger span { display: block; height: 2.5px; border-radius: 2px; background: var(--nav-ink); transition: transform .2s, opacity .2s; }
+.sitenav.open .sitenav-burger span:nth-child(1) { transform: translateY(9.75px) rotate(45deg); }
+.sitenav.open .sitenav-burger span:nth-child(2) { opacity: 0; }
+.sitenav.open .sitenav-burger span:nth-child(3) { transform: translateY(-9.75px) rotate(-45deg); }
+.sitenav-moved { display: none !important; }
+
+/* Desktop: fixed sidebar down the left; the page sits to its right. */
+@media (min-width: 900px) {
+  html.has-sitenav body { padding-left: var(--nav-w); }
+  .sitenav { position: fixed; inset: 0 auto 0 0; width: var(--nav-w); display: flex; flex-direction: column; padding: 22px 14px 18px; overflow-y: auto; }
+  .sitenav-bar { padding: 0 12px 22px; }
+  .sitenav-menu { display: flex; flex-direction: column; flex: 1; }
+}
+
+/* Phones: orange bar across the top that stays put, menu drops down under it. */
+@media (max-width: 899px) {
+  .sitenav { position: sticky; top: 0; order: -2; flex: none; width: 100%; }
+  .sitenav-bar { height: var(--nav-h); padding: 0 8px 0 16px; }
+  .sitenav-brand { font-size: 19px; }
+  .sitenav-brand img { width: 34px; }
+  .sitenav-burger { display: flex; }
+  .sitenav-menu {
+    display: none; position: absolute; left: 0; right: 0; top: var(--nav-h); background: var(--nav-bg);
+    padding: 6px 10px 14px; box-shadow: 0 14px 24px rgb(0 0 0 / .28); max-height: calc(100dvh - var(--nav-h)); overflow-y: auto;
+  }
+  .sitenav.open .sitenav-menu { display: block; }
+  .sitenav li a { padding: 13px 12px; font-size: 16px; }
+  .sitenav-foot { padding: 12px 2px 2px; margin-top: 8px; }
+  /* things that stick to the top of a page sit under the bar instead */
+  html.has-sitenav body > main { top: var(--nav-h); }
+  html.has-sitenav .stage { top: calc(var(--nav-h) + 12px); }
+  html.has-sitenav .summary-card { top: calc(var(--nav-h) + 16px); }
+}
