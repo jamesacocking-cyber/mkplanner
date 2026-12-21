@@ -9,7 +9,7 @@
     ['switches.html', 'New tactile switches'],
     ['groupbuys.html', 'Group buys'],
     ['planner.html', 'Build planner'],
-    ['dynacap.html', 'Dynacap builds'],
+    ['ec.html', 'EC builder'],
     ['wallpaper.html', 'Wallpapers'],
   ];
   const root = document.documentElement;

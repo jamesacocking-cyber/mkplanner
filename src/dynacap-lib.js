@@ -1,4 +1,4 @@
-// Shared logic for the Dynacap build planner (dynacap.html) and its shop reader
+// Shared logic for the EC builder (ec.html: DynaCap and MetaPulse) and its shop reader
 // (tools/update-dynacap.mjs): what a shop listing is, how many parts a layout needs, and what
 // the cheapest way to buy them is in AUD.
 //
@@ -160,29 +160,55 @@ export function classify(product, variant = {}) {
 // MetaPulse (MetaKeebs) listings: most are variants of one "EC Parts" product
 // ("1U Slider Pack - Standard MX - 10PCS", "2U Housings - 4PCS", "Spacebar Wire - 1 Pack (6u+6.25u+7u)").
 // stem: mx (MX keycaps) or oem (Topre keycaps); hhkb: sliders for HHKB/Realforce housings.
+// Dome weight from a MetaPulse listing: "RS-55g-Version A", "BHS-75g" (a typo for BS), "Red Series - 35g",
+// "RS / 55g B", "RS-55g (A)"; Monacokeys puts the series in the title and "55 g-B" in the variant.
+export function mpWeight(text, title = '') {
+  const s = String(text);
+  const series = (t) => /\b(?:BH?S|Blue Series)\b/i.test(t) ? 'bs' : /\b(?:RS|Red Series)\b/i.test(t) ? 'rs' : null;
+  const ser = series(s) ?? series(title);
+  const g = s.match(/(\d{2})\s?g\b[\s-]*(?:version\s*)?\(?([AB])?\b/i) ?? s.match(/\b(?:BH?S|RS)[\s-]?(\d{2})\b/i);
+  if (!ser || !g) return null;
+  return `mp-${ser}-${g[1]}${(g[2] ?? '').toLowerCase()}`;
+}
+
+// Board named in a MetaPulse plate or kit listing. Shops put it in the variant ("GH60 - ANSI - …",
+// "MX / RS-35g / GH60 - ANSI") or the title ("Snake60 extra EC Plate"); a title such as
+// "Snake/Toro/GH60 Extra Plate" names three, so the variant goes first.
+const MP_BOARDS = [[/\bgh\s?60\b/i, 'GH60'], [/\bsnake\s?(?:60)?\b/i, 'Snake60'], [/\btoro\s?(?:60)?\b/i, 'Toro60'], [/\btofu\s?60\b/i, 'Tofu60'],
+  [/\bnexus\s?60\b/i, 'Nexus 60'], [/\bkraze\s?65\b/i, 'Kraze65']];
+export function mpBoard(title, vt) {
+  for (const t of [vt, title]) {
+    if (!t) continue;
+    const hits = MP_BOARDS.filter(([re]) => re.test(t));
+    if (hits.length === 1) return hits[0][1];
+  }
+  return null;
+}
+
 function classifyMetaPulse(title, vt, all) {
   const v = vt || title;
-  const stem = /\bmx\b/i.test(v) ? 'mx' : /\boem\b/i.test(v) ? 'oem' : null;
-  const n = (d) => { const m = v.match(/(\d{1,3})\s?(?:pcs|pieces)/i); return m ? Number(m[1]) : d; };
+  const both = `${title} ${vt ?? ''}`;
+  const stem = /\bmx\b/i.test(v) ? 'mx' : /\boem\b/i.test(v) ? 'oem' : /\bmx\b/i.test(title) ? 'mx' : /\boem\b/i.test(title) ? 'oem' : null;
+  const n = (d) => { const m = v.match(/(\d{1,3})\s?(?:pcs|pieces|st\u00fcck)/i); return m ? Number(m[1]) : d; };
   if (/sample/i.test(all)) return null;
+  if (/custom/i.test(title)) return null; // MetaKeebs' custom plate service: listed under plate help instead
   if (/bundle|ready-to-build|kit\b/i.test(title)) {
-    const layout = /full/i.test(v) ? 'Full size' : /80/.test(v) ? 'TKL' : /60|65/.test(v) ? '6065' : null;
     const kit = /ready-to-build|kit\b/i.test(title);
-    const dm = v.match(/\b(RS|BS)[\s-]?(\d{2})g?(?:[\s-]*version\s?([AB]))?/i);
-    return { type: 'bundle', kind: kit ? 'board' : layout, stem, board: kit ? boardFrom(title.replace(/^ec-?/i, '')) : null,
-      weight: dm ? `mp-${dm[1].toLowerCase()}-${dm[2]}${(dm[3] ?? '').toLowerCase()}` : null };
+    const rest = v.replace(/\d{2}\s?g\b/gi, ' ').replace(/\b(?:BH?S|RS)[\s-]?\d{2}/gi, ' ');
+    const layout = /full/i.test(rest) ? 'Full size' : /\b80\b/.test(rest) ? 'TKL' : /\b6[05]\b/.test(rest) ? '6065' : /\bpad\b/i.test(rest) ? 'pad' : null;
+    return { type: 'bundle', kind: kit ? 'board' : layout, stem, board: kit ? (mpBoard(title, vt) ?? boardFrom(title.replace(/^ec-?|ready-to-build/gi, ' '))) : null,
+      weight: mpWeight(v, title) };
   }
   if (/\bdomes?\b/i.test(title)) {
-    const dm = v.match(/\b(RS|BS)[\s-]?(\d{2})g?(?:[\s-]*version\s?([AB]))?/i) ?? title.match(/\b(RS|BS)\b/i);
-    const q = v.match(/(\d{2,3})\s?pcs/i);
-    if (!dm) return null;
-    const g = dm[2] ?? (v.match(/(\d{2})\s?g/i)?.[1]);
-    if (!g) return null;
-    return { type: 'domes', weight: `mp-${dm[1].toLowerCase()}-${g}${(dm[3] ?? '').toLowerCase()}`, pack: q ? Number(q[1]) : 23 };
+    const weight = mpWeight(v, title);
+    if (!weight) return null;
+    return { type: 'domes', weight, pack: n(23) };
   }
-  if (/plate/i.test(v) || /plate/i.test(title)) return { type: 'plate', board: boardFrom(v.replace(/plates?|ansi|iso|wk|wkl|hhkb|split.*$|6\.25u?|7u?/gi, ' ')) ?? boardFrom(title), thickness: 1.2 };
+  if (/plate/i.test(both)) return { type: 'plate', board: mpBoard(title, vt) ?? boardFrom(title), thickness: 1.2,
+    ...(/alumin/i.test(both) ? { material: 'aluminium' } : {}) };
   if (/\bpcb\b|daughter/i.test(all)) return /^\(extra\)/i.test(vt) ? null : { type: 'pcb', family: null, name: title };
   if (/hhkb|realforce/i.test(v) && /slider/i.test(v)) return null; // for HHKB/Realforce housings only
+  if (/(?:housing|slider|wire)s?\s*\+/i.test(v)) return null; // Monacokeys' mixed packs: counts unclear
   if (/1u\s*slider/i.test(v)) return { type: 'slider1u', stem, pack: n(10) };
   if (/1u\s*housing/i.test(v)) return { type: 'housing1u', pack: n(10) };
   if (/2u\s*housing/i.test(v)) return { type: 'housing2u', pack: n(4) };

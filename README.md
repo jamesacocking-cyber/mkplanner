@@ -5,7 +5,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **3D keycap viewer** (`viewer.html`): preview GMK keycap sets on my own keyboards in 3D.
 - **Wallpaper creator** (`wallpaper.html`): make desktop and phone wallpapers from photos of my boards. See [Wallpaper creator](#wallpaper-creator).
 - **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
-- **Dynacap builds** (`dynacap.html`): for one of my boards or any board I search for, whether there's a DynaCap plate file, how many housings it needs, which EC PCB fits and where it's in stock, and the cost of the DynaCap parts, plate and PCB in AUD. See [Dynacap builds](#dynacap-builds).
+- **EC builder** (`ec.html`, was `dynacap.html`): pick DynaCap or MetaPulse, then for one of my boards or any board I search for, whether there's a plate file for that system, how many housings it needs, which EC PCB fits and where it's in stock, and the cost of the parts, plate and PCB in AUD. See [EC builder](#ec-builder).
 - **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with dates, prices in AUD, where to buy and the organiser's latest update. See [Group buy tracker](#group-buy-tracker).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
@@ -162,9 +162,9 @@ Setup: create an application in the Discord Developer Portal, turn on **Message 
 - **Text**: title and second line in Helvetica, the GMK legend font (OpenCherry) or monospace.
 - Drag the preview to move a photo inside its frame; scroll or pinch to zoom. **Download** saves a PNG or JPEG at full size; on a phone *Save to Photos…* opens the share sheet.
 
-## Dynacap builds
+## EC builder
 
-`dynacap.html` plans a DynaCap (electro-capacitive) conversion. Pick one of my boards or search any board (Cipulot's plate-maker boards, DynaCap kits, boards on the group buy tracker, or a name you type).
+`ec.html` plans an electro-capacitive conversion with DynaCap or MetaPulse parts (`dynacap.html` redirects here). DynaCap housings clip into 1.5 mm plates with DynaCap-style cutouts; MetaPulse housings are OEM-style (Topre-type) and need 1.2 mm plates, so MetaPulse uses Cipulot's General OEM-style plate files and MetaKeebs' own GH60, Snake60 and Toro60 plates. Pick one of my boards or search any board (Cipulot's plate-maker boards, DynaCap kits, boards on the group buy tracker, or a name you type).
 
 - **Plate file**: Cipulot's EC plate maker ([Cipulot/cipulot_ec-plate-maker](https://github.com/Cipulot/cipulot_ec-plate-maker), CC BY-NC-SA 4.0) has DynaCap-style DXF plates for about 50 boards on its universal 60%, 65%, TKL and Alice EC PCBs. The page picks the layout options, links the DXF straight from Cipulot's repo and draws a preview. Boards with their own DynaCap plates (integrated plate kits, DynaPaks) are listed from the shops.
 - **Housings**: one 1u housing per key under 2u plus the middle of each spacebar, a 2u housing per 2u–2.75u key, a stabiliser pair and wire per spacebar; a slider, dome and spring per key. From the board's layout file, the plate options, or a standard size (editable).
