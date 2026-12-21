@@ -74,6 +74,7 @@ export const analogDreamsR3 = {
   id: 'analog-dreams-r3',
   name: 'GMK CYL Analog Dreams R3',
   designer: 'PWade3',
+  profile: 'gmk-cherry',
   links: {},
   kits: [
     { id: 'base', name: 'Latin Base', price: null, shown: true },

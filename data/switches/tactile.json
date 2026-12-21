@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T09:15:54.525Z",
+ "checkedAt": "2026-12-21T13:21:39.771Z",
  "seededOn": "2026-12-16",
  "count": 296,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T09:15:54.525Z",
+   "checkedAt": "2026-12-21T13:21:39.771Z",
    "count": 50
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T09:15:54.525Z",
+   "checkedAt": "2026-12-21T13:21:39.771Z",
    "count": 19
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T09:15:54.525Z",
+   "checkedAt": "2026-12-21T13:21:39.771Z",
    "count": 5
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T09:15:54.525Z",
+   "checkedAt": "2026-12-21T13:21:39.771Z",
    "count": 11
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T09:15:54.525Z",
+   "checkedAt": "2026-12-21T13:21:39.771Z",
    "count": 71
   },
   "milktooth": {
@@ -76,7 +76,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T09:15:54.525Z",
+   "checkedAt": "2026-12-21T13:21:39.771Z",
    "count": 140
   }
  },
@@ -7470,7 +7470,7 @@
    "vendor": "Wingtree",
    "url": "https://www.keebzncables.com/products/wingtree-x-yowzers-bluebell-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/bluebell_thumb_299ca274-40cf-47bd-a326-814b1499ace0.jpg?v=1796019036",
-   "price": 3.99,
+   "price": 4,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -8033,7 +8033,7 @@
    "vendor": "HMX",
    "url": "https://www.keebzncables.com/products/hmx-moonlight-silent-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/LTY02577.jpg?v=1791288312",
-   "price": 4.63,
+   "price": 4.64,
    "currency": "AUD",
    "pack": 10,
    "available": false,
@@ -8130,7 +8130,7 @@
    "vendor": "F-ROW",
    "url": "https://www.keebzncables.com/products/f-row-hollow-tips-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSC00989.jpg?v=1790666756",
-   "price": 18.84,
+   "price": 18.85,
    "currency": "AUD",
    "pack": 35,
    "available": true,
@@ -9333,7 +9333,7 @@
    "vendor": "Gateron",
    "url": "https://www.keebzncables.com/products/gateron-x-siliworks-type-r-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/Type_R_1.jpg?v=1781166025",
-   "price": 5.65,
+   "price": 5.66,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -10316,14 +10316,19 @@
    },
    "writeup": null,
    "stock": {
-    "level": "in",
-    "qty": null
+    "level": "low",
+    "qty": 38
    },
    "stockLog": [
     {
      "at": "2026-12-18T09",
      "level": "in",
      "qty": null
+    },
+    {
+     "at": "2026-12-21T13",
+     "level": "low",
+     "qty": 38
     }
    ],
    "firstSeen": "2026-12-16"
@@ -10700,7 +10705,7 @@
    "vendor": "Gateron",
    "url": "https://www.keebzncables.com/products/gateron-full-pom-smoothie-chocolate-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/Gateron_Pom_Chocolate_Smoothie_Product_WEB-1.jpg?v=1768547449",
-   "price": 37.31,
+   "price": 37.33,
    "currency": "AUD",
    "pack": 90,
    "available": true,
@@ -11543,8 +11548,8 @@
    "videos": [],
    "pageVideos": [],
    "rating": {
-    "value": 5,
-    "count": 1
+    "value": 4.5,
+    "count": 2
    },
    "writeup": null,
    "stock": {
