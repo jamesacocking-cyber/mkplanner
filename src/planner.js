@@ -4,7 +4,12 @@
 import { stabs, sizes, extraPresets } from '../data/planner/parts.js';
 import { forces, tiersFor } from './weights.js';
 import { DATA_URL, groupSwitches, toAud } from './switch-groups.js';
-import { statusNow, toAUD as gbToAud, isOceania } from './groupbuys-lib.js';
+import * as gbLib from './groupbuys-lib.js';
+
+const { statusNow, toAUD: gbToAud, isOceania } = gbLib;
+// Group buys only: no pre-orders, extras or in-stock listings (James, 2026-12-21). Uses the
+// tracker's own rule when it has one.
+const isGroupBuy = (i) => (gbLib.onTracker ? gbLib.onTracker(i) : !/pre-?order|extras|in stock/i.test(i.kind ?? ''));
 
 const $ = (id) => document.getElementById(id);
 const STORE = 'mkplanner-builds';
@@ -504,7 +509,7 @@ async function main() {
     gbLoaded = true;
     gbFx = gbData.fx;
     boards = (gbData.items ?? [])
-      .filter((i) => i.category === 'keyboards' && statusNow(i) === 'live')
+      .filter((i) => i.category === 'keyboards' && isGroupBuy(i) && statusNow(i) === 'live')
       .sort((a, b) => (a.end ?? '9999').localeCompare(b.end ?? '9999') || a.name.localeCompare(b.name));
   }
   load();
