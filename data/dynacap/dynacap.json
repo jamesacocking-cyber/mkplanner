@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T09:21:54.402Z",
+ "checkedAt": "2026-12-21T09:27:35.697Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93383,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2026-12-21T09:20:32.899Z",
+  "checkedAt": "2026-12-21T09:26:22.879Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -850,7 +850,7 @@
    "ok": true,
    "products": 285,
    "listings": 31,
-   "checkedAt": "2026-12-21T09:20:34.028Z"
+   "checkedAt": "2026-12-21T09:26:23.948Z"
   },
   {
    "id": "dailyclack",
@@ -861,7 +861,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2026-12-21T09:20:38.755Z"
+   "checkedAt": "2026-12-21T09:26:28.323Z"
   },
   {
    "id": "dynacap",
@@ -872,7 +872,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2026-12-21T09:20:39.606Z"
+   "checkedAt": "2026-12-21T09:26:29.275Z"
   },
   {
    "id": "cleverkeebs",
@@ -883,7 +883,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2026-12-21T09:20:39.877Z"
+   "checkedAt": "2026-12-21T09:26:29.475Z"
   },
   {
    "id": "cannonkeys",
@@ -894,7 +894,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2026-12-21T09:20:44.125Z"
+   "checkedAt": "2026-12-21T09:26:33.547Z"
   },
   {
    "id": "ktechs",
@@ -905,7 +905,7 @@
    "ok": true,
    "products": 1414,
    "listings": 202,
-   "checkedAt": "2026-12-21T09:20:48.952Z"
+   "checkedAt": "2026-12-21T09:26:40.865Z"
   },
   {
    "id": "prototypist",
@@ -916,7 +916,7 @@
    "ok": true,
    "products": 4315,
    "listings": 80,
-   "checkedAt": "2026-12-21T09:21:17.565Z"
+   "checkedAt": "2026-12-21T09:27:10.642Z"
   },
   {
    "id": "oblotzky",
@@ -927,7 +927,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2026-12-21T09:21:19.437Z"
+   "checkedAt": "2026-12-21T09:27:12.608Z"
   },
   {
    "id": "geon",
@@ -938,7 +938,7 @@
    "ok": true,
    "products": 146,
    "listings": 0,
-   "checkedAt": "2026-12-21T09:21:19.903Z"
+   "checkedAt": "2026-12-21T09:27:12.873Z"
   },
   {
    "id": "deskhero",
@@ -949,7 +949,7 @@
    "ok": true,
    "products": 1339,
    "listings": 35,
-   "checkedAt": "2026-12-21T09:21:37.890Z"
+   "checkedAt": "2026-12-21T09:27:21.689Z"
   },
   {
    "id": "kbdfans",
@@ -960,7 +960,7 @@
    "ok": true,
    "products": 444,
    "listings": 24,
-   "checkedAt": "2026-12-21T09:21:40.122Z"
+   "checkedAt": "2026-12-21T09:27:23.698Z"
   },
   {
    "id": "metakeebs",
@@ -970,8 +970,8 @@
    "currency": "USD",
    "ok": true,
    "products": 56,
-   "listings": 201,
-   "checkedAt": "2026-12-21T09:21:41.035Z"
+   "listings": 197,
+   "checkedAt": "2026-12-21T09:27:24.203Z"
   },
   {
    "id": "divinikey",
@@ -982,7 +982,7 @@
    "ok": true,
    "products": 1548,
    "listings": 158,
-   "checkedAt": "2026-12-21T09:21:49.029Z"
+   "checkedAt": "2026-12-21T09:27:30.465Z"
   },
   {
    "id": "unikeys",
@@ -992,8 +992,8 @@
    "currency": "USD",
    "ok": true,
    "products": 577,
-   "listings": 84,
-   "checkedAt": "2026-12-21T09:21:51.847Z"
+   "listings": 114,
+   "checkedAt": "2026-12-21T09:27:33.422Z"
   },
   {
    "id": "monacokeys",
@@ -1003,8 +1003,8 @@
    "currency": "EUR",
    "ok": true,
    "products": 427,
-   "listings": 35,
-   "checkedAt": "2026-12-21T09:21:54.402Z"
+   "listings": 31,
+   "checkedAt": "2026-12-21T09:27:35.697Z"
   }
  ],
  "items": [
@@ -4078,7 +4078,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "mx",
    "board": null,
    "weight": "mp-rs-25",
@@ -4095,7 +4095,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "mx",
    "board": null,
    "weight": "mp-rs-30",
@@ -4112,7 +4112,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "mx",
    "board": null,
    "weight": "mp-rs-35",
@@ -4129,7 +4129,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "mx",
    "board": null,
    "weight": "mp-rs-40",
@@ -4146,7 +4146,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "mx",
    "board": null,
    "weight": "mp-rs-45",
@@ -4163,7 +4163,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "mx",
    "board": null,
    "weight": "mp-rs-55a",
@@ -4180,7 +4180,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "mx",
    "board": null,
    "weight": "mp-rs-55b",
@@ -4197,7 +4197,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "mx",
    "board": null,
    "weight": "mp-bs-40",
@@ -4214,7 +4214,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "mx",
    "board": null,
    "weight": "mp-bs-50",
@@ -4231,7 +4231,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": "6065",
+   "kind": "pad",
    "stem": "mx",
    "board": null,
    "weight": "mp-bs-65",
@@ -4248,10 +4248,10 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20260520211248_909_1copy.webp?v=1779805953"
   },
   {
@@ -4265,7 +4265,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "oem",
    "board": null,
    "weight": "mp-rs-25",
@@ -4282,7 +4282,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "oem",
    "board": null,
    "weight": "mp-rs-30",
@@ -4299,7 +4299,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "oem",
    "board": null,
    "weight": "mp-rs-35",
@@ -4316,7 +4316,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "oem",
    "board": null,
    "weight": "mp-rs-40",
@@ -4333,7 +4333,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "oem",
    "board": null,
    "weight": "mp-rs-45",
@@ -4350,7 +4350,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "oem",
    "board": null,
    "weight": "mp-rs-55a",
@@ -4367,7 +4367,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "oem",
    "board": null,
    "weight": "mp-rs-55b",
@@ -4384,7 +4384,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "oem",
    "board": null,
    "weight": "mp-bs-40",
@@ -4401,7 +4401,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "oem",
    "board": null,
    "weight": "mp-bs-50",
@@ -4418,7 +4418,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": "6065",
+   "kind": "pad",
    "stem": "oem",
    "board": null,
    "weight": "mp-bs-65",
@@ -4435,10 +4435,10 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": null,
+   "kind": "pad",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20260520211248_909_1copy.webp?v=1779805953"
   },
   {
@@ -4625,7 +4625,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20260520211248_909_1copy.webp?v=1779805953"
   },
   {
@@ -4812,7 +4812,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20260520211248_909_1copy.webp?v=1779805953"
   },
   {
@@ -5221,7 +5221,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake60 only",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005.webp?v=1776357122"
   },
@@ -5236,7 +5236,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake60 L only",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005.webp?v=1776357122"
   },
@@ -5251,7 +5251,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake60 only",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005.webp?v=1776357122"
   },
@@ -5266,7 +5266,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake60 only",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005.webp?v=1776357122"
   },
@@ -5281,7 +5281,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake60 L only",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005.webp?v=1776357122"
   },
@@ -5296,7 +5296,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake60 only",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005.webp?v=1776357122"
   },
@@ -5311,7 +5311,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "GH60 Full Backspace Full Right Shift Only",
+   "board": "GH60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005.webp?v=1776357122"
   },
@@ -5326,7 +5326,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "GH60 Full Backspace",
+   "board": "GH60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005.webp?v=1776357122"
   },
@@ -5356,7 +5356,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "GH60 Full Backspace Only",
+   "board": "GH60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005.webp?v=1776357122"
   },
@@ -5371,7 +5371,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "GH60 Full Backspace Only",
+   "board": "GH60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005.webp?v=1776357122"
   },
@@ -5644,7 +5644,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": "mp-rs-55",
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005_a2f8171e-f587-46dc-a125-5901aced9e5a.webp?v=1776357176"
   },
   {
@@ -5661,7 +5661,7 @@
    "kind": "TKL",
    "stem": "mx",
    "board": null,
-   "weight": "mp-rs-55",
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005_a2f8171e-f587-46dc-a125-5901aced9e5a.webp?v=1776357176"
   },
   {
@@ -5678,7 +5678,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": "mp-rs-55",
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005_a2f8171e-f587-46dc-a125-5901aced9e5a.webp?v=1776357176"
   },
   {
@@ -5695,7 +5695,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": "mp-rs-55",
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005_a2f8171e-f587-46dc-a125-5901aced9e5a.webp?v=1776357176"
   },
   {
@@ -5712,7 +5712,7 @@
    "kind": "TKL",
    "stem": "mx",
    "board": null,
-   "weight": "mp-rs-55",
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005_a2f8171e-f587-46dc-a125-5901aced9e5a.webp?v=1776357176"
   },
   {
@@ -5729,7 +5729,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": "mp-rs-55",
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005_a2f8171e-f587-46dc-a125-5901aced9e5a.webp?v=1776357176"
   },
   {
@@ -6205,7 +6205,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": "mp-rs-55",
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005_a2f8171e-f587-46dc-a125-5901aced9e5a.webp?v=1776357176"
   },
   {
@@ -6222,7 +6222,7 @@
    "kind": "TKL",
    "stem": "oem",
    "board": null,
-   "weight": "mp-rs-55",
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005_a2f8171e-f587-46dc-a125-5901aced9e5a.webp?v=1776357176"
   },
   {
@@ -6239,7 +6239,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": "mp-rs-55",
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005_a2f8171e-f587-46dc-a125-5901aced9e5a.webp?v=1776357176"
   },
   {
@@ -6256,7 +6256,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": "mp-rs-55",
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005_a2f8171e-f587-46dc-a125-5901aced9e5a.webp?v=1776357176"
   },
   {
@@ -6273,7 +6273,7 @@
    "kind": "TKL",
    "stem": "oem",
    "board": null,
-   "weight": "mp-rs-55",
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005_a2f8171e-f587-46dc-a125-5901aced9e5a.webp?v=1776357176"
   },
   {
@@ -6290,7 +6290,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": "mp-rs-55",
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/20250917_9_0005_a2f8171e-f587-46dc-a125-5901aced9e5a.webp?v=1776357176"
   },
   {
@@ -9029,8 +9029,9 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "MetaPulse Black Aluminum",
+   "board": "Tofu60",
    "thickness": 1.2,
+   "material": "aluminium",
    "image": "https://cdn.shopify.com/s/files/1/1473/3902/files/1111_047a9e3e-72b2-4654-be51-aacd8a10ac51.jpg?v=1795069977"
   },
   {
@@ -9329,66 +9330,6 @@
   },
   {
    "shop": "metakeebs",
-   "id": "metakeebs:50171104723201",
-   "product": "Custom Plate & DXF Modification Service",
-   "variant": "Custom Plate Production / 40/60/80%",
-   "url": "https://metakeebs.com/products/custom-plate-dxf-modification-service?variant=50171104723201",
-   "price": 25,
-   "currency": "USD",
-   "available": true,
-   "brand": "metapulse",
-   "type": "plate",
-   "board": "Custom Production / 40/60/80%",
-   "thickness": 1.2,
-   "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-SRF_74350c04-1a2b-4e9a-ab68-5c6cfbd25685.png?v=1786353327"
-  },
-  {
-   "shop": "metakeebs",
-   "id": "metakeebs:50171104755969",
-   "product": "Custom Plate & DXF Modification Service",
-   "variant": "Custom Plate Production / 100%",
-   "url": "https://metakeebs.com/products/custom-plate-dxf-modification-service?variant=50171104755969",
-   "price": 30,
-   "currency": "USD",
-   "available": true,
-   "brand": "metapulse",
-   "type": "plate",
-   "board": "Custom Production / 100%",
-   "thickness": 1.2,
-   "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-SRF_74350c04-1a2b-4e9a-ab68-5c6cfbd25685.png?v=1786353327"
-  },
-  {
-   "shop": "metakeebs",
-   "id": "metakeebs:50171104788737",
-   "product": "Custom Plate & DXF Modification Service",
-   "variant": "Custom DXF Mod + Plate Production / 40/60/80%",
-   "url": "https://metakeebs.com/products/custom-plate-dxf-modification-service?variant=50171104788737",
-   "price": 30,
-   "currency": "USD",
-   "available": true,
-   "brand": "metapulse",
-   "type": "plate",
-   "board": "Custom DXF Mod Production / 40/60/80%",
-   "thickness": 1.2,
-   "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-SRF_74350c04-1a2b-4e9a-ab68-5c6cfbd25685.png?v=1786353327"
-  },
-  {
-   "shop": "metakeebs",
-   "id": "metakeebs:50171104821505",
-   "product": "Custom Plate & DXF Modification Service",
-   "variant": "Custom DXF Mod + Plate Production / 100%",
-   "url": "https://metakeebs.com/products/custom-plate-dxf-modification-service?variant=50171104821505",
-   "price": 35,
-   "currency": "USD",
-   "available": true,
-   "brand": "metapulse",
-   "type": "plate",
-   "board": "Custom DXF Mod Production / 100%",
-   "thickness": 1.2,
-   "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-SRF_74350c04-1a2b-4e9a-ab68-5c6cfbd25685.png?v=1786353327"
-  },
-  {
-   "shop": "metakeebs",
    "id": "metakeebs:48496227287297",
    "product": "[Pre-Order] Snake/Toro/GH60 Extra Plate",
    "variant": "GH60 - ANSI - Full Backspace - Full Right Shift - 6.25U",
@@ -9398,7 +9339,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "GH60 Full Backspace Full Right Shift",
+   "board": "GH60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-FRF.png?v=1775753113"
   },
@@ -9413,7 +9354,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "GH60 Full Backspace",
+   "board": "GH60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-FRF.png?v=1775753113"
   },
@@ -9443,7 +9384,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "GH60 Full Backspace Full Right Shift",
+   "board": "GH60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-FRF.png?v=1775753113"
   },
@@ -9473,7 +9414,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-FRF.png?v=1775753113"
   },
@@ -9488,7 +9429,7 @@
    "available": true,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake L",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-FRF.png?v=1775753113"
   },
@@ -9503,7 +9444,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-FRF.png?v=1775753113"
   },
@@ -9518,7 +9459,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-FRF.png?v=1775753113"
   },
@@ -9533,7 +9474,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake L",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-FRF.png?v=1775753113"
   },
@@ -9548,7 +9489,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-FRF.png?v=1775753113"
   },
@@ -9563,7 +9504,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Toro",
+   "board": "Toro60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Plate-GH60-FBS-FRF.png?v=1775753113"
   },
@@ -9775,7 +9716,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9792,7 +9733,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9809,7 +9750,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9826,7 +9767,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9843,7 +9784,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9860,7 +9801,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9877,7 +9818,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9894,7 +9835,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9911,7 +9852,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9928,7 +9869,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9945,7 +9886,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9962,7 +9903,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9979,7 +9920,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -9996,7 +9937,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -10013,7 +9954,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -10030,7 +9971,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -10047,7 +9988,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -10064,7 +10005,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -10081,7 +10022,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -10098,7 +10039,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Toro Ready to build",
+   "board": "Toro60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-6.25U-ISO.png?v=1775715886"
   },
@@ -10115,7 +10056,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10132,7 +10073,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10149,7 +10090,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10166,7 +10107,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10183,7 +10124,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10200,7 +10141,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10217,7 +10158,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10234,7 +10175,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10251,7 +10192,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10268,7 +10209,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10285,7 +10226,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10302,7 +10243,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10319,7 +10260,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10336,7 +10277,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10353,7 +10294,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10370,7 +10311,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10387,7 +10328,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10404,7 +10345,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10421,7 +10362,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10438,7 +10379,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-GH60-SBS-SRF.png?v=1775715702"
   },
@@ -10455,7 +10396,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10472,7 +10413,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10489,7 +10430,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10506,7 +10447,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10523,7 +10464,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10540,7 +10481,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10557,7 +10498,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10574,7 +10515,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10591,7 +10532,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10608,7 +10549,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10625,7 +10566,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10642,7 +10583,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10659,7 +10600,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10676,7 +10617,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10693,7 +10634,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10710,7 +10651,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10727,7 +10668,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10744,7 +10685,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10761,7 +10702,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10778,7 +10719,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10795,7 +10736,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10812,7 +10753,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10829,7 +10770,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -10846,7 +10787,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0742/7479/9873/files/Build-Snake-WK-ISO.png?v=1775715546"
   },
@@ -12704,8 +12645,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12721,8 +12662,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12738,8 +12679,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12755,8 +12696,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12772,8 +12713,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12789,8 +12730,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12806,8 +12747,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12823,8 +12764,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12840,8 +12781,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12857,8 +12798,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12874,8 +12815,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12891,8 +12832,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Toro60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12908,8 +12849,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12925,8 +12866,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12942,8 +12883,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12959,8 +12900,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12976,8 +12917,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -12993,8 +12934,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13010,8 +12951,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13027,8 +12968,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13044,8 +12985,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13061,8 +13002,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13078,8 +13019,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13095,8 +13036,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Toro60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13112,8 +13053,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13129,8 +13070,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13146,8 +13087,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13163,8 +13104,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13180,8 +13121,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13197,8 +13138,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13214,8 +13155,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13231,8 +13172,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13248,8 +13189,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13265,8 +13206,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13282,8 +13223,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13299,8 +13240,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Toro60",
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13316,8 +13257,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13333,8 +13274,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13350,8 +13291,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13367,8 +13308,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13384,8 +13325,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "GH60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13401,8 +13342,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13418,8 +13359,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13435,8 +13376,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13452,8 +13393,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13469,8 +13410,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13486,8 +13427,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Snake60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13503,8 +13444,8 @@
    "type": "bundle",
    "kind": "board",
    "stem": "oem",
-   "board": "MetaPulse Ready to Build",
-   "weight": null,
+   "board": "Toro60",
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ready-to-build-ec-kits-1279620.webp?v=1775951054"
   },
   {
@@ -13521,7 +13462,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-25",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13538,7 +13479,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-30",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13555,7 +13496,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13572,7 +13513,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-40",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13589,7 +13530,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-45",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13606,7 +13547,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13623,7 +13564,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13640,7 +13581,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-40",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13657,7 +13598,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13674,7 +13615,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-65",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13691,7 +13632,7 @@
    "kind": "6065",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13708,7 +13649,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-25",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13725,7 +13666,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-30",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13742,7 +13683,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13759,7 +13700,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-40",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13776,7 +13717,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-45",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13793,7 +13734,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13810,7 +13751,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13827,7 +13768,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-40",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13844,7 +13785,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13861,7 +13802,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-65",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13878,7 +13819,7 @@
    "kind": "6065",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13895,7 +13836,7 @@
    "kind": null,
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-25",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13912,7 +13853,7 @@
    "kind": null,
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-30",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13929,7 +13870,7 @@
    "kind": null,
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13946,7 +13887,7 @@
    "kind": null,
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-40",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13963,7 +13904,7 @@
    "kind": null,
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-45",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13980,7 +13921,7 @@
    "kind": null,
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -13997,7 +13938,7 @@
    "kind": null,
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14014,7 +13955,7 @@
    "kind": null,
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-40",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14031,7 +13972,7 @@
    "kind": null,
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14045,10 +13986,10 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": "6065",
+   "kind": null,
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-65",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14065,7 +14006,7 @@
    "kind": null,
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14082,7 +14023,7 @@
    "kind": null,
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-25",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14099,7 +14040,7 @@
    "kind": null,
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-30",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14116,7 +14057,7 @@
    "kind": null,
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14133,7 +14074,7 @@
    "kind": null,
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-40",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14150,7 +14091,7 @@
    "kind": null,
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-45",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14167,7 +14108,7 @@
    "kind": null,
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14184,7 +14125,7 @@
    "kind": null,
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14201,7 +14142,7 @@
    "kind": null,
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-40",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14218,7 +14159,7 @@
    "kind": null,
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14232,10 +14173,10 @@
    "available": false,
    "brand": "metapulse",
    "type": "bundle",
-   "kind": "6065",
+   "kind": null,
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-65",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14252,7 +14193,7 @@
    "kind": null,
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14269,7 +14210,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-25",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14286,7 +14227,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-30",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14303,7 +14244,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14320,7 +14261,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-40",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14337,7 +14278,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-45",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14354,7 +14295,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14371,7 +14312,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14388,7 +14329,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-40",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14405,7 +14346,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14422,7 +14363,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-65",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14439,7 +14380,7 @@
    "kind": "Full size",
    "stem": "mx",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14456,7 +14397,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-25",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14473,7 +14414,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-30",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14490,7 +14431,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14507,7 +14448,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-40",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14524,7 +14465,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-45",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14541,7 +14482,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14558,7 +14499,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14575,7 +14516,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-40",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14592,7 +14533,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14609,7 +14550,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-65",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14626,7 +14567,7 @@
    "kind": "Full size",
    "stem": "oem",
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-keyboard-bundles-3167334.webp?v=1775951050"
   },
   {
@@ -14890,7 +14831,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "GH60 Full Backspace Full Right Shift",
+   "board": "GH60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-pcbs-plates-2257939.webp?v=1775951055"
   },
@@ -14905,7 +14846,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "GH60 Full Backspace",
+   "board": "GH60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-pcbs-plates-2257939.webp?v=1775951055"
   },
@@ -14935,7 +14876,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "GH60 Full Backspace Full Right Shift",
+   "board": "GH60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-pcbs-plates-2257939.webp?v=1775951055"
   },
@@ -14980,7 +14921,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake60 L",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-pcbs-plates-2257939.webp?v=1775951055"
   },
@@ -15025,7 +14966,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Snake60 L",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-pcbs-plates-2257939.webp?v=1775951055"
   },
@@ -15055,7 +14996,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Toro60 Full Backspace",
+   "board": "Toro60",
    "thickness": 1.2,
    "image": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/metapulse-ec-pcbs-plates-2257939.webp?v=1775951055"
   },
@@ -15324,7 +15265,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "L",
+   "board": "Snake60",
    "thickness": 1.2,
    "image": null
   },
@@ -15354,7 +15295,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Full Backspace Full Right Shift",
+   "board": "GH60",
    "thickness": 1.2,
    "image": null
   },
@@ -15369,7 +15310,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Full Backspace",
+   "board": "GH60",
    "thickness": 1.2,
    "image": null
   },
@@ -15399,7 +15340,7 @@
    "available": false,
    "brand": "metapulse",
    "type": "plate",
-   "board": "Full Backspace Full Right Shift",
+   "board": "GH60",
    "thickness": 1.2,
    "image": null
   },
@@ -15642,6 +15583,456 @@
   },
   {
    "shop": "unikeys",
+   "id": "unikeys:53281339998526",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "23 Domes / BS / 40g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281339998526",
+   "price": 8,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-bs-40",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340064062",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "23 Domes / BS / 50g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340064062",
+   "price": 8,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-bs-50",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340162366",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "23 Domes / BS / 65g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340162366",
+   "price": 8,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-bs-65",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340195134",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "23 Domes / BS / 75g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340195134",
+   "price": 8,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-bs-75",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340227902",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "23 Domes / RS / 25g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340227902",
+   "price": 6.5,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-25",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340260670",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "23 Domes / RS / 30g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340260670",
+   "price": 6.5,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-30",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340293438",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "23 Domes / RS / 35g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340293438",
+   "price": 6.5,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-35",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340326206",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "23 Domes / RS / 40g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340326206",
+   "price": 6.5,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-40",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340358974",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "23 Domes / RS / 45g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340358974",
+   "price": 6.5,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-45",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340391742",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "23 Domes / RS / 50g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340391742",
+   "price": 6.5,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-50",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340653886",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "70 Domes / BS / 40g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340653886",
+   "price": 22,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-bs-40",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340719422",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "70 Domes / BS / 50g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340719422",
+   "price": 22,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-bs-50",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340817726",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "70 Domes / BS / 65g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340817726",
+   "price": 22,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-bs-65",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340850494",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "70 Domes / BS / 75g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340850494",
+   "price": 22,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-bs-75",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340883262",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "70 Domes / RS / 25g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340883262",
+   "price": 19.5,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-25",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340916030",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "70 Domes / RS / 30g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340916030",
+   "price": 19.5,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-30",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340948798",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "70 Domes / RS / 35g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340948798",
+   "price": 19.5,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-35",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281340981566",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "70 Domes / RS / 40g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281340981566",
+   "price": 19.5,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-40",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281341014334",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "70 Domes / RS / 45g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281341014334",
+   "price": 19.5,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-45",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281341047102",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "70 Domes / RS / 50g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281341047102",
+   "price": 19.5,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-50",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281341309246",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "90 Domes / BS / 40g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281341309246",
+   "price": 28,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-bs-40",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281341374782",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "90 Domes / BS / 50g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281341374782",
+   "price": 28,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-bs-50",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281341473086",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "90 Domes / BS / 65g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281341473086",
+   "price": 28,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-bs-65",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281341505854",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "90 Domes / BS / 75g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281341505854",
+   "price": 28,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-bs-75",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281341538622",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "90 Domes / RS / 25g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281341538622",
+   "price": 25,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-25",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281341571390",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "90 Domes / RS / 30g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281341571390",
+   "price": 25,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-30",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281341604158",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "90 Domes / RS / 35g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281341604158",
+   "price": 25,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-35",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281341636926",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "90 Domes / RS / 40g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281341636926",
+   "price": 25,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-40",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281341669694",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "90 Domes / RS / 45g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281341669694",
+   "price": 25,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-45",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
+   "id": "unikeys:53281341702462",
+   "product": "MetaPulse Domes Pack Pre-Order",
+   "variant": "90 Domes / RS / 50g",
+   "url": "https://unikeyboards.com/products/metapulse-domes-pack-pre-order?variant=53281341702462",
+   "price": 25,
+   "currency": "USD",
+   "available": false,
+   "brand": "metapulse",
+   "type": "domes",
+   "weight": "mp-rs-50",
+   "pack": 23,
+   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
+  },
+  {
+   "shop": "unikeys",
    "id": "unikeys:53277243867454",
    "product": "MetaPulse Bundle Pre-Order",
    "variant": "60%-65% / BS / 40g",
@@ -15654,7 +16045,7 @@
    "kind": "6065",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-40",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15671,7 +16062,7 @@
    "kind": "6065",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15688,7 +16079,7 @@
    "kind": "6065",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-65",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15705,7 +16096,7 @@
    "kind": "6065",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15722,7 +16113,7 @@
    "kind": "6065",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-25",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15739,7 +16130,7 @@
    "kind": "6065",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-30",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15756,7 +16147,7 @@
    "kind": "6065",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15773,7 +16164,7 @@
    "kind": "6065",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-40",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15790,7 +16181,7 @@
    "kind": "6065",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-45",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15807,7 +16198,7 @@
    "kind": "6065",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-50",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15824,7 +16215,7 @@
    "kind": "6065",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15841,7 +16232,7 @@
    "kind": "6065",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15858,7 +16249,7 @@
    "kind": "TKL",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-40",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15875,7 +16266,7 @@
    "kind": "TKL",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15892,7 +16283,7 @@
    "kind": "TKL",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-65",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15909,7 +16300,7 @@
    "kind": "TKL",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15926,7 +16317,7 @@
    "kind": "TKL",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-25",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15943,7 +16334,7 @@
    "kind": "TKL",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-30",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15960,7 +16351,7 @@
    "kind": "TKL",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15977,7 +16368,7 @@
    "kind": "TKL",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-40",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -15994,7 +16385,7 @@
    "kind": "TKL",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-45",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16011,7 +16402,7 @@
    "kind": "TKL",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-50",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16028,7 +16419,7 @@
    "kind": "TKL",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16045,7 +16436,7 @@
    "kind": "TKL",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16062,7 +16453,7 @@
    "kind": "Full size",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-40",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16079,7 +16470,7 @@
    "kind": "Full size",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16096,7 +16487,7 @@
    "kind": "Full size",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-65",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16113,7 +16504,7 @@
    "kind": "Full size",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-bs-75",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16130,7 +16521,7 @@
    "kind": "Full size",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-25",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16147,7 +16538,7 @@
    "kind": "Full size",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-30",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16164,7 +16555,7 @@
    "kind": "Full size",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16181,7 +16572,7 @@
    "kind": "Full size",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-40",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16198,7 +16589,7 @@
    "kind": "Full size",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-45",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16215,7 +16606,7 @@
    "kind": "Full size",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-50",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16232,7 +16623,7 @@
    "kind": "Full size",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55a",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16249,7 +16640,7 @@
    "kind": "Full size",
    "stem": null,
    "board": null,
-   "weight": null,
+   "weight": "mp-rs-55b",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/20250917_12_0005.jpg?v=1776496373"
   },
   {
@@ -16265,7 +16656,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": null
   },
@@ -16282,7 +16673,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": null
   },
@@ -16299,7 +16690,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": null
   },
@@ -16316,7 +16707,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": null
   },
@@ -16333,7 +16724,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-rs-35",
    "image": null
   },
@@ -16350,7 +16741,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "Snake60 Ready to build",
+   "board": "Snake60",
    "weight": "mp-bs-50",
    "image": null
   },
@@ -16367,7 +16758,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC02159.jpg?v=1776496296"
   },
@@ -16384,7 +16775,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC02159.jpg?v=1776496296"
   },
@@ -16401,7 +16792,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC02159.jpg?v=1776496296"
   },
@@ -16418,7 +16809,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC02159.jpg?v=1776496296"
   },
@@ -16435,7 +16826,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC02159.jpg?v=1776496296"
   },
@@ -16452,7 +16843,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC02159.jpg?v=1776496296"
   },
@@ -16469,7 +16860,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC02159.jpg?v=1776496296"
   },
@@ -16486,7 +16877,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC02159.jpg?v=1776496296"
   },
@@ -16503,7 +16894,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC02159.jpg?v=1776496296"
   },
@@ -16520,7 +16911,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": null,
-   "board": "GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC02159.jpg?v=1776496296"
   },
@@ -16635,65 +17026,6 @@
    "brand": "metapulse",
    "type": "housing1u",
    "pack": 10,
-   "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-ec-single-parts-8913414.webp?v=1776079095"
-  },
-  {
-   "shop": "monacokeys",
-   "id": "monacokeys:53704297840973",
-   "product": "Metapulse EC Single Parts",
-   "variant": "Spacebar Housing + Slider (2 Sets)",
-   "url": "https://monacokeys.de/products/metapulse-ec-single-parts?variant=53704297840973",
-   "price": 6.72,
-   "currency": "EUR",
-   "available": true,
-   "brand": "metapulse",
-   "type": "stab",
-   "stem": null,
-   "pack": 2,
-   "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-ec-single-parts-8913414.webp?v=1776079095"
-  },
-  {
-   "shop": "monacokeys",
-   "id": "monacokeys:68484365451597",
-   "product": "Metapulse EC Single Parts",
-   "variant": "1U Housing + Slider Pack",
-   "url": "https://monacokeys.de/products/metapulse-ec-single-parts?variant=68484365451597",
-   "price": 7.56,
-   "currency": "EUR",
-   "available": true,
-   "brand": "metapulse",
-   "type": "housing1u",
-   "pack": 10,
-   "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-ec-single-parts-8913414.webp?v=1776079095"
-  },
-  {
-   "shop": "monacokeys",
-   "id": "monacokeys:68484365484365",
-   "product": "Metapulse EC Single Parts",
-   "variant": "2U Slider + Housings + Wire Pack",
-   "url": "https://monacokeys.de/products/metapulse-ec-single-parts?variant=68484365484365",
-   "price": 15.55,
-   "currency": "EUR",
-   "available": true,
-   "brand": "metapulse",
-   "type": "slider2u",
-   "stem": null,
-   "pack": 4,
-   "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-ec-single-parts-8913414.webp?v=1776079095"
-  },
-  {
-   "shop": "monacokeys",
-   "id": "monacokeys:68484365517133",
-   "product": "Metapulse EC Single Parts",
-   "variant": "Spacebar Slider + Housing + Wire Pack",
-   "url": "https://monacokeys.de/products/metapulse-ec-single-parts?variant=68484365517133",
-   "price": 10.5,
-   "currency": "EUR",
-   "available": true,
-   "brand": "metapulse",
-   "type": "stab",
-   "stem": null,
-   "pack": 2,
    "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-ec-single-parts-8913414.webp?v=1776079095"
   },
   {
@@ -16896,7 +17228,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Metapulse GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-rs-35",
    "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-gh60-ec-ready-to-build-bundle-6498696.png?v=1775831071"
   },
@@ -16913,7 +17245,7 @@
    "type": "bundle",
    "kind": "board",
    "stem": "mx",
-   "board": "Metapulse GH60 Ready to build",
+   "board": "GH60",
    "weight": "mp-bs-50",
    "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-gh60-ec-ready-to-build-bundle-6498696.png?v=1775831071"
   },
@@ -16929,7 +17261,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-40",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-blue-series-bs-domes-8949853.jpg?v=1775831068"
   },
   {
@@ -16944,7 +17276,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-50",
-   "pack": 23,
+   "pack": 90,
    "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-blue-series-bs-domes-8949853.jpg?v=1775831068"
   },
   {
@@ -16959,7 +17291,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-65",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-blue-series-bs-domes-8949853.jpg?v=1775831068"
   },
   {
@@ -16974,7 +17306,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-75",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-blue-series-bs-domes-8949853.jpg?v=1775831068"
   },
   {
@@ -16989,7 +17321,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-35",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-red-series-rs-domes-6099947.jpg?v=1775831068"
   },
   {
@@ -17004,7 +17336,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-40",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-red-series-rs-domes-6099947.jpg?v=1775831068"
   },
   {
@@ -17019,7 +17351,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-45",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-red-series-rs-domes-6099947.jpg?v=1775831068"
   },
   {
@@ -17033,8 +17365,8 @@
    "available": true,
    "brand": "metapulse",
    "type": "domes",
-   "weight": "mp-rs-55",
-   "pack": 23,
+   "weight": "mp-rs-55b",
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0755/7103/6493/files/metapulse-red-series-rs-domes-6099947.jpg?v=1775831068"
   },
   {
