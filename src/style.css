@@ -128,9 +128,9 @@ h1 a.home:hover::before { color: var(--text); }
   --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
   --pixel: "Geist Pixel", var(--mono);
   --accent: #f26b1d; --accent-ink: #1a1a1a;
-  --bg: #f0f0ee; --panel: #e7e7e4; --border: transparent; --text: #1c1c1c; --muted: #6b6b6b;
-  --field: #f6f6f4; --field-border: #d6d6d2; --button: #ffffff; --button-hover: #f0f0ee;
-  --button-active: var(--accent); --button-active-text: var(--accent-ink); --row-line: #dcdcd8; --link: #c4500f;
+  --bg: #f6f3ee; --panel: #ece7df; --border: transparent; --text: #0d0d0d; --muted: #3f3f3f;
+  --field: #ffffff; --field-border: #cfc8bd; --button: #ffffff; --button-hover: #f6f3ee;
+  --button-active: var(--accent); --button-active-text: var(--accent-ink); --row-line: #d9d2c7; --link: #0d0d0d;
 }
 :root[data-theme="dark"] {
   --bg: #282828; --panel: #1c1c1c; --border: transparent; --text: #ededed; --muted: #9a9a9a;

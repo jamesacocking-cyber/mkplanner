@@ -11,10 +11,17 @@
   --pixel: "Geist Pixel", var(--mono);
   --accent: #f26b1d; --accent-ink: #1a1a1a; --amber: #e9a23b;
   --radius: 12px;
-  --bg: #f0f0ee; --panel: #e7e7e4; --card: #ffffff; --border: transparent; --text: #1c1c1c; --muted: #6b6b6b;
-  --field: #f6f6f4; --field-border: #d6d6d2; --button: #ececea; --button-hover: #e0e0dc;
-  --chip: #ececea; --link: #c4500f;
+  /* light is the default (James, 2026-12-21): orange primary, black text on warm white */
+  --bg: #f6f3ee; --panel: #ece7df; --card: #ffffff; --border: transparent; --text: #0d0d0d; --muted: #3f3f3f;
+  --field: #ffffff; --field-border: #cfc8bd; --button: #ece7df; --button-hover: #e2dbd0;
+  --chip: #ece7df; --link: #0d0d0d;
 }
+:root:not([data-theme="dark"]) a { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+:root:not([data-theme="dark"]) a:not([class]):hover { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+:root:not([data-theme="dark"]) .tool, :root:not([data-theme="dark"]) .sw, :root:not([data-theme="dark"]) .gb,
+:root:not([data-theme="dark"]) .part, :root:not([data-theme="dark"]) .summary-card, :root:not([data-theme="dark"]) .grp,
+:root:not([data-theme="dark"]) .bench { box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 0 0 1px rgb(0 0 0 / .06); }
+:root:not([data-theme="dark"]) .tool:hover { box-shadow: 0 0 0 2px var(--accent); background: var(--card); }
 :root[data-theme="dark"] {
   --bg: #282828; --panel: #222222; --card: #1c1c1c; --border: transparent; --text: #ededed; --muted: #9a9a9a;
   --field: #2f2f2c; --field-border: #3a3a37; --button: #2f2f2c; --button-hover: #3a3a37;
@@ -36,6 +43,7 @@ a { color: var(--link); text-underline-offset: 2px; }
 
 /* big pixel headings */
 .pagetitle { font: 400 64px/1 var(--pixel); text-transform: uppercase; letter-spacing: .02em; margin: 4px 0 14px; color: var(--text); }
+.pagetitle::after { content: ""; display: block; width: 64px; height: 6px; margin-top: 14px; background: var(--accent); }
 .top + .lede, .lede { font-size: 15px; }
 h2.section, .bench-head h2, .part h2, .summary-card h2, .grp-head h3, .tool h2 {
   font-family: var(--pixel); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; line-height: 1.05;
