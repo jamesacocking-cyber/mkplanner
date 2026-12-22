@@ -78,6 +78,14 @@ assert.deepEqual(merged.map((i) => i.url), ['https://x.test/article']);
 assert.deepEqual(mergeNews(merged, [], now), merged, 'nothing new, nothing changes');
 assert.equal(merged[0].added, now.toISOString());
 assert.deepEqual(mergeNews(merged, [article], new Date('2026-12-23T00:00:00Z')), merged, 'reading it again keeps when it was first gathered');
+// a sound test attached to a post isn't its picture, and doesn't linger from an earlier reading
+const [sound] = parseFeed('<item><title>T</title><link>https://kbd.news/s</link><pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate><description><![CDATA[<img src="https://kbd.news/s.jpg">]]></description><enclosure url="https://kbd.news/s.mp3" length="1" type="audio/mpeg"/></item>', sourceOf('kbdnews'));
+assert.equal(sound.image, 'https://kbd.news/s.jpg');
+const logo = (src) => `<img src="https://www.alexotos.com/wp-content/uploads/${src}">`;
+assert.equal(parseFeed(`<item><title>Keyboards</title><link>https://www.alexotos.com/k/</link><pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate><content:encoded><![CDATA[${logo('2024/05/Untitled-3-1-1.webp')}${logo('2026/09/DSC1.jpg')}]]></content:encoded></item>`, sourceOf('alexotos'))[0].image, 'https://www.alexotos.com/wp-content/uploads/2026/09/DSC1.jpg');
+const { image, ...bare } = sound;
+assert.equal(mergeNews([{ ...bare, image: 'https://kbd.news/s.mp3', added: 'before' }], [bare], now)[0].image, undefined);
+assert.equal(mergeNews([{ ...bare, added: 'before' }], [bare], now)[0].added, 'before');
 const picture = (u) => parseFeed(`<item><title>T</title><link>https://kbd.news/x</link><pubDate>Fri, 04 Sep 2026 00:00:00 +0000</pubDate><enclosure url="${u}"/></item>`, sourceOf('kbdnews'))[0].image;
 assert.equal(picture('https://cdn.mos.cms.futurecdn.net/LN8CSse-1920-80.jpg'), 'https://cdn.mos.cms.futurecdn.net/LN8CSse-970-80.jpg');
 assert.equal(picture('https://images.squarespace-cdn.com/a/cover.JPG?format=1500w'), 'https://images.squarespace-cdn.com/a/cover.JPG?format=750w');

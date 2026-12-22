@@ -12,6 +12,7 @@
     ['planner.html', 'Build planner'],
     ['ec.html', 'EC builder'],
     ['wallpaper.html', 'Wallpapers'],
+    ['typing.html', 'Typing test'],
   ];
   const root = document.documentElement;
   // The claude.ai copy of the 3D viewer is the viewer on its own, with no other pages to go to.

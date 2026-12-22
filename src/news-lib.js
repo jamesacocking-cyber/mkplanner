@@ -4,10 +4,11 @@
 // type: 'feed' is RSS or Atom; 'keebpedia' is its news page, which has no feed.
 // `about: true` keeps only stories that are about keyboards, for sites that cover other things too:
 // ones that say so in the headline or extract, or mention keyboards at least three times.
+// `logo` is the site's own logo in its posts, which isn't a picture of the story.
 export const SOURCES = [
   { id: 'kbdnews', name: 'KBD.news', kind: 'News', type: 'feed', url: 'https://kbd.news/rss.xml', site: 'https://kbd.news/' },
   { id: 'keebpedia', name: 'Keebpedia', kind: 'News', type: 'keebpedia', url: 'https://keebpedia.com/news', site: 'https://keebpedia.com/news' },
-  { id: 'alexotos', name: 'Alexotos', kind: 'Review', type: 'feed', url: 'https://www.alexotos.com/feed/', site: 'https://www.alexotos.com/', about: true, base: 3 },
+  { id: 'alexotos', name: 'Alexotos', kind: 'Review', type: 'feed', url: 'https://www.alexotos.com/feed/', site: 'https://www.alexotos.com/', about: true, base: 3, logo: /\/Untitled-3[^/]*$/ },
   { id: 'theremingoat', name: 'ThereminGoat', kind: 'Review', type: 'feed', url: 'https://www.theremingoat.com/blog?format=rss', site: 'https://www.theremingoat.com/', base: 2 },
   { id: 'prototypist', name: 'proto[Typist]', kind: 'Commentary', type: 'feed', url: 'https://prototypist.net/blogs/jaes_ramblings.atom', site: 'https://prototypist.net/blogs/jaes_ramblings', about: true, base: 3 },
   { id: 'matt3o', name: 'matt3o', kind: 'Commentary', type: 'feed', url: 'https://matt3o.com/rss.xml', site: 'https://matt3o.com/', about: true, base: 3 },
@@ -104,7 +105,7 @@ const titleKey = (t) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+
 // and a forum thread gives way to the article it is about.
 export function mergeNews(old, fresh, now = new Date(), { days = 120, max = 300 } = {}) {
   const byUrl = new Map(old.map((i) => [i.url, i]));
-  for (const i of fresh) byUrl.set(i.url, { added: now.toISOString(), ...byUrl.get(i.url), ...i });
+  for (const i of fresh) byUrl.set(i.url, { added: byUrl.get(i.url)?.added ?? now.toISOString(), ...i });
   const cutoff = now.getTime() - days * 864e5;
   const seen = new Map();
   const list = [...byUrl.values()]
@@ -157,6 +158,15 @@ export function switchType(text) {
   return tactile + linear < 5 ? '' : tactile > linear * 1.5 ? 'Tactile switch' : linear > tactile * 1.5 ? 'Linear switch' : '';
 }
 
+// A post can also attach a sound test or a video, so check that what's attached is a picture.
+function attachedPicture(block) {
+  for (const [tag] of block.matchAll(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*>/g)) {
+    const url = tag.match(/\burl="([^"]+)"/)?.[1];
+    const type = tag.match(/\b(?:type|medium)="([^"]+)"/)?.[1];
+    if (url && (type ? /^image/i.test(type) : !/\.(mp3|m4a|ogg|wav|mp4|webm|mov)(\?|$)/i.test(url))) return url;
+  }
+}
+
 export function parseFeed(xml, source) {
   const out = [];
   for (const [, , block] of xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
@@ -173,8 +183,8 @@ export function parseFeed(xml, source) {
     if (!url || !at || !title) continue;
     const desc = raw('description') || raw('summary');
     const body = raw('content:encoded') || raw('content') || desc;
-    const pic = block.match(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*url="([^"]+)"/)?.[1]
-      ?? body.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1] ?? desc.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
+    const inText = [...`${body} ${desc}`.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]);
+    const pic = [attachedPicture(block), ...inText].find((u) => u && !source.logo?.test(u));
     const section = source.forum ? plain(raw('category')) : /\bswitch(es)? review\b/i.test(title) ? switchType(plain(body)) : '';
     const summary = shorten(plain(desc) || plain(body));
     out.push(clean({
