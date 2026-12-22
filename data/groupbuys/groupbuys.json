@@ -1,16 +1,17 @@
 {
- "checkedAt": "2026-12-21T09:12:49.474Z",
+ "checkedAt": "2026-12-21T21:16:22.805Z",
  "fx": {
   "perAUD": {
-   "USD": 0.64404,
-   "EUR": 0.60129,
-   "GBP": 0.50417,
-   "CAD": 0.92989,
-   "CNY": 4.3183,
-   "SGD": 0.83831,
-   "KRW": 865.96
+   "CAD": 0.93425,
+   "CNY": 4.3459,
+   "EUR": 0.60544,
+   "GBP": 0.50701,
+   "JPY": 104.77,
+   "KRW": 864.27,
+   "SGD": 0.84362,
+   "USD": 0.64824
   },
-  "date": "2026-12-17",
+  "date": "2026-12-21",
   "source": "European Central Bank via frankfurter.dev"
  },
  "sourcesRead": [
@@ -159,6 +160,130 @@
    ]
   },
   {
+   "id": "x-gmk-rubrehose-murdered-out-2",
+   "source": "alexotos",
+   "url": "https://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keycap-set-group-buy",
+   "title": "GMK CYL Rubrehose R2 Murdered Out",
+   "name": "GMK CYL Rubrehose R2 Murdered Out",
+   "category": "keycaps",
+   "profile": "GMK",
+   "layout": null,
+   "kind": "GB",
+   "status": "live",
+   "start": "2026-12-18",
+   "end": "2027-01-18",
+   "kits": [
+    {
+     "name": "From",
+     "price": 41.67,
+     "currency": "GBP"
+    }
+   ],
+   "vendors": [],
+   "eta": "Sep 2027",
+   "designer": null,
+   "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/rubrehose-r2-murdered-out-07.jpg?v=1797420917&width=700",
+   "postedAt": "2026-12-21",
+   "firstSeen": "2026-12-19",
+   "listings": [
+    {
+     "shop": "Prototypist",
+     "region": "UK",
+     "url": "https://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keycap-set-group-buy",
+     "price": 41.67,
+     "currency": "GBP",
+     "end": "2027-01-18",
+     "source": "alexotos"
+    },
+    {
+     "shop": "Oblotzky Industries",
+     "region": "EU",
+     "url": "https://oblotzky.industries/products/gmk-cyl-rubrehose-r2-murdered-out",
+     "price": 41.18,
+     "currency": "EUR",
+     "end": null,
+     "source": "alexotos",
+     "available": true
+    },
+    {
+     "shop": "KLC",
+     "region": "KR",
+     "url": "https://klc-playground.com/products/keycap-gmk-rubrehose-r2",
+     "price": 50,
+     "currency": "USD",
+     "available": true,
+     "source": "shop:klc"
+    },
+    {
+     "shop": "GMK",
+     "region": "DE",
+     "url": "https://www.gmk.net/shop/en/gmk-cyl-rubrehose-r2-murdered-out-keycaps/gmk10159",
+     "price": null,
+     "currency": "EUR",
+     "available": false,
+     "source": "shop:gmk"
+    }
+   ],
+   "sources": [
+    "alexotos",
+    "shop:oblotzky",
+    "shop:klc",
+    "shop:gmk"
+   ],
+   "viewerSet": null
+  },
+  {
+   "id": "x-kb-vortex-x-hololive-hako-baelz-1",
+   "source": "alexotos",
+   "url": "https://prototypist.net/products/vortex-x-hololive-hakos-baelz-tkl-keyboard-group-buy",
+   "title": "Vortex x Hololive Hakos Baelz TKL Keyboard",
+   "name": "Vortex x Hololive Hakos Baelz TKL",
+   "category": "keyboards",
+   "profile": null,
+   "layout": "TKL",
+   "kind": "GB",
+   "status": "live",
+   "start": "2026-12-21",
+   "end": "2027-01-11",
+   "kits": [
+    {
+     "name": "From",
+     "price": 251.67,
+     "currency": "GBP"
+    }
+   ],
+   "vendors": [],
+   "eta": "Sep 2027",
+   "designer": null,
+   "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/2-07.png?v=1797847755&width=700",
+   "postedAt": "2026-12-21",
+   "firstSeen": "2026-12-21",
+   "sources": [
+    "alexotos"
+   ],
+   "listings": [
+    {
+     "shop": "Prototypist",
+     "region": "UK",
+     "url": "https://prototypist.net/products/vortex-x-hololive-hakos-baelz-tkl-keyboard-group-buy",
+     "price": 251.67,
+     "currency": "GBP",
+     "end": "2027-01-11",
+     "source": "alexotos"
+    }
+   ],
+   "viewerSet": null,
+   "parts": [
+    {
+     "type": "kit",
+     "name": "From",
+     "price": 251.67,
+     "currency": "GBP",
+     "source": "kits"
+    }
+   ]
+  },
+  {
    "id": "gh-127328",
    "source": "geekhack",
    "url": "https://geekhack.org/index.php?topic=127328.0",
@@ -270,62 +395,6 @@
    "category": "keycaps",
    "viewerSet": null,
    "layout": null
-  },
-  {
-   "id": "x-gmk-rubrehose-murdered-out-2",
-   "source": "shop:oblotzky",
-   "url": "https://oblotzky.industries/products/gmk-cyl-rubrehose-r2-murdered-out",
-   "title": "GMK CYL Rubrehose R2 Murdered Out",
-   "name": "GMK CYL Rubrehose R2 Murdered Out",
-   "category": "keycaps",
-   "profile": "GMK",
-   "layout": null,
-   "kind": "Pre-order",
-   "status": "live",
-   "start": "2026-12-18",
-   "end": "2027-01-18",
-   "kits": [],
-   "vendors": [],
-   "eta": "Q3 2027 (Subject to GMK production schedule)",
-   "designer": null,
-   "image": "https://cdn.shopify.com/s/files/1/0335/2087/7700/files/gmk_cyl_rubrehose_r2_murdered_out_thumbnail.jpg?v=1797586200",
-   "postedAt": "2026-12-18",
-   "firstSeen": "2026-12-19",
-   "listings": [
-    {
-     "shop": "Oblotzky Industries",
-     "region": "EU",
-     "url": "https://oblotzky.industries/products/gmk-cyl-rubrehose-r2-murdered-out",
-     "price": 41.18,
-     "currency": "EUR",
-     "available": true,
-     "source": "shop:oblotzky"
-    },
-    {
-     "shop": "KLC",
-     "region": "KR",
-     "url": "https://klc-playground.com/products/keycap-gmk-rubrehose-r2",
-     "price": 50,
-     "currency": "USD",
-     "available": true,
-     "source": "shop:klc"
-    },
-    {
-     "shop": "GMK",
-     "region": "DE",
-     "url": "https://www.gmk.net/shop/en/gmk-cyl-rubrehose-r2-murdered-out-keycaps/gmk10159",
-     "price": null,
-     "currency": "EUR",
-     "available": false,
-     "source": "shop:gmk"
-    }
-   ],
-   "sources": [
-    "shop:oblotzky",
-    "shop:klc",
-    "shop:gmk"
-   ],
-   "viewerSet": null
   },
   {
    "id": "gh-127218",
@@ -564,6 +633,15 @@
      "url": "https://keybay.tech/products/gb-ko-onibi-60",
      "price": 255,
      "currency": "CAD",
+     "end": "2027-01-15",
+     "source": "alexotos"
+    },
+    {
+     "shop": "Delta Key Co",
+     "region": "EU",
+     "url": "https://deltakeyco.com/products/ko-onibi",
+     "price": null,
+     "currency": null,
      "end": "2027-01-15",
      "source": "alexotos"
     }
@@ -853,7 +931,7 @@
     {
      "type": "kit",
      "name": "Neo80v2 Keyboard Kit",
-     "price": 182,
+     "price": 183,
      "available": true,
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1079,7 +1157,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "price": 476.47,
+     "price": 476.49,
      "currency": "GBP",
      "end": "2026-12-20",
      "source": "alexotos",
@@ -1106,7 +1184,7 @@
     {
      "type": "kit",
      "name": "BEACON 80% - WK F13 Mechanical Keyboard Kit Pre-Order",
-     "price": 476.47,
+     "price": 476.49,
      "available": true,
      "shop": "Thocc Exchange",
      "region": "UK",
@@ -1431,7 +1509,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-red-devil-r2",
-     "price": 24.12,
+     "price": 24.15,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -2259,7 +2337,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/dcs-soju-blue",
-     "price": 28.64,
+     "price": 28.68,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -2699,7 +2777,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-salamander",
-     "price": 30.15,
+     "price": 30.19,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -2875,15 +2953,6 @@
      "source": "alexotos"
     },
     {
-     "shop": "Geon Works",
-     "region": "KR",
-     "url": "https://geon.works/products/group-buy-cat-60-barebone-kit-single-cat",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
-    },
-    {
      "shop": "Divinikey",
      "region": "US",
      "url": "https://divinikey.com/products/kbdfans-cat-60-keyboard",
@@ -3039,15 +3108,6 @@
      "available": true
     },
     {
-     "shop": "Geon Works",
-     "region": "KR",
-     "url": "https://geon.works/products/group-buy-gmk-cyl-gorp-r2",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
-    },
-    {
      "shop": "Deskhero",
      "region": "CA",
      "url": "https://deskhero.ca/products/gmk-cyl-gorp",
@@ -3078,7 +3138,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-gorp-keycaps",
-     "price": 43.72,
+     "price": 43.77,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3124,11 +3184,10 @@
      "shop": "NovelKeys",
      "region": "US",
      "url": "https://novelkeys.com/collections/frontpage/products/gmk-cyl-pilot",
-     "price": 12,
-     "currency": "USD",
+     "price": null,
+     "currency": null,
      "end": null,
-     "source": "alexotos",
-     "available": true
+     "source": "alexotos"
     },
     {
      "shop": "Prototypist",
@@ -3152,15 +3211,6 @@
      "shop": "Minokeys",
      "region": "CA",
      "url": "https://minokeys.com/products/gmk-cyl-pilot",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
-    },
-    {
-     "shop": "Geon Works",
-     "region": "KR",
-     "url": "https://geon.works/products/group-buy-gmk-cyl-pilot",
      "price": null,
      "currency": null,
      "end": null,
@@ -3194,10 +3244,18 @@
      "source": "alexotos"
     },
     {
+     "shop": "Geon Works",
+     "region": null,
+     "url": null,
+     "price": null,
+     "currency": null,
+     "source": "keyatlas"
+    },
+    {
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-pilot",
-     "price": 15.83,
+     "price": 15.85,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3216,7 +3274,6 @@
     "alexotos",
     "keyatlas",
     "shop:knc",
-    "shop:novelkeys",
     "shop:gmk"
    ],
    "viewerSet": null
@@ -3520,15 +3577,6 @@
      "currency": null,
      "end": null,
      "source": "alexotos"
-    },
-    {
-     "shop": "Geon Works",
-     "region": "KR",
-     "url": "https://geon.works/products/group-buy-dcs-nights",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
     }
    ],
    "sources": [
@@ -3806,7 +3854,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-denim-r2",
-     "price": 27.89,
+     "price": 27.92,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3985,15 +4033,6 @@
      "source": "alexotos"
     },
     {
-     "shop": "Geon Works",
-     "region": "KR",
-     "url": "https://geon.works/products/group-buy-gmk-cyl-ghostship",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
-    },
-    {
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/gmk-cyl-ghostship",
@@ -4015,7 +4054,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-ghostship",
-     "price": 45.23,
+     "price": 45.28,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -4366,15 +4405,6 @@
      "currency": null,
      "end": null,
      "source": "alexotos"
-    },
-    {
-     "shop": "Geon Works",
-     "region": "KR",
-     "url": "https://geon.works/products/group-buy-sensy-seal80-dcs-night-special-edition-barebone-kit",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
     }
    ],
    "parts": [
@@ -4660,25 +4690,15 @@
      "shop": "zFrontier",
      "region": "CN",
      "url": "https://en.zfrontier.com/products/pre-order-gmk-cyl-3077",
-     "price": 39,
-     "currency": "USD",
-     "end": null,
-     "source": "alexotos",
-     "available": true
-    },
-    {
-     "shop": "Prototypist",
-     "region": "UK",
-     "url": "https://prototypist.net/products/gmk-cyl-3077-keycap-set-group-buy",
      "price": null,
      "currency": null,
      "end": null,
      "source": "alexotos"
     },
     {
-     "shop": "Geon Works",
-     "region": "KR",
-     "url": "https://geon.works/products/group-buy-gmk-cyl-3077",
+     "shop": "Prototypist",
+     "region": "UK",
+     "url": "https://prototypist.net/products/gmk-cyl-3077-keycap-set-group-buy",
      "price": null,
      "currency": null,
      "end": null,
@@ -4707,7 +4727,6 @@
     "alexotos",
     "keyatlas",
     "shop:oblotzky",
-    "shop:zfrontier",
     "shop:gmk"
    ],
    "viewerSet": null
@@ -5420,7 +5439,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-purple",
-     "price": 52.76,
+     "price": 52.83,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -5541,7 +5560,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/vortex-x-hololive-hakos-baelz-tkl-numpad-keyboard",
-     "price": 376.88,
+     "price": 377.34,
      "currency": "AUD",
      "available": false,
      "source": "shop:knc"
@@ -5551,7 +5570,7 @@
     {
      "type": "kit",
      "name": "Vortex x Hololive - Hakos Baelz TKL + Numpad Keyboard",
-     "price": 376.88,
+     "price": 377.34,
      "available": false,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -5791,7 +5810,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-burgundy-keycaps",
-     "price": 62.56,
+     "price": 62.64,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -5948,7 +5967,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-rainy-day-r3",
-     "price": 22.61,
+     "price": 22.64,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -6118,7 +6137,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-mtnu-dasher",
-     "price": 73.87,
+     "price": 73.96,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7058,7 +7077,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/nexus60",
-     "price": 150.75,
+     "price": 150.94,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7068,7 +7087,7 @@
     {
      "type": "kit",
      "name": "Nexus60 Custom Keyboard Kit",
-     "price": 150.75,
+     "price": 150.94,
      "available": true,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -7344,7 +7363,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-orange-alert",
-     "price": 41.46,
+     "price": 41.51,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
