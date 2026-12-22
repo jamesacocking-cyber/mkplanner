@@ -1,4 +1,4 @@
-// Shared logic for the Dynacap build planner (dynacap.html) and its shop reader
+// Shared logic for the EC builder (ec.html: DynaCap and MetaPulse) and its shop reader
 // (tools/update-dynacap.mjs): what a shop listing is, how many parts a layout needs, and what
 // the cheapest way to buy them is in AUD.
 //
@@ -25,6 +25,17 @@ export const ASTRO_DOMES = [
   { grams: 160, name: 'Big D', colour: 'Blue/Grey', redux: 'heavier than any Redux' },
   { grams: 500, name: 'Texas Tea', colour: 'Crude oil brown (novelty weight)', redux: null },
 ];
+// MetaPulse domes (MetaKeebs): Red Series (rounded, like OEM Hybrid Snow) and Blue Series
+// (OG BKE-like, heavier bump). Packs of 23, 70 or 90, pre-sorted 1u–4u.
+export const METAPULSE_DOMES = [
+  ...['25', '30', '35', '40', '45', '55A', '55B'].map((g) => ({ weight: `mp-rs-${g.toLowerCase()}`, label: `RS ${g.slice(0, 2)}g${g.length > 2 ? ` version ${g[2]}` : ''}`, series: 'Red' })),
+  ...['40', '50', '65', '75'].map((g) => ({ weight: `mp-bs-${g}`, label: `BS ${g}g`, series: 'Blue' })),
+];
+// EC switch systems the builder plans for.
+export const SYSTEMS = {
+  dynacap: { label: 'DynaCap', plate: 1.5, plateStyle: 'Dynacap_Style', suffix: '_Dynacap' },
+  metapulse: { label: 'MetaPulse', plate: 1.2, plateStyle: 'General_OEM_Style', suffix: '' },
+};
 export const DYNACAP_DOMES = [
   { weight: 'light', label: 'Light 35g' }, { weight: 'medium', label: 'Medium 45g' }, { weight: 'heavy', label: 'Heavy 55g' },
 ];
@@ -42,11 +53,14 @@ export const PART_TYPES = {
   gaskets: { label: 'Gaskets (1.2 mm plates)', pack: 1 },
   screws: { label: 'Plate screws', pack: 50 },
   dynapak: { label: 'DynaPak', pack: 1 },
+  wire2u: { label: '2u wires', pack: 4 },
+  bundle: { label: 'Bundle', pack: 1 },
   plate: { label: 'Plate', pack: 1 },
   pcb: { label: 'EC PCB', pack: 1 },
 };
 
 const DYNA = /dyna\s*-?\s*cap|dynapak|\bdoems?\b/i;
+const META = /meta\s*-?\s*pulse/i;
 const EC = /\bcipulot\b|\b(?:ec|dc)\s?-?(?:60|65|80|87|tkl|alice|pro)|\bdyna\s?(?:60|65)\b|electro-?\s?capacitive|\bec\b/i;
 const NOT_EC = /hall[\s-]?effect|\bhe\b|magnetic|naevies|topre\s+(?:switch|housing)|keycap/i;
 
@@ -88,6 +102,10 @@ export function classify(product, variant = {}) {
     // a bundle of a PCB with a Topre/HHKB hub board is still the PCB
     return { type: 'pcb', family: pcbFamily(all), name: vt && !/^\d/.test(vt) ? vt : title };
   }
+  if (META.test(all) || META.test(meta) || (product.metakeebs && /\bec\b|dome|em60|ready-to-build/i.test(title))) {
+    const c = classifyMetaPulse(title, vt, all);
+    return c && { brand: 'metapulse', ...c };
+  }
   // Astro Domes by BlindAssassin: EC dome strips (4 domes a strip; a pack is 8 × 1u strips and
   // 1 × 2u strip = 36 domes, one weight), not DynaCap-branded. weight: astro-<grams>.
   if (/astro\s?-?domes?/i.test(title)) {
@@ -102,10 +120,10 @@ export function classify(product, variant = {}) {
   if (/naevies|offset/i.test(all)) return null; // AEBoards' Naevies parts and plate offsets aren't DynaCap build parts
   if (/dynapak/i.test(all)) {
     const kind = /75|tkl/i.test(title) ? 'tkl-addon' : /hhkb/i.test(title) ? 'hhkb' : /integrated/i.test(title) ? 'integrated' : /60\s?\/\s?65|60%|65%/i.test(title) ? '6065' : 'board';
-    return { type: 'dynapak', kind, plus: /plus|\+/i.test(title), board: kind === 'board' ? boardFrom(title) : null };
+    return { type: 'dynapak', brand: 'dynacap', kind, plus: /plus|\+/i.test(title), board: kind === 'board' ? boardFrom(title) : null };
   }
   if (/plate/i.test(title) && !/screw/i.test(title)) {
-    return { type: 'plate', integrated: /integrated|plate kit/i.test(title), board: boardFrom(title) };
+    return { type: 'plate', brand: 'dynacap', integrated: /integrated|plate kit/i.test(title), board: boardFrom(title) };
   }
   const t = title.toLowerCase();
   let type = null;
@@ -121,7 +139,7 @@ export function classify(product, variant = {}) {
   else if (/gasket/i.test(t)) type = 'gaskets';
   else if (/screw|hardware/i.test(t)) type = 'screws';
   if (!type) return null;
-  const out = { type, pack: packOf(vt || title, type) };
+  const out = { type, brand: 'dynacap', pack: packOf(vt || title, type) };
   if (type === 'housing1u' || type === 'domes' || type === 'springs') {
     // the variant may carry the pack size instead of the title ("Light / 72")
     out.pack = packOf(vt, type) !== PART_TYPES[type].pack ? packOf(vt, type) : packOf(title, type);
@@ -137,6 +155,71 @@ export function classify(product, variant = {}) {
     out.brand = 'dynacap';
   }
   return out;
+}
+
+// MetaPulse (MetaKeebs) listings: most are variants of one "EC Parts" product
+// ("1U Slider Pack - Standard MX - 10PCS", "2U Housings - 4PCS", "Spacebar Wire - 1 Pack (6u+6.25u+7u)").
+// stem: mx (MX keycaps) or oem (Topre keycaps); hhkb: sliders for HHKB/Realforce housings.
+// Dome weight from a MetaPulse listing: "RS-55g-Version A", "BHS-75g" (a typo for BS), "Red Series - 35g",
+// "RS / 55g B", "RS-55g (A)"; Monacokeys puts the series in the title and "55 g-B" in the variant.
+export function mpWeight(text, title = '') {
+  const s = String(text);
+  const series = (t) => /\b(?:BH?S|Blue Series)\b/i.test(t) ? 'bs' : /\b(?:RS|Red Series)\b/i.test(t) ? 'rs' : null;
+  const ser = series(s) ?? series(title);
+  const g = s.match(/(\d{2})\s?g\b[\s-]*(?:version\s*)?\(?([AB])?\b/i) ?? s.match(/\b(?:BH?S|RS)[\s-]?(\d{2})\b/i);
+  if (!ser || !g) return null;
+  return `mp-${ser}-${g[1]}${(g[2] ?? '').toLowerCase()}`;
+}
+
+// Board named in a MetaPulse plate or kit listing. Shops put it in the variant ("GH60 - ANSI - …",
+// "MX / RS-35g / GH60 - ANSI") or the title ("Snake60 extra EC Plate"); a title such as
+// "Snake/Toro/GH60 Extra Plate" names three, so the variant goes first.
+const MP_BOARDS = [[/\bgh\s?60\b/i, 'GH60'], [/\bsnake\s?(?:60)?\b/i, 'Snake60'], [/\btoro\s?(?:60)?\b/i, 'Toro60'], [/\btofu\s?60\b/i, 'Tofu60'],
+  [/\bnexus\s?60\b/i, 'Nexus 60'], [/\bkraze\s?65\b/i, 'Kraze65']];
+export function mpBoard(title, vt) {
+  for (const t of [vt, title]) {
+    if (!t) continue;
+    const hits = MP_BOARDS.filter(([re]) => re.test(t));
+    if (hits.length === 1) return hits[0][1];
+  }
+  return null;
+}
+
+function classifyMetaPulse(title, vt, all) {
+  const v = vt || title;
+  const both = `${title} ${vt ?? ''}`;
+  const stem = /\bmx\b/i.test(v) ? 'mx' : /\boem\b/i.test(v) ? 'oem' : /\bmx\b/i.test(title) ? 'mx' : /\boem\b/i.test(title) ? 'oem' : null;
+  const n = (d) => { const m = v.match(/(\d{1,3})\s?(?:pcs|pieces|st\u00fcck)/i); return m ? Number(m[1]) : d; };
+  if (/sample/i.test(all)) return null;
+  if (/custom/i.test(title)) return null; // MetaKeebs' custom plate service: listed under plate help instead
+  if (/bundle|ready-to-build|kit\b/i.test(title)) {
+    const kit = /ready-to-build|kit\b/i.test(title);
+    const rest = v.replace(/\d{2}\s?g\b/gi, ' ').replace(/\b(?:BH?S|RS)[\s-]?\d{2}/gi, ' ');
+    const layout = /full/i.test(rest) ? 'Full size' : /\b80\b/.test(rest) ? 'TKL' : /\b6[05]\b/.test(rest) ? '6065' : /\bpad\b/i.test(rest) ? 'pad' : null;
+    return { type: 'bundle', kind: kit ? 'board' : layout, stem, board: kit ? (mpBoard(title, vt) ?? boardFrom(title.replace(/^ec-?|ready-to-build/gi, ' '))) : null,
+      weight: mpWeight(v, title) };
+  }
+  if (/\bdomes?\b/i.test(title)) {
+    const weight = mpWeight(v, title);
+    if (!weight) return null;
+    return { type: 'domes', weight, pack: n(23) };
+  }
+  if (/plate/i.test(both)) return { type: 'plate', board: mpBoard(title, vt) ?? boardFrom(title), thickness: 1.2,
+    ...(/alumin/i.test(both) ? { material: 'aluminium' } : {}) };
+  if (/\bpcb\b|daughter/i.test(all)) return /^\(extra\)/i.test(vt) ? null : { type: 'pcb', family: null, name: title };
+  if (/hhkb|realforce/i.test(v) && /slider/i.test(v)) return null; // for HHKB/Realforce housings only
+  if (/(?:housing|slider|wire)s?\s*\+/i.test(v)) return null; // Monacokeys' mixed packs: counts unclear
+  if (/1u\s*slider/i.test(v)) return { type: 'slider1u', stem, pack: n(10) };
+  if (/1u\s*housing/i.test(v)) return { type: 'housing1u', pack: n(10) };
+  if (/2u\s*housing/i.test(v)) return { type: 'housing2u', pack: n(4) };
+  if (/2u\s*slider/i.test(v)) return { type: 'slider2u', stem, pack: n(4) };
+  if (/2u\s*wire/i.test(v)) return { type: 'wire2u', pack: n(4) };
+  if (/3u\s*wire/i.test(v)) return { type: 'wire', size: 3, pack: n(4) };
+  if (/spacebar\s*wire/i.test(v)) return { type: 'wire', size: null, sizes: [6, 6.25, 7], pack: 1 };
+  if (/spacebar\s*housing|spacebar.*slider/i.test(v)) return { type: 'stab', stem, pack: 2 };
+  if (/spring/i.test(v)) return { type: 'springs', pack: n(100) };
+  if (/ring/i.test(v)) return { type: 'rings', pack: 120 };
+  return null;
 }
 
 // "Bauer Lite DynaCap Plate" → "Bauer Lite"; "Kohaku DynaCap EC Plate Kit" → "Kohaku".
@@ -227,7 +310,7 @@ export function countsFromSize(label) {
 
 // Parts list for a build: [{ type, need, note }]. Options: integrated (plate has housings built
 // in), thinPlate (1.2 mm plate: add gaskets), domeWeight.
-export function needs(counts, { integrated = false, thinPlate = false } = {}) {
+export function needs(counts, { integrated = false, thinPlate = false, system = 'dynacap' } = {}) {
   const keys = keysOf(counts);
   const bars = counts.bars ?? [];
   const wires = (counts.wires?.length ? counts.wires : bars).map((u) => (u >= 6.75 ? 7 : u >= 6.1 ? 6.25 : u >= 5 ? 6 : 3));
@@ -237,6 +320,7 @@ export function needs(counts, { integrated = false, thinPlate = false } = {}) {
   if (counts.two > 0) {
     if (!integrated) out.push({ type: 'housing2u', need: counts.two });
     out.push({ type: 'slider2u', need: counts.two });
+    if (system === 'metapulse') out.push({ type: 'wire2u', need: counts.two }); // MetaPulse sells 2u wires apart from the sliders
   }
   if (bars.length) out.push({ type: 'stab', need: bars.length * 2, note: `${bars.length} spacebar${bars.length > 1 ? 's' : ''}` });
   const bySize = {};
@@ -244,7 +328,8 @@ export function needs(counts, { integrated = false, thinPlate = false } = {}) {
   for (const [size, n] of Object.entries(bySize)) out.push({ type: 'wire', size: Number(size), need: n });
   out.push({ type: 'domes', need: keys });
   out.push({ type: 'springs', need: keys });
-  out.push({ type: 'rings', need: counts.one + counts.two + bars.length * 2 });
+  out.push({ type: 'rings', need: system === 'metapulse' ? 1 : counts.one + counts.two + bars.length * 2, note: system === 'metapulse' ? 'one pack: 120 × 0.5 mm, 5 × 1 mm and spacebar pads' : null });
+  if (system === 'metapulse') return out; // 1.2 mm plates: no gaskets; MetaPulse doesn't sell a screw kit
   if (thinPlate) out.push({ type: 'gaskets', need: 1 });
   if (!integrated && counts.two + bars.length > 0) out.push({ type: 'screws', need: 1, note: 'M2 screws for the 2u and stabiliser housings' });
   return out;

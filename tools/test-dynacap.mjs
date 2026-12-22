@@ -4,6 +4,7 @@ import { classify, packOf, pcbFamily, countsFromKeys, countsFromPlateOptions, ne
 import { parsePlateMaker } from './update-dynacap.mjs';
 import { boards } from '../data/boards/index.js';
 import { resolveKeys } from '../data/lib/layout.js';
+import { KITS, PLATE_HELP } from '../data/dynacap/reference.js'; // fails here if the reference file doesn't parse
 
 const P = (title, extra = {}) => ({ title, vendor: '', tags: [], ...extra });
 const V = (title) => ({ title, price: '5.00', available: true });
@@ -154,3 +155,55 @@ assert.equal(classify(P('Astro Domes by BlindAssassin'), V('Lean')).weight, 'ast
 assert.equal(classify(P('Astro Domes by BlindAssassin'), V('Astro Dome sample Pack')).sample, true);
 assert.equal(classify(P('DynaCap™ DOEMS'), V('Light')).brand, 'dynacap');
 console.log('Astro Domes OK');
+// MetaPulse
+const MP = (v) => classify(P('MetaPulse EC Parts'), V(v));
+assert.deepEqual([MP('1U Slider Pack - Standard MX - 10PCS').type, MP('1U Slider Pack - Standard MX - 10PCS').stem, MP('1U Slider Pack - Standard MX - 10PCS').pack], ['slider1u', 'mx', 10]);
+assert.equal(MP('1U Slider Pack - HHKB Integrated/Realforce MX - 10PCS'), null);
+assert.equal(MP('1U Housings - 10PCS').type, 'housing1u');
+assert.equal(MP('2U Housings - 4PCS').pack, 4);
+assert.equal(MP('2U Slider - Standard- OEM - 4PCS').stem, 'oem');
+assert.equal(MP('2U Wire - 4PCS').type, 'wire2u');
+assert.equal(MP('3U Wire-4pcs').size, 3);
+assert.deepEqual(MP('Spacebar Wire - 1 Pack (6u+6.25u+7u)').sizes, [6, 6.25, 7]);
+assert.equal(MP('Spacebar Housings and Sliders - MX - 2 Sets').type, 'stab');
+assert.equal(MP('Springs - 100 PCS').pack, 100);
+assert.equal(MP('Silencing Rings - 1 pack').type, 'rings');
+assert.equal(MP('1U Housings - 10PCS').brand, 'metapulse');
+const mpd = classify(P('MetaPulse Dome'), V('RS-55g-Version B / 70pcs'));
+assert.equal(mpd.weight, 'mp-rs-55b'); assert.equal(mpd.pack, 70);
+assert.equal(classify(P('MetaPulse Dome'), V('BS-40g / 23pcs')).weight, 'mp-bs-40');
+assert.equal(classify(P('MetaPulse Bundle'), V('60-65% / MX / RS-30g')).kind, '6065');
+assert.equal(classify(P('EM60% / GH60 EC PCB V2', { metakeebs: true }), V('Only Main Board/No DB')).type, 'pcb');
+assert.equal(classify(P('DynaCap™ 1u Housings'), V('Bone')).brand, 'dynacap');
+const mpNeeds = needs(sixty, { system: 'metapulse' });
+assert.ok(mpNeeds.some((n) => n.type === 'wire2u'));
+assert.ok(!mpNeeds.some((n) => n.type === 'screws'));
+// weights in each shop's wording
+const W = (title, v) => classify(P(title), V(v)).weight;
+assert.equal(W('H2H + H2H₂ Metapulse EC Bundles', 'Pad / MX / BHS-75g'), 'mp-bs-75');
+assert.equal(W('MetaPulse Bundles', 'MX / RS-55g (A) / 65%'), 'mp-rs-55a');
+assert.equal(W('MetaPulse Bundle Pre-Order', '80% / RS / 55g B'), 'mp-rs-55b');
+assert.equal(W('MetaPulse Ready-to-Build EC Kits', 'MX / Red Series - 35g / GH60 - ANSI'), 'mp-rs-35');
+const mono = classify(P('Metapulse Red Series RS Domes'), V('55 g-B · 70 Stück'));
+assert.equal(mono.weight, 'mp-rs-55b'); assert.equal(mono.pack, 70);
+assert.equal(classify(P('Metapulse Blue Series BS Domes'), V('40 g · 90 Stück')).weight, 'mp-bs-40');
+// bundle sizes: a 65g dome isn't a 65% bundle
+assert.equal(classify(P('H2H + H2H₂ Metapulse EC Bundles'), V('Pad / MX / BS-65g')).kind, 'pad');
+assert.equal(classify(P('H2H + H2H₂ Metapulse EC Bundles'), V('60% / OEM / RS-25g')).kind, '6065');
+assert.equal(classify(P('MetaPulse Bundles'), V('MX / BS-65g / 80%')).kind, 'TKL');
+assert.equal(classify(P('MetaPulse EC Keyboard Bundles'), V('Full Sized / MX / RS - 55g - Version A')).kind, 'Full size');
+// boards of plates and kits
+const B = (title, v) => classify(P(title, { tags: ['MetaPulse'] }), V(v)).board;
+assert.equal(B('[Pre-Order] Snake/Toro/GH60 Extra Plate', 'GH60 - ANSI - Full Backspace - Full Right Shift'), 'GH60');
+assert.equal(B('[Pre-Order] Snake/Toro/GH60 Extra Plate', 'Snake - WKL - ISO'), 'Snake60');
+assert.equal(B('[Pre-Order] Snake/Toro/GH60 Extra Plate', 'Toro'), 'Toro60');
+assert.equal(B('Snake60 extra EC Plate Pre-Order', 'WKL'), 'Snake60');
+assert.equal(B('MetaPulse Parts', 'Snake60 - ANSI WKL - Plate only'), 'Snake60');
+assert.equal(B('MetaPulse Ready-to-Build EC Kits', 'OEM / Blue Series - 50g / GH60 - ANSI'), 'GH60');
+assert.equal(B('[Pre-Order] EC-Toro Ready-to-build Kit', 'MX / RS-35g / ISO-Split Backspace-7U'), 'Toro60');
+const tofu = classify(P('Tofu60 3.0 EC Accessories'), V('MetaPulse Plate – Black Aluminum'));
+assert.equal(tofu.board, 'Tofu60'); assert.equal(tofu.material, 'aluminium');
+assert.equal(classify(P('Custom Plate & DXF Modification Service', { metakeebs: true }), V('Custom Plate Production / 100%')), null);
+assert.equal(classify(P('Metapulse EC Single Parts'), V('2U Slider + Housings + Wire Pack')), null);
+assert.ok(KITS.some((k) => k.system === 'metapulse') && PLATE_HELP.design.length > 0);
+console.log('MetaPulse OK');

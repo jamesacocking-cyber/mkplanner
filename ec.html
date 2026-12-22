@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EC builder – mkplanner</title>
+  <meta name="claude:search" content="Plan an electro-capacitive (EC) build with DynaCap or MetaPulse parts for one of my boards or any board: is there a DynaCap plate file, how many housings it needs, which EC PCB fits and where it's in stock, and the cost of the DynaCap parts, plate and PCB in Australian dollars.">
+  <script src="src/theme-init.js"></script>
+  <link rel="stylesheet" href="src/hub.css">
+  <link rel="stylesheet" href="src/planner.css">
+  <link rel="stylesheet" href="src/dynacap.css">
+  <link rel="stylesheet" href="src/skin.css">
+  <link rel="stylesheet" href="src/nav.css">
+  <script src="src/nav.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ EC builder</span></h1>
+      <button id="theme" class="theme-toggle" type="button"></button>
+    </div>
+
+    <div class="planner">
+      <div class="parts">
+        <section class="part" id="boardPart">
+          <h2>Board</h2>
+          <div class="sysseg" id="system" role="radiogroup" aria-label="EC switch system">
+            <label><input type="radio" name="system" value="dynacap"> <b>DynaCap</b> <span>1.5 mm DynaCap-style plate</span></label>
+            <label><input type="radio" name="system" value="metapulse"> <b>MetaPulse</b> <span>1.2 mm OEM-style plate</span></label>
+          </div>
+          <div class="boards" id="mine" role="radiogroup" aria-label="My boards"></div>
+          <div class="search">
+            <input id="q" type="search" placeholder="Search any board, e.g. Bauer Lite, Rin60, Chamber" aria-label="Search for a board" autocomplete="off" spellcheck="false">
+            <ul class="results" id="results" role="listbox" hidden></ul>
+          </div>
+          <p class="hint" id="boardHint"></p>
+        </section>
+
+        <section class="part" id="plateSec">
+          <h2>Plate file</h2>
+          <div id="plate"></div>
+        </section>
+
+        <section class="part" id="countSec">
+          <h2>Housings</h2>
+          <div id="counts"></div>
+        </section>
+
+        <section class="part" id="domeSec">
+          <h2>Domes</h2>
+          <p class="hint lead">The system's own domes or BlindAssassin's Astro Domes. Pick a weight to price it; the list shows who has each in stock.</p>
+          <div id="domes"></div>
+        </section>
+
+        <section class="part" id="pcbSec">
+          <h2>EC PCB</h2>
+          <div id="pcb"></div>
+        </section>
+      </div>
+
+      <aside class="summary-card" aria-label="Dynacap build cost">
+        <h2>Build cost</h2>
+        <div class="row prefs">
+          <label class="inline">Domes <select id="domeWeight" aria-label="Domes"></select></label>
+          <label class="check"><input type="checkbox" id="auFirst" checked> Australian shops first</label>
+        </div>
+        <ul class="checklist" id="checklist"></ul>
+        <dl class="totals" id="totals"></dl>
+        <div class="row">
+          <button class="btn" id="copyList" type="button">Copy list</button>
+          <span class="flash" id="flash" role="status"></span>
+        </div>
+        <p class="hint" id="costNote"></p>
+      </aside>
+    </div>
+
+    <footer>
+      Plate files come from <a href="https://github.com/Cipulot/cipulot_ec-plate-maker">Cipulot's EC plate maker</a> (CC BY-NC-SA 4.0), which makes DynaCap-style (1.5 mm) and General OEM-style (1.2 mm, for MetaPulse and other Topre-type parts) plates for Cipulot's universal 60%, 65%, TKL and Alice EC PCBs.
+      Parts, plates and PCBs are read every 6 hours from the shops DynaCap lists as <a href="https://dynacap.io/retailers">retailers</a>, <a href="https://metakeebs.com/collections/metapulse">MetaKeebs</a> and MetaPulse resellers (Divinikey, UniKeys, Monacokeys, Ktechs), and shops that sell Cipulot's PCBs; prices are converted to Australian dollars at the European Central Bank's rate.
+      Housing counts come from the board's layout: one housing, slider, dome and spring per key, 2u housings for 2u–2.75u keys, and a stabiliser pair and wire for each spacebar (the middle of a spacebar sits on a 1u housing).
+      Domes are the system's own (DynaCap DOEMS, MetaPulse Red and Blue Series) or BlindAssassin's Astro Domes. Shipping and import GST aren't included.
+    </footer>
+  </div>
+  <script src="src/theme.js"></script>
+  <script type="module" src="src/dynacap.js"></script>
+</body>
+</html>

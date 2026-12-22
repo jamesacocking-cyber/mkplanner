@@ -1,4 +1,4 @@
-// Reads what the Dynacap build planner (dynacap.html) needs and saves it to
+// Reads what the EC builder (ec.html: DynaCap and MetaPulse) needs and saves it to
 // data/dynacap/dynacap.json:
 //
 //   - Cipulot's EC plate maker (github.com/Cipulot/cipulot_ec-plate-maker): the boards that have
@@ -36,6 +36,11 @@ export const SHOPS = [
   { id: 'geon', name: 'Geon Works', url: 'https://geon.works', country: 'KR', currency: 'USD' },
   { id: 'deskhero', name: 'Deskhero', url: 'https://www.deskhero.ca', country: 'CA', currency: 'CAD' },
   { id: 'kbdfans', name: 'KBDfans', url: 'https://kbdfans.com', country: 'CN', currency: 'USD' },
+  // MetaPulse (James asked 2026-12-21): MetaKeebs makes it; Divinikey, UniKeys and Monacokeys resell it.
+  { id: 'metakeebs', name: 'MetaKeebs', url: 'https://metakeebs.com', country: 'CN', currency: 'USD' },
+  { id: 'divinikey', name: 'Divinikey', url: 'https://divinikey.com', country: 'US', currency: 'USD' },
+  { id: 'unikeys', name: 'UniKeys', url: 'https://unikeyboards.com', country: 'US', currency: 'USD' },
+  { id: 'monacokeys', name: 'Monacokeys', url: 'https://monacokeys.de', country: 'EU', currency: 'EUR' },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -66,7 +71,7 @@ export function listingsOf(shop, p) {
   const out = [];
   const url = `${shop.url}/products/${p.handle}`;
   for (const v of p.variants ?? []) {
-    const c = classify(p, v);
+    const c = classify(shop.id === 'metakeebs' ? { ...p, metakeebs: true } : p, v);
     if (!c) continue;
     const vt = /^default title$/i.test(v.title ?? '') ? null : v.title;
     out.push({

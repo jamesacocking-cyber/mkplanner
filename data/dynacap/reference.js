@@ -1,4 +1,4 @@
-// Hand-checked reference data for the Dynacap build planner (dynacap.html). Everything that a
+// Hand-checked reference data for the EC builder (ec.html: DynaCap and MetaPulse). Everything that a
 // shop feed or Cipulot's plate maker can tell us is read by tools/update-dynacap.mjs into
 // dynacap.json; this file holds what they can't: which EC PCB each universal plate belongs to,
 // boards with their own DynaCap kits, and the verdict for James's own boards.
@@ -53,6 +53,27 @@ export const KITS = [
   { id: 'agar-mini', name: 'KBDfans Agar Mini', aliases: ['Agar Mini'], size: '60%', plateMatch: /agar mini.*dynacap/i, note: 'KBDfans sells a DynaCap barebone kit (plate and PCB included).', source: 'https://kbdfans.com/products/agar-mini-dynacap-barebone-kit' },
   { id: 'ck980c', name: 'CK980C', aliases: ['CK980'], size: '96%', note: 'RNDKBD ran a DynaCap kit group buy (plate and PCB included).', source: 'https://rndkbd.com/products/ck980c-dynacap' },
   { id: 'blue-ridge', name: 'Blue Ridge', aliases: [], size: null, dynapakMatch: /blue ridge/i, note: 'DynaCap lists Blue Ridge DynaPaks at Clever Keebs, CannonKeys, Prototypist and Ktechs.', source: 'https://dynacap.io/retailers' },
+  // MetaPulse boards (MetaKeebs, 2026-12-21): its own 1.2 mm stainless plates and EC PCBs.
+  {
+    id: 'gh60', system: 'metapulse', name: 'GH60', aliases: ['GH60 case', 'EM60', 'EC-GH60'], size: '60%',
+    plateMatch: /gh60.*plate|plate.*gh60/i, pcbMatch: /em60|gh60.*pcb/i, bundleMatch: /gh60/i,
+    note: 'MetaKeebs makes the EM60 v2 EC PCB (GH60-compatible cases, with HHKB and ai03 daughterboards), 1.2 mm stainless GH60 plates and a ready-to-build EC kit.',
+    source: 'https://metakeebs.com/collections/metapulse',
+  },
+  {
+    id: 'snake60', system: 'metapulse', name: 'Snake60', aliases: ['Snake 60', 'EC-Snake60'], size: '60%',
+    plateMatch: /snake.*plate|plate.*snake/i, pcbMatch: /snake.*pcb|snake60.*ec/i, bundleMatch: /snake/i,
+    note: 'MetaKeebs makes a Snake60 EC PCB (WK, WKL, HHKB), 1.2 mm stainless plates and a ready-to-build EC kit.',
+    source: 'https://divinikey.com/products/metapulse-ec-pcb-plates',
+  },
+  {
+    id: 'toro60', system: 'metapulse', name: 'Toro60', aliases: ['Toro', 'Toro 60', 'EC-Toro'], size: '60%',
+    plateMatch: /toro.*plate|plate.*toro/i, pcbMatch: /toro.*pcb|toro60.*ec/i, bundleMatch: /toro/i,
+    note: 'MetaKeebs makes a Toro60 EC PCB, 1.2 mm stainless plates (ANSI, 6.25u) and a ready-to-build EC kit.',
+    source: 'https://divinikey.com/products/metapulse-ec-pcb-plates',
+  },
+  { id: 'nexus60', system: 'metapulse', name: 'Nexus 60', aliases: ['Nexus60', 'NuxrosKB Nexus'], size: '60%', note: 'Monacokeys says the Nexus 60 case fits a MetaPulse EC bundle.', source: 'https://monacokeys.de/en/collections/metapulse' },
+  { id: 'kraze65', system: 'metapulse', name: 'Kraze65', aliases: ['Kraze 65'], size: '65%', pcbMatch: /kraze.*(?:ec|pcb)/i, note: 'Monacokeys says the Kraze 65 (MX, HE and EC) fits a MetaPulse EC bundle; it has its own EC PCB.', source: 'https://monacokeys.de/en/collections/metapulse' },
   { id: 'lily-r2', name: 'Lily R2', aliases: ['Lily'], size: null, dynapakMatch: /lily/i, note: 'DynaCap lists Lily R2 DynaPaks at NovelKeys, Oblotzky, Geon Works, Type Plus and Daily Clack (Australia).', source: 'https://dynacap.io/retailers' },
 ];
 
@@ -60,18 +81,18 @@ export const KITS = [
 export const MY_BOARDS = {
   'pangea-fullsize': {
     name: 'Bowl Pangea full size',
-    plate: 'No DynaCap plate file. Cipulot\'s plate maker has the Pangea Mini (60%), not the full size, and nobody sells a DynaCap plate for it.',
+    plate: 'No EC plate file (DynaCap or OEM-style). Cipulot\'s plate maker has the Pangea Mini (60%), not the full size, and nobody sells an EC plate for it.',
     pcb: 'No EC PCB. Bowl only makes MX PCBs for the full size, and Cipulot has no full-size universal EC PCB.',
     near: 'Pangea_Mini',
   },
   neo65: {
     name: 'Qwertykeys Neo65',
-    plate: 'No DynaCap plate file. The Neo65 isn\'t on Cipulot\'s 65% plate maker.',
+    plate: 'No EC plate file (DynaCap or OEM-style). The Neo65 isn\'t on Cipulot\'s 65% plate maker.',
     pcb: 'No EC PCB. Qwertykeys sells hotswap, solder, tri-mode and Sonic HE (Hall effect) PCBs for it, but no EC PCB, and the EC65X isn\'t listed as fitting its case.',
   },
   constellation: {
     name: 'AEBoards Constellation',
-    plate: 'No DynaCap plate file, and nobody sells one.',
+    plate: 'No EC plate file (DynaCap or OEM-style), and nobody sells an EC plate for it.',
     pcb: 'No EC PCB. AEBoards\' own EC parts (the Satellite EC upgrade kit) use Naevies, which DynaCap says aren\'t compatible with its parts.',
   },
 };
@@ -93,7 +114,9 @@ export const PLATE_FAB_ESTIMATE = PLATE_MATERIALS[0].est;
 export const PLATE_HELP = {
   design: [
     { name: 'Cipulot\'s EC Plate Maker', where: 'Free, online', url: 'https://github.com/Cipulot/cipulot_ec-plate-maker',
-      what: 'Ready DynaCap-style DXFs for about 50 boards on Cipulot\'s universal EC PCBs. Start here: if your board is listed, no design is needed.' },
+      what: 'Ready DXFs for about 50 boards, DynaCap-style (1.5 mm) or General OEM-style (1.2 mm, for MetaPulse) on Cipulot\'s universal EC PCBs. Start here: if your board is listed, no design is needed.' },
+    { name: 'MetaKeebs custom plate and DXF service', where: 'China, ships worldwide', url: 'https://metakeebs.com/products/custom-plate-dxf-modification-service',
+      what: 'MetaKeebs adapts a DXF to MetaPulse (OEM-style, 1.2 mm) cutouts and makes the plate: US$25 (40–80%) or US$30 (full size) from your file, US$30–35 with the DXF changes. The best fit for a MetaPulse build.' },
     { name: 'Hade (via Keebz N Cables\' Discord)', where: 'Australia', url: 'https://www.keebzncables.com/products/cipulot-ec-pcbs-and-daughterboards',
       what: 'Keebz N Cables says custom DynaCap/EC plates can be requested from Hade on their Discord. The closest option for a board that isn\'t on the plate maker.' },
     { name: 'Cipulot (Luca Sevá)', where: 'Italy, by email or Discord', url: 'https://cipulot.squarespace.com',
@@ -107,7 +130,7 @@ export const PLATE_HELP = {
     { name: 'Lasercorp', where: 'Sydney (North Richmond, NSW)', url: 'https://www.lasercorp.com.au/', stainless: true,
       what: 'Instant price from a DXF (1:1, millimetres). 304 stainless up to 12 mm, no minimum order, ships Australia-wide. Offers tapping (and deburring) as an extra-cost add-on.' },
     { name: 'O\'Brien Engineering', where: 'Sydney (Silverwater, NSW)', url: 'https://obrieneng.com.au/', stainless: true,
-      what: 'Upload a DXF for an instant quote, pick the material, thickness and finish. Tapping isn't listed: ask. (02) 9648 0488.' },
+      what: 'Upload a DXF for an instant quote, pick the material, thickness and finish. Tapping isn\'t listed: ask. (02) 9648 0488.' },
     { name: 'Ferracut', where: 'Melbourne (Dandenong, VIC)', url: 'https://ferracut.com.au/', stainless: true,
       what: 'Instant price from a DXF or DWG in under 30 seconds, stainless up to 12 mm, dispatched within 5 business days, ships Australia-wide. Tapping isn\'t listed: ask (store@magaholdings.com.au).' },
     { name: 'JLCCNC sheet metal', where: 'China, ships to Australia', url: 'https://jlccnc.com/sheet-metal-fabrication', stainless: true,
@@ -120,4 +143,4 @@ export const PLATE_HELP = {
 };
 
 // Shops in Australia first, then by how cheap shipping to Sydney usually is.
-export const SHOP_ORDER = ['keebzncables', 'dailyclack', 'ktechs', 'dynacap', 'cleverkeebs', 'cannonkeys', 'kbdfans', 'geon', 'prototypist', 'oblotzky', 'deskhero'];
+export const SHOP_ORDER = ['keebzncables', 'dailyclack', 'ktechs', 'metakeebs', 'dynacap', 'cleverkeebs', 'cannonkeys', 'divinikey', 'unikeys', 'kbdfans', 'geon', 'prototypist', 'oblotzky', 'monacokeys', 'deskhero'];
