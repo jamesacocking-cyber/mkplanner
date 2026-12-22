@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-22T07:46:18.117Z",
+ "checkedAt": "2026-12-22T08:01:10.413Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93425,
@@ -81,9 +81,6 @@
    "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/d78819ab-9f53-4fe7-a842-e1f1906e9600/public",
    "postedAt": "2026-12-22",
    "firstSeen": "2026-12-22",
-   "sources": [
-    "keyatlas"
-   ],
    "listings": [
     {
      "shop": "Bowl Keyboards",
@@ -94,7 +91,11 @@
      "source": "keyatlas"
     }
    ],
-   "viewerSet": null
+   "sources": [
+    "keyatlas"
+   ],
+   "viewerSet": null,
+   "ics": "calendar/x-dcs-at-1.ics"
   },
   {
    "id": "x-gmk-materia-1",
@@ -116,9 +117,6 @@
    "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/95e555b4-cbb3-4cf7-4e01-ff4784124f00/public",
    "postedAt": "2026-12-22",
    "firstSeen": "2026-12-22",
-   "sources": [
-    "keyatlas"
-   ],
    "listings": [
     {
      "shop": "Bowl Keyboards",
@@ -129,7 +127,11 @@
      "source": "keyatlas"
     }
    ],
-   "viewerSet": null
+   "sources": [
+    "keyatlas"
+   ],
+   "viewerSet": null,
+   "ics": "calendar/x-gmk-materia-1.ics"
   },
   {
    "id": "x-gmk-king-of-the-skie-1",
@@ -151,9 +153,6 @@
    "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/0bd5fe19-2eac-4915-c4f0-85c9da94ec00/public",
    "postedAt": "2026-12-22",
    "firstSeen": "2026-12-22",
-   "sources": [
-    "keyatlas"
-   ],
    "listings": [
     {
      "shop": "Bowl Keyboards",
@@ -164,7 +163,11 @@
      "source": "keyatlas"
     }
    ],
-   "viewerSet": null
+   "sources": [
+    "keyatlas"
+   ],
+   "viewerSet": null,
+   "ics": "calendar/x-gmk-king-of-the-skie-1.ics"
   },
   {
    "id": "gh-126849",
@@ -327,7 +330,8 @@
     "shop:klc",
     "shop:gmk"
    ],
-   "viewerSet": null
+   "viewerSet": null,
+   "ics": "calendar/x-gmk-rubrehose-murdered-out-2.ics"
   },
   {
    "id": "x-kb-vortex-x-hololive-hako-baelz-1",
@@ -378,7 +382,8 @@
      "currency": "GBP",
      "source": "kits"
     }
-   ]
+   ],
+   "ics": "calendar/x-kb-vortex-x-hololive-hako-baelz-1.ics"
   },
   {
    "id": "x-dcs-blue-eyes-1",
@@ -400,9 +405,6 @@
    "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/478d848d-845b-4bf0-84eb-24a32a1bb000/public",
    "postedAt": "2026-12-21",
    "firstSeen": "2026-12-22",
-   "sources": [
-    "keyatlas"
-   ],
    "listings": [
     {
      "shop": "Unikeys",
@@ -413,7 +415,11 @@
      "source": "keyatlas"
     }
    ],
-   "viewerSet": null
+   "sources": [
+    "keyatlas"
+   ],
+   "viewerSet": null,
+   "ics": "calendar/x-dcs-blue-eyes-1.ics"
   },
   {
    "id": "gh-127328",
@@ -796,7 +802,8 @@
     "shop:kbdfans",
     "shop:swagkeys"
    ],
-   "viewerSet": null
+   "viewerSet": null,
+   "ics": "calendar/x-kb-kbdfan-ko-onibi60-1.ics"
   },
   {
    "id": "gh-127331",
@@ -1012,7 +1019,8 @@
      "currency": "CAD",
      "source": "kits"
     }
-   ]
+   ],
+   "ics": "calendar/x-kb-russ-work-rin60-2.ics"
   },
   {
    "id": "x-kb-neo80v2-1",
@@ -1508,7 +1516,8 @@
     "shop:kbdfans",
     "shop:swagkeys"
    ],
-   "viewerSet": null
+   "viewerSet": null,
+   "ics": "calendar/x-kb-class60-v2-1.ics"
   },
   {
    "id": "x-gmk-boho-1",
@@ -3519,7 +3528,8 @@
     "shop:swagkeys",
     "shop:gmk"
    ],
-   "viewerSet": null
+   "viewerSet": null,
+   "ics": "calendar/x-gmk-liminal-1.ics"
   },
   {
    "id": "x-gmk-draco-1",
@@ -5220,7 +5230,8 @@
      "currency": "EUR",
      "source": "kits"
     }
-   ]
+   ],
+   "ics": "calendar/x-kb-chilkey-sf60-diamond-1.ics"
   },
   {
    "id": "x-kb-cat-60-1",
@@ -6614,7 +6625,8 @@
    "sources": [
     "keyatlas"
    ],
-   "viewerSet": null
+   "viewerSet": null,
+   "ics": "calendar/x-gmk-nusignal-1.ics"
   },
   {
    "id": "gh-127042",
@@ -8454,7 +8466,8 @@
    "sources": [
     "keyatlas"
    ],
-   "viewerSet": null
+   "viewerSet": null,
+   "ics": "calendar/x-mtnu-a-history-of-violet-1.ics"
   },
   {
    "id": "x-gmk-zooted-2",

@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-gmk-liminal-1-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:GMK CYL Liminal opens
+DESCRIPTION:Group buy 16 Nov 2026 to 22 Dec 2026\nBase kit A$147 (€89)\nW
+ here to buy: Delta Key Co (EU)\, Swagkeys (KR)\, Keybay (CA)\, Bowl Keyboa
+ rds (US)\, Pantheon Keys (SG)\, Prototypist (UK) and more\nhttps://deltake
+ yco.com/products/gmk-cyl-liminal-group-buy\nOn the tracker: https://jamesa
+ cocking-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL%20Liminal
+URL:https://deltakeyco.com/products/gmk-cyl-liminal-group-buy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK CYL Liminal opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-liminal-1-closes@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:GMK CYL Liminal closes
+DESCRIPTION:Group buy 16 Nov 2026 to 22 Dec 2026\nBase kit A$147 (€89)\nW
+ here to buy: Delta Key Co (EU)\, Swagkeys (KR)\, Keybay (CA)\, Bowl Keyboa
+ rds (US)\, Pantheon Keys (SG)\, Prototypist (UK) and more\nhttps://deltake
+ yco.com/products/gmk-cyl-liminal-group-buy\nOn the tracker: https://jamesa
+ cocking-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL%20Liminal
+URL:https://deltakeyco.com/products/gmk-cyl-liminal-group-buy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK CYL Liminal closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

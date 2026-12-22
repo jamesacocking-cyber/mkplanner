@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-dcs-blue-eyes-1-opens@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:DCS Blue Eyes opens
+DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: Unikeys\nhttps://key
+ atlas.io/projects/dcs-blue-eyes\nOn the tracker: https://jamesacocking-cyb
+ er.github.io/mkplanner/groupbuys.html?q=DCS%20Blue%20Eyes
+URL:https://keyatlas.io/projects/dcs-blue-eyes
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCS Blue Eyes opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

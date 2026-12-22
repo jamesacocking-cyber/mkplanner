@@ -1,4 +1,4 @@
-# Keeps data/groupbuys/groupbuys.json up to date from Geekhack's group buy board, Communikeys,
+# Keeps data/groupbuys/groupbuys.json (and the calendar files next to it) up to date from Geekhack's group buy board, Communikeys,
 # Alexotos' tracker data, KeyAtlas and the vendor stores James listed
 # (James approved this daily Action on 2026-12-18), then (if GitHub Pages is set to
 # "GitHub Actions") publishes the site so the tracker is current.

@@ -1,11 +1,12 @@
 // Renders data/groupbuys/groupbuys.json (written by tools/update-groupbuys.mjs).
 import { STATUSES, statusNow, toAUD, baseKit, isOceania, onTracker } from './groupbuys-lib.js';
 import { TAGS, itemNeedle, mentions } from './discord-lib.js';
+import { calendarEvents, monthWeeks, calendarMonths, googleLink } from './groupbuys-calendar.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const DAY = 864e5;
-const STORE = { follow: 'mkplanner-groupbuys-following', kinds: 'mkplanner-groupbuys-kinds' };
+const STORE = { follow: 'mkplanner-groupbuys-following', kinds: 'mkplanner-groupbuys-kinds', view: 'mkplanner-groupbuys-view' };
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } };
 
@@ -22,6 +23,8 @@ const kindOf = (i) => (i.category === 'keycaps' ? i.profile : i.layout);
 const storedKinds = () => { const k = (params.get('kinds')?.split(',') ?? load(STORE.kinds, KIND_IDS)).filter((x) => KIND_IDS.includes(x)); return k.length ? k : KIND_IDS; };
 
 const state = {
+  // links to a search (?q=) show the card; otherwise the view last chosen
+  view: (params.get('view') ?? (params.has('q') ? 'cards' : load(STORE.view, 'cards'))) === 'calendar' ? 'calendar' : 'cards',
   q: params.get('q') ?? '',
   sort: params.get('sort') ?? 'closing',
   following: params.get('following') === '1',
@@ -36,9 +39,10 @@ let discord = null;
 const discordFor = new Map();
 
 const now = new Date();
-const today = now.toISOString().slice(0, 10);
+// today where the reader is, not in UTC (which is still yesterday on a Sydney morning)
+const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 const fmt = (d, opts = { day: 'numeric', month: 'short', year: 'numeric' }) => (d ? new Date(d + (d.length === 10 ? 'T00:00:00' : '')).toLocaleDateString(undefined, opts) : '');
-const daysUntil = (d) => Math.round((new Date(d + 'T23:59:59') - now) / DAY);
+const daysUntil = (d) => Math.round((new Date(d + 'T00:00:00') - new Date(today + 'T00:00:00')) / DAY); // calendar days
 function range(a, b) {
   if (a && b) {
     const sameYear = a.slice(0, 4) === b.slice(0, 4);
@@ -82,7 +86,7 @@ function when(i, s) {
     const d = daysUntil(i.end);
     return el('span', { class: 'when' + (d <= 7 ? ' soon' : '') }, d <= 0 ? 'Closes today' : d === 1 ? 'Closes tomorrow' : `Closes in ${d} days`);
   }
-  if (s === 'upcoming' && i.start) { const d = daysUntil(i.start); return el('span', { class: 'when' }, d <= 1 ? 'Opens tomorrow' : `Opens in ${d} days`); }
+  if (s === 'upcoming' && i.start) { const d = daysUntil(i.start); return el('span', { class: 'when' }, d <= 0 ? 'Opens today' : d === 1 ? 'Opens tomorrow' : `Opens in ${d} days`); }
   return null;
 }
 
@@ -128,12 +132,25 @@ function card(i, rerender) {
       discordLine(i),
       i.update?.text && el('p', { class: 'update' }, el('time', { datetime: i.update.date }, `Update ${fmt(i.update.date)}`), i.update.text),
       kits,
+      calendarMenu(i),
       el('div', { class: 'links' },
         sourceLinks(i),
         i.viewerSet && el('a', { href: `viewer.html?set=${encodeURIComponent(i.viewerSet)}&profile=${viewerProfile}` }, 'Preview in 3D'),
       ),
     ),
   );
+}
+
+// Adding a group buy's opening and closing days to a calendar: its own file (with reminders) or Google.
+function calendarMenu(i) {
+  const days = calendarEvents([i]).filter((e) => e.date >= today);
+  if (!days.length) return null;
+  const opts = { fx, site: new URL('.', location.href).href };
+  return el('details', { class: 'more' },
+    el('summary', {}, 'Add to calendar'),
+    el('ul', { class: 'addcal' },
+      i.ics && el('li', {}, el('a', { href: `data/groupbuys/${i.ics}` }, 'iPhone, Mac or Outlook (.ics file)'), ', with reminders'),
+      ...days.map((e) => el('li', {}, el('a', { href: googleLink(e, opts), target: '_blank', rel: 'noopener' }, `Google Calendar: the day it ${e.type}`)))));
 }
 
 const ago = (iso) => {
@@ -159,7 +176,7 @@ function renderDiscord(data) {
     (state.dcTag === 'all' || (state.dcTag === 'tracked' ? tracked(a).length : a.tags.includes(state.dcTag))) &&
     words.every((w) => [a.server, a.title, a.text].join(' ').toLowerCase().includes(w)));
   const servers = discord.servers ?? [];
-  $('dc-summary').textContent = `${discord.items.length} announcements from ${servers.length === 1 ? servers[0] : `${servers.length} servers`} you follow into your Discord server`
+  $('dc-summary').textContent = `${discord.items.length} announcement${discord.items.length === 1 ? '' : 's'} from ${servers.length === 1 ? servers[0] : `${servers.length} servers`} you follow into your Discord server`
     + `, latest ${ago(discord.items[0].at)}.${state.q ? ` ${list.length} match “${state.q}”.` : ''}`;
   const counts = Object.fromEntries(TAGS.map(([t]) => [t, discord.items.filter((a) => a.tags.includes(t)).length]));
   const tags = [['all', 'All'], ['tracked', 'On the tracker'], ...TAGS.map(([t]) => [t, t]).filter(([t]) => counts[t])];
@@ -239,26 +256,88 @@ function render(data) {
     price: (a, b) => price(a) - price(b),
   }[state.sort] ?? (() => 0);
   list.sort(by);
-  const rerender = () => render(data);
-  $('grid').replaceChildren(...list.map((i) => card(i, rerender)));
-  if (!list.length) {
-    $('grid').replaceChildren(el('div', { class: 'empty' }, state.following && !state.follow.size
-      ? 'You’re not following anything yet. Tap ☆ on a group buy to follow it.'
-      : state.following ? 'Nothing you follow is open right now.'
-      : state.q ? 'Nothing matches.' : 'No group buys of these kinds are open right now. Turn on another kind above.'));
-  }
+  const calendar = state.view === 'calendar';
+  $('grid').hidden = calendar;
+  $('cal').hidden = !calendar;
+  $('sort').hidden = calendar;
+  if (calendar) $('cal').after($('dc')); else $('grid').before($('dc')); // the dates come first in the calendar
+  const none = list.length ? null : el('div', { class: 'empty' }, state.following && !state.follow.size
+    ? 'You’re not following anything yet. Tap ☆ on a group buy to follow it.'
+    : state.following ? 'Nothing you follow is open right now.'
+    : state.q ? 'Nothing matches.' : 'No group buys of these kinds are open right now. Turn on another kind above.');
+  if (calendar) renderCalendar(list, data, none);
+  else $('grid').replaceChildren(...(none ? [none] : list.map((i) => card(i, () => render(data)))));
+  for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
   for (const b of document.querySelectorAll('[data-kind]')) b.setAttribute('aria-pressed', String(state.kinds.has(b.dataset.kind)));
   $('following').setAttribute('aria-pressed', String(state.following));
   $('following-n').textContent = String(state.follow.size);
   renderDiscord(data);
 
   const q = new URLSearchParams();
+  if (calendar) q.set('view', 'calendar');
   if (state.q) q.set('q', state.q);
   if (state.sort !== 'closing') q.set('sort', state.sort);
   if (state.following) q.set('following', '1');
   if (params.get('theme')) q.set('theme', params.get('theme'));
   try { history.replaceState(null, '', q.size ? '?' + q : location.pathname); } catch { /* sandboxed */ }
   save(STORE.kinds, [...state.kinds]);
+}
+
+// ---------- Calendar view ----------
+// The months ahead with each opening and closing day; on phones, a list of just those days. Tapping
+// a group buy opens its card.
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+function renderCalendar(list, data, none) {
+  const events = calendarEvents(list);
+  const byDay = new Map();
+  for (const ev of events) byDay.set(ev.date, [...(byDay.get(ev.date) ?? []), ev]);
+  const months = none ? [] : calendarMonths(events, today);
+  $('cal-months').replaceChildren(...(none ? [none] : months.map((m) => monthView(m, byDay, data))));
+  const undated = list.filter((i) => !calendarEvents([i]).length);
+  $('cal-undated').replaceChildren(...(undated.length ? [
+    el('h2', { class: 'section' }, 'No dates yet'),
+    el('p', { class: 'cal-note' }, 'Mostly interest checks. They appear in the calendar once a source gives them dates.'),
+    el('div', { class: 'undated' }, undated.map((i) => entryButton(i, STATUSES[statusNow(i, now)], 'ic', data))),
+  ] : []));
+}
+function monthView({ year, month }, byDay, data) {
+  const name = new Date(year, month, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const days = monthWeeks(year, month).flat().map((d) => {
+    if (!d) return el('div', { class: 'day out' });
+    const entries = byDay.get(d) ?? [];
+    return el('div', { class: ['day', entries.length && 'has', d < today && 'past', d === today && 'today'].filter(Boolean).join(' ') },
+      el('time', { class: 'd', datetime: d }, el('span', { class: 'wd' }, fmt(d, { weekday: 'short' }), ' '), String(Number(d.slice(8))), el('span', { class: 'mo' }, ' ', fmt(d, { month: 'short' }))),
+      entries.length ? el('div', { class: 'evs' }, entries.map((ev) => entryButton(ev.item, ev.type === 'opens' ? 'Opens' : 'Closes', ev.type, data))) : null);
+  });
+  return el('section', { class: 'cal-month', 'aria-label': name },
+    el('h2', { class: 'section' }, name),
+    days.some((d) => d.classList.contains('has') && !d.classList.contains('past')) ? null
+      : el('p', { class: 'cal-note none' }, days.some((d) => d.classList.contains('has')) ? 'Nothing else opens or closes this month.' : 'Nothing opens or closes this month.'),
+    el('div', { class: 'cal-grid' }, WEEKDAYS.map((w) => el('div', { class: 'dow' }, w)), days));
+}
+function entryButton(i, what, cls, data) {
+  const b = el('button', { type: 'button', class: `ev ${cls}`, title: i.name },
+    el('span', { class: 'what' }, what), ' ', el('span', { class: 'nm' }, state.follow.has(i.id) ? '★ ' : null, i.name));
+  b.addEventListener('click', () => openCard(i, data));
+  return b;
+}
+function openCard(i, data) {
+  const show = () => $('gb-dialog-card').replaceChildren(card(i, () => { render(data); show(); }));
+  show();
+  $('gb-dialog').showModal();
+}
+// One feed with every listed group buy, rewritten each morning, that a phone's calendar subscribes to.
+function calendarLinks() {
+  const feed = new URL('data/groupbuys/groupbuys.ics', location.href);
+  feed.search = '';
+  const webcal = feed.href.replace(/^https?:/, 'webcal:');
+  $('cal-apple').href = webcal;
+  $('cal-google').href = `https://calendar.google.com/calendar/render?cid=${webcal}`;
+  $('cal-link').textContent = feed.href;
+  $('cal-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(feed.href); $('cal-copy').textContent = 'Copied'; setTimeout(() => { $('cal-copy').textContent = 'Copy link'; }, 2000); }
+    catch { $('cal-how').open = true; }
+  });
 }
 
 function kindButtons(data) {
@@ -320,6 +399,10 @@ async function main() {
   $('sort').addEventListener('change', (e) => { state.sort = e.target.value; render(data); });
   $('following').addEventListener('click', () => { state.following = !state.following; render(data); });
   $('dc-more').addEventListener('click', () => { state.dcShown += 12; renderDiscord(data); });
+  for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => { state.view = b.dataset.view; save(STORE.view, state.view); render(data); });
+  calendarLinks();
+  $('gb-dialog-close').addEventListener('click', () => $('gb-dialog').close());
+  $('gb-dialog').addEventListener('click', (e) => { if (e.target === $('gb-dialog')) $('gb-dialog').close(); });
   render(data);
 }
 // Which sources were read, and which can't be (with the reason).
