@@ -156,7 +156,7 @@ function lines(b) {
           name: type === 'kit' && !/^Kit \(/.test(p.name) ? (p.name.toLowerCase().includes(board.name.toLowerCase()) ? p.name : `${board.name} ${p.name}`) : base,
           detail: [p.inKit ? 'option inside the kit, extra over its cheapest choice' : null, `from ${whereOf(p)}`,
             p.currency === 'AUD' ? null : `${p.currency} ${p.price}`, p.soldOut ? 'sold out' : null,
-            board.upcoming ? (board.start ? `group buy opens ${fmtDay(board.start)}` : 'group buy upcoming') : board.end ? `group buy ends ${fmtDay(board.end)}` : null].filter(Boolean).join(', '),
+            board.upcoming ? (board.start ? `group buy opens ${fmtDay(board.start)}` : 'group buy upcoming') : board.closes ? `group buy ends ${fmtDay(board.closes)}` : null].filter(Boolean).join(', '),
           aud: p.aud, missing: p.soldOut,
         });
       } else {
@@ -247,7 +247,7 @@ function renderBoard(b) {
     el('option', { value: '', selected: !board && b.gb.id !== 'custom', disabled: true },
       closed ? `${b.gb.name || 'That board'}: group buy closed, pick another` : boards.length ? 'Choose a board in a live or upcoming group buy…' : 'No keyboard group buys are live or upcoming right now'),
     ...boards.map((x) => el('option', { value: x.id, selected: x === board },
-      [x.name, sizeOf(x)?.label, x.upcoming ? (x.start ? `opens ${fmtDay(x.start)}` : 'upcoming') : x.end ? `ends ${fmtDay(x.end)}` : null].filter(Boolean).join(' · '))),
+      [x.name, sizeOf(x)?.label, x.upcoming ? (x.start ? `opens ${fmtDay(x.start)}` : 'upcoming') : x.closes ? `ends ${fmtDay(x.closes)}` : null].filter(Boolean).join(' · '))),
     el('option', { value: 'custom', selected: b.gb.id === 'custom' }, 'Other board (enter prices)'));
   $('gbNote').textContent = !gbLoaded
     ? 'The group buy list could not be loaded, so only "Other board" is available.'
@@ -263,7 +263,7 @@ function renderBoard(b) {
         el('strong', {}, board.name),
         el('div', { class: 'bmeta' }, [
           board.note, sizeOf(board)?.label,
-          board.upcoming ? (board.start ? `Group buy opens ${fmtDay(board.start)}${board.end ? `, ends ${fmtDay(board.end)}` : ''}` : 'Group buy upcoming') : board.start && board.end ? `Group buy ${fmtDay(board.start)} to ${fmtDay(board.end)}` : board.end ? `Group buy ends ${fmtDay(board.end)}` : board.start ? `Group buy opened ${fmtDay(board.start)}` : 'Group buy live',
+          board.upcoming ? (board.start ? `Group buy opens ${fmtDay(board.start)}${board.closes ? `, ends ${fmtDay(board.closes)}` : ''}` : 'Group buy upcoming') : board.start && board.closes ? `Group buy ${fmtDay(board.start)} to ${fmtDay(board.closes)}` : board.closes ? `Group buy ends ${fmtDay(board.closes)}` : board.start ? `Group buy opened ${fmtDay(board.start)}` : 'Group buy live',
           oce.length ? `Oceania: ${oce.join(', ')}` : null,
         ].filter(Boolean).join(' · ')),
         el('div', { class: 'bmeta' }, el('a', { href: board.url, target: '_blank', rel: 'noopener' }, 'Group buy page')))].filter(Boolean));
@@ -510,9 +510,10 @@ async function main() {
     gbFx = gbData.fx;
     boards = (gbData.items ?? [])
       .filter((i) => i.category === 'keyboards' && isGroupBuy(i) && ['live', 'upcoming'].includes(statusNow(i)))
-      .map((i) => ({ ...i, upcoming: statusNow(i) === 'upcoming' }))
+      // closes: the day it closes in Sydney, as the tracker estimates it
+      .map((i) => ({ ...i, upcoming: statusNow(i) === 'upcoming', closes: gbLib.closesOn?.(i) ?? i.end }))
       // live first (closing soonest first), then upcoming (opening soonest first)
-      .sort((a, b) => Number(a.upcoming) - Number(b.upcoming) || (a.upcoming ? (a.start ?? '9999').localeCompare(b.start ?? '9999') : (a.end ?? '9999').localeCompare(b.end ?? '9999')) || a.name.localeCompare(b.name));
+      .sort((a, b) => Number(a.upcoming) - Number(b.upcoming) || (a.upcoming ? (a.start ?? '9999').localeCompare(b.start ?? '9999') : (a.closes ?? '9999').localeCompare(b.closes ?? '9999')) || a.name.localeCompare(b.name));
   }
   load();
   const rate = swFx?.rates?.USD ?? (gbFx?.perAUD?.USD ? 1 / gbFx.perAUD.USD : null);

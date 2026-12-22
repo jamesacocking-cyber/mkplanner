@@ -184,11 +184,11 @@
     } catch { /* not fetched yet */ }
     // Group buys in the tracker's scope that are open now, soonest to close first.
     try {
-      const { statusNow, inScope, onTracker } = await import('./src/groupbuys-lib.js');
+      const { statusNow, inScope, onTracker, closesOn } = await import('./src/groupbuys-lib.js');
       const data = await (await fetch('data/groupbuys/groupbuys.json', { cache: 'no-cache' })).json();
       const listed = data.items.filter((i) => inScope(i) && onTracker(i));
       const open = listed.filter((i) => statusNow(i) === 'live')
-        .sort((a, b) => String(a.end ?? '9').localeCompare(String(b.end ?? '9')));
+        .sort((a, b) => (closesOn(a) ?? '9').localeCompare(closesOn(b) ?? '9'));
       const soon = listed.filter((i) => statusNow(i) === 'upcoming').length;
       const box = document.getElementById('gb-latest');
       box.textContent = open.length ? `${open.length} open now${soon ? `, ${soon} opening soon` : ''}. Closing soonest:`
@@ -196,7 +196,7 @@
       const ul = document.createElement('ul');
       for (const i of open.slice(0, 3)) {
         const li = document.createElement('li');
-        li.textContent = i.name + (i.end ? ` · until ${new Date(i.end + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` : '');
+        li.textContent = i.name + (i.end ? ` · until ${new Date(closesOn(i) + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` : '');
         ul.append(li);
       }
       if (open.length) box.append(ul);

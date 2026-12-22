@@ -261,14 +261,119 @@ export function toAUD(price, currency, fx) {
   return rate ? price / rate : null;
 }
 
-// The stage to show today: a "live" buy whose end date has passed is closed, one that hasn't started is upcoming.
+// ---------- Closing times in Sydney (James, 2026-12-22) ----------
+// Sources give a closing date and hardly ever a time, so a shop's date is taken to end at midnight where
+// the shop is. A region that covers several time zones lists the one where the day ends first, whose time is
+// shown, and the one where it ends last, which keeps a buy listed until it can't still be open.
+const REGION_ZONES = [
+  [/\b(AU|AUS|AUSTRALIA|OCE|OCEANIA|ANZ)\b/, 'Australia/Sydney', 'Australia/Perth'],
+  [/\b(NZ|NEW ZEALAND)\b/, 'Pacific/Auckland'],
+  [/\b(KR|KOREA|JP|JAPAN)\b/, 'Asia/Seoul'],
+  [/\b(CN|CHINA|HK|HONG KONG|TW|TAIWAN|SG|SGP|SINGAPORE|MY|MALAYSIA|PH|PHILIPPINES)\b/, 'Asia/Shanghai'],
+  [/\b(TH|THAILAND|VN|VIETNAM|ID|INDONESIA)\b/, 'Asia/Bangkok'],
+  [/\bSEA\b/, 'Asia/Shanghai', 'Asia/Bangkok'],
+  [/\bASIA\b/, 'Asia/Seoul', 'Asia/Kolkata'],
+  [/\b(IN|INDIA)\b/, 'Asia/Kolkata'],
+  [/\b(ME|MIDDLE EAST|UAE)\b/, 'Asia/Dubai', 'Asia/Riyadh'],
+  [/\b(TR|TURKEY)\b/, 'Europe/Istanbul'],
+  [/\b(EU|EUROPE|DE|GERMANY|FR|FRANCE|NL|NETHERLANDS|BE|BELGIUM|ES|SPAIN|IT|ITALY|PL|POLAND)\b/, 'Europe/Berlin'],
+  [/\b(UK|GB|UNITED KINGDOM|ENGLAND)\b/, 'Europe/London'],
+  [/\b(US|USA|UNITED STATES|CA|CANADA|NA|NORTH AMERICA)\b/, 'America/New_York', 'America/Los_Angeles'],
+];
+const LAST_ZONE = 'America/Los_Angeles'; // for a shop whose country isn't known
+const SYDNEY = 'Australia/Sydney';
+const zonesOf = (region) => REGION_ZONES.filter(([re]) => re.test(String(region ?? '').toUpperCase())).flatMap(([, ...zones]) => zones);
+
+// What a clock in a time zone shows at a moment, as a Date whose UTC fields are that clock's.
+const clocks = new Map();
+function clockIn(zone, at) {
+  if (!clocks.has(zone)) clocks.set(zone, new Intl.DateTimeFormat('en-GB', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+  const p = Object.fromEntries(clocks.get(zone).formatToParts(at).map((x) => [x.type, Number(x.value)]));
+  return new Date(Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second));
+}
+// The moment a clock in a time zone shows an hour of a date; hour 24 is the midnight that ends it.
+const moments = new Map();
+export function clockTime(date, hour, zone = SYDNEY) {
+  const key = `${date} ${hour} ${zone}`;
+  if (!moments.has(key)) {
+    const [y, m, d] = date.split('-').map(Number); // "31 Nov" in a post is 1 December here, in every browser
+    const wanted = Date.UTC(y, m - 1, d, hour);
+    const guess = 2 * wanted - clockIn(zone, wanted); // an hour out if the clocks change in between, so check it
+    moments.set(key, new Date(guess + (wanted - clockIn(zone, guess))));
+  }
+  return moments.get(key);
+}
+export const sydneyToday = (now = new Date()) => clockIn(SYDNEY, now).toISOString().slice(0, 10);
+// A moment in Sydney: { date: '2026-12-23', day: 'Wed 23 Dec', time: '4 pm', text: '4 pm Wed 23 Dec' }. Midnight
+// is the end of the day before, so a Sydney shop's date stays its own: { ..., time: null, text: 'end of Fri 8 Jan' }.
+export function sydneyTime(at) {
+  const c = clockIn(SYDNEY, at);
+  const [h, m] = [c.getUTCHours(), c.getUTCMinutes()];
+  const time = h || m ? `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}` : null;
+  if (!time) c.setUTCDate(c.getUTCDate() - 1);
+  const [weekday, , month] = c.toUTCString().split(/,? /);
+  const day = `${weekday} ${c.getUTCDate()} ${month}`;
+  return { date: c.toISOString().slice(0, 10), day, time, text: time ? `${time} ${day}` : `end of ${day}` };
+}
+
+// Every shop selling a buy, one row each, from shop listings, the trackers' vendor lists and the thread's.
+export function shopsOf(item) {
+  const rows = new Map();
+  const key = (n) => String(n ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  for (const l of item.listings ?? []) {
+    const had = rows.get(key(l.shop));
+    if (had && (had.price || !l.price)) { had.end ??= l.end; continue; }
+    rows.set(key(l.shop), { name: l.shop, region: l.region, url: l.url, price: l.price, currency: l.currency, available: l.available, end: l.end ?? had?.end });
+  }
+  for (const v of item.vendors ?? []) if (!rows.has(key(v.name))) rows.set(key(v.name), { name: v.name, region: v.region, url: v.url });
+  return [...rows.values()];
+}
+// Those shops with when each closes, estimated: `at` is the time to show (null when the shop's country isn't
+// known) and `latest` the last moment it can still be open. Some shops give a closing date of their own.
+export function closings(item) {
+  return shopsOf(item).map((s) => {
+    const end = item.end ? s.end ?? item.end : null;
+    const ends = end ? zonesOf(s.region).map((zone) => clockTime(end, 24, zone)).sort((a, b) => a - b) : [];
+    return { ...s, end, at: ends[0] ?? null, latest: ends.at(-1) ?? (end && clockTime(end, 24, LAST_ZONE)) };
+  });
+}
+// Whether a buy's closing date has ended at every shop, and wherever it ends last if it's later than all of theirs.
+function closedEverywhere(item, now) {
+  const shops = closings(item);
+  return shops.every((s) => s.latest <= now)
+    && (shops.some((s) => s.end >= item.end) || clockTime(item.end, 24, LAST_ZONE) <= now);
+}
+// The shops with an estimated closing time, first to close first, without sold-out ones unless they all are.
+export function closingShops(item) {
+  const known = closings(item).filter((s) => s.at).sort((a, b) => a.at - b.at);
+  const selling = known.filter((s) => s.available !== false);
+  return selling.length ? selling : known;
+}
+// The closing time to show for a buy: an Oceania shop's if one sells it, otherwise that of the shop it links to,
+// otherwise the first to close. Once that shop has closed, the last one still open.
+// { ...shop, at, sydney, others }: `others` is when the last shop closes, if later. Null when no shop's country is known.
+export function closing(item, now = new Date()) {
+  const shops = closingShops(item);
+  if (!shops.length) return null;
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return null; } };
+  const last = shops.at(-1);
+  let shop = shops.find(isOceania) ?? shops.find((s) => s.url && host(s.url) === host(item.url)) ?? shops[0];
+  if (shop.at <= now) shop = shops.findLast((s) => s.at > now && isOceania(s)) ?? last;
+  return { ...shop, sydney: sydneyTime(shop.at), others: last.at > shop.at ? sydneyTime(last.at) : null };
+}
+// The day a buy closes in Sydney, or the date its sources give when there's no estimate.
+export const closesOn = (item, now = new Date()) => closing(item, now)?.sydney.date ?? item.end ?? null;
+
+// The stage to show today: a "live" buy whose closing date has ended at every shop is closed, one that hasn't
+// started is upcoming.
 export function statusNow(item, now = new Date()) {
   const today = now.toISOString().slice(0, 10);
   let s = item.status ?? 'unknown';
-  if (s === 'ic') return item.start && item.start <= today && (!item.end || item.end >= today) ? 'live' : item.start && item.start > today ? 'upcoming' : 'ic';
+  const over = item.end && closedEverywhere(item, now);
+  if (s === 'ic') return item.start && item.start <= today && !over ? 'live' : item.start && item.start > today ? 'upcoming' : 'ic';
   if ((s === 'live' || s === 'unknown' || s === 'upcoming') && item.start && item.start > today) s = 'upcoming';
-  else if ((s === 'live' || s === 'upcoming' || s === 'unknown') && item.end && item.end < today) s = 'closed';
-  else if ((s === 'upcoming' || s === 'unknown') && item.start && item.start <= today && (!item.end || item.end >= today)) s = 'live';
+  else if ((s === 'live' || s === 'upcoming' || s === 'unknown') && over) s = 'closed';
+  else if ((s === 'upcoming' || s === 'unknown') && item.start && item.start <= today) s = 'live';
   // A Geekhack thread still titled "live", or a shop page still titled group buy, with no end date and no tracker
   // listing it, that started two months ago has almost certainly closed: shops leave old group buy pages up for
   // backorders and extras (KBDfans' GMK CYL Gonzales opened in May 2026; KLC's Stinga 60 was a 48-hour raffle).

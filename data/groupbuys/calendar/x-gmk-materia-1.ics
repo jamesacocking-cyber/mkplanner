@@ -10,9 +10,9 @@ DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:GMK Materia opens
 DESCRIPTION:Group buy 31 Dec 2026 to 1 Feb 2027\nWhere to buy: Bowl Keyboar
- ds\nhttps://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027\nOn th
- e tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?
- q=GMK%20Materia
+ ds (US)\nhttps://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027\n
+ On the tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.
+ html?q=GMK%20Materia
 URL:https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -24,19 +24,18 @@ END:VEVENT
 BEGIN:VEVENT
 UID:x-gmk-materia-1-closes@mkplanner
 DTSTAMP:20261222T000000Z
-DTSTART;VALUE=DATE:20270201
-DTEND;VALUE=DATE:20270202
-SUMMARY:GMK Materia closes
-DESCRIPTION:Group buy 31 Dec 2026 to 1 Feb 2027\nWhere to buy: Bowl Keyboar
- ds\nhttps://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027\nOn th
- e tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?
- q=GMK%20Materia
+DTSTART:20270202T050000Z
+SUMMARY:GMK Materia closes (est.)
+DESCRIPTION:Group buy 31 Dec 2026 to 1 Feb 2027\nEstimated closing times in
+  Sydney:\nBowl Keyboards (US): 4 pm Tue 2 Feb\nhttps://keyatlas.io/project
+ s/gmk-materia-31-dec-2026-1-feb-2027\nOn the tracker: https://jamesacockin
+ g-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20Materia
 URL:https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:GMK Materia closes tomorrow
-TRIGGER:-PT15H
+DESCRIPTION:GMK Materia closes tomorrow\, about 4 pm
+TRIGGER:-PT31H
 END:VALARM
 END:VEVENT
 END:VCALENDAR

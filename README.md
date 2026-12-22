@@ -7,7 +7,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
 - **EC builder** (`ec.html`, was `dynacap.html`): pick DynaCap or MetaPulse, then for one of my boards or any board I search for, whether there's a plate file for that system, how many housings it needs, which EC PCB fits and where it's in stock, and the cost of the parts, plate and PCB in AUD. See [EC builder](#ec-builder).
 - **Keyboard news** (`news.html`): news, reviews and commentary outside of group buys, with what's relevant to me first. See [Keyboard news](#keyboard-news).
-- **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with dates, prices in AUD, where to buy, the organiser's latest update and a calendar of opening and closing days you can subscribe to on your phone. See [Group buy tracker](#group-buy-tracker).
+- **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with estimated closing times in Sydney, prices in AUD, where to buy, the organiser's latest update and a calendar of opening and closing days you can subscribe to on your phone. See [Group buy tracker](#group-buy-tracker).
 - **Typing test** (`typing.html`): timed, word-count, quote, letter-practice and no-mistakes tests with scores for speed and accuracy, personal bests, a comparison of my keyboards and a map of slow and missed keys. See [Typing test](#typing-test).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
@@ -127,13 +127,24 @@ Each TKL and 60% board also gets a `parts` list for the build planner: `{ type: 
 
 The same set from several sources becomes one card (matched on profile, name and round), and each shop's listing goes in its **Where to buy** list with its price in AUD, Oceania shops first. A shop that can't be read on a day keeps its previous listing.
 
-- Buttons for GMK CYL, GMK MTNU, DCS, TKL and 60%; sort by closing date, latest activity, newest or base kit price.
-- Each card has the stage (Upcoming, Live with a countdown, Interest check), the dates, the base kit price in AUD with the original price, the Oceania vendors, the ETA, the organiser's newest post, every kit, where to buy, and **Preview in 3D** when the 3D viewer has that GMK colourway.
-- **☆ Follow** a set and use **★ Following** to see only those. Follows are saved in the browser.
-- **Calendar** (next to Cards) shows the opening and closing day of every listed buy month by month, with the same search, kind and following filters; on phones it's a list of those days. Tap a buy to open its card. Buys with no dates yet are listed underneath.
-- **Add to calendar** on a card adds that buy's opening and closing days to a phone or computer calendar (an `.ics` file with reminders, or Google Calendar). **Subscribe** in the calendar view adds the whole list to a phone's calendar as a feed that keeps itself up to date.
+### Closing times
 
-The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `data/groupbuys/groupbuys.ics`, a feed of every listed buy to subscribe to, and one file per buy in `data/groupbuys/calendar/`, named in the buy's `ics` field. Every entry is an all-day entry with a reminder at 9 am the day before a buy closes and 9 am the day it opens; a file only changes when its buy does.
+Sources give a closing date and hardly ever a time, so `src/groupbuys-lib.js` estimates when that is in Sydney: each shop's closing date is taken to end at midnight where the shop is. `REGION_ZONES` gives the time zones for a shop's region. For a region with several (the US, Canada, Australia, South East Asia) the time shown is where the day ends first, so it isn't later than the real one.
+
+- `closing(item)` is the time a card shows, with its shop: an Oceania shop's if one sells it, otherwise that of the shop the card links to, otherwise the first to close. Once that shop has closed it's the last one still open. `closings(item)` has every shop's, for **Where to buy**.
+- `closesOn(item)` is the day that falls on in Sydney, which the home page and the build planner use too.
+- `statusNow(item)` counts a buy as closed once its closing date has ended at every shop, counting the zone where it ends last. A shop whose region isn't known counts as being on the US west coast.
+- The daily update fills in the region of shops that a source names without one (`fillRegions()`).
+
+### The page
+
+- Buttons for GMK CYL, GMK MTNU, DCS, TKL and 60%; sort by closing time, latest activity, newest or base kit price.
+- Each card has the stage (Upcoming, Live with a countdown, Interest check), the dates as the shops give them, the estimated closing time in Sydney, the base kit price in AUD with the original price, the Oceania vendors, the ETA, the organiser's newest post, every kit, where to buy, and **Preview in 3D** when the 3D viewer has that GMK colourway.
+- **☆ Follow** a set and use **★ Following** to see only those. Follows are saved in the browser.
+- **Calendar** (next to Cards) shows the opening day and estimated closing time of every listed buy month by month, with the same search, kind and following filters; on phones it's a list of those days. Tap a buy to open its card. Buys with no dates yet are listed underneath.
+- **Add to calendar** on a card adds that buy's opening day and closing time to a phone or computer calendar (an `.ics` file with reminders, or Google Calendar). **Subscribe** in the calendar view adds the whole list to a phone's calendar as a feed that keeps itself up to date.
+
+The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `data/groupbuys/groupbuys.ics`, a feed of every listed buy to subscribe to, and one file per buy in `data/groupbuys/calendar/`, named in the buy's `ics` field. Closing entries are at the estimated closing time, with every shop's time in the notes; opening entries, and closings at the end of a Sydney day, are for the whole day. The reminders are at 9 am the day before a buy closes and 9 am the day it opens. A file only changes when its buy does, or when the shop whose closing time it has closes.
 
 `.github/workflows/groupbuys.yml` runs `tools/update-groupbuys.mjs` every morning (7:37 am Sydney in summer). It reads Geekhack's feeds for threads with new posts (at most 40 threads a run), Communikeys, Alexotos, KeyAtlas, each store and GMK's pages, then merges them. Anything it can't read keeps its previous value. `npm run groupbuys -- --offline` re-derives names, profiles, sizes and 3D viewer matches without fetching.
 

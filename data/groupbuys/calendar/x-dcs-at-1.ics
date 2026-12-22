@@ -10,9 +10,9 @@ DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:DCS AT opens
 DESCRIPTION:Group buy 14 Jan 2027 to 15 Feb 2027\nWhere to buy: Bowl Keyboa
- rds\nhttps://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027\nOn the tracke
- r: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=DCS%20
- AT
+ rds (US)\nhttps://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027\nOn the t
+ racker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=D
+ CS%20AT
 URL:https://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -24,19 +24,18 @@ END:VEVENT
 BEGIN:VEVENT
 UID:x-dcs-at-1-closes@mkplanner
 DTSTAMP:20261222T000000Z
-DTSTART;VALUE=DATE:20270215
-DTEND;VALUE=DATE:20270216
-SUMMARY:DCS AT closes
-DESCRIPTION:Group buy 14 Jan 2027 to 15 Feb 2027\nWhere to buy: Bowl Keyboa
- rds\nhttps://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027\nOn the tracke
- r: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=DCS%20
- AT
+DTSTART:20270216T050000Z
+SUMMARY:DCS AT closes (est.)
+DESCRIPTION:Group buy 14 Jan 2027 to 15 Feb 2027\nEstimated closing times i
+ n Sydney:\nBowl Keyboards (US): 4 pm Tue 16 Feb\nhttps://keyatlas.io/proje
+ cts/dcs-at-14-jan-15-feb-2027\nOn the tracker: https://jamesacocking-cyber
+ .github.io/mkplanner/groupbuys.html?q=DCS%20AT
 URL:https://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:DCS AT closes tomorrow
-TRIGGER:-PT15H
+DESCRIPTION:DCS AT closes tomorrow\, about 4 pm
+TRIGGER:-PT31H
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Group buy tracker – mkplanner</title>
-  <meta name="claude:search" content="A daily-updated list of open and upcoming group buys for GMK (CYL and MTNU) and DCS keycaps and TKL and 60% keyboards, from Geekhack, Communikeys, Alexotos, KeyAtlas and vendor stores, with closing dates, kit prices converted to Australian dollars, where to buy, and a calendar of opening and closing days you can subscribe to on your phone. Pre-orders and finished buys are left out. Follow the sets you're interested in.">
+  <meta name="claude:search" content="A daily-updated list of open and upcoming group buys for GMK (CYL and MTNU) and DCS keycaps and TKL and 60% keyboards, from Geekhack, Communikeys, Alexotos, KeyAtlas and vendor stores, with estimated closing times in Sydney, kit prices converted to Australian dollars, where to buy, and a calendar of opening and closing days you can subscribe to on your phone. Pre-orders and finished buys are left out. Follow the sets you're interested in.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
   <link rel="stylesheet" href="src/groupbuys.css">
@@ -57,8 +57,9 @@
         <button type="button" class="btn" id="cal-copy">Copy link</button>
         <details class="cal-how" id="cal-how">
           <summary>How it works</summary>
-          <p class="cal-note">Your phone's calendar gets the opening and closing day of every group buy listed here, and picks up changes by itself (the list is updated each morning). The reminders come at 9 am: the day before a buy closes and the day it opens.</p>
-          <p class="cal-note"><b>iPhone or Mac:</b> tap Subscribe, and leave <i>Remove Alarms</i> off to keep the reminders. <b>Google Calendar:</b> open the link on a computer and choose Add, then set reminders in that calendar's settings; it then shows on your phone too. <b>Other calendars:</b> subscribe to <span id="cal-link" class="cal-link"></span></p>
+          <p class="cal-note">Your phone's calendar gets the opening day and estimated closing time of every group buy listed here, and picks up changes by itself (the list is updated each morning). The reminders come at 9 am: the day before a buy closes and the day it opens.</p>
+          <p class="cal-note"><b>Closing times</b> are estimates in Sydney time. Shops give a closing date and hardly ever a time, so each date is taken to end at midnight where the shop is. A buy sold by several shops goes in at the Oceania shop's closing time if there is one, otherwise at that of the shop its card links to. Once that shop has closed, it moves to the last one still open. Each entry's notes list every shop's time.</p>
+          <p class="cal-note"><b>iPhone or Mac:</b> tap Subscribe, and leave <i>Remove Alarms</i> off to keep the reminders. <b>Google Calendar:</b> open the link on a computer and choose Add, then set reminders in that calendar's settings, for both events and all-day events; it then shows on your phone too. <b>Other calendars:</b> subscribe to <span id="cal-link" class="cal-link"></span></p>
           <p class="cal-note">For just one group buy, open its card and use Add to calendar.</p>
         </details>
       </div>
@@ -81,6 +82,7 @@
       <a href="https://keyatlas.io/projects?status=GROUP_BUY">KeyAtlas</a>, <a href="https://www.gmk.net/shop/en/group-buys/">GMK</a> and the vendors' own stores.
       <span id="sources"></span>
       <span id="dc-note"></span>
+      Closing times are estimates in Sydney time: each shop's closing date is taken to end at midnight where the shop is (New York's midnight for the US and Canada). Shops can close earlier.
       Dates, kits, prices and vendors come from each thread, tracker or shop listing, so check before you buy.
       Follows are saved in this browser only.
       <span id="fx"></span>

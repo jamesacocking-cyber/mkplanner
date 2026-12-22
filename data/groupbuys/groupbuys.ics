@@ -143,40 +143,42 @@ END:VEVENT
 BEGIN:VEVENT
 UID:x-gmk-liminal-1-closes@mkplanner
 DTSTAMP:20261219T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:GMK CYL Liminal closes
-DESCRIPTION:Group buy 16 Nov 2026 to 22 Dec 2026\nBase kit A$147 (€89)\nW
- here to buy: Delta Key Co (EU)\, Swagkeys (KR)\, Keybay (CA)\, Bowl Keyboa
- rds (US)\, Pantheon Keys (SG)\, Prototypist (UK) and more\nhttps://deltake
- yco.com/products/gmk-cyl-liminal-group-buy\nOn the tracker: https://jamesa
- cocking-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL%20Liminal
+DTSTART:20261223T050000Z
+SUMMARY:GMK CYL Liminal closes (est.)
+DESCRIPTION:Group buy 16 Nov 2026 to 22 Dec 2026\nBase kit A$147 (€89)\nE
+ stimated closing times in Sydney:\nDelta Key Co (EU): 10 am Tue 22 Dec\nSw
+ agkeys (KR): 2 am Wed 23 Dec\nPantheon Keys (SG): 3 am Wed 23 Dec\nAiglats
+ on Studio (TH): 4 am Wed 23 Dec\nPrototypist (UK): 11 am Wed 23 Dec\nKeyba
+ y (CA): 4 pm Wed 23 Dec\nBowl Keyboards (US): 4 pm Wed 23 Dec\nhttps://del
+ takeyco.com/products/gmk-cyl-liminal-group-buy\nOn the tracker: https://ja
+ mesacocking-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL%20Liminal
 URL:https://deltakeyco.com/products/gmk-cyl-liminal-group-buy
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:GMK CYL Liminal closes tomorrow
-TRIGGER:-PT15H
+DESCRIPTION:GMK CYL Liminal closes tomorrow\, about 4 pm
+TRIGGER:-PT31H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:x-kb-chilkey-sf60-diamond-1-closes@mkplanner
 DTSTAMP:20261219T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Chilkey SF60 Diamond Edition closes
-DESCRIPTION:Group buy 2 Dec 2026 to 23 Dec 2026\nFrom A$296 (€179)\nWhere
-  to buy: Coffeekeys (EU)\, OZO Keyboards (UK)\, ChillKey (CN)\, Prototypis
- t (UK)\nhttps://coffeekeys.eu/products/chilkey-sf60-diamond-edition-hall-e
- ffect-gaming-keyboard\nOn the tracker: https://jamesacocking-cyber.github.
- io/mkplanner/groupbuys.html?q=Chilkey%20SF60%20Diamond%20Edition
+DTSTART:20261223T230000Z
+SUMMARY:Chilkey SF60 Diamond Edition closes (est.)
+DESCRIPTION:Group buy 2 Dec 2026 to 23 Dec 2026\nFrom A$296 (€179)\nEstim
+ ated closing times in Sydney:\nChillKey (CN): 3 am Thu 24 Dec\nCoffeekeys 
+ (EU): 10 am Thu 24 Dec\nOZO Keyboards (UK): 11 am Thu 24 Dec\nPrototypist 
+ (UK): 11 am Thu 24 Dec\nhttps://coffeekeys.eu/products/chilkey-sf60-diamon
+ d-edition-hall-effect-gaming-keyboard\nOn the tracker: https://jamesacocki
+ ng-cyber.github.io/mkplanner/groupbuys.html?q=Chilkey%20SF60%20Diamond%20E
+ dition
 URL:https://coffeekeys.eu/products/chilkey-sf60-diamond-edition-hall-effect
  -gaming-keyboard
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Chilkey SF60 Diamond Edition closes tomorrow
-TRIGGER:-PT15H
+DESCRIPTION:Chilkey SF60 Diamond Edition closes tomorrow\, about 10 am
+TRIGGER:-PT25H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -186,9 +188,9 @@ DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:GMK King of the Skies opens
 DESCRIPTION:Group buy 28 Dec 2026 to 2 Feb 2027\nWhere to buy: Bowl Keyboar
- ds\nhttps://keyatlas.io/projects/gmk-king-of-the-skies-28-dec-2026-2-feb-2
- 027\nOn the tracker: https://jamesacocking-cyber.github.io/mkplanner/group
- buys.html?q=GMK%20King%20of%20the%20Skies
+ ds (US)\nhttps://keyatlas.io/projects/gmk-king-of-the-skies-28-dec-2026-2-
+ feb-2027\nOn the tracker: https://jamesacocking-cyber.github.io/mkplanner/
+ groupbuys.html?q=GMK%20King%20of%20the%20Skies
 URL:https://keyatlas.io/projects/gmk-king-of-the-skies-28-dec-2026-2-feb-20
  27
 TRANSP:TRANSPARENT
@@ -205,9 +207,9 @@ DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:GMK Materia opens
 DESCRIPTION:Group buy 31 Dec 2026 to 1 Feb 2027\nWhere to buy: Bowl Keyboar
- ds\nhttps://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027\nOn th
- e tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?
- q=GMK%20Materia
+ ds (US)\nhttps://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027\n
+ On the tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.
+ html?q=GMK%20Materia
 URL:https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -219,19 +221,19 @@ END:VEVENT
 BEGIN:VEVENT
 UID:x-kb-russ-work-rin60-2-closes@mkplanner
 DTSTAMP:20261219T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:Russ.Works Rin60 R2 closes
-DESCRIPTION:Group buy 12 Dec 2026 to 2 Jan 2027\nFrom A$284 (C$265)\nWhere 
- to buy: Unikeys (CA)\, Kibou (CN)\nhttps://unikeyboards.com/products/russ-
- work-rin60-r2-keyboard-kit\nOn the tracker: https://jamesacocking-cyber.gi
- thub.io/mkplanner/groupbuys.html?q=Russ.Works%20Rin60%20R2
+DTSTART:20270103T050000Z
+SUMMARY:Russ.Works Rin60 R2 closes (est.)
+DESCRIPTION:Group buy 12 Dec 2026 to 2 Jan 2027\nFrom A$284 (C$265)\nEstima
+ ted closing times in Sydney:\nKibou (CN): 3 am Sun 3 Jan\nUnikeys (CA): 4 
+ pm Sun 3 Jan\nhttps://unikeyboards.com/products/russ-work-rin60-r2-keyboar
+ d-kit\nOn the tracker: https://jamesacocking-cyber.github.io/mkplanner/gro
+ upbuys.html?q=Russ.Works%20Rin60%20R2
 URL:https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Russ.Works Rin60 R2 closes tomorrow
-TRIGGER:-PT15H
+DESCRIPTION:Russ.Works Rin60 R2 closes tomorrow\, about 4 pm
+TRIGGER:-PT31H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -240,11 +242,15 @@ DTSTAMP:20261219T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Class60 V2 closes
-DESCRIPTION:Group buy 8 Dec 2026 to 8 Jan 2027\nFrom A$370 (US$240)\nWhere 
- to buy: Toro Studio (AU)\, KBDfans (CN)\, Prototypist (UK)\, Keybay (CA)\,
-  Swagkeys (KR)\, Aiglatson Studio (TH) and more\nhttps://kbdfans.com/produ
- cts/class60-v2\nOn the tracker: https://jamesacocking-cyber.github.io/mkpl
- anner/groupbuys.html?q=Class60%20V2
+DESCRIPTION:Group buy 8 Dec 2026 to 8 Jan 2027\nFrom A$370 (US$240)\nEstima
+ ted closing times in Sydney:\nToro Studio (AU): end of Fri 8 Jan\nSwagkeys
+  (KR): 2 am Sat 9 Jan\nBasekeys (JP): 2 am Sat 9 Jan\nKBDfans (CN): 3 am S
+ at 9 Jan\nKtechs (SG): 3 am Sat 9 Jan\nAiglatson Studio (TH): 4 am Sat 9 J
+ an\nCoffeekeys (EU): 10 am Sat 9 Jan\nDelta Key Co (EU): 10 am Sat 9 Jan\n
+ Prototypist (UK): 11 am Sat 9 Jan\nKeybay (CA): 4 pm Sat 9 Jan\nDivinikey 
+ (US): 4 pm Sat 9 Jan\nhttps://kbdfans.com/products/class60-v2\nOn the trac
+ ker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=Clas
+ s60%20V2
 URL:https://kbdfans.com/products/class60-v2
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -256,21 +262,20 @@ END:VEVENT
 BEGIN:VEVENT
 UID:x-kb-vortex-x-hololive-hako-baelz-1-closes@mkplanner
 DTSTAMP:20261221T000000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270112
-SUMMARY:Vortex x Hololive Hakos Baelz TKL closes
-DESCRIPTION:Group buy 21 Dec 2026 to 11 Jan 2027\nFrom A$496 (£251.67)\nWh
- ere to buy: Prototypist (UK)\nhttps://prototypist.net/products/vortex-x-ho
- lolive-hakos-baelz-tkl-keyboard-group-buy\nOn the tracker: https://jamesac
- ocking-cyber.github.io/mkplanner/groupbuys.html?q=Vortex%20x%20Hololive%20
- Hakos%20Baelz%20TKL
+DTSTART:20270112T000000Z
+SUMMARY:Vortex x Hololive Hakos Baelz TKL closes (est.)
+DESCRIPTION:Group buy 21 Dec 2026 to 11 Jan 2027\nFrom A$496 (£251.67)\nEs
+ timated closing times in Sydney:\nPrototypist (UK): 11 am Tue 12 Jan\nhttp
+ s://prototypist.net/products/vortex-x-hololive-hakos-baelz-tkl-keyboard-gr
+ oup-buy\nOn the tracker: https://jamesacocking-cyber.github.io/mkplanner/g
+ roupbuys.html?q=Vortex%20x%20Hololive%20Hakos%20Baelz%20TKL
 URL:https://prototypist.net/products/vortex-x-hololive-hakos-baelz-tkl-keyb
  oard-group-buy
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Vortex x Hololive Hakos Baelz TKL closes tomorrow
-TRIGGER:-PT15H
+DESCRIPTION:Vortex x Hololive Hakos Baelz TKL closes tomorrow\, about 11 am
+TRIGGER:-PT26H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -280,9 +285,9 @@ DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:DCS AT opens
 DESCRIPTION:Group buy 14 Jan 2027 to 15 Feb 2027\nWhere to buy: Bowl Keyboa
- rds\nhttps://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027\nOn the tracke
- r: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=DCS%20
- AT
+ rds (US)\nhttps://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027\nOn the t
+ racker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=D
+ CS%20AT
 URL:https://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -292,32 +297,14 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:x-kb-kbdfan-ko-onibi60-1-closes@mkplanner
-DTSTAMP:20261219T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:KBDfans Ko-Onibi 60% closes
-DESCRIPTION:Group buy 15 Dec 2026 to 15 Jan 2027\nWhere to buy: KBDfans (CN
- )\, Swagkeys (KR)\, Pantheon Keys (SG)\, Keybay (CA)\, Delta Key Co (EU)\n
- https://kbdfans.com/products/ko-onibi\nOn the tracker: https://jamesacocki
- ng-cyber.github.io/mkplanner/groupbuys.html?q=KBDfans%20Ko-Onibi%2060%25
-URL:https://kbdfans.com/products/ko-onibi
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:KBDfans Ko-Onibi 60% closes tomorrow
-TRIGGER:-PT15H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:x-dcs-blue-eyes-1-opens@mkplanner
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:DCS Blue Eyes opens
-DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: Unikeys\nhttps://key
- atlas.io/projects/dcs-blue-eyes\nOn the tracker: https://jamesacocking-cyb
- er.github.io/mkplanner/groupbuys.html?q=DCS%20Blue%20Eyes
+DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: Unikeys (CA)\nhttps:
+ //keyatlas.io/projects/dcs-blue-eyes\nOn the tracker: https://jamesacockin
+ g-cyber.github.io/mkplanner/groupbuys.html?q=DCS%20Blue%20Eyes
 URL:https://keyatlas.io/projects/dcs-blue-eyes
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -332,9 +319,9 @@ DTSTAMP:20261219T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:GMK CYL nuSignal opens
-DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: Divinikey\nhttps://k
- eyatlas.io/projects/gmk-cyl-nusignal\nOn the tracker: https://jamesacockin
- g-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL%20nuSignal
+DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: Divinikey (US)\nhttp
+ s://keyatlas.io/projects/gmk-cyl-nusignal\nOn the tracker: https://jamesac
+ ocking-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL%20nuSignal
 URL:https://keyatlas.io/projects/gmk-cyl-nusignal
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -349,10 +336,10 @@ DTSTAMP:20261219T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:MTNU A History of Violets opens
-DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: GMK\nhttps://keyatla
- s.io/projects/mtnu-a-history-of-violets-a-history-of-violets-r2\nOn the tr
- acker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=MT
- NU%20A%20History%20of%20Violets
+DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: GMK (DE)\nhttps://ke
+ yatlas.io/projects/mtnu-a-history-of-violets-a-history-of-violets-r2\nOn t
+ he tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html
+ ?q=MTNU%20A%20History%20of%20Violets
 URL:https://keyatlas.io/projects/mtnu-a-history-of-violets-a-history-of-vio
  lets-r2
 TRANSP:TRANSPARENT
@@ -363,78 +350,95 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:x-kb-kbdfan-ko-onibi60-1-closes@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART:20270115T160000Z
+SUMMARY:KBDfans Ko-Onibi 60% closes (est.)
+DESCRIPTION:Group buy 15 Dec 2026 to 15 Jan 2027\nEstimated closing times i
+ n Sydney:\nKBDfans (CN): 3 am Sat 16 Jan\nDelta Key Co (EU): 10 am Sat 16 
+ Jan\nKeybay (CA): 4 pm Sat 16 Jan\nPantheon Keys (SG): 3 am Sun 17 Jan\nSw
+ agkeys (KR): 2 am Mon 18 Jan\nhttps://kbdfans.com/products/ko-onibi\nOn th
+ e tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?
+ q=KBDfans%20Ko-Onibi%2060%25
+URL:https://kbdfans.com/products/ko-onibi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:KBDfans Ko-Onibi 60% closes tomorrow\, about 3 am
+TRIGGER:-PT18H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:x-gmk-rubrehose-murdered-out-2-closes@mkplanner
 DTSTAMP:20261219T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
-SUMMARY:GMK CYL Rubrehose R2 Murdered Out closes
-DESCRIPTION:Group buy 18 Dec 2026 to 18 Jan 2027\nFrom A$82 (£41.67)\nWher
- e to buy: Prototypist (UK)\, Oblotzky Industries (EU)\, KLC (KR)\, GMK (DE
- )\nhttps://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keyc
- ap-set-group-buy\nOn the tracker: https://jamesacocking-cyber.github.io/mk
- planner/groupbuys.html?q=GMK%20CYL%20Rubrehose%20R2%20Murdered%20Out
+DTSTART:20270119T000000Z
+SUMMARY:GMK CYL Rubrehose R2 Murdered Out closes (est.)
+DESCRIPTION:Group buy 18 Dec 2026 to 18 Jan 2027\nFrom A$82 (£41.67)\nEsti
+ mated closing times in Sydney:\nKLC (KR): 2 am Tue 19 Jan\nOblotzky Indust
+ ries (EU): 10 am Tue 19 Jan\nPrototypist (UK): 11 am Tue 19 Jan\nhttps://p
+ rototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keycap-set-group
+ -buy\nOn the tracker: https://jamesacocking-cyber.github.io/mkplanner/grou
+ pbuys.html?q=GMK%20CYL%20Rubrehose%20R2%20Murdered%20Out
 URL:https://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keyc
  ap-set-group-buy
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:GMK CYL Rubrehose R2 Murdered Out closes tomorrow
-TRIGGER:-PT15H
+DESCRIPTION:GMK CYL Rubrehose R2 Murdered Out closes tomorrow\, about 11 am
+TRIGGER:-PT26H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:x-gmk-materia-1-closes@mkplanner
 DTSTAMP:20261222T000000Z
-DTSTART;VALUE=DATE:20270201
-DTEND;VALUE=DATE:20270202
-SUMMARY:GMK Materia closes
-DESCRIPTION:Group buy 31 Dec 2026 to 1 Feb 2027\nWhere to buy: Bowl Keyboar
- ds\nhttps://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027\nOn th
- e tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?
- q=GMK%20Materia
+DTSTART:20270202T050000Z
+SUMMARY:GMK Materia closes (est.)
+DESCRIPTION:Group buy 31 Dec 2026 to 1 Feb 2027\nEstimated closing times in
+  Sydney:\nBowl Keyboards (US): 4 pm Tue 2 Feb\nhttps://keyatlas.io/project
+ s/gmk-materia-31-dec-2026-1-feb-2027\nOn the tracker: https://jamesacockin
+ g-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20Materia
 URL:https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:GMK Materia closes tomorrow
-TRIGGER:-PT15H
+DESCRIPTION:GMK Materia closes tomorrow\, about 4 pm
+TRIGGER:-PT31H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:x-gmk-king-of-the-skie-1-closes@mkplanner
 DTSTAMP:20261222T000000Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:GMK King of the Skies closes
-DESCRIPTION:Group buy 28 Dec 2026 to 2 Feb 2027\nWhere to buy: Bowl Keyboar
- ds\nhttps://keyatlas.io/projects/gmk-king-of-the-skies-28-dec-2026-2-feb-2
- 027\nOn the tracker: https://jamesacocking-cyber.github.io/mkplanner/group
- buys.html?q=GMK%20King%20of%20the%20Skies
+DTSTART:20270203T050000Z
+SUMMARY:GMK King of the Skies closes (est.)
+DESCRIPTION:Group buy 28 Dec 2026 to 2 Feb 2027\nEstimated closing times in
+  Sydney:\nBowl Keyboards (US): 4 pm Wed 3 Feb\nhttps://keyatlas.io/project
+ s/gmk-king-of-the-skies-28-dec-2026-2-feb-2027\nOn the tracker: https://ja
+ mesacocking-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20King%20of%20t
+ he%20Skies
 URL:https://keyatlas.io/projects/gmk-king-of-the-skies-28-dec-2026-2-feb-20
  27
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:GMK King of the Skies closes tomorrow
-TRIGGER:-PT15H
+DESCRIPTION:GMK King of the Skies closes tomorrow\, about 4 pm
+TRIGGER:-PT31H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:x-dcs-at-1-closes@mkplanner
 DTSTAMP:20261222T000000Z
-DTSTART;VALUE=DATE:20270215
-DTEND;VALUE=DATE:20270216
-SUMMARY:DCS AT closes
-DESCRIPTION:Group buy 14 Jan 2027 to 15 Feb 2027\nWhere to buy: Bowl Keyboa
- rds\nhttps://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027\nOn the tracke
- r: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=DCS%20
- AT
+DTSTART:20270216T050000Z
+SUMMARY:DCS AT closes (est.)
+DESCRIPTION:Group buy 14 Jan 2027 to 15 Feb 2027\nEstimated closing times i
+ n Sydney:\nBowl Keyboards (US): 4 pm Tue 16 Feb\nhttps://keyatlas.io/proje
+ cts/dcs-at-14-jan-15-feb-2027\nOn the tracker: https://jamesacocking-cyber
+ .github.io/mkplanner/groupbuys.html?q=DCS%20AT
 URL:https://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:DCS AT closes tomorrow
-TRIGGER:-PT15H
+DESCRIPTION:DCS AT closes tomorrow\, about 4 pm
+TRIGGER:-PT31H
 END:VALARM
 END:VEVENT
 END:VCALENDAR
