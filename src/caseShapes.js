@@ -5,8 +5,8 @@ import { palettes } from '../data/finishes/cerakote.js';
 //
 // Pangea Glacier: from the owner's reference photos (top, three-quarter, front-side and
 //   bottom views). Frosted polycarbonate top case forming a thick slab, mirror-polished
-//   stainless top frame with separate windows per key group, silver bottom case recessed
-//   under the slab.
+//   stainless top frame with separate windows per key group, silver bottom case with a
+//   coved belly under the slab and a stainless wedge weight set into it.
 // Neo65: from Qwertykeys' product renders and copy: ultra-slim side bezels, an
 //   inward-sloping lower edge, unibody black anodised aluminium. Underneath: the Mirror
 //   Chroma PVD weight (Qwertykeys' bottom-view render, measured at 289 x 57 mm, 11 mm in
@@ -30,13 +30,14 @@ export const metal = (color, roughness) => new THREE.MeshPhysicalMaterial({ colo
 // for the room's light), less in Photo mode, where it also transmits less
 // (`userData.transmission`) because the path tracer's own light through it adds the rest.
 // (With much less transmission and no glow it reads as bead-blasted aluminium.)
-// `thickness` is how deep the light travels through it (mm), for the refraction.
+// `thickness` is how deep the light travels through it (mm), for the refraction. The live view
+// blurs what is behind by the roughness however near it is; `ior` towards 1 takes that away.
 export const frostedPC = (color, {
   roughness = 0.45, transmission = 0.7, glow = 0.3, thickness = 12,
-  photo = { transmission: Math.min(transmission, 0.5), glow: glow * 0.6 },
+  photo = { transmission: Math.min(transmission, 0.5), glow: glow * 0.6 }, ior = 1.585,
 } = {}) => {
   const m = new THREE.MeshPhysicalMaterial({
-    color, metalness: 0, roughness, transmission, thickness, ior: 1.585,
+    color, metalness: 0, roughness, transmission, thickness, ior,
     attenuationColor: new THREE.Color(color), attenuationDistance: 80, specularIntensity: 1,
     emissive: new THREE.Color(color), emissiveIntensity: 0,
   });
@@ -170,70 +171,97 @@ function chromaWeightTextures(wMm, hMm) {
 }
 
 // ---------------------------------------------------------------- Pangea weight
-// The through-weight seen from below on the Glacier (owner's bottom photo, Bowl's renders):
-// satin champagne silver with diagonal woven bands and thin contour lines (the Pangea map).
-function pangeaWeightTextures(wMm, hMm) {
-  const ppm = 5;
+// The Glacier's through-weight seen from below: stainless steel left with its machine path,
+// diagonal passes 17.4 mm apart whose cutter marks cross in a band where they meet, and the
+// Pangea map engraved over them.
+
+// The engraved lines, traced from the owner's bottom photo (mm from the weight's corner at the
+// top left of the picture, back edge up).
+const PANGEA_LINES = [
+  [43, 0, 43.5, 1.8, 47, 3.2, 52, 4, 57, 4.5, 58.8, 6.5, 59, 9.5, 57, 12, 53, 14.5, 50, 15.6, 44, 15.6, 40, 15, 35, 15.5, 31, 16.5, 27, 16.8, 23.5, 17.5, 20.5, 19.5, 17.5, 21.5, 14, 23.2, 10, 24, 7, 25.5, 5.3, 28, 5, 33, 5, 39, 5.4, 43, 7.5, 43.8, 10, 42.5, 12, 39, 14, 36, 17, 33.8, 21, 33, 25, 31.5, 29, 28.5, 32, 26.5, 36, 26.2, 39.5, 26.5, 41.5, 28.5, 43, 32, 44.3, 36, 44.5, 41, 45.5, 44.5, 46.7, 48, 47, 52],
+  [108.4, 0, 108.7, 6.5, 108.6, 11, 109, 15, 108.5, 17.8, 104.5, 21.8, 101, 18, 99, 15, 97, 12, 95, 11, 92, 11.5, 87, 11.8, 83, 12, 80, 14.5, 76, 17, 69, 19.5, 63, 21.3, 60.8, 24, 60.5, 28, 60.5, 32, 63, 33.3, 66, 34.8, 68, 37, 69, 40, 70, 42.5, 72.5, 44.6, 78, 45, 84, 45.5, 89, 44.5, 94, 44.2, 95.5, 46.5, 97.3, 48.5, 97.5, 52],
+  [137, 0, 136, 4, 133.5, 7, 131, 11, 130, 15, 129.5, 19, 130.5, 23, 131, 28, 131.7, 33, 131.7, 37, 130.5, 41, 129.5, 46, 129, 52],
+  [152, 52, 153, 49, 156, 46.5, 160, 44.5, 163.5, 43.5, 167, 40, 170, 37, 175, 35.5, 179, 33, 181, 29, 183, 26, 187, 23.8, 192, 22.2, 197, 22.4, 202, 22.8, 204.5, 25.5, 207, 28, 210.5, 28.4, 212, 26.5, 212, 22, 212, 17, 212.7, 13.5, 216, 11, 221, 10, 225, 9.3, 226, 7, 224, 4.5, 219, 3, 214, 1.5, 212.5, 0],
+  [211.5, 52, 211.5, 47, 213.5, 43, 216.5, 39, 219, 34, 220, 30, 218.5, 27, 217.7, 25, 219, 22.5, 223, 20, 228, 18.5, 233, 17, 238, 15, 241, 11, 243, 7, 245, 3, 247, 0],
+  [242, 52, 246, 46, 248.5, 41, 249, 35, 249.5, 29, 251, 25.5, 254, 23.5, 258, 22.5, 264, 20, 270, 17, 273, 12, 275.5, 8, 278.5, 6, 282, 7.5, 285, 11, 287, 15, 288.5, 20, 290.5, 24.5, 295, 25, 300, 25.5, 306, 25, 310, 24, 314, 23.8, 316, 25.5, 315, 28, 311, 32, 308, 36, 305.5, 41, 303, 46, 302, 52],
+  [326.5, 52, 329, 49, 332, 43, 335, 36, 338, 30, 342, 25, 346, 20, 349.5, 15.5, 351, 11.5, 350.6, 6.8],
+  [348.6, 0, 349, 3, 350.6, 6.8, 353.5, 10, 357, 13.5, 359.5, 17, 361.5, 22, 362.5, 28, 362.5, 34, 361.5, 41, 361, 47, 361.2, 52],
+];
+
+let pangeaWeightArt = null; // the canvases are the same for every build
+function pangeaWeightCanvases(wMm, hMm) {
+  if (pangeaWeightArt) return pangeaWeightArt;
+  const ppm = 6;
   const W = Math.round(wMm * ppm), H = Math.round(hMm * ppm);
-  const colour = document.createElement('canvas');
-  colour.width = W; colour.height = H;
-  const g = colour.getContext('2d');
-  const rough = document.createElement('canvas');
-  rough.width = W; rough.height = H;
-  const r = rough.getContext('2d');
-  g.fillStyle = '#c6c0b6';
-  g.fillRect(0, 0, W, H);
-  r.fillStyle = '#6a6a6a';
-  r.fillRect(0, 0, W, H);
-  // diagonal bands of fine hatching
-  const slant = Math.tan((35 * Math.PI) / 180);
-  const band = 9 * ppm, fine = 0.75 * ppm;
-  for (let x0 = -H * slant - band; x0 < W + band; x0 += fine) {
-    const inBand = ((x0 % band) + band) % band < band * 0.55;
-    g.strokeStyle = inBand ? 'rgba(240,236,229,0.55)' : 'rgba(150,143,132,0.35)';
-    g.lineWidth = fine * 0.45;
-    g.beginPath();
-    g.moveTo(x0, H);
-    g.lineTo(x0 + H * slant, 0);
-    g.stroke();
-    if (inBand) {
-      r.strokeStyle = 'rgba(40,40,40,0.5)';
-      r.lineWidth = fine * 0.45;
-      r.beginPath();
-      r.moveTo(x0, H);
-      r.lineTo(x0 + H * slant, 0);
-      r.stroke();
+  const canvas = () => {
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    return c;
+  };
+  const colour = canvas(), rough = canvas(), normal = canvas();
+  const ctx = [colour, rough, normal].map((c) => c.getContext('2d'));
+  const [img, rimg, nimg] = ctx.map((g) => g.createImageData(W, H));
+  const PASS = 17.4, MARK = 0.95;
+  const sin = Math.sin((18 * Math.PI) / 180), cos = Math.cos((18 * Math.PI) / 180);
+  for (let py = 0, i = 0; py < H; py++) {
+    const y = py / ppm;
+    for (let px = 0; px < W; px++, i += 4) {
+      const x = px / ppm;
+      // where this point lies across its pass: 0 where two passes meet, +-0.5 in mid pass
+      const c = (x + y - 251) / PASS;
+      const p = c - Math.round(c);
+      const cross = Math.exp(-((p / 0.17) ** 2));
+      // each pass is a shallow trough; the cutter marks run across it, down to the right
+      const trough = 0.075 * (Math.tanh(p / 0.06) - 2 * p);
+      const marks = (0.03 + 0.2 * cross) * Math.sin(((x * sin - y * cos) / MARK) * 2 * Math.PI);
+      const nx = -(trough + marks * sin), ny = -(-trough + marks * cos);
+      const len = Math.hypot(nx, ny, 1);
+      nimg.data[i] = 127.5 + (127.5 * nx) / len;
+      nimg.data[i + 1] = 127.5 + (127.5 * ny) / len;
+      nimg.data[i + 2] = 127.5 + 127.5 / len;
+      const tone = 1 - 0.16 * cross;
+      img.data[i] = 206 * tone; img.data[i + 1] = 205 * tone; img.data[i + 2] = 202 * tone;
+      rimg.data[i] = rimg.data[i + 1] = rimg.data[i + 2] = 92 + 24 * cross;
+      img.data[i + 3] = rimg.data[i + 3] = nimg.data[i + 3] = 255;
     }
   }
-  // contour lines: a few smooth closed loops, seeded so every build matches
-  let seed = 7;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  g.strokeStyle = 'rgba(250,248,244,0.85)';
-  g.lineWidth = 0.35 * ppm;
-  for (let k = 0; k < 7; k++) {
-    const cx = (0.06 + 0.88 * rnd()) * W, cy = (0.15 + 0.7 * rnd()) * H;
-    const rx = (14 + 30 * rnd()) * ppm, ry = (8 + 14 * rnd()) * ppm;
-    const wob = [rnd(), rnd(), rnd(), rnd()].map((v) => v * Math.PI * 2);
-    g.beginPath();
-    for (let i = 0; i <= 96; i++) {
-      const a = (i / 96) * Math.PI * 2;
-      const f = 1 + 0.22 * Math.sin(2 * a + wob[0]) + 0.14 * Math.sin(3 * a + wob[1]) + 0.08 * Math.sin(5 * a + wob[2]);
-      const x = cx + rx * f * Math.cos(a), y = cy + ry * f * Math.sin(a + 0.2 * Math.sin(a + wob[3]));
-      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  ctx[0].putImageData(img, 0, 0);
+  ctx[1].putImageData(rimg, 0, 0);
+  ctx[2].putImageData(nimg, 0, 0);
+  // engraving: a dark groove with one bright lip
+  const curves = PANGEA_LINES.map((flat) => new THREE.SplineCurve(
+    Array.from({ length: flat.length / 2 }, (_, k) => new THREE.Vector2(flat[2 * k], flat[2 * k + 1])),
+  ).getPoints(flat.length * 3));
+  const draw = (g, style, widthMm, shiftMm = 0) => {
+    g.strokeStyle = style;
+    g.lineWidth = widthMm * ppm;
+    g.lineCap = g.lineJoin = 'round';
+    for (const pts of curves) {
+      g.beginPath();
+      pts.forEach((q, k) => g[k ? 'lineTo' : 'moveTo']((q.x + shiftMm) * ppm, (q.y + shiftMm) * ppm));
+      g.stroke();
     }
-    g.stroke();
-  }
-  const map = new THREE.CanvasTexture(colour);
-  map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = 8;
-  const roughnessMap = new THREE.CanvasTexture(rough);
-  roughnessMap.anisotropy = 8;
-  return { map, roughnessMap };
+  };
+  draw(ctx[2], 'rgb(128,128,255)', 0.8);
+  draw(ctx[0], 'rgba(244,243,240,0.9)', 0.5, 0.22);
+  draw(ctx[0], 'rgb(152,150,145)', 0.5);
+  draw(ctx[1], 'rgb(96,96,96)', 0.6);
+  pangeaWeightArt = { colour, rough, normal };
+  return pangeaWeightArt;
 }
 
 function pangeaWeight(spec) {
-  const { map, roughnessMap } = pangeaWeightTextures(spec.widthMm, spec.depthMm);
-  return new THREE.MeshPhysicalMaterial({ color: 0xffffff, map, roughnessMap, roughness: 1, metalness: 1 });
+  const art = pangeaWeightCanvases(spec.widthMm, spec.depthMm);
+  const texture = (canvas) => {
+    const t = new THREE.CanvasTexture(canvas);
+    t.anisotropy = 8;
+    return t;
+  };
+  const map = texture(art.colour);
+  map.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, map, roughnessMap: texture(art.rough), normalMap: texture(art.normal), roughness: 1, metalness: 1,
+  });
 }
 
 function chromaWeight(spec) {
@@ -251,66 +279,64 @@ export function caseDesign(board, finish = {}) {
       return {
         kind: 'loft',
         frontHeightMm: 17.15,
-        bezel: { side: 8.3, back: 6.6, front: 8.6 },
+        bezel: { side: 10, back: 8.7, front: 8.8 },
         radius: 5,
+        // Measured from Bowl's own renders: the exploded view, with its camera solved from the
+        // switch plate's 19.05 mm grid, checked against the underside view and the owner's photos.
         shape: {
           topY: 8,
-          // Side and bottom profile, measured from the owner's Glacier photos: the frosted top
-          // case's walls come down to the desk for the front 35 mm (the foot), step up 4.8 mm
-          // through an S-curve over the next 15 mm, then their lower edge rises in a straight
-          // line to 10.6 mm at the back. The silver bottom case fills the case from below, flat
-          // on the desk: hidden behind the top case's walls at the foot, showing below them
-          // further back, and set in 10.6 mm from the back, where it slopes away under the slab.
-          underside: { footMm: 35, stepMm: 15, stepRiseMm: 4.8, backMm: 10.6 },
+          // The case is an 18.8 mm slab lying at the typing angle, the same thickness from
+          // front to back. The front foot carries it: flat on the desk for 34.75 mm, then a
+          // crisp corner and a single arc up into the slab's underside.
+          underside: { slabMm: 18.8, footMm: 34.75, scoopMm: 20.1 },
           parts: [
             {
+              // Frosted top case: a 4.3 mm wall
               material: 'topCase',
               closeLoop: true,
+              creaseDeg: 25,
               rings: [
-                { inset: 3.4, top: 0 },
-                { inset: 0.9, top: 0 },
-                { inset: 0, top: 0.9 },
-                { inset: 0, under: 0.6 },
-                { inset: 0.6, under: 0 },
-                // the slab's lower face: 4 mm walls at the ends, a 10.5 mm lip at the back
-                { inset: { side: 4, back: 10.5, front: 3.6 }, under: 0.5, radius: 2 },
-                // inside: the lip thickens into the back wall, which rises straight to the top
-                { inset: { side: 3.6, back: 3.4, front: 3.4 }, under: 2.5, radius: 1.6 },
+                { inset: 4.3, top: 0 },
+                { inset: 0.8, top: 0 },
+                { inset: 0.25, top: 0.25 },
+                { inset: 0, top: 0.8 },
+                { inset: 0, top: 11.5 },
+                { inset: 4.3, top: 11.5 },
               ],
             },
             {
-              material: 'bottomCase',
-              closeTop: true,
-              closeBottom: true,
-              // Starts just under the top case, slopes down to the desk at the back (a 53 degree
-              // face with a rounded foot), straight sides with a 1.6 mm round into the flat base.
-              // `max` keeps each ring under the one above where the top case comes down (foot).
+              // that thins to a 1.1 mm skirt over the bottom case, which shows through it
+              material: 'topSkirt',
+              closeLoop: true,
+              creaseDeg: 25,
               rings: [
-                { inset: { side: 4.1, back: 10.6, front: 3.7 }, under: 0.5, radius: 2 },
-                { inset: { side: 4.1, back: 12.05, front: 3.7 }, desk: 8.45, max: 0.45, radius: 2 },
-                { inset: { side: 4.1, back: 13.5, front: 3.7 }, desk: 6.5, max: 0.4, radius: 2 },
-                { inset: { side: 4.1, back: 14.95, front: 3.7 }, desk: 4.55, max: 0.35, radius: 2 },
-                { inset: { side: 4.1, back: 16.4, front: 3.7 }, desk: 2.6, max: 0.3, radius: 2 },
-                { inset: { side: 4.11, back: 17.4, front: 3.71 }, desk: 1.35, max: 0.25, radius: 2 },
-                { inset: { side: 4.49, back: 18.2, front: 4.09 }, desk: 0.55, max: 0.18, radius: 2 },
-                { inset: { side: 5.09, back: 18.8, front: 4.69 }, desk: 0.12, max: 0.1, radius: 2 },
-                { inset: { side: 5.7, back: 19.1, front: 5.3 }, desk: 0, radius: 2 },
-                // a flat margin, so the base (one fan to the middle) shades flat
-                { inset: { side: 7, back: 20.5, front: 6.6 }, desk: 0, radius: 1 },
+                { inset: 0, top: 11.5 },
+                { inset: 0, under: 0.4 },
+                { inset: 0.4, under: 0 },
+                { inset: 1.15, under: 0 }, // a hair into the metal: a gap here draws a broken dark line
+                { inset: 1.15, top: 11.5 },
               ],
             },
           ],
-          frame: { inset: 3.2, drop: 0.35, material: 'topFrame', bevel: 0.45 },
-        },
-        // Underside, measured from the owner's bottom photo (mm from the outer edges): the
-        // through-weight window and four long rubber pads on the bottom case.
-        underside: {
-          weight: { kind: 'pangea', fromSideMm: 33, fromBackMm: 47, depthMm: 54 },
-          feet: [
-            { fromSideMm: 24.5, fromBackMm: 27.5, lengthMm: 16, widthMm: 5.5 },
-            { fromSideMm: 14, fromFrontMm: 9.5, lengthMm: 15.5, widthMm: 5.2 },
-          ],
-          feetHeightMm: 1.2,
+          // Bottom case: a tray with an 8.35 mm wide rim (7.35 mm high on the real one, a little
+          // more here so that it backs the whole skirt). Under the slab, coves run from a thin
+          // lip down to the flat base. Along the sides the base's edge comes in as
+          // far as the belly is deep; the back cove is a 16 mm radius rolling onto the base.
+          base: {
+            wallMm: 1.1, rimMm: 7.9, rimWidthMm: 8.35, pocketMm: 4.2, lipMm: 2.1, chamferMm: 0.35,
+            coveRadiusMm: 16, edgeRadiusMm: 5.5,
+            // Through-weight: a stainless wedge, 1.7 mm at the front to 9.4 mm at the back, so it
+            // follows the case's floor above and lies parallel to the desk below, just inside
+            // its window
+            weight: { widthMm: 374.5, depthMm: 52, fromFrontMm: 35.6, frontMm: 1.7, radiusMm: 2, gapMm: 0.5, recessMm: 0.8 },
+            // four long pads; positions are to their centres
+            feet: [
+              { fromSideMm: 28.5, fromBackMm: 30, lengthMm: 16, widthMm: 5 },
+              { fromSideMm: 12.5, fromFrontMm: 7.5, lengthMm: 16, widthMm: 4.8 },
+            ],
+            feetHeightMm: 1.2,
+          },
+          frame: { inset: 4.3, drop: 0.35, thicknessMm: 3, material: 'topFrame', bevel: 0.45 },
         },
         // Separate windows per key group, as on the real frames (units, before southpaw)
         windows: [
@@ -329,12 +355,16 @@ export function caseDesign(board, finish = {}) {
         ],
         materials: {
           topCase: frostedPC(0xf0f4f7),
+          // the same frosting, but thin and lying against the base: it lights less from within
+          // and hardly blurs the metal (blurred, light from above the metal bled along the seam)
+          topSkirt: frostedPC(0xf0f4f7, { transmission: 0.9, glow: 0.12, thickness: 1.1, ior: 1.1 }),
           // the base: stock silver anodised, or Cerakote coated
           bottomCase: paletteFinish('cerakote', finish.base, () => anodised(anodisedColours.silver, 0.4)),
           topFrame: metal(0xdfe2e6, 0.035), // mirror-polished stainless
           plate: anodised(anodisedColours.black, 0.5),
           rubber: rubber(),
-          weightFace: pangeaWeight({ widthMm: 380, depthMm: 54 }),
+          weightFace: pangeaWeight({ widthMm: 374.5, depthMm: 52 }),
+          weightEdge: metal(0xc9cacb, 0.3),
         },
       };
     case 'neo65':

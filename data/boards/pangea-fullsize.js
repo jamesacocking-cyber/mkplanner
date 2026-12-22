@@ -114,8 +114,8 @@ export default {
     typingAngleDeg: 8.5,
     frontHeightMm: 17.15, // official spec; 22.2 mm at the keycap top (EKH)
     weightKgUnbuilt: 2.7,
-    // Not published. Estimated from the layout plus thin bezels; tune against photos.
-    estimated: { bezelSideMm: 12, bezelTopMm: 12, bezelBottomMm: 12 },
+    // Not published. Measured from Bowl's exploded render, like the case itself (src/caseShapes.js).
+    estimated: { bezelSideMm: 10, bezelTopMm: 8.7, bezelBottomMm: 8.8 },
     materials: {
       topCase: { material: 'polycarbonate', finish: 'frosted', colour: '#e8eef0', opacity: 0.55 },
       bottomCase: { material: 'aluminium', finish: 'silver anodised', colour: '#c9cdd1' },
