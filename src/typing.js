@@ -494,7 +494,7 @@ function verdict({ result, notKept, compared, joined }) {
   if (compared.fastest) out.push(`Your fastest yet. The best before was ${whole(best.wpm)} wpm.`);
   if (compared.cleanest) out.push('Your most accurate yet.');
   if (!compared.fastest) {
-    const d = Math.round(result.wpm - avgWpm);
+    const d = Math.round(result.wpm) - Math.round(avgWpm); // so it adds up with the numbers shown
     out.push(`${d ? `${Math.abs(d)} wpm ${d > 0 ? 'faster' : 'slower'} than` : 'Level with'} your recent average of ${whole(avgWpm)} wpm and ${percent(avgAcc)}.`);
   }
   return out;
