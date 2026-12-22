@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T07:56:55.253Z",
+ "updatedAt": "2026-12-22T07:58:22.765Z",
  "sources": {
   "kbdnews": {
    "ok": true
@@ -125,7 +125,7 @@
    "title": "A Versatile Keyboard Firmware Written In Rust",
    "source": "hackaday",
    "at": "2026-12-18T00:00:32.000Z",
-   "summary": "A keyboard isn’t too hard to build from the ground up. With that said, there is a certain degree of reinventing the wheel when it comes to things like the firmware. …read more",
+   "summary": "A keyboard isn’t too hard to build from the ground up. With that said, there is a certain degree of reinventing the wheel when it comes to things like the firmware.",
    "image": "https://hackaday.com/wp-content/uploads/2026/12/pando-e1797481707924.jpg",
    "author": "Zoe Skyforest"
   },
@@ -212,7 +212,8 @@
    "at": "2026-12-13T15:45:12.000Z",
    "summary": "While I could try and hook you into reading this article by saying that these Wingtree Bluebells “might be the start of something new”, I would actually be selling them a bit short. Pushing the…",
    "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1797169316637-71SLW9XTYID2O1ZKO3O1/cover.JPG?format=1500w",
-   "author": "Benjamin Rudzinski"
+   "author": "Benjamin Rudzinski",
+   "section": "Tactile switch"
   },
   {
    "url": "https://kbd.news/Ceremony-keycaps-by-Milktooth-2948.html",
@@ -442,7 +443,8 @@
    "at": "2026-11-08T13:07:25.000Z",
    "summary": "Cherry’s C-Lab team is back, and this time they’ve raised the stakes with their most ambitious switch to date: a silent tactile, built upon the Lumina switch platform, and marketed around being…",
    "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1794094688042-P496A9Q1GPUYF5O39HFM/cover.JPG?format=1500w",
-   "author": "Benjamin Rudzinski"
+   "author": "Benjamin Rudzinski",
+   "section": "Tactile switch"
   },
   {
    "url": "https://kbd.news/Best-selling-keyboard-switches-of-October-2026-2934.html",
@@ -465,7 +467,7 @@
    "title": "C64 Keycaps For Everybody",
    "source": "hackaday",
    "at": "2026-10-28T18:30:45.000Z",
-   "summary": "If you’ve got an MX-style keyboard and want some retro charm, you might like a recent project from [Levente Szabadkai]. It’s a set of C64-style keycaps that you can print …read more",
+   "summary": "If you’ve got an MX-style keyboard and want some retro charm, you might like a recent project from [Levente Szabadkai]. It’s a set of C64-style keycaps that you can print",
    "image": "https://hackaday.com/wp-content/uploads/2026/10/printed-e1793154125931.jpg",
    "author": "Zoe Skyforest"
   },
@@ -502,7 +504,8 @@
    "at": "2026-10-25T13:08:14.000Z",
    "summary": "What a better way to celebrate the Halloween season than a Pumpkin themed switch? Well, a switch that not only continues on the legacy of LICHICX’s molds in a stronger than expected fashion with…",
    "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1792896701850-HZZEJ055AUDXPA9CRA2L/cover.JPG?format=1500w",
-   "author": "Benjamin Rudzinski"
+   "author": "Benjamin Rudzinski",
+   "section": "Tactile switch"
   },
   {
    "url": "https://kbd.news/Behind-the-scenes-218-2932.html",
@@ -612,7 +615,7 @@
    "title": "Conveyor Belt GBoard Brings the Keys to You",
    "source": "hackaday",
    "at": "2026-10-05T08:00:24.000Z",
-   "summary": "It must be April in October again, because Google Japan has a new, hilariously impractical reimagining of the keyboard: a conveyor belt. This time it’s on GitHub with firmware, STLs, …read more",
+   "summary": "It must be April in October again, because Google Japan has a new, hilariously impractical reimagining of the keyboard: a conveyor belt. This time it’s on GitHub with firmware, STLs,",
    "image": "https://hackaday.com/wp-content/uploads/2026/10/gboard-conveyer-feat.jpg",
    "author": "Tyler August"
   },
@@ -659,7 +662,8 @@
    "at": "2026-09-27T12:27:27.000Z",
    "summary": "Yeah, I can admit that I am late to this one as these linears have been out since early 2026 and reviewed by seemingly everyone but me. Trust me though, there’s a reason that these are still worth…",
    "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1790441877046-OC2HM3EXM3C8CYU4XN1U/covver.JPG?format=1500w",
-   "author": "Benjamin Rudzinski"
+   "author": "Benjamin Rudzinski",
+   "section": "Linear switch"
   },
   {
    "url": "https://www.pcgamer.com/hardware/gaming-keyboards/i-made-two-usd50-gaming-keyboards-fight-for-my-average-gamer-affections-and-for-me-theres-one-clear-winner/",
@@ -749,7 +753,8 @@
    "at": "2026-08-30T14:11:04.000Z",
    "summary": "Melamine formaldehyde, a liquid crystal polymer, and a tactile bump walk into a bar. The punchline? A unique combination of never-before-seen materials in a switch combining to make the Kailh Xuans…",
    "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1788056443293-R8MMFPKUV1ZH1FJJH333/occver.JPG?format=1500w",
-   "author": "Benjamin Rudzinski"
+   "author": "Benjamin Rudzinski",
+   "section": "Tactile switch"
   },
   {
    "url": "https://www.pcgamer.com/hardware/gaming-keyboards/be-quiet-light-mount-tkl-review/",
