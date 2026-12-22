@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-gmk-rubrehose-murdered-out-2-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:GMK CYL Rubrehose R2 Murdered Out opens
+DESCRIPTION:Group buy 18 Dec 2026 to 18 Jan 2027\nFrom A$82 (£41.67)\nWher
+ e to buy: Prototypist (UK)\, Oblotzky Industries (EU)\, KLC (KR)\, GMK (DE
+ )\nhttps://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keyc
+ ap-set-group-buy\nOn the tracker: https://jamesacocking-cyber.github.io/mk
+ planner/groupbuys.html?q=GMK%20CYL%20Rubrehose%20R2%20Murdered%20Out
+URL:https://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keyc
+ ap-set-group-buy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK CYL Rubrehose R2 Murdered Out opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-rubrehose-murdered-out-2-closes@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:GMK CYL Rubrehose R2 Murdered Out closes
+DESCRIPTION:Group buy 18 Dec 2026 to 18 Jan 2027\nFrom A$82 (£41.67)\nWher
+ e to buy: Prototypist (UK)\, Oblotzky Industries (EU)\, KLC (KR)\, GMK (DE
+ )\nhttps://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keyc
+ ap-set-group-buy\nOn the tracker: https://jamesacocking-cyber.github.io/mk
+ planner/groupbuys.html?q=GMK%20CYL%20Rubrehose%20R2%20Murdered%20Out
+URL:https://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keyc
+ ap-set-group-buy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK CYL Rubrehose R2 Murdered Out closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
