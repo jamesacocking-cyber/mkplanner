@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-22T08:01:10.413Z",
+ "checkedAt": "2026-12-22T08:05:57.867Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93425,
@@ -1071,7 +1071,7 @@
     {
      "type": "kit",
      "name": "Neo80v2 Keyboard Kit",
-     "price": 182,
+     "price": 183,
      "available": true,
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1297,7 +1297,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "price": 475.59,
+     "price": 475.81,
      "currency": "GBP",
      "end": "2026-12-20",
      "source": "alexotos",
@@ -1324,7 +1324,7 @@
     {
      "type": "kit",
      "name": "BEACON 80% - WK F13 Mechanical Keyboard Kit Pre-Order",
-     "price": 475.59,
+     "price": 475.81,
      "available": true,
      "shop": "Thocc Exchange",
      "region": "UK",
@@ -1650,7 +1650,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-red-devil-r2",
-     "price": 24.13,
+     "price": 24.15,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -2478,7 +2478,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/dcs-soju-blue",
-     "price": 28.66,
+     "price": 28.67,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -2908,7 +2908,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/gmk-cyl-salamander-group-buy",
-     "price": 27.41,
+     "price": 27.42,
      "currency": "GBP",
      "end": "2026-11-09",
      "source": "alexotos",
@@ -2918,7 +2918,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-salamander",
-     "price": 30.17,
+     "price": 30.18,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3279,7 +3279,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-gorp-keycaps",
-     "price": 43.74,
+     "price": 43.76,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3396,7 +3396,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-pilot",
-     "price": 15.84,
+     "price": 15.85,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3996,7 +3996,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-denim-r2",
-     "price": 27.9,
+     "price": 27.92,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -4196,7 +4196,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-ghostship",
-     "price": 45.25,
+     "price": 45.27,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -5582,7 +5582,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-purple",
-     "price": 52.79,
+     "price": 52.82,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -5703,7 +5703,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/vortex-x-hololive-hakos-baelz-tkl-numpad-keyboard",
-     "price": 377.07,
+     "price": 377.28,
      "currency": "AUD",
      "available": false,
      "source": "shop:knc"
@@ -5713,7 +5713,7 @@
     {
      "type": "kit",
      "name": "Vortex x Hololive - Hakos Baelz TKL + Numpad Keyboard",
-     "price": 377.07,
+     "price": 377.28,
      "available": false,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -5953,7 +5953,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-burgundy-keycaps",
-     "price": 62.59,
+     "price": 62.63,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -6110,7 +6110,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-rainy-day-r3",
-     "price": 22.62,
+     "price": 22.64,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -6280,7 +6280,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-mtnu-dasher",
-     "price": 73.91,
+     "price": 73.95,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7221,7 +7221,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/nexus60",
-     "price": 150.83,
+     "price": 150.91,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7231,7 +7231,7 @@
     {
      "type": "kit",
      "name": "Nexus60 Custom Keyboard Kit",
-     "price": 150.83,
+     "price": 150.91,
      "available": true,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -7507,7 +7507,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-orange-alert",
-     "price": 41.48,
+     "price": 41.5,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
