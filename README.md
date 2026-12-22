@@ -7,6 +7,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
 - **EC builder** (`ec.html`, was `dynacap.html`): pick DynaCap or MetaPulse, then for one of my boards or any board I search for, whether there's a plate file for that system, how many housings it needs, which EC PCB fits and where it's in stock, and the cost of the parts, plate and PCB in AUD. See [EC builder](#ec-builder).
 - **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with dates, prices in AUD, where to buy and the organiser's latest update. See [Group buy tracker](#group-buy-tracker).
+- **Typing test** (`typing.html`): timed, word-count, quote, letter-practice and no-mistakes tests with scores for speed and accuracy, personal bests, a comparison of my keyboards and a map of slow and missed keys. See [Typing test](#typing-test).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
 **Profiles:** GMK (Cherry), MTNU, PBS (Penguin Belly Slide), Signature Plastics DCS.
@@ -173,3 +174,20 @@ Setup: create an application in the Discord Developer Portal, turn on **Message 
 - **EC PCB** and **cost**: listings with stock from the DynaCap retailers and shops that sell Cipulot's PCBs; each part comes from the cheapest Australian shop with stock, else the cheapest anywhere. Plates cut from a DXF use an editable estimate. Shipping and GST are not included.
 
 `tools/update-dynacap.mjs` writes `data/dynacap/dynacap.json` (Action `dynacap.yml`, every 6 hours): Cipulot's plate maker (read from its app.js with regular expressions, never run), the Shopify feeds of Keebz N Cables, Daily Clack, DynaCap/Omnitype, Clever Keebs, CannonKeys, Ktechs, Prototypist, Oblotzky, Geon, Deskhero and KBDfans, and ECB exchange rates. Hand-checked facts (PCB families, board kits, the verdict for my boards) are in `data/dynacap/reference.js`. `node tools/test-dynacap.mjs` checks the logic.
+
+## Typing test
+
+`typing.html` (page code in `src/typing.js`, word making and scoring in `src/typing-lib.js`) takes after [Monkeytype](https://monkeytype.com/) and [keybr](https://www.keybr.com/). It all runs in the browser.
+
+- **Time** (15 to 120 seconds) and **Words** (10 to 100): random words from a list, with optional punctuation and numbers.
+- **Quote**: a passage from a book, short (up to 120 characters), medium (up to 300) or long.
+- **Letters**: starts with six letters and adds one whenever every letter so far reaches the target speed at 90% accuracy. Most words contain the weakest letter; while there are few letters, made-up words fill in. Figures from every other test count too, so letters you already know join at once.
+- **No mistakes**: goes on until the first wrong key; the score is how many keys came before it.
+
+**Scoring.** *Speed* is the characters in correctly typed words, with their spaces, divided by five, per minute. *Raw* counts everything left standing. *Accuracy* is right key presses out of all of them, corrected or not. *Consistency* maps how much the speed varies from second to second onto 0 to 100. A run isn't kept when its words had been seen before, when typing stopped for more than 10 seconds, or when more than half the keys were wrong.
+
+**Scores and keys.** Each score carries the keyboard picked at the top, so speeds on the Pangea, Neo65 and Constellation can be compared. The key map draws that board from `data/boards` and colours each key by its recent speed (about its last 30 timed presses) or accuracy (about its last 50). Everything is in this browser's localStorage: `mkplanner-typing` (settings), `mkplanner-typing-results` (the last 3,000 scores) and `mkplanner-typing-keys`.
+
+**Words.** `data/typing/words.js` has two hand-made lists, a wider one from [SCOWL](http://wordlist.aspell.net/) (licence in `data/typing/SCOWL-LICENSE.txt`) and one of keyboard terms, all in Australian spelling. `data/typing/quotes.js` has passages from Austen, Carroll, Melville, Milton and Shakespeare, cut from Project Gutenberg texts.
+
+`node tools/test-typing.mjs` (part of `npm test`) checks the word making, scoring, records and per-key figures.

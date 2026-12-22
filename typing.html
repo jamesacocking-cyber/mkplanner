@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typing test – mkplanner</title>
+  <meta name="claude:search" content="A typing test in the style of Monkeytype and keybr: timed tests, a set number of words, passages from books, letter practice that adds letters as you get faster, and a no-mistakes run. Scores speed in words per minute, accuracy and consistency, keeps personal bests and history on this device, compares my keyboards, and shows slow and missed keys on a picture of the Pangea, Neo65 or Constellation.">
+  <script src="src/theme-init.js"></script>
+  <link rel="stylesheet" href="src/hub.css">
+  <link rel="stylesheet" href="src/skin.css">
+  <link rel="stylesheet" href="src/typing.css">
+  <link rel="stylesheet" href="src/nav.css">
+  <script src="src/nav.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Typing test</span></h1>
+      <button id="theme" class="theme-toggle" type="button"></button>
+    </div>
+
+    <div class="controls ty-setup" id="setup">
+      <div class="seg" id="modes" role="group" aria-label="Kind of test">
+        <button type="button" data-mode="time">Time</button>
+        <button type="button" data-mode="words">Words</button>
+        <button type="button" data-mode="quote">Quote</button>
+        <button type="button" data-mode="practice">Letters</button>
+        <button type="button" data-mode="flawless">No mistakes</button>
+      </div>
+      <div class="seg" id="sizes" role="group" aria-label="Length"></div>
+      <label id="targetLabel">Target speed <select id="target"></select></label>
+      <label class="ty-board">Keyboard <select id="board"></select></label>
+      <div class="ty-options" id="wordOptions">
+        <label>Word list <select id="list"></select></label>
+        <label class="ty-check"><input type="checkbox" id="punct"> Punctuation</label>
+        <label class="ty-check"><input type="checkbox" id="nums"> Numbers</label>
+      </div>
+    </div>
+
+    <section class="ty-card" id="card" aria-label="Typing test">
+      <div id="run">
+        <p class="ty-about" id="about"></p>
+        <div class="ty-letters" id="letters" hidden></div>
+        <div class="ty-live" aria-hidden="true"><span id="clock"></span><span id="speed"></span></div>
+        <div class="ty-type">
+          <p class="sr" id="prompt"></p>
+          <div class="ty-window" aria-hidden="true"><div class="ty-words" id="words"></div></div>
+          <input id="typed" type="text" aria-label="Type the words shown" aria-describedby="prompt" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-gramm="false" data-1p-ignore data-lpignore="true">
+          <div class="ty-start" id="startHint" aria-hidden="true"></div>
+        </div>
+        <div class="ty-foot">
+          <button class="btn" id="restart" type="button">New words</button>
+          <span class="ty-source" id="source"></span>
+          <span class="ty-keys"><kbd>Esc</kbd> or <kbd>Tab</kbd> <kbd>Enter</kbd> to start over</span>
+        </div>
+      </div>
+      <div id="result" tabindex="-1" hidden></div>
+    </section>
+    <p class="sr" id="say" role="status"></p>
+
+    <section id="scores">
+      <h2 class="section">Your scores</h2>
+      <p class="ty-empty" id="noScores">Finish a test and your speed, accuracy and personal bests show up here.</p>
+      <div id="scoreBody" hidden>
+        <div class="controls" id="filters">
+          <label>Test <select id="fTest"></select></label>
+          <label>Keyboard <select id="fBoard"></select></label>
+          <label>Period <select id="fSince">
+            <option value="0">All time</option>
+            <option value="30">Last 30 days</option>
+            <option value="7">Last 7 days</option>
+          </select></label>
+        </div>
+        <div class="ty-tiles" id="tiles"></div>
+        <div class="ty-charts" id="trends"></div>
+        <div class="ty-tables" id="tables"></div>
+        <div class="ty-foot">
+          <button class="btn" id="csv" type="button">Download as a spreadsheet</button>
+          <button class="btn" id="wipe" type="button">Delete all scores</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="keys">
+      <h2 class="section">Your keys</h2>
+      <p class="ty-empty" id="noKeys">After a few tests this shows which keys slow you down and which ones you miss.</p>
+      <div id="keyBody" hidden>
+        <div class="controls">
+          <div class="seg" id="measure" role="group" aria-label="What the colours show">
+            <button type="button" data-measure="wpm">Speed</button>
+            <button type="button" data-measure="acc">Accuracy</button>
+          </div>
+          <span class="ty-scale" id="scale"></span>
+          <button class="btn" id="drill" type="button">Practise weak letters</button>
+        </div>
+        <div class="ty-board-map" id="map"></div>
+        <p class="ty-weak" id="weak"></p>
+        <details class="ty-details"><summary>Every key as a table</summary><div id="keyTable"></div></details>
+      </div>
+    </section>
+
+    <footer>
+      Speed is words per minute, counting five characters as a word and only words typed correctly. Raw speed counts everything typed. Accuracy is the share of key presses that were right, even if you fixed the wrong ones. Consistency is how even your pace was, out of 100.
+      Scores are kept in this browser only. Longer words come from <a href="data/typing/SCOWL-LICENSE.txt">SCOWL</a>; the passages are from books out of copyright.
+    </footer>
+  </div>
+  <div class="ty-tip" id="tip" hidden></div>
+  <script src="src/theme.js"></script>
+  <script type="module" src="src/typing.js"></script>
+</body>
+</html>
