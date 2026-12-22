@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-gmk-nusignal-1-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:GMK CYL nuSignal opens
+DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: Divinikey\nhttps://k
+ eyatlas.io/projects/gmk-cyl-nusignal\nOn the tracker: https://jamesacockin
+ g-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL%20nuSignal
+URL:https://keyatlas.io/projects/gmk-cyl-nusignal
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK CYL nuSignal opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

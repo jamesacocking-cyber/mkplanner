@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Group buy tracker – mkplanner</title>
-  <meta name="claude:search" content="A daily-updated list of open and upcoming group buys for GMK (CYL and MTNU) and DCS keycaps and TKL and 60% keyboards, from Geekhack, Communikeys, Alexotos, KeyAtlas and vendor stores, with closing dates, kit prices converted to Australian dollars and where to buy. Pre-orders and finished buys are left out. Follow the sets you're interested in.">
+  <meta name="claude:search" content="A daily-updated list of open and upcoming group buys for GMK (CYL and MTNU) and DCS keycaps and TKL and 60% keyboards, from Geekhack, Communikeys, Alexotos, KeyAtlas and vendor stores, with closing dates, kit prices converted to Australian dollars, where to buy, and a calendar of opening and closing days you can subscribe to on your phone. Pre-orders and finished buys are left out. Follow the sets you're interested in.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
   <link rel="stylesheet" href="src/groupbuys.css">
@@ -21,6 +21,10 @@
     <p class="summary" id="summary">Loading…</p>
     <div id="controls" hidden>
       <div class="controls">
+        <div class="seg" id="view" role="group" aria-label="View">
+          <button type="button" data-view="cards">Cards</button>
+          <button type="button" data-view="calendar">Calendar</button>
+        </div>
         <input id="q" type="search" placeholder="Search set, designer, vendor…" autocomplete="off" spellcheck="false">
         <select id="sort" aria-label="Sort">
           <option value="closing">Closing soonest</option>
@@ -44,6 +48,28 @@
     </section>
 
     <div class="grid" id="grid"></div>
+
+    <section id="cal" hidden>
+      <div class="cal-sub">
+        <span class="lab">On your phone</span>
+        <a class="btn" id="cal-apple">Subscribe on iPhone or Mac</a>
+        <a class="btn" id="cal-google" target="_blank" rel="noopener">Google Calendar</a>
+        <button type="button" class="btn" id="cal-copy">Copy link</button>
+        <details class="cal-how" id="cal-how">
+          <summary>How it works</summary>
+          <p class="cal-note">Your phone's calendar gets the opening and closing day of every group buy listed here, and picks up changes by itself (the list is updated each morning). The reminders come at 9 am: the day before a buy closes and the day it opens.</p>
+          <p class="cal-note"><b>iPhone or Mac:</b> tap Subscribe, and leave <i>Remove Alarms</i> off to keep the reminders. <b>Google Calendar:</b> open the link on a computer and choose Add, then set reminders in that calendar's settings; it then shows on your phone too. <b>Other calendars:</b> subscribe to <span id="cal-link" class="cal-link"></span></p>
+          <p class="cal-note">For just one group buy, open its card and use Add to calendar.</p>
+        </details>
+      </div>
+      <div id="cal-months"></div>
+      <div id="cal-undated"></div>
+    </section>
+
+    <dialog id="gb-dialog" aria-label="Group buy">
+      <div class="dialog-bar"><button type="button" class="btn" id="gb-dialog-close">Close</button></div>
+      <div id="gb-dialog-card"></div>
+    </dialog>
 
     <footer>
       Lists group buys for GMK keycaps (CYL and MTNU), DCS keycaps, and TKL (including 80%) and 60% keyboards that are open or about to open, and interest checks.

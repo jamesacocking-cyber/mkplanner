@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-gmk-materia-1-opens@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:GMK Materia opens
+DESCRIPTION:Group buy 31 Dec 2026 to 1 Feb 2027\nWhere to buy: Bowl Keyboar
+ ds\nhttps://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027\nOn th
+ e tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?
+ q=GMK%20Materia
+URL:https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK Materia opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-materia-1-closes@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:GMK Materia closes
+DESCRIPTION:Group buy 31 Dec 2026 to 1 Feb 2027\nWhere to buy: Bowl Keyboar
+ ds\nhttps://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027\nOn th
+ e tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?
+ q=GMK%20Materia
+URL:https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK Materia closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

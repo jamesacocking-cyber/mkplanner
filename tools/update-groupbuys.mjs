@@ -4,7 +4,10 @@
 //     and the organiser's latest update;
 //   - Communikeys (communikeys.xyz): its group buys once they open;
 //   - Alexotos' tracker data, KeyAtlas' group buy list, GMK's own shop and the vendors' Shopify stores;
-//   - AUD exchange rates (European Central Bank, via frankfurter.dev).
+//   - AUD exchange rates (European Central Bank, via frankfurter.dev);
+// and writes the calendar files groupbuys.html links to (src/groupbuys-calendar.js):
+// data/groupbuys/groupbuys.ics, a feed of every listed buy's opening and closing day, and one
+// file per buy in data/groupbuys/calendar/.
 //
 // Geekhack is read through its feeds (one for new threads, one for new posts), then the first
 // page of each thread that is new or has new posts, at most MAX_TOPICS a run, a second apart.
@@ -13,12 +16,16 @@
 //   node tools/update-groupbuys.mjs            fetch and update
 //   node tools/update-groupbuys.mjs --offline  only re-derive names, profiles, 3D viewer
 //                                             matches and stages from what's already saved
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseTitle, parseDates, parseKits, statusHint, viewerSetFor, layoutOf, inScope, matchKey, cleanName, currencyOf, onTracker } from '../src/groupbuys-lib.js';
+import { toICS, calendarFiles } from '../src/groupbuys-calendar.js';
 
 const OUT = fileURLToPath(new URL('../data/groupbuys/groupbuys.json', import.meta.url));
+const FEED = fileURLToPath(new URL('../data/groupbuys/groupbuys.ics', import.meta.url));
+const CAL_DIR = fileURLToPath(new URL('../data/groupbuys/calendar/', import.meta.url));
+const SITE = 'https://jamesacocking-cyber.github.io/mkplanner/'; // the published site, for links in calendar entries
 const GH = 'https://geekhack.org/index.php';
 const BOARD = 70;
 const MAX_TOPICS = 40;
@@ -638,6 +645,19 @@ async function fetchFx(prev) {
   return prev ?? null;
 }
 
+// The calendar feed and a file for each listed buy with a date; files of buys no longer listed go.
+// Each buy gets its file's path (item.ics) for the page. The files only change when a buy does.
+async function writeCalendar(list, fx, now) {
+  const listed = list.filter((i) => onTracker(i, now));
+  const { files, names } = calendarFiles(listed, { fx, site: SITE });
+  await mkdir(CAL_DIR, { recursive: true });
+  await writeFile(FEED, toICS(listed, { fx, site: SITE, name: 'Group buys' }));
+  for (const [name, text] of files) await writeFile(join(CAL_DIR, name), text);
+  for (const f of await readdir(CAL_DIR)) if (f.endsWith('.ics') && !files.has(f)) await unlink(join(CAL_DIR, f));
+  for (const i of list) { if (names.has(i.id)) i.ics = `calendar/${names.get(i.id)}`; else delete i.ics; }
+  return { listed: listed.length, files: files.size };
+}
+
 async function main() {
   const offline = process.argv.includes('--offline');
   const now = new Date();
@@ -756,12 +776,13 @@ async function main() {
   if (pendingRecords) all = mergeRecords(all, pendingRecords, new Set(sourcesRead), now);
   const list = [...all.values()].map((i) => enrich(i, sets)).filter(inScope)
     .sort((a, b) => String(b.lastPostAt ?? b.postedAt).localeCompare(String(a.lastPostAt ?? a.postedAt)));
+  const cal = await writeCalendar(list, fx, now);
   const data = { checkedAt: now.toISOString(), fx, sourcesRead, unreadable: UNREADABLE.map(([name, why]) => ({ name, why })), items: list };
   const strip = (d) => d && JSON.stringify({ ...d, checkedAt: null });
   if (previous && strip(previous) === strip(data)) { console.log(`No changes (${list.length} group buys).`); return; }
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(data, null, 1) + '\n');
-  console.log(`${list.length} group buys saved, ${list.filter((i) => onTracker(i, now)).length} of them listed on the page.`);
+  console.log(`${list.length} group buys saved, ${cal.listed} of them listed on the page, ${cal.files} with dates in the calendar.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

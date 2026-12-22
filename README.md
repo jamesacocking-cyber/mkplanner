@@ -6,7 +6,8 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **Wallpaper creator** (`wallpaper.html`): make desktop and phone wallpapers from photos of my boards. See [Wallpaper creator](#wallpaper-creator).
 - **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
 - **EC builder** (`ec.html`, was `dynacap.html`): pick DynaCap or MetaPulse, then for one of my boards or any board I search for, whether there's a plate file for that system, how many housings it needs, which EC PCB fits and where it's in stock, and the cost of the parts, plate and PCB in AUD. See [EC builder](#ec-builder).
-- **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with dates, prices in AUD, where to buy and the organiser's latest update. See [Group buy tracker](#group-buy-tracker).
+- **Keyboard news** (`news.html`): news, reviews and commentary outside of group buys, with what's relevant to me first. See [Keyboard news](#keyboard-news).
+- **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with dates, prices in AUD, where to buy, the organiser's latest update and a calendar of opening and closing days you can subscribe to on your phone. See [Group buy tracker](#group-buy-tracker).
 - **Typing test** (`typing.html`): timed, word-count, quote, letter-practice and no-mistakes tests with scores for speed and accuracy, personal bests, a comparison of my keyboards and a map of slow and missed keys. See [Typing test](#typing-test).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
@@ -129,6 +130,10 @@ The same set from several sources becomes one card (matched on profile, name and
 - Buttons for GMK CYL, GMK MTNU, DCS, TKL and 60%; sort by closing date, latest activity, newest or base kit price.
 - Each card has the stage (Upcoming, Live with a countdown, Interest check), the dates, the base kit price in AUD with the original price, the Oceania vendors, the ETA, the organiser's newest post, every kit, where to buy, and **Preview in 3D** when the 3D viewer has that GMK colourway.
 - **☆ Follow** a set and use **★ Following** to see only those. Follows are saved in the browser.
+- **Calendar** (next to Cards) shows the opening and closing day of every listed buy month by month, with the same search, kind and following filters; on phones it's a list of those days. Tap a buy to open its card. Buys with no dates yet are listed underneath.
+- **Add to calendar** on a card adds that buy's opening and closing days to a phone or computer calendar (an `.ics` file with reminders, or Google Calendar). **Subscribe** in the calendar view adds the whole list to a phone's calendar as a feed that keeps itself up to date.
+
+The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `data/groupbuys/groupbuys.ics`, a feed of every listed buy to subscribe to, and one file per buy in `data/groupbuys/calendar/`, named in the buy's `ics` field. Every entry is an all-day entry with a reminder at 9 am the day before a buy closes and 9 am the day it opens; a file only changes when its buy does.
 
 `.github/workflows/groupbuys.yml` runs `tools/update-groupbuys.mjs` every morning (7:37 am Sydney in summer). It reads Geekhack's feeds for threads with new posts (at most 40 threads a run), Communikeys, Alexotos, KeyAtlas, each store and GMK's pages, then merges them. Anything it can't read keeps its previous value. `npm run groupbuys -- --offline` re-derives names, profiles, sizes and 3D viewer matches without fetching.
 
@@ -139,6 +144,17 @@ The same set from several sources becomes one card (matched on profile, name and
 The tracker also shows **From your Discord feed**: announcements from the keyboard servers I follow into my own Discord server (with Discord's **Follow** button on a server's announcements channel). A bot in my server reads every channel it can see every 3 hours (`.github/workflows/discord.yml`, `tools/update-discord.mjs`) and saves the last 120 days to `data/discord/announcements.json`. Only messages that arrived from a followed channel are saved, so anything typed in the server itself stays private. Each announcement is tagged (group buy, restock, interest check, shipping, sale, giveaway), and tracker cards that an announcement names get a "Discord" line linking to it.
 
 Setup: create an application in the Discord Developer Portal, turn on **Message Content Intent** on its Bot page, invite it to the server with **View Channels** and **Read Message History** (OAuth2 → URL Generator, scope `bot`), and save its token as the `DISCORD_BOT_TOKEN` repository secret. Without the secret the Action does nothing. `node tools/test-discord.mjs` checks the message handling.
+
+## Keyboard news
+
+`news.html` gathers keyboard news, reviews, commentary and forum discussion, and leaves out group buys, interest checks, pre-orders, raffles and sales (a group buy in trouble still counts as news).
+
+- **Sources** (`SOURCES` in `src/news-lib.js`): the feeds of KBD.news, Alexotos, ThereminGoat, proto[Typist], matt3o, Snacks & Clacks, Tom's Hardware, PC Gamer, TechRadar, Hackaday and KeebTalk, and Keebpedia's news page. Only the headline, a short extract, the picture's address and the link are saved.
+- **For you**: each story gets points for the topics it mentions (`TOPICS`: my boards, EC, tactiles, GMK/MTNU/DCS, security, shops and industry, makers, TKL and 60%…), in full for the title and half for the extract, and loses some for magnetic gaming boards, artisans, low profile and split boards. Three points or more is "For you". **Read first** is the most relevant of the last three weeks, newer ones favoured.
+- **Longer reads**: hand-picked in `data/news/picks.json`, each with why it's relevant.
+- "New" marks stories gathered since the last visit (saved in this browser).
+
+`.github/workflows/news.yml` runs `tools/update-news.mjs` twice a day and keeps four months of stories. A site that can't be read keeps its earlier stories and is named in the footer. `node tools/test-news.mjs` checks the logic.
 
 ## Wallpaper creator
 

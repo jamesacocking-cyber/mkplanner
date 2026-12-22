@@ -1,0 +1,440 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Group buys
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:x-gmk-liminal-1-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:GMK CYL Liminal opens
+DESCRIPTION:Group buy 16 Nov 2026 to 22 Dec 2026\nBase kit A$147 (€89)\nW
+ here to buy: Delta Key Co (EU)\, Swagkeys (KR)\, Keybay (CA)\, Bowl Keyboa
+ rds (US)\, Pantheon Keys (SG)\, Prototypist (UK) and more\nhttps://deltake
+ yco.com/products/gmk-cyl-liminal-group-buy\nOn the tracker: https://jamesa
+ cocking-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL%20Liminal
+URL:https://deltakeyco.com/products/gmk-cyl-liminal-group-buy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK CYL Liminal opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-chilkey-sf60-diamond-1-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:Chilkey SF60 Diamond Edition opens
+DESCRIPTION:Group buy 2 Dec 2026 to 23 Dec 2026\nFrom A$296 (€179)\nWhere
+  to buy: Coffeekeys (EU)\, OZO Keyboards (UK)\, ChillKey (CN)\, Prototypis
+ t (UK)\nhttps://coffeekeys.eu/products/chilkey-sf60-diamond-edition-hall-e
+ ffect-gaming-keyboard\nOn the tracker: https://jamesacocking-cyber.github.
+ io/mkplanner/groupbuys.html?q=Chilkey%20SF60%20Diamond%20Edition
+URL:https://coffeekeys.eu/products/chilkey-sf60-diamond-edition-hall-effect
+ -gaming-keyboard
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Chilkey SF60 Diamond Edition opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-class60-v2-1-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Class60 V2 opens
+DESCRIPTION:Group buy 8 Dec 2026 to 8 Jan 2027\nFrom A$370 (US$240)\nWhere 
+ to buy: Toro Studio (AU)\, KBDfans (CN)\, Prototypist (UK)\, Keybay (CA)\,
+  Swagkeys (KR)\, Aiglatson Studio (TH) and more\nhttps://kbdfans.com/produ
+ cts/class60-v2\nOn the tracker: https://jamesacocking-cyber.github.io/mkpl
+ anner/groupbuys.html?q=Class60%20V2
+URL:https://kbdfans.com/products/class60-v2
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Class60 V2 opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-russ-work-rin60-2-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Russ.Works Rin60 R2 opens
+DESCRIPTION:Group buy 12 Dec 2026 to 2 Jan 2027\nFrom A$284 (C$265)\nWhere 
+ to buy: Unikeys (CA)\, Kibou (CN)\nhttps://unikeyboards.com/products/russ-
+ work-rin60-r2-keyboard-kit\nOn the tracker: https://jamesacocking-cyber.gi
+ thub.io/mkplanner/groupbuys.html?q=Russ.Works%20Rin60%20R2
+URL:https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Russ.Works Rin60 R2 opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-kbdfan-ko-onibi60-1-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:KBDfans Ko-Onibi 60% opens
+DESCRIPTION:Group buy 15 Dec 2026 to 15 Jan 2027\nWhere to buy: KBDfans (CN
+ )\, Swagkeys (KR)\, Pantheon Keys (SG)\, Keybay (CA)\, Delta Key Co (EU)\n
+ https://kbdfans.com/products/ko-onibi\nOn the tracker: https://jamesacocki
+ ng-cyber.github.io/mkplanner/groupbuys.html?q=KBDfans%20Ko-Onibi%2060%25
+URL:https://kbdfans.com/products/ko-onibi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:KBDfans Ko-Onibi 60% opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-rubrehose-murdered-out-2-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:GMK CYL Rubrehose R2 Murdered Out opens
+DESCRIPTION:Group buy 18 Dec 2026 to 18 Jan 2027\nFrom A$82 (£41.67)\nWher
+ e to buy: Prototypist (UK)\, Oblotzky Industries (EU)\, KLC (KR)\, GMK (DE
+ )\nhttps://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keyc
+ ap-set-group-buy\nOn the tracker: https://jamesacocking-cyber.github.io/mk
+ planner/groupbuys.html?q=GMK%20CYL%20Rubrehose%20R2%20Murdered%20Out
+URL:https://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keyc
+ ap-set-group-buy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK CYL Rubrehose R2 Murdered Out opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-vortex-x-hololive-hako-baelz-1-opens@mkplanner
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Vortex x Hololive Hakos Baelz TKL opens
+DESCRIPTION:Group buy 21 Dec 2026 to 11 Jan 2027\nFrom A$496 (£251.67)\nWh
+ ere to buy: Prototypist (UK)\nhttps://prototypist.net/products/vortex-x-ho
+ lolive-hakos-baelz-tkl-keyboard-group-buy\nOn the tracker: https://jamesac
+ ocking-cyber.github.io/mkplanner/groupbuys.html?q=Vortex%20x%20Hololive%20
+ Hakos%20Baelz%20TKL
+URL:https://prototypist.net/products/vortex-x-hololive-hakos-baelz-tkl-keyb
+ oard-group-buy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Vortex x Hololive Hakos Baelz TKL opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-liminal-1-closes@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:GMK CYL Liminal closes
+DESCRIPTION:Group buy 16 Nov 2026 to 22 Dec 2026\nBase kit A$147 (€89)\nW
+ here to buy: Delta Key Co (EU)\, Swagkeys (KR)\, Keybay (CA)\, Bowl Keyboa
+ rds (US)\, Pantheon Keys (SG)\, Prototypist (UK) and more\nhttps://deltake
+ yco.com/products/gmk-cyl-liminal-group-buy\nOn the tracker: https://jamesa
+ cocking-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL%20Liminal
+URL:https://deltakeyco.com/products/gmk-cyl-liminal-group-buy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK CYL Liminal closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-chilkey-sf60-diamond-1-closes@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Chilkey SF60 Diamond Edition closes
+DESCRIPTION:Group buy 2 Dec 2026 to 23 Dec 2026\nFrom A$296 (€179)\nWhere
+  to buy: Coffeekeys (EU)\, OZO Keyboards (UK)\, ChillKey (CN)\, Prototypis
+ t (UK)\nhttps://coffeekeys.eu/products/chilkey-sf60-diamond-edition-hall-e
+ ffect-gaming-keyboard\nOn the tracker: https://jamesacocking-cyber.github.
+ io/mkplanner/groupbuys.html?q=Chilkey%20SF60%20Diamond%20Edition
+URL:https://coffeekeys.eu/products/chilkey-sf60-diamond-edition-hall-effect
+ -gaming-keyboard
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Chilkey SF60 Diamond Edition closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-king-of-the-skie-1-opens@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:GMK King of the Skies opens
+DESCRIPTION:Group buy 28 Dec 2026 to 2 Feb 2027\nWhere to buy: Bowl Keyboar
+ ds\nhttps://keyatlas.io/projects/gmk-king-of-the-skies-28-dec-2026-2-feb-2
+ 027\nOn the tracker: https://jamesacocking-cyber.github.io/mkplanner/group
+ buys.html?q=GMK%20King%20of%20the%20Skies
+URL:https://keyatlas.io/projects/gmk-king-of-the-skies-28-dec-2026-2-feb-20
+ 27
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK King of the Skies opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-materia-1-opens@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:GMK Materia opens
+DESCRIPTION:Group buy 31 Dec 2026 to 1 Feb 2027\nWhere to buy: Bowl Keyboar
+ ds\nhttps://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027\nOn th
+ e tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?
+ q=GMK%20Materia
+URL:https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK Materia opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-russ-work-rin60-2-closes@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Russ.Works Rin60 R2 closes
+DESCRIPTION:Group buy 12 Dec 2026 to 2 Jan 2027\nFrom A$284 (C$265)\nWhere 
+ to buy: Unikeys (CA)\, Kibou (CN)\nhttps://unikeyboards.com/products/russ-
+ work-rin60-r2-keyboard-kit\nOn the tracker: https://jamesacocking-cyber.gi
+ thub.io/mkplanner/groupbuys.html?q=Russ.Works%20Rin60%20R2
+URL:https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Russ.Works Rin60 R2 closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-class60-v2-1-closes@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Class60 V2 closes
+DESCRIPTION:Group buy 8 Dec 2026 to 8 Jan 2027\nFrom A$370 (US$240)\nWhere 
+ to buy: Toro Studio (AU)\, KBDfans (CN)\, Prototypist (UK)\, Keybay (CA)\,
+  Swagkeys (KR)\, Aiglatson Studio (TH) and more\nhttps://kbdfans.com/produ
+ cts/class60-v2\nOn the tracker: https://jamesacocking-cyber.github.io/mkpl
+ anner/groupbuys.html?q=Class60%20V2
+URL:https://kbdfans.com/products/class60-v2
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Class60 V2 closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-vortex-x-hololive-hako-baelz-1-closes@mkplanner
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Vortex x Hololive Hakos Baelz TKL closes
+DESCRIPTION:Group buy 21 Dec 2026 to 11 Jan 2027\nFrom A$496 (£251.67)\nWh
+ ere to buy: Prototypist (UK)\nhttps://prototypist.net/products/vortex-x-ho
+ lolive-hakos-baelz-tkl-keyboard-group-buy\nOn the tracker: https://jamesac
+ ocking-cyber.github.io/mkplanner/groupbuys.html?q=Vortex%20x%20Hololive%20
+ Hakos%20Baelz%20TKL
+URL:https://prototypist.net/products/vortex-x-hololive-hakos-baelz-tkl-keyb
+ oard-group-buy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Vortex x Hololive Hakos Baelz TKL closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-dcs-at-1-opens@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:DCS AT opens
+DESCRIPTION:Group buy 14 Jan 2027 to 15 Feb 2027\nWhere to buy: Bowl Keyboa
+ rds\nhttps://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027\nOn the tracke
+ r: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=DCS%20
+ AT
+URL:https://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCS AT opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-kbdfan-ko-onibi60-1-closes@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:KBDfans Ko-Onibi 60% closes
+DESCRIPTION:Group buy 15 Dec 2026 to 15 Jan 2027\nWhere to buy: KBDfans (CN
+ )\, Swagkeys (KR)\, Pantheon Keys (SG)\, Keybay (CA)\, Delta Key Co (EU)\n
+ https://kbdfans.com/products/ko-onibi\nOn the tracker: https://jamesacocki
+ ng-cyber.github.io/mkplanner/groupbuys.html?q=KBDfans%20Ko-Onibi%2060%25
+URL:https://kbdfans.com/products/ko-onibi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:KBDfans Ko-Onibi 60% closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-dcs-blue-eyes-1-opens@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:DCS Blue Eyes opens
+DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: Unikeys\nhttps://key
+ atlas.io/projects/dcs-blue-eyes\nOn the tracker: https://jamesacocking-cyb
+ er.github.io/mkplanner/groupbuys.html?q=DCS%20Blue%20Eyes
+URL:https://keyatlas.io/projects/dcs-blue-eyes
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCS Blue Eyes opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-nusignal-1-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:GMK CYL nuSignal opens
+DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: Divinikey\nhttps://k
+ eyatlas.io/projects/gmk-cyl-nusignal\nOn the tracker: https://jamesacockin
+ g-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL%20nuSignal
+URL:https://keyatlas.io/projects/gmk-cyl-nusignal
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK CYL nuSignal opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-mtnu-a-history-of-violet-1-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:MTNU A History of Violets opens
+DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: GMK\nhttps://keyatla
+ s.io/projects/mtnu-a-history-of-violets-a-history-of-violets-r2\nOn the tr
+ acker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=MT
+ NU%20A%20History%20of%20Violets
+URL:https://keyatlas.io/projects/mtnu-a-history-of-violets-a-history-of-vio
+ lets-r2
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:MTNU A History of Violets opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-rubrehose-murdered-out-2-closes@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:GMK CYL Rubrehose R2 Murdered Out closes
+DESCRIPTION:Group buy 18 Dec 2026 to 18 Jan 2027\nFrom A$82 (£41.67)\nWher
+ e to buy: Prototypist (UK)\, Oblotzky Industries (EU)\, KLC (KR)\, GMK (DE
+ )\nhttps://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keyc
+ ap-set-group-buy\nOn the tracker: https://jamesacocking-cyber.github.io/mk
+ planner/groupbuys.html?q=GMK%20CYL%20Rubrehose%20R2%20Murdered%20Out
+URL:https://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keyc
+ ap-set-group-buy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK CYL Rubrehose R2 Murdered Out closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-materia-1-closes@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:GMK Materia closes
+DESCRIPTION:Group buy 31 Dec 2026 to 1 Feb 2027\nWhere to buy: Bowl Keyboar
+ ds\nhttps://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027\nOn th
+ e tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?
+ q=GMK%20Materia
+URL:https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK Materia closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-king-of-the-skie-1-closes@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:GMK King of the Skies closes
+DESCRIPTION:Group buy 28 Dec 2026 to 2 Feb 2027\nWhere to buy: Bowl Keyboar
+ ds\nhttps://keyatlas.io/projects/gmk-king-of-the-skies-28-dec-2026-2-feb-2
+ 027\nOn the tracker: https://jamesacocking-cyber.github.io/mkplanner/group
+ buys.html?q=GMK%20King%20of%20the%20Skies
+URL:https://keyatlas.io/projects/gmk-king-of-the-skies-28-dec-2026-2-feb-20
+ 27
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK King of the Skies closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-dcs-at-1-closes@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:DCS AT closes
+DESCRIPTION:Group buy 14 Jan 2027 to 15 Feb 2027\nWhere to buy: Bowl Keyboa
+ rds\nhttps://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027\nOn the tracke
+ r: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=DCS%20
+ AT
+URL:https://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCS AT closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

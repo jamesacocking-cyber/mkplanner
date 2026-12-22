@@ -268,3 +268,36 @@ const g3077 = gmkRecord(gmk.products[1], await readFile(new URL('gmk-product.htm
 assert.deepEqual([g3077.name, g3077.profile, g3077.kind, g3077.start, g3077.end, g3077.eta, g3077.status, g3077.listing.available, g3077.listing.currency],
   ['GMK CYL 3077', 'GMK', 'GB', '2026-11-20', '2026-12-20', 'Q3 2027', 'closed', false, 'EUR']);
 console.log('Sources and merging OK.');
+
+// calendar (James, 2026-12-22): opening and closing days by month, and the calendar files
+import { calendarEvents, monthWeeks, calendarMonths, foldLine, toICS, googleLink, calendarFiles } from '../src/groupbuys-calendar.js';
+const liminal = { id: 'x-gmk-liminal-1', name: 'GMK CYL Liminal', start: '2026-11-16', end: '2026-12-22', firstSeen: '2026-12-19', url: 'https://deltakeyco.com/products/x', kits: [{ name: 'Base', price: 89, currency: 'EUR' }], vendors: [{ name: 'Delta Key Co', region: 'EU' }, { name: 'Keebz N Cables', region: 'AU' }] };
+const skies = { id: 'x-gmk-skies-1', name: 'GMK King of the Skies', start: '2026-12-22', end: null, kits: [], vendors: [] };
+const wavez = { id: 'x-gmk-wavez-2', name: 'GMK CYL Wavez R2', start: null, end: null };
+const evs = calendarEvents([skies, wavez, liminal, { ...skies, start: 'soon' }]);
+assert.deepEqual(evs.map((e) => [e.date, e.type, e.item.name]), [['2026-11-16', 'opens', 'GMK CYL Liminal'], ['2026-12-22', 'closes', 'GMK CYL Liminal'], ['2026-12-22', 'opens', 'GMK King of the Skies']], 'closing first on a shared day; no dates, no entry');
+// December 2026 starts on a Tuesday, February 2027 on a Monday
+assert.deepEqual([monthWeeks(2026, 11).length, monthWeeks(2026, 11)[0].slice(0, 2), monthWeeks(2026, 11).at(-1).slice(2)], [5, [null, '2026-12-01'], ['2026-12-30', '2026-12-31', null, null, null]]);
+assert.deepEqual([monthWeeks(2027, 1).length, monthWeeks(2027, 1)[0][0], monthWeeks(2027, 1)[3][6]], [4, '2027-02-01', '2027-02-28']);
+assert.deepEqual(calendarMonths([{ date: '2026-11-16' }, { date: '2027-02-15' }], '2026-12-22'), [{ year: 2026, month: 11 }, { year: 2027, month: 0 }, { year: 2027, month: 1 }]);
+assert.deepEqual(calendarMonths([], '2026-12-22'), [{ year: 2026, month: 11 }]);
+assert.equal(calendarMonths([{ date: '2029-01-01' }], '2026-12-22').length, 12, 'at most a year');
+// lines over 75 bytes fold without splitting a character, and unfold to the same text
+const longLine = 'DESCRIPTION:' + '超新星 Supernova – €179, '.repeat(9);
+const folded = foldLine(longLine);
+assert.ok(folded.split('\r\n').every((l) => Buffer.byteLength(l) <= 75));
+assert.equal(folded.replace(/\r\n /g, ''), longLine);
+const ics = toICS([liminal], { fx: { perAUD: { EUR: 0.6013 } }, site: 'https://example.com/' });
+const unfolded = ics.replace(/\r\n /g, '');
+assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\n') && ics.endsWith('END:VCALENDAR\r\n') && !/[^\r]\n/.test(ics));
+assert.ok(unfolded.includes('UID:x-gmk-liminal-1-closes@mkplanner\r\nDTSTAMP:20261219T000000Z\r\nDTSTART;VALUE=DATE:20261222\r\nDTEND;VALUE=DATE:20261223\r\nSUMMARY:GMK CYL Liminal closes'));
+assert.ok(unfolded.includes('DESCRIPTION:Group buy 16 Nov 2026 to 22 Dec 2026\\nBase kit A$148 (€89)\\nWhere to buy: Keebz N Cables (AU)\\, Delta Key Co (EU)\\nhttps://deltakeyco.com/products/x\\nOn the tracker: https://example.com/groupbuys.html?q=GMK%20CYL%20Liminal'));
+assert.ok(unfolded.includes('TRIGGER:-PT15H') && unfolded.includes('TRIGGER:PT9H'), 'reminders: 9 am the day before it closes, 9 am the day it opens');
+assert.ok(!/X-WR-CALNAME|REFRESH/.test(ics), 'one buy is a file to import, not a feed');
+assert.ok(/X-WR-CALNAME:Group buys\r\nREFRESH-INTERVAL;VALUE=DURATION:PT12H/.test(toICS([liminal], { name: 'Group buys' })));
+assert.equal(toICS([liminal], {}), toICS([liminal], {}), 'the same buy writes the same file');
+assert.ok(toICS([{ ...liminal, end: '2026-12-31' }], {}).includes('DTEND;VALUE=DATE:20270101'));
+assert.ok(googleLink(evs[1], {}).startsWith('https://calendar.google.com/calendar/render?action=TEMPLATE&text=GMK%20CYL%20Liminal%20closes&dates=20261222/20261223&details='));
+const cals = calendarFiles([liminal, wavez, skies, { ...skies, id: 'X/GMK-Skies 1' }], {});
+assert.deepEqual([[...cals.files.keys()], cals.names.get('x-gmk-skies-1'), cals.names.has('x-gmk-wavez-2')], [['x-gmk-liminal-1.ics', 'x-gmk-skies-1.ics', 'x-gmk-skies-1-2.ics'], 'x-gmk-skies-1.ics', false]);
+console.log('Calendar OK.');
