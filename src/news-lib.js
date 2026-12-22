@@ -4,10 +4,11 @@
 // type: 'feed' is RSS or Atom; 'keebpedia' is its news page, which has no feed.
 // `about: true` keeps only stories that are about keyboards, for sites that cover other things too:
 // ones that say so in the headline or extract, or mention keyboards at least three times.
+// `logo` is the site's own logo in its posts, which isn't a picture of the story.
 export const SOURCES = [
   { id: 'kbdnews', name: 'KBD.news', kind: 'News', type: 'feed', url: 'https://kbd.news/rss.xml', site: 'https://kbd.news/' },
   { id: 'keebpedia', name: 'Keebpedia', kind: 'News', type: 'keebpedia', url: 'https://keebpedia.com/news', site: 'https://keebpedia.com/news' },
-  { id: 'alexotos', name: 'Alexotos', kind: 'Review', type: 'feed', url: 'https://www.alexotos.com/feed/', site: 'https://www.alexotos.com/', about: true, base: 3 },
+  { id: 'alexotos', name: 'Alexotos', kind: 'Review', type: 'feed', url: 'https://www.alexotos.com/feed/', site: 'https://www.alexotos.com/', about: true, base: 3, logo: /\/Untitled-3[^/]*$/ },
   { id: 'theremingoat', name: 'ThereminGoat', kind: 'Review', type: 'feed', url: 'https://www.theremingoat.com/blog?format=rss', site: 'https://www.theremingoat.com/', base: 2 },
   { id: 'prototypist', name: 'proto[Typist]', kind: 'Commentary', type: 'feed', url: 'https://prototypist.net/blogs/jaes_ramblings.atom', site: 'https://prototypist.net/blogs/jaes_ramblings', about: true, base: 3 },
   { id: 'matt3o', name: 'matt3o', kind: 'Commentary', type: 'feed', url: 'https://matt3o.com/rss.xml', site: 'https://matt3o.com/', about: true, base: 3 },
@@ -182,8 +183,8 @@ export function parseFeed(xml, source) {
     if (!url || !at || !title) continue;
     const desc = raw('description') || raw('summary');
     const body = raw('content:encoded') || raw('content') || desc;
-    const pic = attachedPicture(block)
-      ?? body.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1] ?? desc.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
+    const inText = [...`${body} ${desc}`.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]);
+    const pic = [attachedPicture(block), ...inText].find((u) => u && !source.logo?.test(u));
     const section = source.forum ? plain(raw('category')) : /\bswitch(es)? review\b/i.test(title) ? switchType(plain(body)) : '';
     const summary = shorten(plain(desc) || plain(body));
     out.push(clean({
