@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T21:55:30.042Z",
+ "checkedAt": "2026-12-22T01:22:31.694Z",
  "seededOn": "2026-12-16",
  "count": 297,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T21:55:30.042Z",
+   "checkedAt": "2026-12-22T01:22:31.694Z",
    "count": 51
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T21:55:30.042Z",
+   "checkedAt": "2026-12-22T01:22:31.694Z",
    "count": 19
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T21:55:30.042Z",
+   "checkedAt": "2026-12-22T01:22:31.694Z",
    "count": 5
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T21:55:30.042Z",
+   "checkedAt": "2026-12-22T01:22:31.694Z",
    "count": 11
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T21:55:30.042Z",
+   "checkedAt": "2026-12-22T01:22:31.694Z",
    "count": 71
   },
   "milktooth": {
@@ -76,7 +76,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-21T21:55:30.042Z",
+   "checkedAt": "2026-12-22T01:22:31.694Z",
    "count": 140
   }
  },
@@ -8031,7 +8031,7 @@
    "vendor": "Wingtree",
    "url": "https://www.keebzncables.com/products/wingtree-x-lichicx-rime-silent-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/4_93d302f0-e03e-4b02-a945-ff67ff60cc88.jpg?v=1791289508",
-   "price": 4.75,
+   "price": 4.76,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -8174,7 +8174,7 @@
    "vendor": "F-ROW",
    "url": "https://www.keebzncables.com/products/f-row-hollow-tips-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSC00989.jpg?v=1790666756",
-   "price": 18.87,
+   "price": 18.88,
    "currency": "AUD",
    "pack": 35,
    "available": true,
@@ -10106,7 +10106,7 @@
    "vendor": "Gateron",
    "url": "https://www.keebzncables.com/products/gateron-pom-grape-smoothie-heavy-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/quality_q_100_5.webp?v=1771570282",
-   "price": 5.28,
+   "price": 5.29,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -10153,7 +10153,7 @@
    "vendor": "",
    "url": "https://www.keebzncables.com/products/knc-exclusives-2nd-edition",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/PXL_20260120_044010046_61562df8-fc86-41c0-bfd8-5094741fa13e.jpg?v=1768892740",
-   "price": 3.77,
+   "price": 3.78,
    "currency": "AUD",
    "pack": null,
    "available": true,
@@ -11164,7 +11164,7 @@
    "vendor": "Invokeys",
    "url": "https://www.keebzncables.com/products/invokeys-goji-reserve-light-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/FullSizeRender_d00e6118-bd8f-4689-b614-156609574d2f.jpg?v=1759838311",
-   "price": 11.32,
+   "price": 11.33,
    "currency": "AUD",
    "pack": 18,
    "available": true,
@@ -11227,7 +11227,7 @@
    "vendor": "Cherry",
    "url": "https://www.keebzncables.com/products/cherry-brown-mx2a-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/cherry-keyboard-switches-default-title-cherry-hyperglide-mx-brown-tactile-switches-47015748075829.jpg?v=1745914609",
-   "price": 3.77,
+   "price": 3.78,
    "currency": "AUD",
    "pack": null,
    "available": true,
