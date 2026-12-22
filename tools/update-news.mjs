@@ -19,7 +19,8 @@ async function read(url) {
         headers: { 'user-agent': UA, accept: 'application/rss+xml, application/atom+xml, application/xml, text/html;q=0.9, */*;q=0.5' },
         signal: AbortSignal.timeout(30_000),
       });
-      if (res.ok) return await res.text();
+      // only a plain 200 is the page itself; a site checking for robots can answer 202 with something else
+      if (res.status === 200) return await res.text();
       throw Object.assign(new Error(`HTTP ${res.status}`), { final: res.status < 500 && res.status !== 429 });
     } catch (e) {
       if (e.final || attempt === 3) throw e;
@@ -33,7 +34,7 @@ try { old = JSON.parse(await readFile(OUT, 'utf8')); } catch (e) { if (e.code !=
 
 const fresh = [];
 const sources = {};
-for (const s of SOURCES) {
+async function gather(s) {
   try {
     const found = parseSource(await read(s.url), s);
     if (!found.length) throw new Error('nothing readable on the page');
@@ -44,8 +45,16 @@ for (const s of SOURCES) {
   } catch (e) {
     // its earlier stories stay; the page says it couldn't be read
     sources[s.id] = { ok: false, error: e.message };
-    console.log(`::warning::${s.name}: ${e.message}`);
+    console.log(`${s.name}: ${e.message}`);
   }
+}
+for (const s of SOURCES) await gather(s);
+// one more try, a little later, for those that turned this run away; then leave them until the next run
+const failed = () => SOURCES.filter((s) => !sources[s.id].ok);
+if (failed().length) {
+  await sleep(30_000);
+  for (const s of failed()) await gather(s);
+  for (const s of failed()) console.log(`::warning::${s.name} couldn't be read: ${sources[s.id].error}`);
 }
 if (!fresh.length) { console.error('No source could be read; nothing changed.'); process.exit(1); }
 

@@ -31,6 +31,7 @@ const post = (title, body) => parseFeed(`<item><title>${title}</title><link>http
 assert.equal(wanted(post('I am a hypocrite', 'keyboards '.repeat(3))), true);
 assert.equal(wanted(post("You Can't Reproduce Terry", 'cars and one keyboard')), false);
 assert.equal(wanted(post('A new keycap', '')), true);
+assert.equal(wanted(post('MTNU: October update', '')), true);
 
 const item = (title, source = 'kbdnews', extra = {}) => ({ title, source, url: `https://x.test/${encodeURIComponent(title)}`, at: '2026-12-20T00:00:00.000Z', ...extra });
 // left out: group buys, raffles, sales, things that aren't keyboards
@@ -46,7 +47,7 @@ for (const [t, s, x] of [
 ]) assert.equal(wanted(item(t, s, x)), false, t);
 // kept
 for (const [t, s, x] of [
-  ['Walarc', 'kbdnews'], ['Mode Prologue: their first 98% board', 'alexotos', { summary: 'A keyboard.' }], ['RongYuan keyboard software flaw lets a website change key assignments', 'keebpedia'],
+  ['Walarc', 'kbdnews'], ['Chilkey ND75 LP Review: Impressive performance for $100', 'tomshardware'], ['Mode Prologue: their first 98% board', 'alexotos', { summary: 'A keyboard.' }], ['RongYuan keyboard software flaw lets a website change key assignments', 'keebpedia'],
   ['KBDfans refunds a group buy after the maker went bankrupt', 'keebpedia'], ['A Way Too Complex GMK TriggerKey Breakdown', 'keebtalk', { section: 'Key switches' }],
 ]) assert.equal(wanted(item(t, s, x)), true, t);
 

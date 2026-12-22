@@ -11,7 +11,7 @@ export const SOURCES = [
   { id: 'theremingoat', name: 'ThereminGoat', kind: 'Review', type: 'feed', url: 'https://www.theremingoat.com/blog?format=rss', site: 'https://www.theremingoat.com/', base: 2 },
   { id: 'prototypist', name: 'proto[Typist]', kind: 'Commentary', type: 'feed', url: 'https://prototypist.net/blogs/jaes_ramblings.atom', site: 'https://prototypist.net/blogs/jaes_ramblings', about: true, base: 3 },
   { id: 'matt3o', name: 'matt3o', kind: 'Commentary', type: 'feed', url: 'https://matt3o.com/rss.xml', site: 'https://matt3o.com/', about: true, base: 3 },
-  { id: 'snacksclacks', name: 'Snacks & Clacks', kind: 'Review', type: 'feed', url: 'https://snacksclacks.com/feed/', site: 'https://snacksclacks.com/', about: true, base: 1 },
+  { id: 'snacksclacks', name: 'Snacks & Clacks', kind: 'Review', type: 'feed', url: 'https://snacksclacks.com/feed/', site: 'https://snacksclacks.com/', base: 1 },
   { id: 'tomshardware', name: "Tom's Hardware", kind: 'News', type: 'feed', url: 'https://www.tomshardware.com/feeds/tag/mechanical-keyboards', site: 'https://www.tomshardware.com/peripherals/mechanical-keyboards', about: true },
   { id: 'pcgamer', name: 'PC Gamer', kind: 'News', type: 'feed', url: 'https://www.pcgamer.com/feeds/tag/gaming-keyboards', site: 'https://www.pcgamer.com/hardware/gaming-keyboards/', about: true },
   { id: 'techradar', name: 'TechRadar', kind: 'News', type: 'feed', url: 'https://www.techradar.com/au/feeds/tag/keyboards', site: 'https://www.techradar.com/computing/keyboards', about: true },
@@ -51,8 +51,8 @@ const LESS = [
 const TRADE = /\bgroup[- ]buys?\b|\[(GB|IC|PO|WTB|WTS|WTT|H|W)\]|\binterest check\b|\bpre[- ]?orders?\b|\braffles?\b|\bupcoming:/i;
 const DEALS = /\bdeals?\b|\bblack friday\b|\bcyber monday\b|\bprime day\b|\bhalf[- ]price\b|\b(now|just|only|for) (just )?(usd ?|[$£€])\d|(usd ?|[$£€])\d+ off\b|\d+ ?(%|percent) off\b|\blowest[- ]ever\b|\ball-time low\b|\b(christmas|year-end) sale\b|\bcloses its\b.*\bsale\b|\bgiveaway\b/i;
 const OTHER = /\bmouse\b|\bmice\b|\bdesk ?(mat|pad)s?\b|\bheadsets?\b|\bhow to buy\b/i;
-const ABOUT = /\bkeyboards?\b|\bkeycaps?\b|\bkeebs?\b|\bmechanical switch|\btactile|\bQMK\b|\bTKL\b|\b\d{2} ?% board/i;
-const aboutKeyboards = (lead, body) => ABOUT.test(lead) || (body.match(new RegExp(ABOUT.source, 'gi')) ?? []).length >= 3;
+const ABOUT = /\bkeyboards?\b|\bkeycaps?\b|\bkeebs?\b|\bmechanical switch|\bswitches\b|\btactile|\bQMK\b|\bTKL\b|\b\d{2} ?% board/i;
+const aboutKeyboards = (lead, body) => ABOUT.test(lead) || TOPICS.some((t) => ['boards', 'ec', 'gmk'].includes(t.id) && mentions(t, lead)) || (body.match(new RegExp(ABOUT.source, 'gi')) ?? []).length >= 3;
 const FORUM_SKIP = /classified|group buys?|interest check|vendor|artisan|site feedback|introduc/i;
 
 const unescaped = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
@@ -65,7 +65,7 @@ export function wanted(item) {
   // and a product announcement that mentions a raffle or group buy is there to sell it
   const offer = item.section === 'Product announcements' ? `${named} | ${item.summary ?? ''}` : named;
   if (TRADE.test(offer) && !relevance(item, { trouble: true }).points) return false;
-  if (DEALS.test(item.title)) return false;
+  if (DEALS.test(item.title) && !/\breview\b/i.test(item.title)) return false; // a review may name the price
   if (OTHER.test(named) && !ABOUT.test(item.title)) return false;
   if (item.section === 'Events' && src.type === 'keebpedia') return false;
   // a forum has far more threads than news: keep only those about something James cares about
