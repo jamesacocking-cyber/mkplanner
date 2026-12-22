@@ -104,7 +104,7 @@ const titleKey = (t) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+
 // and a forum thread gives way to the article it is about.
 export function mergeNews(old, fresh, now = new Date(), { days = 120, max = 300 } = {}) {
   const byUrl = new Map(old.map((i) => [i.url, i]));
-  for (const i of fresh) byUrl.set(i.url, { added: now.toISOString(), ...byUrl.get(i.url), ...i });
+  for (const i of fresh) byUrl.set(i.url, { added: byUrl.get(i.url)?.added ?? now.toISOString(), ...i });
   const cutoff = now.getTime() - days * 864e5;
   const seen = new Map();
   const list = [...byUrl.values()]
@@ -157,6 +157,15 @@ export function switchType(text) {
   return tactile + linear < 5 ? '' : tactile > linear * 1.5 ? 'Tactile switch' : linear > tactile * 1.5 ? 'Linear switch' : '';
 }
 
+// A post can also attach a sound test or a video, so check that what's attached is a picture.
+function attachedPicture(block) {
+  for (const [tag] of block.matchAll(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*>/g)) {
+    const url = tag.match(/\burl="([^"]+)"/)?.[1];
+    const type = tag.match(/\b(?:type|medium)="([^"]+)"/)?.[1];
+    if (url && (type ? /^image/i.test(type) : !/\.(mp3|m4a|ogg|wav|mp4|webm|mov)(\?|$)/i.test(url))) return url;
+  }
+}
+
 export function parseFeed(xml, source) {
   const out = [];
   for (const [, , block] of xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
@@ -173,7 +182,7 @@ export function parseFeed(xml, source) {
     if (!url || !at || !title) continue;
     const desc = raw('description') || raw('summary');
     const body = raw('content:encoded') || raw('content') || desc;
-    const pic = block.match(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*url="([^"]+)"/)?.[1]
+    const pic = attachedPicture(block)
       ?? body.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1] ?? desc.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
     const section = source.forum ? plain(raw('category')) : /\bswitch(es)? review\b/i.test(title) ? switchType(plain(body)) : '';
     const summary = shorten(plain(desc) || plain(body));
