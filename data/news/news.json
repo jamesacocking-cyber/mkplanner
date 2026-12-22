@@ -1,0 +1,872 @@
+{
+ "updatedAt": "2026-12-22T08:12:21.683Z",
+ "sources": {
+  "kbdnews": {
+   "ok": true
+  },
+  "keebpedia": {
+   "ok": true
+  },
+  "alexotos": {
+   "ok": true
+  },
+  "theremingoat": {
+   "ok": true
+  },
+  "prototypist": {
+   "ok": true
+  },
+  "matt3o": {
+   "ok": true
+  },
+  "snacksclacks": {
+   "ok": true
+  },
+  "tomshardware": {
+   "ok": true
+  },
+  "pcgamer": {
+   "ok": true
+  },
+  "techradar": {
+   "ok": true
+  },
+  "hackaday": {
+   "ok": true
+  },
+  "keebtalk": {
+   "ok": true
+  }
+ },
+ "items": [
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://keebpedia.com/news/archetype-evolv-chronos-r4-orders",
+   "title": "Archetype says financial trouble puts Evolv and Chronos R4 deliveries in doubt",
+   "source": "keebpedia",
+   "at": "2026-12-20T22:13:00.000Z",
+   "summary": "Archetype is considering an outside vendor to finish both projects. KBDfans will automatically refund unshipped Chronos R4 preorders placed through its store.",
+   "image": "https://keebpedia.com/news/archetype-kolkrabba-bobby-hyper-flow.webp",
+   "section": "Project updates"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://keebpedia.com/news/sumo-wkl-40-usb-hub-sd-reader",
+   "title": "Sumo_WKL fits two USB ports and an SD reader into a 40% keyboard",
+   "source": "keebpedia",
+   "at": "2026-12-20T21:39:00.000Z",
+   "summary": "MakerJake’s prototype gives a camera card and two USB devices a home on the desk. One hot-swap PCB supports both a straight grid and staggered rows.",
+   "image": "https://keebpedia.com/news/sumo-wkl.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://keebpedia.com/news/walarc-split-keyboard-twin-trackpads",
+   "title": "Walarc puts a tiny trackpad above each thumb on a wireless split keyboard",
+   "source": "keebpedia",
+   "at": "2026-12-20T21:39:00.000Z",
+   "summary": "Hal Frigaard wanted a control flatter than a rotary encoder. His two 14.5 mm-wide touch surfaces handle scrolling, music and pointer movement, then sleep when the halves stack.",
+   "image": "https://keebpedia.com/news/walarc.webp",
+   "section": "Project updates"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://keebpedia.com/news/rongyuan-keyboard-software-macro-risk",
+   "title": "RongYuan keyboard software flaw lets a website change key assignments",
+   "source": "keebpedia",
+   "at": "2026-12-19T22:23:00.000Z",
+   "summary": "A researcher demonstrated the risk on an AJAZZ ALUX68 PLUS. The 2,507 profiles across 283 brands in the database tell us how widely the software could reach. Here’s what to check on your PC.",
+   "image": "https://keebpedia.com/news/rongyuan-macro.webp",
+   "section": "Project updates"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://keebpedia.com/news/tiny-keyboard-shop-san-jose-closing",
+   "title": "Tiny Keyboard Shop sets December 20 as its last day in San Jose",
+   "source": "keebpedia",
+   "at": "2026-12-19T22:23:00.000Z",
+   "summary": "After four years in downtown San Jose and more than a year of losses, artisan keycap maker tinymakesthings is closing the storefront. Workshops may continue elsewhere.",
+   "image": "https://keebpedia.com/news/tiny-san-jose.webp",
+   "section": "Business"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://keebpedia.com/news/why-hhkb-studio-uses-mechanical-switches",
+   "title": "PFU explains why the HHKB Studio went mechanical",
+   "source": "keebpedia",
+   "at": "2026-12-19T22:23:00.000Z",
+   "summary": "What makes an HHKB feel like an HHKB once the capacitive switches are gone? PFU’s development team traces the decision back to hot-swap sockets and the home row.",
+   "image": "https://keebpedia.com/news/studio-pfu.webp",
+   "section": "Project updates"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://keebpedia.com/news/chien-chaud-hot-dog-macropad",
+   "title": "Chien Chaud puts seven keys and two knobs in a hot dog bun",
+   "source": "keebpedia",
+   "at": "2026-12-19T21:16:00.000Z",
+   "summary": "CannonKeys announced a US$119 launch on December 22. The two dials come with the kit, but the pink keys that make up the hot dog are optional.",
+   "image": "https://keebpedia.com/news/chien-chaud.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://hackaday.com/2026/12/17/a-versatile-keyboard-firmware-written-in-rust/",
+   "title": "A Versatile Keyboard Firmware Written In Rust",
+   "source": "hackaday",
+   "at": "2026-12-18T00:00:32.000Z",
+   "summary": "A keyboard isn’t too hard to build from the ground up. With that said, there is a certain degree of reinventing the wheel when it comes to things like the firmware.",
+   "image": "https://hackaday.com/wp-content/uploads/2026/12/pando-e1797481707924.jpg",
+   "author": "Zoe Skyforest"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://keebpedia.com/news/cerakey-blue-speckle-v4-ceramic-keycaps",
+   "title": "Cerakey dots each Blue Speckle V4 keycap by hand",
+   "source": "keebpedia",
+   "at": "2026-12-17T21:56:00.000Z",
+   "summary": "The glossy ceramic set costs US$133 at launch. We compare its hand-dotted finish, kit and price with XVX’s crackle-glazed ceramic keycaps.",
+   "image": "https://keebpedia.com/news/blue-speckle-ceramic.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://keebpedia.com/news/logitech-shares-skydive-keyboard-mouse-demand",
+   "title": "Logitech shares hit a nine-month closing low as Skydive raises questions about keyboard demand",
+   "source": "keebpedia",
+   "at": "2026-12-17T21:56:00.000Z",
+   "summary": "Logitech recovered about 80% of Tuesday’s dollar loss the next day. Bank of America’s longer-term concern is how often people will replace their keyboards and mice.",
+   "image": "https://keebpedia.com/news/logi-december-close.webp",
+   "section": "Business"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://keebpedia.com/news/nuphy-bh65-air60-he-discontinued",
+   "title": "NuPhy marks the BH65 and Air60 HE as discontinued on its global store",
+   "source": "keebpedia",
+   "at": "2026-12-17T21:56:00.000Z",
+   "summary": "Two compact magnetic keyboards have left the active lineup. Japanese retailers still show different order options, and NuPhy’s labels give no support cutoff.",
+   "image": "https://keebpedia.com/news/nuphy-bh65-air60-he-official.webp",
+   "section": "Business"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://www.alexotos.com/tiga-2-review/",
+   "title": "Tiga 2 Review, Motorsport Luxury Meets Custom Keyboard",
+   "source": "alexotos",
+   "at": "2026-12-17T17:23:13.000Z",
+   "summary": "The Tiga is back for a second round, now with new finishes and inspired by materials found in high end cars.",
+   "image": "https://www.alexotos.com/wp-content/uploads/2026/12/DSC08985.jpg",
+   "author": "Alexotos"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Walarc-2952.html",
+   "title": "Walarc",
+   "source": "kbdnews",
+   "at": "2026-12-16T16:30:00.000Z",
+   "summary": "Walarc is a tasty low-profile alu split with mini trackpads – by Hal Frigaard.",
+   "image": "https://kbd.news/pic/2026/220/480/2952.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Lazy-Dragon-64-2951.html",
+   "title": "Lazy Dragon 64",
+   "source": "kbdnews",
+   "at": "2026-12-16T15:00:00.000Z",
+   "summary": "A fancy split with custom case and OLED animations: Lazy Dragon 64 by Maka8295.",
+   "image": "https://kbd.news/pic/2026/220/480/2951.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/MITO-2950.html",
+   "title": "MITO",
+   "source": "kbdnews",
+   "at": "2026-12-16T14:30:00.000Z",
+   "summary": "A cute wireless split with formidable RGB firepower: MITO by Balázs Marcell.",
+   "image": "https://kbd.news/pic/2026/220/480/2950.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Phenom-Series-files-now-available-2949.html",
+   "title": "Phenom Series files now available",
+   "source": "kbdnews",
+   "at": "2026-12-16T13:30:00.000Z",
+   "summary": "Eh.industries shared some design files of the Phenom series – feature-rich splits with keywell.",
+   "image": "https://kbd.news/pic/2026/220/480/2949.jpg"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.theremingoat.com/blog/wingtree-bluebell-switch-review",
+   "title": "Wingtree Bluebell Switch Review",
+   "source": "theremingoat",
+   "at": "2026-12-13T15:45:12.000Z",
+   "summary": "While I could try and hook you into reading this article by saying that these Wingtree Bluebells “might be the start of something new”, I would actually be selling them a bit short. Pushing the…",
+   "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1797169316637-71SLW9XTYID2O1ZKO3O1/cover.JPG?format=750w",
+   "author": "Benjamin Rudzinski",
+   "section": "Tactile switch"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Ceremony-keycaps-by-Milktooth-2948.html",
+   "title": "Ceremony keycaps by Milktooth",
+   "source": "kbdnews",
+   "at": "2026-12-10T21:45:00.000Z",
+   "summary": "Ceremony is a new keycap brand from Milktooth. I asked Kevin about the first sets, the manufacturing process, and more.",
+   "image": "https://kbd.news/pic/2026/220/480/2948.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/A-NAMI-2947.html",
+   "title": "AŌNAMI",
+   "source": "kbdnews",
+   "at": "2026-12-10T21:05:00.000Z",
+   "summary": "The AŌNAMI is a wireless split keyboard by notquiterightx.",
+   "image": "https://kbd.news/pic/2026/220/480/2947.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Cornison-2946.html",
+   "title": "Cornison",
+   "source": "kbdnews",
+   "at": "2026-12-10T18:40:00.000Z",
+   "summary": "A split mechanical keyboard based on the Corne Cherry v3: Cornison by Nathan Lewis.",
+   "image": "https://kbd.news/pic/2026/220/480/2946.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Best-selling-keyboard-switches-of-November-2026-2945.html",
+   "title": "Best-selling keyboard switches of November 2026",
+   "source": "kbdnews",
+   "at": "2026-12-07T13:40:00.000Z",
+   "summary": "Here are November’s top mechanical switches, the community’s favorites based on vendor sales data.",
+   "image": "https://kbd.news/pic/2026/220/480/2945.jpg"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/triggerkey-is-an-odd-yet-original-way-to-make-your-mechanical-keyboard-faster/",
+   "title": "TriggerKey is an odd yet original way to make your mechanical keyboard faster",
+   "source": "pcgamer",
+   "at": "2026-12-04T17:29:48.000Z",
+   "summary": "Adjustable actuation on a mechanical keyboard...",
+   "image": "https://cdn.mos.cms.futurecdn.net/LN8CSseFEMbGk36HSjffdK-970-80.jpg",
+   "author": "Jacob Ridley"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Womier-WD75-HE-review-2944.html",
+   "title": "Womier WD75 HE review",
+   "source": "kbdnews",
+   "at": "2026-12-04T14:30:00.000Z",
+   "summary": "The wireless magnetic Womier WD75 HE pairs the organic warmth of natural wood grain with the bold, forged-carbon aesthetic.",
+   "image": "https://kbd.news/pic/2026/220/480/2944.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/XS18-2943.html",
+   "title": "XS18",
+   "source": "kbdnews",
+   "at": "2026-12-02T17:30:00.000Z",
+   "summary": "An ultra-compact unibody angled ergonomic keyboard: XS18 by Roming22.",
+   "image": "https://kbd.news/pic/2026/220/480/2943.jpg"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/razer-huntsman-v3-he-magnetic-8-khz-tenkeyless-review/",
+   "title": "Razer Huntsman V3 HE Magnetic 8KHz TKL gaming keyboard review",
+   "source": "pcgamer",
+   "at": "2026-12-02T15:26:31.000Z",
+   "summary": "As speedy as it gets, but rings a touch hollow.",
+   "image": "https://cdn.mos.cms.futurecdn.net/bLcFLkuc6ngZ83WFusiGAM-970-80.jpg",
+   "author": "Andy Edser"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://www.alexotos.com/mode-prologue-review/",
+   "title": "Mode Prologue — Their First 98% Board!",
+   "source": "alexotos",
+   "at": "2026-11-29T16:11:07.000Z",
+   "summary": "Mode finally has a new keyboard out! A 98% with a minimal yet retro feel that utilizes their new crown mounting system and a new plate.",
+   "image": "https://www.alexotos.com/wp-content/uploads/2026/11/DSC07675.jpg",
+   "author": "Alexotos"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.keebtalk.com/t/a-way-too-complex-gmk-triggerkey-breakdown/24752",
+   "title": "A Way Too Complex GMK TriggerKey Breakdown",
+   "source": "keebtalk",
+   "at": "2026-11-29T15:34:08.000Z",
+   "summary": "Hey all, I’ve seen some decently good breakdowns of the new GMK TriggerKey keycaps and the changes that they can bring to your typing and/or gaming experience, but none of them I’ve seen yet have…",
+   "image": "https://www.keebtalk.com/uploads/db8059/optimized/3X/d/f/dfefe8c87169b99396fc1eb62a8ba92b592d8720_2_690x388.jpeg",
+   "author": "ThereminGoat",
+   "section": "Key switches"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.techradar.com/computing/keyboards/tesla-cybertruck-production-might-be-winding-down-but-theres-a-new-cybertruck-inspired-keyboard-you-can-buy-with-extra-ai-and-a-200-led-matrix-display",
+   "title": "The Cyberboard AI is a new Cybertruck-inspired keyboard with extra AI",
+   "source": "techradar",
+   "at": "2026-11-29T14:30:00.000Z",
+   "summary": "The latest Cyberboard keyboard from Angry Miao brings a bit of the Cybertruck aesthetic to your desk.",
+   "image": "https://cdn.mos.cms.futurecdn.net/CmoMLTjoAxfqHUmktBhwUS-970-80.jpg",
+   "author": "David Nield"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/this-logitech-mechanical-keyboard-may-not-be-the-flashiest-unit-on-the-market-but-holy-cow-i-like-the-price/",
+   "title": "This Logitech mechanical keyboard may not be the flashiest unit on the market, but holy cow I like the price",
+   "source": "pcgamer",
+   "at": "2026-11-27T17:37:48.000Z",
+   "summary": "The Logitech G413 SE is going for $50 on Black Friday, in both full size and TKL formats.",
+   "image": "https://cdn.mos.cms.futurecdn.net/coSB7iokENSKPwTJKcWaW7-970-80.jpg",
+   "author": "Andy Chalk"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://www.alexotos.com/best-hall-effect-keyboards-2026/",
+   "title": "Best Hall Effect Keyboards 2026",
+   "source": "alexotos",
+   "at": "2026-11-24T23:57:07.000Z",
+   "summary": "Home/Guides/Best Hall Effect keyboards 2026 The Best Hall Effect Keyboards I Tried in 2026, for Gaming and Typing The five Hall Effect keyboards I recommend in 2026, from an $80 rapid trigger board…",
+   "image": "https://www.alexotos.com/wp-content/uploads/2026/11/DSC07858-1.jpg",
+   "author": "Alexotos"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Behind-the-scenes-219-2942.html",
+   "title": "Behind the scenes #219",
+   "source": "kbdnews",
+   "at": "2026-11-24T19:30:00.000Z",
+   "summary": "Behind the scenes with the October switch rankings, IQUNIX EV63 EDG and Thekapco PLAY1800 reviews, DIY and commercial keyboard news, tips, meetups.",
+   "image": "https://kbd.news/pic/2026/219/480/2942.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://www.alexotos.com/toronto-mini-keyboard-meetup-november-2026/",
+   "title": "Toronto Mini Keyboard Meetup, November 2026",
+   "source": "alexotos",
+   "at": "2026-11-22T16:07:08.000Z",
+   "summary": "Back again to a mini meetup here in Toronto!",
+   "image": "https://www.alexotos.com/wp-content/uploads/2026/11/DSC08268-1.jpg",
+   "author": "Alexotos"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://www.alexotos.com/cat-60-my-review/",
+   "title": "Cat 60 — My Review",
+   "source": "alexotos",
+   "at": "2026-11-22T14:43:35.000Z",
+   "summary": "A closer look at CtrlFrek's playful 60% keyboard, featuring fun build customization, MX and Hall Effect compatibility, and a familiar mounting system.",
+   "image": "https://www.alexotos.com/wp-content/uploads/2026/11/B0011961.jpg",
+   "author": "Alexotos"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Smallcat-Uni-2-2941.html",
+   "title": "Smallcat Uni 2",
+   "source": "kbdnews",
+   "at": "2026-11-21T16:10:00.000Z",
+   "summary": "Matt Petiteau's Smallcat Uni 2 is a 26-key unibody split. Now even more compact.",
+   "image": "https://kbd.news/pic/2026/219/480/2941.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Modula-2940.html",
+   "title": "Modula",
+   "source": "kbdnews",
+   "at": "2026-11-21T14:00:00.000Z",
+   "summary": "A wireless split ortholinear keyboard with various modules: Modula by taichan1113.",
+   "image": "https://kbd.news/pic/2026/219/480/2940.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Sucralose-Rev.-2-2939.html",
+   "title": "Sucralose Rev. 2",
+   "source": "kbdnews",
+   "at": "2026-11-21T11:45:00.000Z",
+   "summary": "Sucralose by Codethetical updated: an even slimmer low-pro wireless split, now with a break-off outer column.",
+   "image": "https://kbd.news/pic/2026/219/480/2939.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://www.alexotos.com/the-chamber-tkl-by-masro-my-review/",
+   "title": "The Chamber TKL By Masro — My Review",
+   "source": "alexotos",
+   "at": "2026-11-20T16:11:33.000Z",
+   "summary": "A simple, good-looking TKL from Masro with a mix-and-match colour configurator and an interesting internal weight.",
+   "image": "https://www.alexotos.com/wp-content/uploads/2026/11/DSC08133-1-1.jpg",
+   "author": "Alexotos"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/wooting-admits-we-found-an-issue-with-the-large-knob/",
+   "title": "Wooting admits 'We found an issue with the Large Knob…'",
+   "source": "pcgamer",
+   "at": "2026-11-18T17:09:27.000Z",
+   "summary": "You will have to wait till next year to mess with your Large Knob.",
+   "image": "https://cdn.mos.cms.futurecdn.net/PnvE3jpdUAUxvtzYxeaXm5-970-80.jpg",
+   "author": "James Bentley"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/IQUNIX-EV63-EDG-Edition-review-2937.html",
+   "title": "IQUNIX EV63 EDG Edition review",
+   "source": "kbdnews",
+   "at": "2026-11-13T13:00:00.000Z",
+   "summary": "The IQUNIX EV63 EDG Edition is the most luxurious variant of this 60% gaming keyboard family – co-tuned by Edward Gaming's pros.",
+   "image": "https://kbd.news/pic/2026/219/480/2937.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Keybytes-2938.html",
+   "title": "Keybytes",
+   "source": "kbdnews",
+   "at": "2026-11-13T12:15:00.000Z",
+   "summary": "Notaroomba's Keybytes is a flexible magnetic keyboard system built on 1u building blocks.",
+   "image": "https://kbd.news/pic/2026/219/480/2938.jpg"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.techradar.com/computing/keyboards/corsair-skiff-100-review",
+   "title": "Corsair Skiff 100 review: A surprisingly competent cheap gaming keyboard",
+   "source": "techradar",
+   "at": "2026-11-11T18:00:00.000Z",
+   "summary": "Corsair’s Skiff 100 is a wired gaming keyboard with a budget price tag — but is it actually good value?",
+   "image": "https://cdn.mos.cms.futurecdn.net/LZAiYtWart3V8GcqcNFgt4-970-80.jpg",
+   "author": "Lewis Maddison"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/RainDrop-gaming-keypad-2936.html",
+   "title": "RainDrop gaming keypad",
+   "source": "kbdnews",
+   "at": "2026-11-11T17:00:00.000Z",
+   "summary": "The one-handed RainDrop is a gaming keypad by AGorshkov101 – with keywell and thumbstick.",
+   "image": "https://kbd.news/pic/2026/219/480/2936.jpg"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/glorious-gmmk-eternal-review/",
+   "title": "Glorious GMMK Eternal review",
+   "source": "pcgamer",
+   "at": "2026-11-11T14:43:47.000Z",
+   "summary": "A solid, fuss-free step-up mechanical keyboard.",
+   "image": "https://cdn.mos.cms.futurecdn.net/5BwSv6aAQMJbpxBpkNmKT7-970-80.jpg",
+   "author": "Reece Bithrey"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Hachigo74-2935.html",
+   "title": "Hachigo74",
+   "source": "kbdnews",
+   "at": "2026-11-11T13:50:00.000Z",
+   "summary": "A low-pro unibody split keyboard with trackpad: Hachigo74 by baalsmn.",
+   "image": "https://kbd.news/pic/2026/219/480/2935.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://www.alexotos.com/ducky-ok-he-series-review/",
+   "title": "Ducky OK-HE Series Review",
+   "source": "alexotos",
+   "at": "2026-11-09T00:44:34.000Z",
+   "summary": "Ducky is now aiming for the budget tier Hall-Effect boards and with their new OK-HE series, they are taking quite the shot!",
+   "image": "https://www.alexotos.com/wp-content/uploads/2026/11/DSC07952.jpg",
+   "author": "Alexotos"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.theremingoat.com/blog/cherry-mx-emerald-switch-review",
+   "title": "Cherry MX Emerald Switch Review",
+   "source": "theremingoat",
+   "at": "2026-11-08T13:07:25.000Z",
+   "summary": "Cherry’s C-Lab team is back, and this time they’ve raised the stakes with their most ambitious switch to date: a silent tactile, built upon the Lumina switch platform, and marketed around being…",
+   "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1794094688042-P496A9Q1GPUYF5O39HFM/cover.JPG?format=750w",
+   "author": "Benjamin Rudzinski",
+   "section": "Tactile switch"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/epomaker-he75-v2-tmr-review/",
+   "title": "Epomaker HE75 V2 TMR review",
+   "source": "pcgamer",
+   "at": "2026-11-06T15:58:29.000Z",
+   "summary": "Mid-range, mighty, and mini.",
+   "image": "https://cdn.mos.cms.futurecdn.net/DZmhCPFJWSinTGsEejYTQK-970-80.jpg",
+   "author": "James Bentley"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Best-selling-keyboard-switches-of-October-2026-2934.html",
+   "title": "Best-selling keyboard switches of October 2026",
+   "source": "kbdnews",
+   "at": "2026-11-06T12:40:00.000Z",
+   "summary": "Here are October’s top mechanical switches, the community’s favorites based on vendor sales data.",
+   "image": "https://kbd.news/pic/2026/219/480/2934.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/TheKapCo-PLAY1800-x-Hot-Wheels-review-2933.html",
+   "title": "TheKapCo PLAY1800 x Hot Wheels review",
+   "source": "kbdnews",
+   "at": "2026-10-30T14:30:00.000Z",
+   "summary": "The PLAY1800 is the first keyboard from TheKapCo. Paired with their cool Hot Wheels set, the typing feel and sound are surprisingly nice for a plastic case.",
+   "image": "https://kbd.news/pic/2026/219/480/2933.jpg"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://hackaday.com/2026/10/28/c64-keycaps-for-everybody/",
+   "title": "C64 Keycaps For Everybody",
+   "source": "hackaday",
+   "at": "2026-10-28T18:30:45.000Z",
+   "summary": "If you’ve got an MX-style keyboard and want some retro charm, you might like a recent project from [Levente Szabadkai]. It’s a set of C64-style keycaps that you can print",
+   "image": "https://hackaday.com/wp-content/uploads/2026/10/printed-e1793154125931.jpg",
+   "author": "Zoe Skyforest"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.tomshardware.com/peripherals/mechanical-keyboards/keybytes-truly-modular-keyboard-starts-with-one-key-and-is-assembled-like-legos-each-magnetic-key-module-has-its-own-risc-v-microcontroller-for-the-ultimate-in-customizability",
+   "title": "Keybytes ‘truly modular keyboard’ starts with one key and is assembled like Legos",
+   "source": "tomshardware",
+   "at": "2026-10-27T13:34:43.000Z",
+   "summary": "The modular Keybytes project combines a Keyword hub that is magnetically connected to Keybit keys, with each key having its own microcontroller.",
+   "image": "https://cdn.mos.cms.futurecdn.net/YF4CFmJXyPYLqfV6fRe9zL-970-80.jpg",
+   "author": "Mark Tyson"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://prototypist.net/blogs/jaes_ramblings/seven-years-one-warehouse-far-too-many-keyboards-come-to-our-open-day",
+   "title": "Seven Years, One Warehouse, Far Too Many Keyboards: Come to Our Open Day",
+   "source": "prototypist",
+   "at": "2026-10-26T09:55:28.000Z",
+   "summary": "Seven years ago I started selling keyboards to people who already owned perfectly good keyboards. By any sensible business logic that should have lasted about six weeks. Somehow it's turned into a…",
+   "author": "Jae Flynn"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.tomshardware.com/peripherals/mechanical-keyboards/iqunix-mq80-low-profile-mechanical-keyboard-review",
+   "title": "IQUNIX MQ80 low profile mechanical keyboard review",
+   "source": "tomshardware",
+   "at": "2026-10-25T15:08:23.000Z",
+   "summary": "The IQUNIX MQ80 is well-made and super stylish, but it’s not quite the instant sell it used to be. Catch this one if you don’t like magnetic switches, but otherwise wait for a sale.",
+   "image": "https://cdn.mos.cms.futurecdn.net/4oJY6iBXVgcFg3SLCjdzNa-970-80.jpg",
+   "author": "Christopher Coke"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.theremingoat.com/blog/wingtree-x-lichicx-pumpkin-switch-review",
+   "title": "Wingtree x LICHICX Pumpkin Switch Review",
+   "source": "theremingoat",
+   "at": "2026-10-25T13:08:14.000Z",
+   "summary": "What a better way to celebrate the Halloween season than a Pumpkin themed switch? Well, a switch that not only continues on the legacy of LICHICX’s molds in a stronger than expected fashion with…",
+   "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1792896701850-HZZEJ055AUDXPA9CRA2L/cover.JPG?format=750w",
+   "author": "Benjamin Rudzinski",
+   "section": "Tactile switch"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Behind-the-scenes-218-2932.html",
+   "title": "Behind the scenes #218",
+   "source": "kbdnews",
+   "at": "2026-10-24T11:00:00.000Z",
+   "summary": "Behind the scenes with the MelGeek MADE68 Ultra V2 and Phenom Mini reviews, DIY and commercial keyboard news, tips, meetups.",
+   "image": "https://kbd.news/pic/2026/218/480/2932.jpg"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.techradar.com/pro/this-is-the-hardware-i-recommend-to-controlling-multiple-computers-with-one-keyboard-and-mouse",
+   "title": "This is the hardware I recommend to controlling multiple computers with one keyboard and mouse",
+   "source": "techradar",
+   "at": "2026-10-24T07:20:00.000Z",
+   "summary": "Talk about a productivity boost - I've been experimenting with controlling multiple PCs with different hardware, and this is what works for me.",
+   "image": "https://cdn.mos.cms.futurecdn.net/ZCSEAaxiUsN32pXA9jbP65-970-80.png",
+   "author": "Ross Rubin"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Krteq-2.0-2931.html",
+   "title": "Krteq 2.0",
+   "source": "kbdnews",
+   "at": "2026-10-23T16:30:00.000Z",
+   "summary": "Jan Bláha's updated Krteq features an OLED and full RGB lighting. It's also open hardware.",
+   "image": "https://kbd.news/pic/2026/218/480/2931.jpg"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.techradar.com/computing/keyboards/razer-reclusa-x-mini-65-percent",
+   "title": "Razer Reclusa X Mini 65% review: an awesome and affordable mechanical keyboard",
+   "source": "techradar",
+   "at": "2026-10-23T09:53:26.000Z",
+   "summary": "Razer's cheapest mechanical keyboard feels far pricier than it is, with a sturdy chassis and a smooth tactile switch, and it's just little things that hold it back from being a true five-star…",
+   "image": "https://cdn.mos.cms.futurecdn.net/htARAtsRwVaUXguoG56vd7-970-80.jpg",
+   "author": "Reece Bithrey"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://snacksclacks.com/2026/10/22/review-lazydesigners-duo40/",
+   "title": "Review: LAZYDESIGNERS Duo40",
+   "source": "snacksclacks",
+   "at": "2026-10-22T10:15:18.000Z",
+   "summary": "LAZYDESIGNERS' Duo40 is sleek, customizable, and perfect for 40% keyboard newcomers.",
+   "image": "https://i0.wp.com/snacksclacks.com/wp-content/uploads/2026/10/img_3807.jpg?resize=1024%2C1024&ssl=1",
+   "author": "iwilleatyrsnax"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/Phenom-Mini-review-2929.html",
+   "title": "Phenom Mini review",
+   "source": "kbdnews",
+   "at": "2026-10-21T11:00:00.000Z",
+   "summary": "The Phenom Mini by eh.industries is a versatile 40% split keyboard featuring keywells and a range of modular pointing-device options.",
+   "image": "https://kbd.news/pic/2026/218/480/2929.jpg"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://kbd.news/The-Wolf-keyboard-2930.html",
+   "title": "The Wolf keyboard",
+   "source": "kbdnews",
+   "at": "2026-10-21T10:00:00.000Z",
+   "summary": "William Amaral's Wolf keyboard is a 40-key wireless split device in a sleek aluminum case.",
+   "image": "https://kbd.news/pic/2026/218/480/2930.jpg"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/this-sound-library-catalogues-100-different-keyboard-switches-is-dangerous-for-my-wallet-and-also-has-live-service-game-mechanics/",
+   "title": "This sound library catalogues 100 different keyboard switches, is dangerous for my wallet, and also has… live service game mechanics?",
+   "source": "pcgamer",
+   "at": "2026-10-20T11:07:14.000Z",
+   "summary": "Bend an ear for this.",
+   "image": "https://cdn.mos.cms.futurecdn.net/R7iA4YTWya53YrgPYpzvPH-970-80.jpg",
+   "author": "Jess Kinghorn"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.techradar.com/computing/logitech-g-pro-x2-rapid-review",
+   "title": "Logitech G Pro X2 Rapid review: rapid by nature",
+   "source": "techradar",
+   "at": "2026-10-19T16:14:33.000Z",
+   "summary": "The Logitech G Pro X2 Rapid is a highly specialized esports keyboard that delivers top performance at a hefty price.",
+   "image": "https://cdn.mos.cms.futurecdn.net/AA6BtSx7DywP2m4ugFiUmg-970-80.jpg",
+   "author": "Dashiell Wood"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://prototypist.net/blogs/jaes_ramblings/the-keyboard-is-dead-bloomberg-didnt-get-the-memo",
+   "title": "Press GO to Continue: Bloomberg Turns the Keyboard Into a PassKey",
+   "source": "prototypist",
+   "at": "2026-10-15T17:44:37.000Z",
+   "summary": "Everyone says AI and voice are killing the keyboard. So why has Bloomberg just made you plug one in before you're allowed to log in?",
+   "author": "Jae Flynn"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.theremingoat.com/blog/geonworks-strike-he-switch-review",
+   "title": "Geonworks Strike HE Switch Review",
+   "source": "theremingoat",
+   "at": "2026-10-11T12:45:57.000Z",
+   "summary": "It was only a few reviews ago that I had mentioned I wanted to get ahold of the Geonworks Strike HE switches, and these rare, niche filling clicky Hall Effect style switches finally made it here…",
+   "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1791718943950-BWZA6WSLSSC1L7X0DAJD/coverbb.JPG?format=750w",
+   "author": "Benjamin Rudzinski"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.tomshardware.com/peripherals/mechanical-keyboards/i-bought-this-cheap-usd65-mechanical-keyboard-blind-and-it-ruined-me-for-every-other-board-i-own",
+   "title": "I bought this cheap $65 mechanical keyboard blind, and it ruined me for every other board I own",
+   "source": "tomshardware",
+   "at": "2026-10-07T10:30:00.000Z",
+   "summary": "Aula's F75 Pro keyboard might not have the most recognizable brand name on its box, but it was $65 and available for same-day delivery. So I took a gamble and was pleasantly surprised by just how…",
+   "image": "https://cdn.mos.cms.futurecdn.net/xTJcXHN5P8ZxS2Eoag5pr5-970-80.jpg",
+   "author": "Jeffrey Kampman"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://hackaday.com/2026/10/05/conveyor-belt-gboard-brings-the-keys-to-you/",
+   "title": "Conveyor Belt GBoard Brings the Keys to You",
+   "source": "hackaday",
+   "at": "2026-10-05T08:00:24.000Z",
+   "summary": "It must be April in October again, because Google Japan has a new, hilariously impractical reimagining of the keyboard: a conveyor belt. This time it’s on GitHub with firmware, STLs,",
+   "image": "https://hackaday.com/wp-content/uploads/2026/10/gboard-conveyer-feat.jpg",
+   "author": "Tyler August"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/im-here-to-inform-you-the-wrist-rest-included-with-the-new-logitech-g-pro-x2-rapid-is-very-good-and-very-wobbly/",
+   "title": "I'm here to inform you the wrist rest included with the new Logitech G Pro X2 Rapid is very good and very wobbly",
+   "source": "pcgamer",
+   "at": "2026-10-01T15:28:11.000Z",
+   "summary": "The keyboard itself is $230, though, so not exactly cheap.",
+   "image": "https://cdn.mos.cms.futurecdn.net/64iFdBgPJpm4oXrudMbR78-970-80.jpg",
+   "author": "Jacob Fox"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/google-japans-conveyor-belt-keyboard-is-a-sad-reminder-of-the-sense-of-humour-the-whole-company-used-to-have-long-long-ago/",
+   "title": "Google Japan's conveyor belt keyboard is a sad reminder of the sense of humour the whole company used to have long, long ago",
+   "source": "pcgamer",
+   "at": "2026-10-01T14:29:54.000Z",
+   "summary": "Google Japan has form, pity it's seemingly the only bit of Google that still does.",
+   "image": "https://cdn.mos.cms.futurecdn.net/AmDgNKLtHXhLdvpyzoYFY9-970-80.png",
+   "author": "Jeremy Laird"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.techradar.com/computing/keyboards/logitech-g316-x-98-review",
+   "title": "Logitech G316 X 98 review: a super-thocky keyboard with a useless screen",
+   "source": "techradar",
+   "at": "2026-09-30T10:47:14.000Z",
+   "summary": "Logitech’s new gaming keyboard promises a premium design and a satisfying mechanical feel — but how does it fare in a very competitive space?",
+   "image": "https://cdn.mos.cms.futurecdn.net/VYAKHagKTB7HdpR6JWxp2G-970-80.jpg",
+   "author": "Lewis Maddison"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.techradar.com/computing/keyboards/logitech-stuck-me-in-a-room-with-gaming-keyboards-that-cost-hundreds-of-dollars-but-this-new-budget-alternative-impressed-me-more",
+   "title": "Logitech stuck me in a room with gaming keyboards that cost hundreds of dollars, but this new budget alternative impressed me more",
+   "source": "techradar",
+   "at": "2026-09-28T10:50:03.000Z",
+   "summary": "The new Logitech G316 X 75 offers a wealth of features at a surprisingly modest price.",
+   "image": "https://cdn.mos.cms.futurecdn.net/5UNg8dh2SuUyJouGFfB3f7-970-80.webp",
+   "author": "Dashiell Wood"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.theremingoat.com/blog/hmx-cthulhu-switch-review",
+   "title": "HMX Cthulhu Switch Review",
+   "source": "theremingoat",
+   "at": "2026-09-27T12:27:27.000Z",
+   "summary": "Yeah, I can admit that I am late to this one as these linears have been out since early 2026 and reviewed by seemingly everyone but me. Trust me though, there’s a reason that these are still worth…",
+   "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1790441877046-OC2HM3EXM3C8CYU4XN1U/covver.JPG?format=750w",
+   "author": "Benjamin Rudzinski",
+   "section": "Linear switch"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://hackaday.com/2026/09/26/a-modular-macro-keypad/",
+   "title": "A Modular Macro Keypad",
+   "source": "hackaday",
+   "at": "2026-09-27T02:00:00.000Z",
+   "summary": "The introduction of the ATmega32U4 microcontroller, with its integrated USB controller, made a lot of hardware tasks much simpler than they were before. One of the arenas it revolutionized was",
+   "image": "https://hackaday.com/wp-content/uploads/2026/09/modular-keyboard-main.png",
+   "author": "Bryan Cockfield"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/i-made-two-usd50-gaming-keyboards-fight-for-my-average-gamer-affections-and-for-me-theres-one-clear-winner/",
+   "title": "I made two $50 gaming keyboards fight for my average-gamer affections, and for me there's one clear winner",
+   "source": "pcgamer",
+   "at": "2026-09-25T13:45:10.000Z",
+   "summary": "In the battle of the silly naming schemes, we all lose.",
+   "image": "https://cdn.mos.cms.futurecdn.net/R24eWGKqXZJihXm8XYeoxU-970-80.jpg",
+   "author": "Andy Edser"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/razer-reclusa-x-mini-65-percent-review/",
+   "title": "Razer Reclusa X Mini 65% gaming keyboard review",
+   "source": "pcgamer",
+   "at": "2026-09-24T11:05:07.000Z",
+   "summary": "A budget mini keeb that somehow manages to feel high-end.",
+   "image": "https://cdn.mos.cms.futurecdn.net/YSG4N9J9jHFHRxpSnGamWe-970-80.jpg",
+   "author": "Andy Edser"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://www.alexotos.com/top-5-mechanical-keyboard-switches-of-2026/",
+   "title": "Top 5 Mechanical Keyboard Switches of 2026",
+   "source": "alexotos",
+   "at": "2026-09-16T21:45:38.000Z",
+   "summary": "My top five mechanical keyboard switches of 2026: HMX Yogurt S, TTC x PT, Wingtree Nezuko, Keygeek Y2, and TYPEPLUS Peacock. Plus a Cherry MX2A bonus pick.",
+   "image": "https://www.alexotos.com/wp-content/uploads/2026/08/DSC07089.jpg",
+   "author": "Alexotos"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/framework-cancels-custom-low-profile-keyboard-module-for-its-laptops-we-werent-able-to-bring-costs-to-a-place-where-the-product-economics-worked/",
+   "title": "Framework cancels custom low profile keyboard module for its laptops: 'We weren’t able to bring costs to a place where the product economics worked'",
+   "source": "pcgamer",
+   "at": "2026-09-11T16:10:03.000Z",
+   "summary": "When 'custom' comes at too high a cost.",
+   "image": "https://cdn.mos.cms.futurecdn.net/6JWvZvtAdJJNKedvuYuNzh-970-80.jpg",
+   "author": "Jess Kinghorn"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/our-absolute-favourite-gaming-keyboard-the-wooting-80he-is-getting-a-big-knob-improved-switches-and-more/",
+   "title": "Our absolute favourite gaming keyboard, the Wooting 80HE, is getting a BIG KNOB, improved switches, and more",
+   "source": "pcgamer",
+   "at": "2026-09-08T15:35:30.000Z",
+   "summary": "This could become the new best gaming keyboard.",
+   "image": "https://cdn.mos.cms.futurecdn.net/KheQwXMUoEGSRd5zyAEAKJ-970-80.jpg",
+   "author": "Jacob Fox"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/i-got-my-hands-on-razers-new-usd50-mechanical-mini-keeb-and-it-makes-a-damn-good-first-impression/",
+   "title": "I got my hands on Razer's new $50 mechanical mini keeb and it makes a damn good first impression",
+   "source": "pcgamer",
+   "at": "2026-09-08T15:01:00.000Z",
+   "summary": "It's got an entry-level MSRP, but still feels like an enthusiast-level device.",
+   "image": "https://cdn.mos.cms.futurecdn.net/RmXK9Rme4Q6j2VizaufM3A-970-80.jpg",
+   "author": "Andy Edser"
+  },
+  {
+   "added": "2026-12-22T08:01:54.784Z",
+   "url": "https://www.alexotos.com/ducky-cushion-98/",
+   "title": "Ducky Cushion 98 Review",
+   "source": "alexotos",
+   "at": "2026-09-05T18:54:56.000Z",
+   "summary": "The Cushion 98 is Ducky's take on a compact 98% keyboard with actually pretty good silent switches. It gives you the numpad and navigation keys of a full-size while keeping roughly the footprint of a…",
+   "image": "https://www.alexotos.com/wp-content/uploads/2026/09/DSC07244.webp",
+   "author": "Alexotos"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.techradar.com/computing/keyboards/razer-huntsman-v3-he-magnetic-tenkeyless-8khz-review",
+   "title": "Razer Huntsman V3 HE Magnetic Tenkeyless 8KHz review: an almost-perfect analog keyboard",
+   "source": "techradar",
+   "at": "2026-09-05T01:00:00.000Z",
+   "summary": "Razer makes the Huntsman magnetic — but does it result in performance gains?",
+   "image": "https://cdn.mos.cms.futurecdn.net/iBmEJa59tRkTap4W4wVoYY-970-80.jpg",
+   "author": "Lewis Maddison"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://prototypist.net/blogs/jaes_ramblings/i-am-a-hypocrite",
+   "title": "I am a hypocrite; and thats ok.",
+   "source": "prototypist",
+   "at": "2026-09-04T08:39:32.000Z",
+   "summary": "Y’know, over the years I’ve often felt like giving people a piece of my mind in quite a strong way. But, because I’m an actual adult, I don’t. I refrain. I believe in doing better; trying to be…",
+   "author": "Jae Flynn"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.techradar.com/computing/keyboards/mechlands-vibe99-review",
+   "title": "MechLands Vibe99 review: a budget keyboard with premium performance",
+   "source": "techradar",
+   "at": "2026-08-31T00:00:00.000Z",
+   "summary": "How well does this retro-looking mechanical keyboard perform by modern standards?",
+   "image": "https://cdn.mos.cms.futurecdn.net/s52omdsz54X9Coa43bVrCi-970-80.jpg",
+   "author": "Lewis Maddison"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.theremingoat.com/blog/kailh-xuan-switch-review",
+   "title": "Kailh Xuan Switch Review",
+   "source": "theremingoat",
+   "at": "2026-08-30T14:11:04.000Z",
+   "summary": "Melamine formaldehyde, a liquid crystal polymer, and a tactile bump walk into a bar. The punchline? A unique combination of never-before-seen materials in a switch combining to make the Kailh Xuans…",
+   "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1788056443293-R8MMFPKUV1ZH1FJJH333/occver.JPG?format=750w",
+   "author": "Benjamin Rudzinski",
+   "section": "Tactile switch"
+  },
+  {
+   "added": "2026-12-22T08:00:40.721Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/be-quiet-light-mount-tkl-review/",
+   "title": "Be Quiet! Light Mount TKL wired mechanical gaming keyboard",
+   "source": "pcgamer",
+   "at": "2026-08-25T11:00:00.000Z",
+   "summary": "A very welcome TKL update that didn't quite leave me speechless.",
+   "image": "https://cdn.mos.cms.futurecdn.net/EKFS9yyRcpyGXg4u2d9d7o-970-80.jpg",
+   "author": "Jess Kinghorn"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-dcs-at-1-opens@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:DCS AT opens
+DESCRIPTION:Group buy 14 Jan 2027 to 15 Feb 2027\nWhere to buy: Bowl Keyboa
+ rds\nhttps://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027\nOn the tracke
+ r: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=DCS%20
+ AT
+URL:https://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCS AT opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-dcs-at-1-closes@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:DCS AT closes
+DESCRIPTION:Group buy 14 Jan 2027 to 15 Feb 2027\nWhere to buy: Bowl Keyboa
+ rds\nhttps://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027\nOn the tracke
+ r: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=DCS%20
+ AT
+URL:https://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCS AT closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

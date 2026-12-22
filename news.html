@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyboard news – mkplanner</title>
+  <meta name="claude:search" content="Mechanical keyboard news, reviews, commentary and discussion outside of group buys, gathered twice a day from KBD.news, Keebpedia, Alexotos, ThereminGoat and other sites, and sorted by relevance to my boards, tactile switches, EC builds and GMK, MTNU and DCS keycaps.">
+  <script src="src/theme-init.js"></script>
+  <link rel="stylesheet" href="src/hub.css">
+  <link rel="stylesheet" href="src/skin.css">
+  <link rel="stylesheet" href="src/news.css">
+  <link rel="stylesheet" href="src/nav.css">
+  <script src="src/nav.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Keyboard news</span></h1>
+      <button id="theme" class="theme-toggle" type="button"></button>
+    </div>
+    <p class="summary" id="summary">Loading…</p>
+    <div id="controls" hidden>
+      <div class="controls">
+        <div class="seg" id="view" role="group" aria-label="Which stories">
+          <button type="button" data-view="you">For you</button><button type="button" data-view="all">Everything</button>
+        </div>
+        <input id="q" type="search" placeholder="Search news…" aria-label="Search news" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="weightbar">
+        <span class="lab">Topic</span>
+        <div class="wbtns" id="topics" role="group" aria-label="Topics"></div>
+      </div>
+    </div>
+    <section id="first" hidden>
+      <h2 class="section">Read first</h2>
+      <div class="firsts" id="first-list"></div>
+    </section>
+    <section id="latest">
+      <h2 class="section" id="latest-title">Latest for you</h2>
+      <div class="grid" id="grid"></div>
+      <button type="button" class="btn" id="more" hidden>Show more</button>
+    </section>
+    <section id="picks" hidden>
+      <h2 class="section">Longer reads</h2>
+      <div class="grid" id="picks-list"></div>
+    </section>
+    <footer>
+      “For you” favours your boards, tactile switches, EC, GMK, MTNU and DCS keycaps, TKL and 60% boards, the makers on your other pages, and security or shop trouble. It plays down magnetic gaming boards, artisans, low profile and split boards.
+      Group buys, interest checks, pre-orders, raffles and sales are left out; open group buys are on the <a href="groupbuys.html">group buy tracker</a>.
+      Gathered twice a day by <a href="https://github.com/jamesacocking-cyber/mkplanner/actions/workflows/news.yml">a GitHub Action</a> from <span id="sources">keyboard sites.</span>
+    </footer>
+  </div>
+  <script src="src/theme.js"></script>
+  <script type="module" src="src/news.js"></script>
+</body>
+</html>

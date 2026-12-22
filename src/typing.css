@@ -1,0 +1,184 @@
+/* Typing test (typing.html). Colours, .controls, .seg and .btn come from hub.css and skin.css. */
+:root {
+  --todo: #746e65; --slip: #c3261f; --slip-bg: rgb(195 38 31 / .1);
+  --chart-main: #f26b1d; --chart-quiet: #a39b8f; --chart-grid: #e9e4dc; --chart-axis: #c4bdb1; --chart-bad: #c3261f;
+}
+:root[data-theme="dark"] {
+  --todo: #8f8f8c; --slip: #ff7a70; --slip-bg: rgb(255 122 112 / .14);
+  --chart-main: #f26b1d; --chart-quiet: #6f6f6b; --chart-grid: #2c2c2c; --chart-axis: #474747; --chart-bad: #ff7a70;
+}
+
+/* which test */
+.ty-setup { margin-bottom: 14px; gap: 10px 16px; }
+.ty-setup .seg { flex-wrap: wrap; }
+.ty-setup .seg button { padding: 8px 12px; }
+.ty-setup .ty-board { margin-left: auto; }
+.ty-options { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.ty-check { cursor: pointer; }
+.controls label { min-width: 0; max-width: 100%; }
+.controls select { min-width: 0; }
+[hidden] { display: none !important; }
+
+.ty-setup, .top, .pagetitle, #scores, #keys, .wrap > footer { transition: opacity .25s; }
+.ty-running .ty-setup, .ty-running .top, .ty-running .pagetitle, .ty-running #scores, .ty-running #keys, .ty-running .wrap > footer { opacity: .22; }
+
+/* the words */
+.ty-card { background: var(--card); border-radius: var(--radius); padding: 22px 26px; scroll-margin: 76px 0 16px; min-width: 0; }
+:root:not([data-theme="dark"]) .ty-card, :root:not([data-theme="dark"]) .ty-tile { box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 0 0 1px rgb(0 0 0 / .06); }
+.ty-about { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+.ty-about b { color: var(--text); }
+.ty-live { display: flex; align-items: baseline; gap: 18px; min-height: 40px; font-family: var(--mono); }
+#clock { font: 400 34px/1 var(--pixel); color: var(--text); }
+#speed { font-size: 14px; color: var(--muted); }
+.ty-type { position: relative; margin: 10px 0 14px; --size: 27px; }
+.ty-window { height: calc(var(--size) * 1.75 * 3); overflow: hidden; }
+.ty-words {
+  position: relative; font: 400 var(--size)/1.75 var(--mono); font-variant-ligatures: none; color: var(--todo);
+  transition: transform .15s ease-out; user-select: none; -webkit-user-select: none;
+}
+.ty-word { display: inline-block; margin-right: 1ch; }
+.ty-word .right { color: var(--text); }
+.ty-word .wrong { color: var(--slip); background: var(--slip-bg); border-radius: 3px; }
+.ty-word .extra { color: var(--slip); opacity: .7; text-decoration: line-through; text-decoration-thickness: 1px; }
+.ty-word.off { text-decoration: underline 2px var(--slip); text-underline-offset: .28em; }
+.ty-caret {
+  position: absolute; left: -1.5px; top: calc(var(--size) * .27); width: 3px; height: calc(var(--size) * 1.2); border-radius: 2px;
+  background: var(--accent); transition: transform .08s linear; animation: ty-blink 1.1s infinite;
+}
+.ty-running .ty-caret { animation: none; }
+@keyframes ty-blink { 0%, 55% { opacity: 1; } 65%, 90% { opacity: 0; } }
+/* the box that takes the typing lies unseen over the words, so a tap on them opens a phone's keyboard */
+#typed {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: text;
+  font-size: 16px; scroll-margin: 130px 0 40px;
+}
+.ty-start {
+  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 600 14px/1 var(--mono); color: var(--text);
+}
+.waiting .ty-window { filter: blur(4px); opacity: .55; }
+.waiting .ty-caret { display: none; }
+.ty-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.ty-foot .btn { padding: 8px 14px; }
+.ty-source { font-size: 13px; color: var(--muted); font-style: italic; }
+.ty-keys { margin-left: auto; font: 12px/1.6 var(--mono); color: var(--muted); }
+
+/* letter practice: each letter fills up as it nears the target */
+.ty-letters { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.ty-letter {
+  display: grid; place-items: center; width: 31px; height: 34px; border-radius: 6px; font: 600 13px/1 var(--mono); color: var(--text);
+  background: linear-gradient(to top, color-mix(in oklab, var(--accent) 45%, var(--card)) calc(var(--p) * 100%), var(--chip) 0);
+}
+.ty-letter.done { background: var(--accent); color: var(--accent-ink); }
+.ty-letter.focus { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--text); }
+.ty-letter.locked { background: none; color: var(--todo); box-shadow: inset 0 0 0 1px var(--field-border); }
+
+/* how it went */
+#result:focus { outline: none; }
+.ty-bigs { display: flex; flex-wrap: wrap; gap: 10px 44px; }
+.ty-big { display: flex; align-items: baseline; gap: 10px; }
+.ty-big b { font: 400 72px/1 var(--pixel); }
+.ty-big > span { font: 500 14px/1.2 var(--mono); color: var(--muted); }
+.ty-big .badge { font-style: normal; align-self: center; }
+.ty-verdict { margin: 12px 0 0; font-size: 17px; }
+.ty-facts { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 18px 0 0; }
+.ty-facts dt { font: 600 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ty-facts dd { margin: 2px 0 0; }
+.ty-wrong { margin: 16px 0 0; color: var(--muted); }
+.ty-wrong kbd, .ty-keys kbd { color: var(--text); background: var(--chip); }
+.ty-plot { margin: 22px 0 0; }
+#result .ty-foot { margin-top: 20px; }
+.ty-details { margin-top: 12px; }
+.ty-details summary { cursor: pointer; font: 500 12px/1.6 var(--mono); color: var(--muted); width: fit-content; }
+.ty-details .ty-table { max-height: 340px; overflow: auto; margin-top: 8px; }
+
+/* charts (src/line-chart.js) */
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin-bottom: 6px; }
+.chart-title { font-weight: 600; font-size: 14px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); }
+.chart-item, .chart-row { display: flex; align-items: center; gap: 7px; }
+.chart-key { flex: none; background: var(--chart-main); }
+.chart-key.quiet { background: var(--chart-quiet); }
+.chart-key.line { width: 14px; height: 2px; }
+.chart-key.dots { width: 8px; height: 8px; border-radius: 50%; }
+.chart-key.slip { background: none; color: var(--chart-bad); font-weight: 700; line-height: 1; }
+.chart-plot { position: relative; }
+.chart-plot svg { display: block; touch-action: pan-y; }
+.chart-plot svg:focus-visible, .ty-plate:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.chart-plot text { font: 11px var(--mono); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart-plot text.end { font-size: 12px; font-weight: 600; fill: var(--text); }
+.chart-plot .grid { stroke: var(--chart-grid); }
+.chart-plot .axis { stroke: var(--chart-axis); }
+.chart-plot .hair { stroke: var(--muted); }
+.chart-plot .line { fill: none; stroke: var(--chart-main); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart-plot .line.quiet { stroke: var(--chart-quiet); }
+.chart-plot .dot { fill: var(--chart-main); stroke: var(--card); stroke-width: 2; paint-order: stroke; }
+.chart-plot .dot.quiet { fill: var(--chart-quiet); }
+.chart-plot .slip { stroke: var(--chart-bad); stroke-width: 2; stroke-linecap: round; }
+.chart-read, .ty-tip {
+  background: var(--card); color: var(--muted); border-radius: 8px; padding: 8px 11px; font-size: 12.5px; line-height: 1.5; pointer-events: none;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent), 0 6px 20px rgb(0 0 0 / .18);
+}
+.chart-read { position: absolute; top: 4px; white-space: nowrap; }
+.chart-value { color: var(--text); font-weight: 600; }
+
+/* scores */
+.ty-empty { color: var(--muted); }
+#filters { margin-top: 14px; }
+.ty-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.ty-tile { background: var(--card); border-radius: var(--radius); padding: 16px 18px; }
+.ty-name { font-size: 14px; color: var(--muted); }
+.ty-value { font: 400 40px/1.15 var(--pixel); margin: 4px 0; }
+.ty-value span { font: 500 13px/1 var(--mono); color: var(--muted); margin-left: 7px; }
+.ty-note { font-size: 13px; color: var(--muted); }
+.ty-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.ty-tables { display: grid; gap: 22px; margin: 26px 0 18px; }
+.ty-table { overflow-x: auto; }
+.ty-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ty-table caption { text-align: left; font-weight: 600; font-size: 16px; padding-bottom: 6px; }
+.ty-table th, .ty-table td { text-align: left; font-weight: 400; padding: 8px 14px 8px 0; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); font-variant-numeric: tabular-nums; }
+.ty-table thead th { border-top: 0; font: 600 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.ty-table .btn { margin-top: 10px; }
+.ty-table .x { border: 0; background: none; font-size: 18px; line-height: 1; color: var(--muted); cursor: pointer; padding: 2px 8px; border-radius: 6px; }
+.ty-table .x:hover { color: var(--slip); }
+
+/* keys */
+#keys .controls { margin-top: 14px; }
+.ty-scale { display: inline-flex; align-items: center; gap: 8px; font: 12px/1 var(--mono); color: var(--muted); }
+.ty-ramp { width: 110px; height: 10px; border-radius: 5px; background: linear-gradient(to right in oklab, color-mix(in oklab, var(--accent) 10%, var(--chip)), var(--accent)); }
+#drill { margin-left: auto; }
+.ty-plate { position: relative; width: 100%; container-type: inline-size; }
+.ty-board-map { background: var(--card); border-radius: var(--radius); padding: 14px; }
+.ty-key { position: absolute; padding: 0; background: none; font-family: var(--mono); font-weight: 600; font-size: calc(100cqw / var(--u) * .27); display: grid; place-items: center; color: var(--muted); }
+.ty-key::before { content: ""; position: absolute; inset: calc(100cqw / var(--u) * .04); border-radius: calc(100cqw / var(--u) * .12); background: var(--chip); z-index: -1; }
+.ty-plate { z-index: 0; }
+.ty-key.dull { font-weight: 400; font-size: calc(100cqw / var(--u) * .2); opacity: .75; }
+.ty-key.known { color: var(--text); }
+.ty-key.known::before { background: color-mix(in oklab, var(--accent) calc(10% + var(--t) * 90%), var(--chip)); }
+.ty-key.hot { color: var(--accent-ink); }
+.ty-key.known:hover::before, .ty-key.on::before { box-shadow: 0 0 0 2px var(--text); }
+.ty-weak { font-size: 14px; color: var(--muted); }
+.ty-tip { position: fixed; z-index: 30; left: 0; top: 0; }
+.ty-tip b { color: var(--text); }
+
+@media (max-width: 860px) {
+  .ty-charts { grid-template-columns: minmax(0, 1fr); }
+  .ty-setup .ty-board, #drill { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .ty-card { padding: 16px; }
+  .ty-setup .seg button { padding: 8px 7.5px; }
+  .ty-table .extra { display: none; }
+  .ty-table table { font-size: 13px; }
+  .ty-table th, .ty-table td { padding-right: 9px; }
+  .ty-type { --size: 21px; }
+  .ty-keys { display: none; }
+  .ty-big b { font-size: 56px; }
+  .ty-letter { width: 27px; height: 30px; }
+  .ty-tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ty-tile { padding: 12px 14px; }
+  .ty-value { font-size: 32px; }
+  .ty-board-map { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ty-caret, .ty-words, .ty-setup, .top, .pagetitle, #scores, #keys, .wrap > footer { transition: none; animation: none; }
+}

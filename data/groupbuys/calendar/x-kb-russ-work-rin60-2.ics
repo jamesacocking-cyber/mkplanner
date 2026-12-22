@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-kb-russ-work-rin60-2-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Russ.Works Rin60 R2 opens
+DESCRIPTION:Group buy 12 Dec 2026 to 2 Jan 2027\nFrom A$284 (C$265)\nWhere 
+ to buy: Unikeys (CA)\, Kibou (CN)\nhttps://unikeyboards.com/products/russ-
+ work-rin60-r2-keyboard-kit\nOn the tracker: https://jamesacocking-cyber.gi
+ thub.io/mkplanner/groupbuys.html?q=Russ.Works%20Rin60%20R2
+URL:https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Russ.Works Rin60 R2 opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-russ-work-rin60-2-closes@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Russ.Works Rin60 R2 closes
+DESCRIPTION:Group buy 12 Dec 2026 to 2 Jan 2027\nFrom A$284 (C$265)\nWhere 
+ to buy: Unikeys (CA)\, Kibou (CN)\nhttps://unikeyboards.com/products/russ-
+ work-rin60-r2-keyboard-kit\nOn the tracker: https://jamesacocking-cyber.gi
+ thub.io/mkplanner/groupbuys.html?q=Russ.Works%20Rin60%20R2
+URL:https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Russ.Works Rin60 R2 closes tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

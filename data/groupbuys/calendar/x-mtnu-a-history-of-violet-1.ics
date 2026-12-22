@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-mtnu-a-history-of-violet-1-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:MTNU A History of Violets opens
+DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: GMK\nhttps://keyatla
+ s.io/projects/mtnu-a-history-of-violets-a-history-of-violets-r2\nOn the tr
+ acker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=MT
+ NU%20A%20History%20of%20Violets
+URL:https://keyatlas.io/projects/mtnu-a-history-of-violets-a-history-of-vio
+ lets-r2
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:MTNU A History of Violets opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
