@@ -800,14 +800,16 @@ function drawKeys() {
   if (!known.length) return;
   for (const b of $('measure').children) b.setAttribute('aria-pressed', String(b.dataset.measure === measure));
 
-  // 0 (best) to 1 (worst). Speed is spread over your own range, on the time each key takes;
-  // accuracy runs from no mistakes to 10% missed, or worse if there is worse.
+  // 0 (best) to 1 (worst). Speed is spread over your own range, on the time each key takes, less
+  // the slowest few so that one odd key doesn't wash out the rest; accuracy runs from no mistakes
+  // to 10% missed, or worse if there is worse.
   const slow = known.map((k) => k.ms).sort((a, b) => a - b);
   const from = slow[0], to = slow[Math.max(0, Math.ceil(slow.length * 0.95) - 1)];
   const worst = Math.max(0.1, ...known.map((k) => k.er));
   const heat = (k) => (measure === 'wpm' ? (to > from ? Math.min(1, (k.ms - from) / (to - from)) : 0) : k.er / worst);
   const scale = el('span', 'ty-ramp');
-  $('scale').replaceChildren(measure === 'wpm' ? `${whole(12000 / from)} wpm` : '100%', scale, measure === 'wpm' ? `${whole(12000 / to)} wpm` : percent(100 - 100 * worst));
+  const slowEnd = `${whole(12000 / to)} wpm${whole(12000 / slow.at(-1)) < whole(12000 / to) ? ' or slower' : ''}`;
+  $('scale').replaceChildren(measure === 'wpm' ? `${whole(12000 / from)} wpm` : '100%', scale, measure === 'wpm' ? slowEnd : percent(100 - 100 * worst));
 
   const map = $('map');
   const board = boards.find((b) => b.id === settings.board) ?? boards.find((b) => b.id === 'neo65');
