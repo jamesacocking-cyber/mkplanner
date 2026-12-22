@@ -11,6 +11,7 @@ import { UNIT_MM, resolveKeys, defaultOptions, capSpec, southpawActive } from '.
 import { keycapGeometry, keycapWithAtlasUV } from './keycap.js';
 import { buildLoftCase, buildModelCase, buildUnderside, CAP_BOTTOM_Y } from './case.js';
 import { caseDesign } from './caseShapes.js';
+import { slabEdge, sideStations } from './scoopedBase.js';
 import { loadLegendFont, buildLegendAtlas } from './legends.js';
 import { lightingPresets, DEFAULT_LIGHTING, buildEnvironment, keyLight, keyIndex, luminance } from './lighting.js';
 import { scenes, DEFAULT_SCENE, deskmats, buildScene, buildDeskmat, DESKMAT } from './scenes.js';
@@ -262,7 +263,7 @@ async function build() {
   group.add(deckGroup);
 
   let caseObj;
-  let deskY = null; // desk height in the board group's frame, when the case defines it
+  let deskLevel = null; // desk height in the board group's frame, when the case defines it
   if (design.kind === 'loft') {
     const a = toDeck(ux0, uy0), b = toDeck(ux1, uy1);
     const bz = design.bezel;
@@ -280,39 +281,24 @@ async function build() {
     // World height of the deck origin so the case's top front edge sits at its front height
     const topY = design.shape.topY;
     const Y0 = design.frontHeightMm - topY * Math.cos(angle) + outline.z1 * Math.sin(angle);
-    // Underside profile (Pangea): height of the case's lower edge above the desk along the
-    // depth. Flat on the desk for the front foot, an S-shaped step up behind it (a concave
-    // fillet off the foot, then a rounded shoulder), then a straight rise to the back.
-    const us = design.shape.underside;
-    const depth = outline.z1 - outline.z0;
-    const underside = !us ? () => 0 : (z) => {
-      const d = outline.z1 - z; // from the front edge
-      if (d <= us.footMm) return 0;
-      const slope = (us.backMm - us.stepRiseMm) / (depth - us.footMm - us.stepMm);
-      if (d <= us.footMm + us.stepMm) {
-        // cubic Hermite: flat at the foot, meeting the rise behind with the same slope
-        const t = (d - us.footMm) / us.stepMm;
-        return us.stepRiseMm * (3 * t * t - 2 * t ** 3) + slope * us.stepMm * (t ** 3 - t * t);
-      }
-      return us.stepRiseMm + slope * (d - us.footMm - us.stepMm);
-    };
     const heightToDeckY = (h, z) => (h - Y0 + z * Math.sin(angle)) / Math.cos(angle);
+    const deskY = (z) => heightToDeckY(0, z);
+    // The case's lower edge: on the desk, or a slab standing on a front foot (Pangea)
+    const us = design.shape.underside;
+    const underY = us ? slabEdge(us, topY, outline.z1, deskY) : deskY;
     const deck = {
+      angle, deskY, underY,
       // A ring sits a fixed distance below the case top (top), a fixed height above the desk
-      // (desk), or relative to the underside profile (under); max caps it that far above the
-      // profile, so a ring of a base tucked under the case never rises above it.
+      // (desk), or a fixed distance above the case's lower edge (under).
       ringY: (ring, z) => {
-        if (ring.desk === undefined && ring.under === undefined) return topY - ring.top;
-        let h = ring.under !== undefined ? underside(z) + ring.under : ring.desk;
-        if (ring.max !== undefined) h = Math.min(h, underside(z) + ring.max);
-        return heightToDeckY(Math.max(0, h), z);
+        if (ring.under !== undefined) return underY(z) + ring.under;
+        return ring.desk !== undefined ? heightToDeckY(ring.desk, z) : topY - ring.top;
       },
-      // the profile changes along the depth, so sample the case's sides finely (every ~1.5 mm)
-      sidePoints: us ? Math.ceil(depth / 1.5) : undefined,
+      sideStations: us ? sideStations(us, outline.z1) : undefined,
     };
     caseObj = buildLoftCase(design.shape, outline, windows, fillers, design.materials, deck);
     deckGroup.add(caseObj);
-    deskY = -Y0;
+    deskLevel = -Y0;
   } else {
     caseObj = await buildModelCase(design.model, design.materials);
     if (seq !== buildSeq) return; // a newer build started while the model loaded
@@ -324,7 +310,7 @@ async function build() {
     group.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(caseObj, true);
     const footprint = { x0: box.min.x, x1: box.max.x, z0: box.min.z, z1: box.max.z };
-    group.add(buildUnderside(design.underside, footprint, deskY ?? box.min.y, design.materials));
+    group.add(buildUnderside(design.underside, footprint, deskLevel ?? box.min.y, design.materials));
   }
 
   // Keycaps: one atlas holds every cap's colour and legends, so all caps share one material

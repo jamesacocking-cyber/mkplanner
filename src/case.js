@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { buildScoopedBase } from './scoopedBase.js';
 
 // Case models.
 //
@@ -14,14 +15,16 @@ import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 //    the case outline; each ring is inset from the outline and placed either a fixed
 //    distance below the case top (parallel to it) or a fixed height above the desk. That
 //    is enough to describe chamfers, inward-sloping edges, slabs and recessed bases.
-//    A top frame with key windows sits inside the outline.
+//    A top frame with key windows sits inside the outline. The Pangea's bottom case, with
+//    its coved belly and wedge weight, is built by scoopedBase.js.
 
 export const CAP_BOTTOM_Y = 6.8; // keycap bottom edge above the plate top (unpressed MX switch)
 
 const CORNER_PTS = 8;
 const EDGE_PTS = 6;
 
-function ringPoints(x0, z0, x1, z1, r, sidePts = EDGE_PTS) {
+// `sideStations(zBack, zFront)` picks the points along the sides; they are even without it
+function ringPoints(x0, z0, x1, z1, r, sideStations) {
   const hw = (x1 - x0) / 2, hd = (z1 - z0) / 2;
   const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
   r = Math.max(0.2, Math.min(r, hw - 0.1, hd - 0.1));
@@ -41,10 +44,14 @@ function ringPoints(x0, z0, x1, z1, r, sidePts = EDGE_PTS) {
     const n = corners[(c + 1) % 4];
     const end = pts[pts.length - 1];
     const start = [cx + n.x + r * Math.cos(n.a0), cz + n.z - r * Math.sin(n.a0)];
-    // after corners 1 and 3 come the sides, which run front to back
-    const m = c % 2 ? sidePts : EDGE_PTS;
-    for (let i = 1; i <= m; i++) {
-      const t = i / (m + 1);
+    // after corners 1 and 3 come the sides: the left one runs to the front, the right one back
+    if (c % 2 && sideStations) {
+      const zs = sideStations(cz - (hd - r), cz + (hd - r));
+      for (const z of c === 1 ? zs : zs.reverse()) pts.push([end[0], z]);
+      continue;
+    }
+    for (let i = 1; i <= EDGE_PTS; i++) {
+      const t = i / (EDGE_PTS + 1);
       pts.push([end[0] + (start[0] - end[0]) * t, end[1] + (start[1] - end[1]) * t]);
     }
   }
@@ -61,7 +68,7 @@ function loftPart(spec, outline, deck) {
   const rings = spec.rings.map((ring) => {
     const i = insets(ring.inset ?? 0);
     const r = ring.radius ?? Math.max(0.3, outline.radius - Math.min(i.side, i.back, i.front));
-    const pts = ringPoints(outline.x0 + i.side, outline.z0 + i.back, outline.x1 - i.side, outline.z1 - i.front, r, deck.sidePoints);
+    const pts = ringPoints(outline.x0 + i.side, outline.z0 + i.back, outline.x1 - i.side, outline.z1 - i.front, r, deck.sideStations);
     return pts.map(([x, z]) => [x, deck.ringY(ring, z), z]);
   });
   const N = rings[0].length;
@@ -96,7 +103,7 @@ function loftPart(spec, outline, deck) {
   let g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setIndex(idx);
-  g = toCreasedNormals(g, THREE.MathUtils.degToRad(35));
+  g = toCreasedNormals(g, THREE.MathUtils.degToRad(spec.creaseDeg ?? 35));
   return g;
 }
 
@@ -121,7 +128,8 @@ function roundedRectPath(path, x0, z0, x1, z1, r) {
  * @param windows [{ x0, x1, z0, z1 }] key windows in deck mm
  * @param fillers [{ x0, x1, z0, z1 }] solid areas inside windows, flush with the frame
  * @param materials named materials
- * @param deck    { ringY(ring, z) } converts a ring's height rule to deck y
+ * @param deck    { ringY(ring, z) } converts a ring's height rule to deck y; with a scooped
+ *                base also { angle, deskY(z), underY(z), sideStations(zBack, zFront) }
  */
 export function buildLoftCase(shape, outline, windows, fillers, materials, deck) {
   const group = new THREE.Group();
@@ -131,8 +139,10 @@ export function buildLoftCase(shape, outline, windows, fillers, materials, deck)
     mesh.receiveShadow = true;
     group.add(mesh);
   }
+  if (shape.base) group.add(buildScoopedBase(shape.base, outline, deck, materials));
 
-  // Top frame: a plate with the key windows cut out, from the frame top down to the plate.
+  // Top frame: a plate with the key windows cut out, reaching down to the switch plate unless
+  // the design gives its thickness.
   const f = shape.frame;
   const fi = f.inset;
   const top = shape.topY - (f.drop ?? 0);
@@ -143,7 +153,7 @@ export function buildLoftCase(shape, outline, windows, fillers, materials, deck)
   // read as polished.
   const bv = f.bevel ?? 0;
   const frameGeo = new THREE.ExtrudeGeometry(s, {
-    depth: top - 2 * bv, bevelEnabled: bv > 0, bevelThickness: bv, bevelSize: bv, bevelSegments: 3, curveSegments: 8,
+    depth: (f.thicknessMm ?? top) - 2 * bv, bevelEnabled: bv > 0, bevelThickness: bv, bevelSize: bv, bevelSegments: 3, curveSegments: 8,
   });
   frameGeo.rotateX(Math.PI / 2); // shape XY -> deck XZ, extrusion goes down
   const frame = new THREE.Mesh(frameGeo, materials[f.material]);
@@ -160,7 +170,8 @@ export function buildLoftCase(shape, outline, windows, fillers, materials, deck)
     group.add(m);
   }
 
-  group.add(internals(windows, materials.internals));
+  // under a thin frame they reach up to it, so no daylight shows through the gap
+  group.add(internals(windows, materials.internals, f.thicknessMm ? top - f.thicknessMm : undefined));
 
   // Plate visible through the windows
   for (const w of windows) {
@@ -176,12 +187,13 @@ export function buildLoftCase(shape, outline, windows, fillers, materials, deck)
 // PCB, switch bottoms and foam below the plate: a dark block that shows through
 // translucent cases the way the real internals do.
 const internalsMat = new THREE.MeshStandardMaterial({ color: 0x18191b, roughness: 0.8 });
-function internals(windows, material = internalsMat) {
+function internals(windows, material = internalsMat, top = 3) {
   const x0 = Math.min(...windows.map((w) => w.x0)), x1 = Math.max(...windows.map((w) => w.x1));
   const z0 = Math.min(...windows.map((w) => w.z0)), z1 = Math.max(...windows.map((w) => w.z1));
   // from below the PCB up to the switch housings (between the caps it reads as switches)
-  const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 9, z1 - z0), material);
-  m.position.set((x0 + x1) / 2, -6 + 4.5, (z0 + z1) / 2);
+  const bottom = -6;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, top - bottom, z1 - z0), material);
+  m.position.set((x0 + x1) / 2, (top + bottom) / 2, (z0 + z1) / 2);
   return m;
 }
 
@@ -263,17 +275,7 @@ export function buildUnderside(spec, footprint, deskY, materials) {
   }
   for (const foot of spec.feet ?? []) {
     const zs = foot.fromBackMm !== undefined ? footprint.z0 + foot.fromBackMm : footprint.z1 - foot.fromFrontMm;
-    let geo;
-    if (foot.lengthMm) {
-      // long pad, rounded ends, running along the case
-      const L = foot.lengthMm, W = foot.widthMm, r = W / 2;
-      const s = roundedRectPath(new THREE.Shape(), -L / 2, -W / 2, L / 2, W / 2, r);
-      geo = new THREE.ExtrudeGeometry(s, { depth: fh, bevelEnabled: false, curveSegments: 8 });
-      geo.rotateX(Math.PI / 2); // shape XY -> XZ, extrusion goes down
-      geo.translate(0, fh / 2, 0);
-    } else {
-      geo = new THREE.CylinderGeometry(foot.radiusMm, foot.radiusMm, fh, 24);
-    }
+    const geo = new THREE.CylinderGeometry(foot.radiusMm, foot.radiusMm, fh, 24);
     // fromSideMm is to the pad's centre
     for (const x of [footprint.x0 + foot.fromSideMm, footprint.x1 - foot.fromSideMm]) {
       const m = new THREE.Mesh(geo, materials.rubber);
