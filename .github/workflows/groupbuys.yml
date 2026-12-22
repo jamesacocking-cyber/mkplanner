@@ -22,7 +22,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      # the latest commit on the branch, not the one that started this run: two merges close together
+      # queue two runs, and the second must build on the first one's data
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
