@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T19:25:36.689Z",
+ "checkedAt": "2026-12-22T01:44:04.323Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93383,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2026-12-21T19:24:30.698Z",
+  "checkedAt": "2026-12-22T01:43:05.000Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -850,7 +850,7 @@
    "ok": true,
    "products": 285,
    "listings": 31,
-   "checkedAt": "2026-12-21T19:24:31.941Z"
+   "checkedAt": "2026-12-22T01:43:06.259Z"
   },
   {
    "id": "dailyclack",
@@ -861,7 +861,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2026-12-21T19:24:37.460Z"
+   "checkedAt": "2026-12-22T01:43:11.308Z"
   },
   {
    "id": "dynacap",
@@ -872,7 +872,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2026-12-21T19:24:37.988Z"
+   "checkedAt": "2026-12-22T01:43:11.547Z"
   },
   {
    "id": "cleverkeebs",
@@ -883,7 +883,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2026-12-21T19:24:38.238Z"
+   "checkedAt": "2026-12-22T01:43:11.787Z"
   },
   {
    "id": "cannonkeys",
@@ -894,7 +894,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2026-12-21T19:24:44.461Z"
+   "checkedAt": "2026-12-22T01:43:17.345Z"
   },
   {
    "id": "ktechs",
@@ -905,7 +905,7 @@
    "ok": true,
    "products": 1414,
    "listings": 69,
-   "checkedAt": "2026-12-21T19:24:53.083Z"
+   "checkedAt": "2026-12-22T01:43:25.460Z"
   },
   {
    "id": "prototypist",
@@ -916,7 +916,7 @@
    "ok": true,
    "products": 4318,
    "listings": 80,
-   "checkedAt": "2026-12-21T19:25:22.846Z"
+   "checkedAt": "2026-12-22T01:43:51.084Z"
   },
   {
    "id": "oblotzky",
@@ -927,7 +927,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2026-12-21T19:25:25.667Z"
+   "checkedAt": "2026-12-22T01:43:53.292Z"
   },
   {
    "id": "geon",
@@ -938,7 +938,7 @@
    "ok": true,
    "products": 146,
    "listings": 0,
-   "checkedAt": "2026-12-21T19:25:25.963Z"
+   "checkedAt": "2026-12-22T01:43:53.537Z"
   },
   {
    "id": "deskhero",
@@ -949,7 +949,7 @@
    "ok": true,
    "products": 1339,
    "listings": 35,
-   "checkedAt": "2026-12-21T19:25:34.703Z"
+   "checkedAt": "2026-12-22T01:44:02.450Z"
   },
   {
    "id": "kbdfans",
@@ -958,9 +958,9 @@
    "country": "CN",
    "currency": "USD",
    "ok": true,
-   "products": 444,
+   "products": 445,
    "listings": 23,
-   "checkedAt": "2026-12-21T19:25:36.689Z"
+   "checkedAt": "2026-12-22T01:44:04.323Z"
   }
  ],
  "items": [
@@ -970,7 +970,7 @@
    "product": "[Pre-Order] Extra DC65 EC Kohaku PCB",
    "variant": null,
    "url": "https://www.keebzncables.com/products/dc65-ec-kohaku-pcb",
-   "price": 76.94,
+   "price": 77.02,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -984,7 +984,7 @@
    "product": "[Pre-order] Integrated 60/65% DynaPak",
    "variant": "7U Spacebar",
    "url": "https://www.keebzncables.com/products/integrated-60-65-dynapak?variant=68584153710901",
-   "price": 132.01,
+   "price": 132.15,
    "currency": "AUD",
    "available": true,
    "type": "dynapak",
@@ -1012,7 +1012,7 @@
    "product": "Dynacap Silencing Rings",
    "variant": null,
    "url": "https://www.keebzncables.com/products/dynacap-silencing-rings",
-   "price": 6.41,
+   "price": 6.42,
    "currency": "AUD",
    "available": true,
    "type": "rings",
@@ -1025,7 +1025,7 @@
    "product": "Dynacap Hardware Kit",
    "variant": null,
    "url": "https://www.keebzncables.com/products/dynacap-hardware-kit",
-   "price": 6.79,
+   "price": 6.8,
    "currency": "AUD",
    "available": true,
    "type": "screws",
@@ -1038,7 +1038,7 @@
    "product": "Dynacap DOEMS",
    "variant": "Light (35g)",
    "url": "https://www.keebzncables.com/products/dynacap-doems?variant=51918942994741",
-   "price": 9.81,
+   "price": 9.82,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1053,7 +1053,7 @@
    "product": "Dynacap DOEMS",
    "variant": "Medium (45g)",
    "url": "https://www.keebzncables.com/products/dynacap-doems?variant=51918943093045",
-   "price": 9.81,
+   "price": 9.82,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1068,7 +1068,7 @@
    "product": "Dynacap DOEMS",
    "variant": "Heavy (55g)",
    "url": "https://www.keebzncables.com/products/dynacap-doems?variant=51918943191349",
-   "price": 9.81,
+   "price": 9.82,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1083,7 +1083,7 @@
    "product": "Cipulot Standalone Daughterboards",
    "variant": "EC Pro-3 Daughterboard (Standalone)",
    "url": "https://www.keebzncables.com/products/cipulot-standalone-daughterboards?variant=52786120393013",
-   "price": 11.32,
+   "price": 11.33,
    "currency": "AUD",
    "available": false,
    "type": "pcb",
@@ -1097,7 +1097,7 @@
    "product": "Cipulot Standalone Daughterboards",
    "variant": "EC Pro-2 Hub Daughterboard (Standalone)",
    "url": "https://www.keebzncables.com/products/cipulot-standalone-daughterboards?variant=52786120425781",
-   "price": 15.84,
+   "price": 15.86,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -1111,7 +1111,7 @@
    "product": "Cipulot EC TKL X PCB",
    "variant": "EC TKL X SE",
    "url": "https://www.keebzncables.com/products/cipulot-ec-tkl-x-pcb?variant=52786119770421",
-   "price": 61.1,
+   "price": 61.17,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -1125,7 +1125,7 @@
    "product": "Cipulot EC 65X PCB",
    "variant": "EC65X PCB",
    "url": "https://www.keebzncables.com/products/cipulot-ec-65x-pcb?variant=52786118983989",
-   "price": 41.49,
+   "price": 41.53,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -1139,7 +1139,7 @@
    "product": "Cipulot EC Alice X PCB",
    "variant": "EC Alice X",
    "url": "https://www.keebzncables.com/products/cipulot-ec-alice-x-pcb?variant=52786117607733",
-   "price": 61.1,
+   "price": 61.17,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -1153,7 +1153,7 @@
    "product": "Astro Domes by BlindAssassin",
    "variant": "Astro Dome sample Pack",
    "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52365572604213",
-   "price": 11.32,
+   "price": 11.33,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1170,7 +1170,7 @@
    "product": "Astro Domes by BlindAssassin",
    "variant": "35g Shiner - Amber",
    "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52365572636981",
-   "price": 15.84,
+   "price": 15.86,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1186,7 +1186,7 @@
    "product": "Astro Domes by BlindAssassin",
    "variant": "50g Pepper - Burgundy",
    "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52365572669749",
-   "price": 15.84,
+   "price": 15.86,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1202,7 +1202,7 @@
    "product": "Astro Domes by BlindAssassin",
    "variant": "60g Whatadome - White/Orange",
    "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52578751447349",
-   "price": 15.84,
+   "price": 15.86,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1218,7 +1218,7 @@
    "product": "Astro Domes by BlindAssassin",
    "variant": "70g Weird - Green/Black",
    "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52365572702517",
-   "price": 15.84,
+   "price": 15.86,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1234,7 +1234,7 @@
    "product": "Astro Domes by BlindAssassin",
    "variant": "90g Lean - Purple Drank",
    "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52365572735285",
-   "price": 15.84,
+   "price": 15.86,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1250,7 +1250,7 @@
    "product": "Astro Domes by BlindAssassin",
    "variant": "120g Fiesta - Teal/Pink/Orange",
    "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52365572768053",
-   "price": 15.84,
+   "price": 15.86,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1266,7 +1266,7 @@
    "product": "Astro Domes by BlindAssassin",
    "variant": "160g Big D - Blue/Gray",
    "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52404497056053",
-   "price": 16.6,
+   "price": 16.61,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1282,7 +1282,7 @@
    "product": "Astro Domes by BlindAssassin",
    "variant": "500g Texas Tea - Black",
    "url": "https://www.keebzncables.com/products/astro-domes-by-blindassassin?variant=52404497088821",
-   "price": 16.6,
+   "price": 16.61,
    "currency": "AUD",
    "available": true,
    "type": "domes",
@@ -1298,7 +1298,7 @@
    "product": "Dynacap 1U Sliders - DynaRed",
    "variant": null,
    "url": "https://www.keebzncables.com/products/dynacap-spacebar-wire-copy",
-   "price": 6.41,
+   "price": 6.42,
    "currency": "AUD",
    "available": true,
    "type": "slider1u",
@@ -1353,7 +1353,7 @@
    "product": "Dynacap Gaskets",
    "variant": null,
    "url": "https://www.keebzncables.com/products/dynacap-gaskets",
-   "price": 5.28,
+   "price": 5.29,
    "currency": "AUD",
    "available": true,
    "type": "gaskets",
@@ -1366,7 +1366,7 @@
    "product": "Dynacap Conical Springs",
    "variant": "Uncoated",
    "url": "https://www.keebzncables.com/products/dynacap-conical-springs?variant=51922626052405",
-   "price": 16.5,
+   "price": 16.52,
    "currency": "AUD",
    "available": false,
    "type": "springs",
@@ -1379,7 +1379,7 @@
    "product": "Dynacap Conical Springs",
    "variant": "Nickel Coated",
    "url": "https://www.keebzncables.com/products/dynacap-conical-springs?variant=53327798141237",
-   "price": 27.16,
+   "price": 27.18,
    "currency": "AUD",
    "available": true,
    "type": "springs",
@@ -1392,7 +1392,7 @@
    "product": "DynaCap 60/65% DynaPak Bundle",
    "variant": null,
    "url": "https://www.keebzncables.com/products/60-65-dynacap-bundle",
-   "price": 141.82,
+   "price": 141.96,
    "currency": "AUD",
    "available": true,
    "type": "dynapak",
@@ -1407,7 +1407,7 @@
    "product": "Cipulot EC 60X-SE PCBs and Bundles",
    "variant": "EC60X-SE PCB",
    "url": "https://www.keebzncables.com/products/cipulot-ec-pcbs-and-daughterboards?variant=51233368899893",
-   "price": 61.1,
+   "price": 61.17,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
