@@ -146,29 +146,29 @@ const light = {
     const h = t.hero;
     tile(ctx, h, linear(ctx, h.x, h.y, h.x + h.w, h.y + h.h, [shade(hero, 0.4), hero, shade(hero, -0.06)]), u, { r: R });
     ctx.save(); rrect(ctx, h.x, h.y, h.w, h.h, R); ctx.clip(); glow(ctx, h.x + h.w * 0.5, h.y + h.h * 0.45, Math.max(h.w, h.h) * 0.5, WHITE, 0.6); ctx.restore();
-    pill(ctx, h.x + P, h.y + P, a.sub || v.tag, 20 * u, sans, WHITE, ink, { alpha: 0.8, dot: c2 });
+    pill(ctx, h.x + P, h.y + P, a.t('Tag', a.sub || v.tag), 20 * u, sans, WHITE, ink, { alpha: 0.8, dot: c2 });
     a.boards({ shadow: { alpha: 0.2, blur: 26 * u, dy: 18 * u }, contact: { alpha: 0.16, spread: 0.5, height: 0.08 } });
     // name
     tile(ctx, t.title, ink, u, { r: R });
-    cap(t.title, v.kind, inkOn(ink), 0.55);
-    big(t.title, a.title || 'Pangea', inkOn(ink), Math.min(t.title.h - 2 * P - 50 * u, 150 * u));
+    cap(t.title, a.t('Kind', v.kind), inkOn(ink), 0.55);
+    big(t.title, a.t('Name', a.title || 'Pangea'), inkOn(ink), Math.min(t.title.h - 2 * P - 50 * u, 150 * u));
     // keys
     tile(ctx, t.keys, c0, u, { r: R });
-    cap(t.keys, 'Keys', inkOn(c0), 0.75);
-    big(t.keys, v.keys, inkOn(c0), (t.keys.h - 2 * P) * 0.62);
+    cap(t.keys, a.t('Keys label', 'Keys'), inkOn(c0), 0.75);
+    big(t.keys, a.t('Keys', v.keys), inkOn(c0), (t.keys.h - 2 * P) * 0.62);
     // switches
     tile(ctx, t.toggle, tl, u, { r: R });
-    cap(t.toggle, 'Switches', ink);
-    { const b = pad(t.toggle, P), tw = Math.min(b.w * 0.62, (b.h * 0.4) / 0.6); text(ctx, v.switch, b.x, b.y + 62 * u, { size: 34 * u, maxW: b.w, family: sans, weight: 700, colour: ink }); toggle(ctx, b.x, b.y + b.h - tw * 0.6, tw, true, c2); }
+    cap(t.toggle, a.t('Switches label', 'Switches'), ink);
+    { const b = pad(t.toggle, P), tw = Math.min(b.w * 0.62, (b.h * 0.4) / 0.6); text(ctx, a.t('Switches', v.switch), b.x, b.y + 62 * u, { size: 34 * u, maxW: b.w, family: sans, weight: 700, colour: ink }); toggle(ctx, b.x, b.y + b.h - tw * 0.6, tw, true, c2); }
     // the board's own colours
     tile(ctx, t.palette, tl, u, { r: R });
-    cap(t.palette, 'Colourway', ink);
+    cap(t.palette, a.t('Colourway label', 'Colourway'), ink);
     { const b = pad(t.palette, P), cs = a.pal.slice(0, 5), rr = Math.min(b.h * 0.3, b.w / (cs.length * 1.75 + 0.3));
       cs.forEach((c, i) => { const x = b.x + rr + i * rr * 1.75, y = b.y + b.h - rr; circle(ctx, x, y, rr + 4 * u); ctx.fillStyle = css(tl); ctx.fill(); circle(ctx, x, y, rr); ctx.fillStyle = css(c); ctx.fill(); ctx.lineWidth = 1.5 * u; ctx.strokeStyle = css(ink, 0.1); ctx.stroke(); }); }
     // travel
     tile(ctx, t.travel, c1, u, { r: R });
-    cap(t.travel, 'Travel', inkOn(c1), 0.75);
-    { const b = pad(t.travel, P), i2 = inkOn(c1), bh = 16 * u; text(ctx, v.travel, b.x, b.y + 68 * u, { size: 40 * u, maxW: b.w, family: sans, weight: 700, colour: i2 });
+    cap(t.travel, a.t('Travel label', 'Travel'), inkOn(c1), 0.75);
+    { const b = pad(t.travel, P), i2 = inkOn(c1), bh = 16 * u; text(ctx, a.t('Travel', v.travel), b.x, b.y + 68 * u, { size: 40 * u, maxW: b.w, family: sans, weight: 700, colour: i2 });
       rrect(ctx, b.x, b.y + b.h - bh, b.w, bh, bh / 2); ctx.fillStyle = css(i2, 0.25); ctx.fill(); rrect(ctx, b.x, b.y + b.h - bh, b.w * 0.8, bh, bh / 2); ctx.fillStyle = css(i2, 0.95); ctx.fill(); }
     // mascot
     tile(ctx, t.mascot, mix(c3, WHITE, 0.72), u, { r: R });
@@ -178,9 +178,9 @@ const light = {
     // sound
     if (t.sound) {
       tile(ctx, t.sound, tl, u, { r: R });
-      cap(t.sound, 'Sound', ink);
+      cap(t.sound, a.t('Sound label', 'Sound'), ink);
       const b = pad(t.sound, P), n = Math.max(8, Math.floor(b.w / (22 * u))), bw = b.w / n, maxH = b.h - 96 * u;
-      text(ctx, v.sound, b.x, b.y + 68 * u, { size: 40 * u, family: sans, weight: 700, colour: ink });
+      text(ctx, a.t('Sound', v.sound), b.x, b.y + 68 * u, { size: 40 * u, maxW: b.w, family: sans, weight: 700, colour: ink });
       icon(ctx, 'music', b.x + b.w - 18 * u, b.y + 16 * u, 36 * u, ink, 3.5 * u);
       for (let i = 0; i < n; i++) {
         const hh = Math.max(bw * 0.64, maxH * (0.25 + 0.75 * Math.abs(Math.sin(i * 0.9 + r() * 0.6)) * range(r, 0.55, 1)));
@@ -206,7 +206,7 @@ function frost(a, b, R, o = {}) {
   rrect(ctx, b.x, b.y, b.w, b.h, R); ctx.lineWidth = 1.6 * u;
   ctx.strokeStyle = linear(ctx, b.x, b.y, b.x + b.w * 0.6, b.y + b.h, [[0, WHITE, 0.55], [0.5, WHITE, 0.12], [1, WHITE, 0.28]]); ctx.stroke();
 }
-function nowPlaying(ctx, b, u, sans, ink, art, v) {
+function nowPlaying(ctx, b, u, sans, ink, art, v, t = (k, d) => d) {
   const P = 32 * u, tall = b.h > b.w * 0.55, s = tall ? Math.min(b.w * 0.34, b.h * 0.42) : b.h - 2 * P, ax = b.x + P, ay = b.y + P;
   ctx.save(); rrect(ctx, ax, ay, s, s, s * 0.16); ctx.clip();
   ctx.fillStyle = linear(ctx, ax, ay, ax + s, ay + s, [art[0], art[1]]); ctx.fillRect(ax, ay, s, s);
@@ -215,31 +215,33 @@ function nowPlaying(ctx, b, u, sans, ink, art, v) {
   ctx.fillStyle = css(art[0], 0.3); rrect(ctx, kx - k * 0.34, ky - k * 0.4, k * 0.68, k * 0.62, k * 0.14); ctx.fill();
   ctx.restore();
   const tx = ax + s + 26 * u, tw = b.x + b.w - P - tx;
-  text(ctx, v.station, tx, ay + 20 * u, { size: 16 * u, maxW: tw, family: sans, weight: 600, colour: ink, alpha: 0.6, spacing: 0.18 });
-  text(ctx, v.track, tx, ay + 60 * u, { size: 30 * u, maxW: tw, family: sans, weight: 600, colour: ink });
-  text(ctx, v.artist, tx, ay + 92 * u, { size: 22 * u, maxW: tw, family: sans, colour: ink, alpha: 0.65 });
+  text(ctx, t('Station', v.station), tx, ay + 20 * u, { size: 16 * u, maxW: tw, family: sans, weight: 600, colour: ink, alpha: 0.6, spacing: 0.18 });
+  text(ctx, t('Track', v.track), tx, ay + 60 * u, { size: 30 * u, maxW: tw, family: sans, weight: 600, colour: ink });
+  text(ctx, t('Artist', v.artist), tx, ay + 92 * u, { size: 22 * u, maxW: tw, family: sans, colour: ink, alpha: 0.65 });
   const bx = tall ? b.x + P : tx, bw = tall ? b.w - 2 * P : tw, by = b.y + b.h - P - (tall ? 100 : 74) * u;
   rrect(ctx, bx, by, bw, 7 * u, 3.5 * u); ctx.fillStyle = css(ink, 0.22); ctx.fill();
   rrect(ctx, bx, by, bw * 0.38, 7 * u, 3.5 * u); ctx.fillStyle = css(ink, 0.95); ctx.fill();
-  text(ctx, '1:24', bx, by + 30 * u, { size: 15 * u, family: sans, colour: ink, alpha: 0.55 });
-  text(ctx, '-2:17', bx + bw, by + 30 * u, { size: 15 * u, family: sans, colour: ink, alpha: 0.55, align: 'right' });
+  text(ctx, t('Time played', '1:24'), bx, by + 30 * u, { size: 15 * u, family: sans, colour: ink, alpha: 0.55 });
+  text(ctx, t('Time left', '-2:17'), bx + bw, by + 30 * u, { size: 15 * u, family: sans, colour: ink, alpha: 0.55, align: 'right' });
   const cy = b.y + b.h - P - 24 * u, cx = bx + bw / 2;
   icon(ctx, 'prev', cx - 90 * u, cy, 30 * u, ink); icon(ctx, 'pause', cx, cy, 42 * u, ink); icon(ctx, 'next', cx + 90 * u, cy, 30 * u, ink);
 }
-function batteryWidget(ctx, b, u, sans, ink, col, pct, name) {
+function batteryWidget(ctx, b, u, sans, ink, col, label, name) { // label: "86%"; the ring follows its number
+  const pct = clamp(parseFloat(label) || 0, 0, 100);
   const P = 30 * u, tall = b.h > b.w * 0.6, R = tall ? Math.min(b.w * 0.24, b.h * 0.22) : Math.min(b.h * 0.3, b.w * 0.16);
   const cx = b.x + P + R, cy = tall ? b.y + P + R : b.y + b.h / 2;
   ring(ctx, cx, cy, R, R * 0.24, pct / 100, col, [ink, 0.15]);
   icon(ctx, 'bolt', cx, cy, R * 0.75, ink);
   const tx = tall ? b.x + P : cx + R + 30 * u, ty = tall ? cy + R + 64 * u : cy + 4 * u;
-  text(ctx, `${pct}%`, tx, ty, { size: 46 * u, family: sans, weight: 600, colour: ink });
+  text(ctx, label, tx, ty, { size: 46 * u, maxW: b.x + b.w - P - tx, family: sans, weight: 600, colour: ink });
   text(ctx, name, tx, ty + 34 * u, { size: 20 * u, maxW: b.x + b.w - P - tx, family: sans, colour: ink, alpha: 0.65 });
 }
-function speedWidget(ctx, b, u, sans, ink, col, wpm, r) {
+function speedWidget(ctx, b, u, sans, ink, col, wpm0, r, t = (k, d) => d) {
   const P = 30 * u;
-  text(ctx, 'Typing speed', b.x + P, b.y + P + 18 * u, { size: 20 * u, family: sans, colour: ink, alpha: 0.65 });
-  const wv = text(ctx, `${wpm}`, b.x + P, b.y + P + 76 * u, { size: 54 * u, family: sans, weight: 600, colour: ink });
-  text(ctx, 'wpm', b.x + P + wv + 10 * u, b.y + P + 76 * u, { size: 22 * u, family: sans, colour: ink, alpha: 0.65 });
+  const spd = t('Speed', `${wpm0}`), wpm = parseFloat(spd) || wpm0;
+  text(ctx, t('Speed label', 'Typing speed'), b.x + P, b.y + P + 18 * u, { size: 20 * u, maxW: b.w - 2 * P, family: sans, colour: ink, alpha: 0.65 });
+  const wv = text(ctx, spd, b.x + P, b.y + P + 76 * u, { size: 54 * u, maxW: b.w * 0.55, family: sans, weight: 600, colour: ink });
+  text(ctx, t('Speed unit', 'wpm'), b.x + P + wv + 10 * u, b.y + P + 76 * u, { size: 22 * u, family: sans, colour: ink, alpha: 0.65 });
   const vals = Array.from({ length: 12 }, (_, i) => wpm * (0.8 + 0.2 * (i / 11)) + range(r, -6, 6));
   const cb = { x: b.x + P, y: b.y + P + 104 * u, w: b.w - 2 * P, h: b.h - 2 * P - 104 * u };
   if (cb.h > 30 * u) lineChart(ctx, cb, vals, col, u, { width: 3.5 * u });
@@ -280,14 +282,14 @@ const glass = {
     grain(ctx, W, H, 0.05, 'overlay', 8);
     frost(a, main, 44 * u);
     const P = 48 * u;
-    text(ctx, v.label, main.x + P, main.y + P + 14 * u, { size: 18 * u, family: sans, weight: 600, colour: ink, alpha: 0.6, spacing: 0.2 });
-    text(ctx, a.title || 'Pangea', main.x + P, main.y + P + 86 * u, { size: 64 * u, maxW: main.w - 2 * P, family: sans, weight: 600, colour: ink, spacing: -0.02 });
-    text(ctx, a.sub || v.subline, main.x + P, main.y + P + 126 * u, { size: 24 * u, maxW: main.w - 2 * P, family: sans, colour: ink, alpha: 0.65 });
+    text(ctx, a.t('Label', v.label), main.x + P, main.y + P + 14 * u, { size: 18 * u, maxW: main.w - 2 * P, family: sans, weight: 600, colour: ink, alpha: 0.6, spacing: 0.2 });
+    text(ctx, a.t('Name', a.title || 'Pangea'), main.x + P, main.y + P + 86 * u, { size: 64 * u, maxW: main.w - 2 * P, family: sans, weight: 600, colour: ink, spacing: -0.02 });
+    text(ctx, a.t('Subline', a.sub || v.subline), main.x + P, main.y + P + 126 * u, { size: 24 * u, maxW: main.w - 2 * P, family: sans, colour: ink, alpha: 0.65 });
     for (let i = 0; i < 3; i++) { circle(ctx, main.x + main.w / 2 + (i - 1) * 26 * u, main.y + main.h - 34 * u, 6 * u); ctx.fillStyle = css(ink, i ? 0.3 : 0.9); ctx.fill(); }
     a.boards({ shadow: { alpha: 0.45, blur: 40 * u, dy: 30 * u } });
-    frost(a, w.music, 36 * u); nowPlaying(ctx, w.music, u, sans, ink, [o1, o0], v);
-    frost(a, w.battery, 36 * u); batteryWidget(ctx, w.battery, u, sans, ink, good, v.battery, `${a.title || 'Pangea'} battery`);
-    frost(a, w.wpm, 36 * u); speedWidget(ctx, w.wpm, u, sans, ink, o2, v.wpm, a.r);
+    frost(a, w.music, 36 * u); nowPlaying(ctx, w.music, u, sans, ink, [o1, o0], v, a.t);
+    frost(a, w.battery, 36 * u); batteryWidget(ctx, w.battery, u, sans, ink, good, a.t('Battery', `${v.battery}%`), a.t('Battery label', `${a.title || 'Pangea'} battery`));
+    frost(a, w.wpm, 36 * u); speedWidget(ctx, w.wpm, u, sans, ink, o2, v.wpm, a.r, a.t);
   },
 };
 
@@ -389,10 +391,11 @@ const clayToys = {
     toys.slice(0, n).forEach(([k, x, y, s, c]) => TOYS[k](ctx, x + range(r, -8, 8) * u, y + range(r, -8, 8) * u, s, c, u, r));
     for (let i = 0; i < Math.round(5 * a.dense); i++) { const x = card.x + card.w * range(r, -0.1, 1.1), y = i % 2 ? card.y - range(r, 20, 60) * u : card.y + card.h + range(r, 30, 70) * u; ctx.fillStyle = css(i % 3 ? WHITE : c3, 0.9); sparkle(ctx, x, y, range(r, 10, 20) * u); ctx.fill(); }
     // puffy title over the card
-    const word = a.title || v.word, size = fit(ctx, word, a.fonts.soft, a.wide ? W * 0.5 : W * 0.84, a.wide ? 110 * u : 96 * u, 800), ty = card.y - 44 * u;
+    const word = a.t('Word', a.title || v.word), size = fit(ctx, word, a.fonts.soft, a.wide ? W * 0.5 : W * 0.84, a.wide ? 110 * u : 96 * u, 800), ty = card.y - 44 * u;
     text(ctx, word, W / 2, ty, { size, family: a.fonts.soft, weight: 800, colour: shade(ink, -0.1), align: 'center', shadow: { colour: shade(ink, -0.5), alpha: 0.28, blur: size * 0.25, y: size * 0.12 } });
     text(ctx, word, W / 2 - size * 0.015, ty - size * 0.03, { size, family: a.fonts.soft, weight: 800, colour: linear(ctx, 0, ty - size, 0, ty, [shade(ink, 0.45), ink]), align: 'center' });
-    if (a.sub) text(ctx, a.sub, W / 2, card.y + card.h + 70 * u, { size: 26 * u, family: a.fonts.sans, weight: 600, colour: ink, alpha: 0.7, align: 'center' });
+    const s2 = a.t('Second line', a.sub);
+    if (s2) text(ctx, s2, W / 2, card.y + card.h + 70 * u, { size: 26 * u, family: a.fonts.sans, weight: 600, colour: ink, alpha: 0.7, align: 'center' });
   },
 };
 
@@ -418,8 +421,9 @@ const today = {
     // header: date, "Today" and an avatar
     const d = new Date(), date = d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '').toUpperCase();
     const hy = a.wide ? M : clockLine(a) + 10 * u;
-    text(ctx, date, x0, hy + 40 * u, { size: 22 * u, family: sans, weight: 600, colour: grey, spacing: 0.03 });
-    text(ctx, 'Today', x0 - 3 * u, hy + 124 * u, { size: 86 * u, family: sans, weight: 800, colour: ink, spacing: -0.02 });
+    const hw0 = card.x + card.w - 110 * u - x0; // clear of the avatar
+    text(ctx, a.t('Date', date), x0, hy + 40 * u, { size: 22 * u, maxW: hw0, family: sans, weight: 600, colour: grey, spacing: 0.03 });
+    text(ctx, a.t('Heading', 'Today'), x0 - 3 * u, hy + 124 * u, { size: 86 * u, maxW: hw0, family: sans, weight: 800, colour: ink, spacing: -0.02 });
     const avx = card.x + card.w - 40 * u, avy = hy + 96 * u;
     circle(ctx, avx, avy, 40 * u); ctx.fillStyle = linear(ctx, avx - 40 * u, avy - 40 * u, avx + 40 * u, avy + 40 * u, [shade(k1, 0.3), k0]); ctx.fill();
     icon(ctx, 'user', avx, avy + 4 * u, 44 * u, WHITE, 4 * u);
@@ -431,12 +435,12 @@ const today = {
     for (let i = -3; i <= 3; i++) { const cx = kb.x + kb.w / 2; ctx.beginPath(); ctx.moveTo(cx + i * 30 * u, card.y); ctx.lineTo(cx + i * 260 * u - 70 * u, card.y + card.h); ctx.lineTo(cx + i * 260 * u + 70 * u, card.y + card.h); ctx.closePath(); ctx.fill(); }
     grain(ctx, W, H, 0.05, 'overlay', 9);
     ctx.restore();
-    const P = 56 * u, hw = a.wide ? Math.max(card.w * 0.6, Math.min(card.w - 2 * P, 1000 * u)) : card.w - 2 * P, head = a.title || v.headline;
+    const P = 56 * u, hw = a.wide ? Math.max(card.w * 0.6, Math.min(card.w - 2 * P, 1000 * u)) : card.w - 2 * P, head = a.t('Headline', a.title || v.headline);
     let hs = a.wide ? 54 * u : 60 * u, lines = wrap(ctx, head, hw, hs, sans, 800);
     while (lines.length > 2 && hs > 30 * u) { hs *= 0.92; lines = wrap(ctx, head, hw, hs, sans, 800); } // two lines at most, above the board
     let bw = hw; while (bw > hw * 0.5 && wrap(ctx, head, bw * 0.95, hs, sans, 800).length <= lines.length) bw *= 0.95; // even line lengths
     lines = wrap(ctx, head, bw, hs, sans, 800);
-    text(ctx, v.eyebrow, card.x + P, card.y + 66 * u, { size: 20 * u, family: sans, weight: 700, colour: WHITE, alpha: 0.72, spacing: 0.1 });
+    text(ctx, a.t('Eyebrow', v.eyebrow), card.x + P, card.y + 66 * u, { size: 20 * u, maxW: hw, family: sans, weight: 700, colour: WHITE, alpha: 0.72, spacing: 0.1 });
     lines.slice(0, 2).forEach((l, i) => text(ctx, l, card.x + P, card.y + 66 * u + hs * 1.25 + i * hs * 1.08, { size: hs, family: sans, weight: 800, colour: WHITE, spacing: -0.015 }));
     a.boards({ shadow: { alpha: 0.45, blur: 34 * u, dy: 26 * u } });
     // the app strip along the card's foot
@@ -444,22 +448,23 @@ const today = {
     ctx.save(); rrect(ctx, card.x, card.y, card.w, card.h, 40 * u); ctx.clip(); a.blurBehind(strip, 0.015, 0); ctx.fillStyle = css(shade(k1, -0.5), 0.35); ctx.fillRect(strip.x, strip.y, strip.w, strip.h); ctx.restore();
     const is = sh - 48 * u, ix = strip.x + 30 * u, iy = strip.y + 24 * u;
     appIcon(ctx, ix, iy, is, link, 'keyboard');
-    text(ctx, v.app, ix + is + 24 * u, iy + is * 0.45, { size: 26 * u, family: sans, weight: 600, colour: WHITE });
-    text(ctx, a.sub || v.tagline, ix + is + 24 * u, iy + is * 0.45 + 32 * u, { size: 20 * u, family: sans, colour: WHITE, alpha: 0.72 });
-    getButton(ctx, strip.x + strip.w - 30 * u, strip.y + sh / 2 - 22 * u, 'GET', sans, u, WHITE, 0.25, WHITE);
+    const aw = strip.x + strip.w - 180 * u - (ix + is + 24 * u); // clear of the button
+    text(ctx, a.t('App name', v.app), ix + is + 24 * u, iy + is * 0.45, { size: 26 * u, maxW: aw, family: sans, weight: 600, colour: WHITE });
+    text(ctx, a.t('App tagline', a.sub || v.tagline), ix + is + 24 * u, iy + is * 0.45 + 32 * u, { size: 20 * u, maxW: aw, family: sans, colour: WHITE, alpha: 0.72 });
+    getButton(ctx, strip.x + strip.w - 30 * u, strip.y + sh / 2 - 22 * u, a.t('Button', 'GET'), sans, u, WHITE, 0.25, WHITE);
     // the list beside it
     if (list) {
-      text(ctx, v.listTitle, list.x, list.y + 40 * u, { size: 40 * u, maxW: list.w - 120 * u, family: sans, weight: 800, colour: ink, spacing: -0.01 });
-      text(ctx, 'See All', list.x + list.w, list.y + 40 * u, { size: 22 * u, family: sans, colour: link, align: 'right' });
-      text(ctx, v.listSub, list.x, list.y + 78 * u, { size: 22 * u, maxW: list.w, family: sans, colour: grey });
+      text(ctx, a.t('List title', v.listTitle), list.x, list.y + 40 * u, { size: 40 * u, maxW: list.w - 120 * u, family: sans, weight: 800, colour: ink, spacing: -0.01 });
+      text(ctx, a.t('List link', 'See All'), list.x + list.w, list.y + 40 * u, { size: 22 * u, family: sans, colour: link, align: 'right' });
+      text(ctx, a.t('List subtitle', v.listSub), list.x, list.y + 78 * u, { size: 22 * u, maxW: list.w, family: sans, colour: grey });
       const rows = v.list.slice(0, Math.max(1, Math.floor((list.h - 120 * u) / (130 * u)))), rh = Math.min(150 * u, (list.h - 120 * u) / rows.length);
       rows.forEach(([name, desc], i) => {
         const y = list.y + 120 * u + i * rh, s = rh * 0.66, ty = y + rh / 2;
         appIcon(ctx, list.x, ty - s / 2, s, icols[i % icols.length], v.icons[i % v.icons.length]);
         const tx = list.x + s + 22 * u, gw = 110 * u, tw = list.w - s - 22 * u - gw - 20 * u;
-        text(ctx, name, tx, ty - 4 * u, { size: 27 * u, maxW: tw, family: sans, weight: 600, colour: ink });
-        text(ctx, desc, tx, ty + 28 * u, { size: 21 * u, maxW: tw, family: sans, colour: grey });
-        getButton(ctx, list.x + list.w, ty - 22 * u, 'GET', sans, u, mix(bg, ink, 0.07), 1, link);
+        text(ctx, a.t(`App ${i + 1}`, name), tx, ty - 4 * u, { size: 27 * u, maxW: tw, family: sans, weight: 600, colour: ink });
+        text(ctx, a.t(`App ${i + 1} text`, desc), tx, ty + 28 * u, { size: 21 * u, maxW: tw, family: sans, colour: grey });
+        getButton(ctx, list.x + list.w, ty - 22 * u, a.t('Button', 'GET'), sans, u, mix(bg, ink, 0.07), 1, link);
         if (i < rows.length - 1) { ctx.fillStyle = css(ink, 0.1); ctx.fillRect(tx, y + rh - 1 * u, list.x + list.w - tx, Math.max(1, 1.2 * u)); }
       });
     }
@@ -509,14 +514,14 @@ const dash = {
       rrect(ctx, cx - 32 * u, t.rail.y + 26 * u, 64 * u, 64 * u, 18 * u); ctx.fillStyle = css(heat); ctx.fill(); icon(ctx, 'keyboard', cx, t.rail.y + 58 * u, 38 * u, WHITE, 3.5 * u);
       nav.forEach((k, i) => { const y = t.rail.y + 170 * u + i * 96 * u; if (i === 1) { rrect(ctx, cx - 34 * u, y - 34 * u, 68 * u, 68 * u, 20 * u); ctx.fillStyle = css(c0, 0.18); ctx.fill(); } icon(ctx, k, cx, y, 38 * u, i === 1 ? c0 : grey, 3.5 * u); });
       icon(ctx, 'gear', cx, t.rail.y + t.rail.h - 60 * u, 40 * u, grey, 3.5 * u);
-      const hd = t.head;
-      text(ctx, v.greeting, hd.x, hd.y + 30 * u, { size: 22 * u, family: sans, colour: grey });
-      text(ctx, v.heading, hd.x - 2 * u, hd.y + 88 * u, { size: 50 * u, family: sans, weight: 600, colour: ink, spacing: -0.02 });
+      const hd = t.head, hw0 = hd.w - 200 * u - Math.min(380 * u, hd.w * 0.3); // clear of the search box
+      text(ctx, a.t('Greeting', v.greeting), hd.x, hd.y + 30 * u, { size: 22 * u, maxW: hw0, family: sans, colour: grey });
+      text(ctx, a.t('Heading', v.heading), hd.x - 2 * u, hd.y + 88 * u, { size: 50 * u, maxW: hw0, family: sans, weight: 600, colour: ink, spacing: -0.02 });
       const ar = hd.x + hd.w; circle(ctx, ar - 34 * u, hd.y + 56 * u, 34 * u); ctx.fillStyle = linear(ctx, ar - 68 * u, hd.y + 22 * u, ar, hd.y + 90 * u, [c0, c2]); ctx.fill(); icon(ctx, 'user', ar - 34 * u, hd.y + 60 * u, 36 * u, WHITE, 3.5 * u);
       circle(ctx, ar - 120 * u, hd.y + 56 * u, 34 * u); ctx.fillStyle = css(panel); ctx.fill(); icon(ctx, 'bell', ar - 120 * u, hd.y + 56 * u, 32 * u, grey, 3 * u);
       circle(ctx, ar - 106 * u, hd.y + 36 * u, 7 * u); ctx.fillStyle = css(heat); ctx.fill();
       const sw = Math.min(380 * u, hd.w * 0.3); rrect(ctx, ar - 170 * u - sw, hd.y + 22 * u, sw, 68 * u, 34 * u); ctx.fillStyle = css(panel); ctx.fill();
-      icon(ctx, 'search', ar - 170 * u - sw + 40 * u, hd.y + 56 * u, 26 * u, grey, 3 * u); text(ctx, 'Search', ar - 170 * u - sw + 70 * u, hd.y + 64 * u, { size: 22 * u, family: sans, colour: grey });
+      icon(ctx, 'search', ar - 170 * u - sw + 40 * u, hd.y + 56 * u, 26 * u, grey, 3 * u); text(ctx, a.t('Search box', 'Search'), ar - 170 * u - sw + 70 * u, hd.y + 64 * u, { size: 22 * u, maxW: sw - 100 * u, family: sans, colour: grey });
     } else {
       const b = t.bar; tile(ctx, b, panel, u, { r: b.h / 2, shadowAlpha: 0.4, blur: 30, dy: 10 });
       nav.forEach((k, i) => { const x = b.x + (b.w / 4) * (i + 0.5), y = b.y + b.h / 2; if (i === 1) { circle(ctx, x, y, 40 * u); ctx.fillStyle = css(c0, 0.2); ctx.fill(); } icon(ctx, k, x, y, 40 * u, i === 1 ? c0 : grey, 3.5 * u); });
@@ -524,56 +529,60 @@ const dash = {
     // the board widget
     const b = t.board;
     tile(ctx, b, panel, u, { r: R, shadowAlpha: 0 });
-    text(ctx, a.title || 'Pangea', b.x + P, b.y + P + 34 * u, { size: 36 * u, maxW: b.w - 2 * P - 220 * u, family: sans, weight: 600, colour: ink });
-    text(ctx, a.sub || v.subline, b.x + P, b.y + P + 70 * u, { size: 20 * u, family: sans, colour: grey });
-    pill(ctx, b.x + b.w - P, b.y + P, 'Connected', 19 * u, sans, good, ink, { alpha: 0.14, dot: good, align: 'right' });
+    text(ctx, a.t('Name', a.title || 'Pangea'), b.x + P, b.y + P + 34 * u, { size: 36 * u, maxW: b.w - 2 * P - 220 * u, family: sans, weight: 600, colour: ink });
+    text(ctx, a.t('Subline', a.sub || v.subline), b.x + P, b.y + P + 70 * u, { size: 20 * u, maxW: b.w - 2 * P - 220 * u, family: sans, colour: grey });
+    pill(ctx, b.x + b.w - P, b.y + P, a.t('Status', 'Connected'), 19 * u, sans, good, ink, { alpha: 0.14, dot: good, align: 'right' });
     a.boards({ shadow: { alpha: 0.55, blur: 30 * u, dy: 22 * u } });
     let x = b.x + P;
-    for (const s of [`Battery ${v.battery}%`, '1000 Hz', 'Layer 0']) x += pill(ctx, x, b.y + b.h - P - 42 * u, s, 19 * u, mono, ink, ink, { alpha: 0.07, weight: 500, inkAlpha: 0.85 }) + 12 * u;
+    for (const s of a.list('Board details', [`Battery ${v.battery}%`, '1000 Hz', 'Layer 0'])) x += pill(ctx, x, b.y + b.h - P - 42 * u, s, 19 * u, mono, ink, ink, { alpha: 0.07, weight: 500, inkAlpha: 0.85 }) + 12 * u;
     // typing speed
     const l = t.line;
     tile(ctx, l, panel, u, { r: R, shadowAlpha: 0 });
-    title(l, 'Typing speed');
-    const wv = text(ctx, `${v.wpm}`, l.x + P, l.y + P + 80 * u, { size: 50 * u, family: sans, weight: 600, colour: ink });
-    text(ctx, 'wpm avg', l.x + P + wv + 10 * u, l.y + P + 80 * u, { size: 20 * u, family: sans, colour: grey });
-    pill(ctx, l.x + l.w - P, l.y + P, 'This week', 18 * u, sans, ink, grey, { alpha: 0.07, align: 'right', weight: 500 });
-    const shape = [0.86, 0.9, 0.88, 0.97, 0.93, 1.04, 1], vals = shape.map((k) => v.wpm * k + range(r, -3, 3));
+    title(l, a.t('Speed title', 'Typing speed'));
+    const spd = a.t('Speed', `${v.wpm}`), wpm = parseFloat(spd) || v.wpm;
+    const wv = text(ctx, spd, l.x + P, l.y + P + 80 * u, { size: 50 * u, maxW: l.w * 0.5, family: sans, weight: 600, colour: ink });
+    text(ctx, a.t('Speed unit', 'wpm avg'), l.x + P + wv + 10 * u, l.y + P + 80 * u, { size: 20 * u, family: sans, colour: grey });
+    pill(ctx, l.x + l.w - P, l.y + P, a.t('Speed period', 'This week'), 18 * u, sans, ink, grey, { alpha: 0.07, align: 'right', weight: 500 });
+    const shape = [0.86, 0.9, 0.88, 0.97, 0.93, 1.04, 1], vals = shape.map((k) => wpm * k + range(r, -3, 3));
     const lo = Math.floor((Math.min(...vals) - 8) / 10) * 10, hi = Math.ceil((Math.max(...vals) + 8) / 10) * 10;
     const cb = { x: l.x + P + 48 * u, y: l.y + P + 116 * u, w: l.w - 2 * P - 48 * u, h: l.h - 2 * P - 116 * u - 34 * u };
     if (cb.h > 30 * u) {
       for (const g of [lo, (lo + hi) / 2, hi]) { const y = cb.y + cb.h - ((g - lo) / (hi - lo)) * cb.h; ctx.fillStyle = css(ink, 0.07); ctx.fillRect(cb.x, y, cb.w, Math.max(1, u)); text(ctx, String(Math.round(g)), cb.x - 14 * u, y + 6 * u, { size: 16 * u, family: mono, colour: grey, align: 'right' }); }
       const pts = lineChart(ctx, cb, vals, c0, u, { lo, hi, width: 3 * u, areaAlpha: 0.22 });
-      DAYS.forEach((d, i) => text(ctx, d, pts[i][0], cb.y + cb.h + 30 * u, { size: 16 * u, family: sans, colour: grey, align: 'center' }));
+      const days = a.list('Day labels', DAYS);
+      DAYS.forEach((d, i) => text(ctx, days[i] ?? '', pts[i][0], cb.y + cb.h + 30 * u, { size: 16 * u, family: sans, colour: grey, align: 'center' }));
       const [px, py] = pts[pts.length - 1]; circle(ctx, px, py, 9 * u); ctx.fillStyle = css(c0); ctx.fill(); ctx.lineWidth = 3 * u; ctx.strokeStyle = css(panel); ctx.stroke();
     }
     // key usage donut
     const dn = t.donut;
     tile(ctx, dn, panel, u, { r: R, shadowAlpha: 0 });
-    title(dn, 'Key usage');
-    const parts = [62, 23, 15], names = ['Letters', 'Modifiers', 'Space'], dc = [c0, c1, c2], side = dn.w > dn.h * 1.25;
+    title(dn, a.t('Donut title', 'Key usage'));
+    const seg = [['Letters', 62], ['Modifiers', 23], ['Space', 15]].map(([s, p], i) => [a.t(`Segment ${i + 1}`, s), a.t(`Segment ${i + 1} share`, `${p}%`)]);
+    const names = seg.map((x) => x[0]), shares = seg.map((x) => x[1]);
+    const parts0 = shares.map((s) => Math.max(0, parseFloat(s) || 0)), parts = parts0.some((p) => p > 0) ? parts0 : [1, 1, 1], dc = [c0, c1, c2], side = dn.w > dn.h * 1.25;
     const dR = side ? Math.min((dn.h - 2 * P - 50 * u) * 0.5, dn.w * 0.2) : Math.min((dn.h - 2 * P - 160 * u) * 0.5, dn.w * 0.3);
     const dcx = side ? dn.x + P + dR + 10 * u : dn.x + dn.w / 2, dcy = side ? dn.y + P + 50 * u + (dn.h - 2 * P - 50 * u) / 2 : dn.y + P + 50 * u + dR;
     if (dR > 20 * u) {
       donut(ctx, dcx, dcy, dR * 0.84, dR * 0.32, parts, dc, 5 * u);
-      text(ctx, '12.4k', dcx, dcy + 2 * u, { size: dR * 0.34, family: sans, weight: 600, colour: ink, align: 'center', baseline: 'middle' });
-      text(ctx, 'keys today', dcx, dcy + dR * 0.3, { size: Math.max(12 * u, dR * 0.13), family: sans, colour: grey, align: 'center', baseline: 'middle' });
+      text(ctx, a.t('Donut number', '12.4k'), dcx, dcy + 2 * u, { size: dR * 0.34, maxW: dR * 1.25, family: sans, weight: 600, colour: ink, align: 'center', baseline: 'middle' });
+      text(ctx, a.t('Donut label', 'keys today'), dcx, dcy + dR * 0.3, { size: Math.max(12 * u, dR * 0.13), maxW: dR * 1.25, family: sans, colour: grey, align: 'center', baseline: 'middle' });
     }
     names.forEach((nm, i) => {
       const lx = side ? dcx + dR + 40 * u : dn.x + P, ly = side ? dcy - 34 * u + i * 40 * u : dcy + dR + 40 * u + i * 30 * u, lw = side ? dn.x + dn.w - P - lx : dn.w - 2 * P;
       rrect(ctx, lx, ly - 13 * u, 16 * u, 16 * u, 4 * u); ctx.fillStyle = css(dc[i]); ctx.fill();
-      text(ctx, nm, lx + 28 * u, ly, { size: 19 * u, family: sans, colour: ink, alpha: 0.85 });
-      text(ctx, `${parts[i]}%`, lx + lw, ly, { size: 19 * u, family: mono, colour: grey, align: 'right' });
+      text(ctx, nm, lx + 28 * u, ly, { size: 19 * u, maxW: lw - 110 * u, family: sans, colour: ink, alpha: 0.85 });
+      text(ctx, shares[i], lx + lw, ly, { size: 19 * u, family: mono, colour: grey, align: 'right' });
     });
     // key heatmap
     const hm = t.heat;
     tile(ctx, hm, panel, u, { r: R, shadowAlpha: 0 });
-    title(hm, 'Key heatmap');
+    title(hm, a.t('Heatmap title', 'Key heatmap'));
     const lo2 = mix(panel, heat, 0.1), area = { x: hm.x + P, y: hm.y + P + 50 * u, w: hm.w - 2 * P, h: hm.h - 2 * P - 100 * u };
     const unit = heatmap(ctx, area, lo2, heat, r);
     const ly = hm.y + hm.h - P - 8 * u, sw = unit * 0.7;
-    text(ctx, 'Less', hm.x + P, ly, { size: 16 * u, family: sans, colour: grey });
+    text(ctx, a.t('Scale low', 'Less'), hm.x + P, ly, { size: 16 * u, family: sans, colour: grey });
     for (let i = 0; i < 5; i++) { rrect(ctx, hm.x + P + 52 * u + i * (sw + 6 * u), ly - sw + 2 * u, sw, sw, sw * 0.22); ctx.fillStyle = css(mix(lo2, heat, Math.sqrt(i / 4))); ctx.fill(); }
-    text(ctx, 'More', hm.x + P + 52 * u + 5 * (sw + 6 * u) + 6 * u, ly, { size: 16 * u, family: sans, colour: grey });
+    text(ctx, a.t('Scale high', 'More'), hm.x + P + 52 * u + 5 * (sw + 6 * u) + 6 * u, ly, { size: 16 * u, family: sans, colour: grey });
   },
 };
 

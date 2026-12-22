@@ -64,11 +64,11 @@ const synthwave = {
     ctx.save(); ctx.shadowColor = css(neon); ctx.shadowBlur = 16 * u; ctx.fillStyle = css(mix(neon, WHITE, 0.5)); ctx.fillRect(0, hz - 1.5 * u, W, 3 * u); ctx.restore();
     a.boards({ shadow: { alpha: 0.55, blur: 30 * u, dy: 14 * u }, rim: { colour: neon, size: 26 * u, alpha: 0.8 }, reflection: { alpha: 0.26 } });
     // chrome title with a neon script word
-    const word = a.title || v.word, ty = a.wide ? H * 0.21 : clockLine(a) + 150 * u;
+    const word = a.t('Title', a.title || v.word), ty = a.wide ? H * 0.21 : clockLine(a) + 150 * u;
     const size = fit(ctx, word, a.fonts.wide, a.wide ? W * 0.52 : W * 0.86, a.wide ? 150 * u : 118 * u, 400, 'normal', 0.04);
     chromeText(ctx, word, W / 2, ty, size, a.fonts.wide);
     ctx.fillStyle = css(WHITE, 0.95); sparkle(ctx, W / 2 - measure(ctx, word, size, a.fonts.wide, 400, 'normal', 0.04) * 0.42, ty - size * 0.66, size * 0.22); ctx.fill();
-    neonText(ctx, a.sub || v.script, W / 2 + size * 1.1, ty + size * 0.5, size * 0.55, a.fonts.serif, neon, { rotate: -0.1 });
+    neonText(ctx, a.t('Neon script', a.sub || v.script), W / 2 + size * 1.1, ty + size * 0.5, size * 0.55, a.fonts.serif, neon, { rotate: -0.1 });
     grain(ctx, W, H, 0.05, 'overlay', 21);
   },
 };
@@ -140,15 +140,15 @@ const atomic = {
     ctx.fillStyle = css(ink); rrect(ctx, -sign.w / 2 + 14 * u, -sh / 2 + 14 * u, sign.w, sh, 22 * u); ctx.fill();
     ctx.fillStyle = css(c1); rrect(ctx, -sign.w / 2, -sh / 2, sign.w, sh, 22 * u); ctx.fill();
     ctx.lineWidth = 5 * u; ctx.strokeStyle = css(paper); rrect(ctx, -sign.w / 2 + 16 * u, -sh / 2 + 16 * u, sign.w - 32 * u, sh - 32 * u, 12 * u); ctx.stroke();
-    const word = a.title || v.word, ws = fit(ctx, word, serif, sign.w * 0.8, sh * 0.62, 900, 'italic');
+    const word = a.t('Sign', a.title || v.word), ws = fit(ctx, word, serif, sign.w * 0.8, sh * 0.62, 900, 'italic');
     text(ctx, word, 0, ws * 0.34, { size: ws, family: serif, weight: 900, style: 'italic', colour: paper, align: 'center', shadow: { colour: ink, alpha: 0.5, blur: 0, x: 5 * u, y: 5 * u } });
     const bh = sign.h * 0.22, by = sh / 2 + 22 * u;
     ctx.fillStyle = css(ink); ctx.fillRect(-sign.w * 0.42 + 10 * u, by + 10 * u, sign.w * 0.84, bh);
     ctx.fillStyle = css(c0); ctx.fillRect(-sign.w * 0.42, by, sign.w * 0.84, bh);
-    text(ctx, a.sub ? upper(a.sub) : v.line2, 0, by + bh / 2 + 2 * u, { size: bh * 0.42, maxW: sign.w * 0.76, family: g, weight: 700, colour: paper, align: 'center', baseline: 'middle', spacing: 0.12 });
+    text(ctx, upper(a.t('Band', a.sub || v.line2)), 0, by + bh / 2 + 2 * u, { size: bh * 0.42, maxW: sign.w * 0.76, family: g, weight: 700, colour: paper, align: 'center', baseline: 'middle', spacing: 0.12 });
     ctx.restore();
     sputnik(ctx, sign.x + sign.w * 0.98, sign.y + 4 * u, Math.min(80 * u, sign.h * 0.25), c2, ink);
-    text(ctx, v.tag, a.wide ? sign.x : W / 2, a.wide ? sign.y + sign.h + 130 * u : H * 0.88, { size: 18 * u, family: g, weight: 600, colour: ink, alpha: 0.7, spacing: 0.25, align: a.wide ? 'left' : 'center' });
+    text(ctx, a.t('Tag line', v.tag), a.wide ? sign.x : W / 2, a.wide ? sign.y + sign.h + 130 * u : H * 0.88, { size: 18 * u, maxW: a.wide ? sign.w * 1.3 : W * 0.86, family: g, weight: 600, colour: ink, alpha: 0.7, spacing: 0.25, align: a.wide ? 'left' : 'center' });
     grain(ctx, W, H, 0.08, 'multiply', 12);
   },
 };
@@ -210,26 +210,27 @@ const mission = {
       ctx.strokeStyle = css(ink, 0.85); ctx.lineWidth = 1.6 * u;
       ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ex + (ax > ex ? 40 : -40) * u, ly - 8 * u); ctx.lineTo(ex, ly - 8 * u); ctx.stroke();
       circle(ctx, ax, ay, 9 * u); ctx.stroke(); circle(ctx, ax, ay, 3 * u); ctx.fillStyle = css(acc); ctx.fill();
-      text(ctx, name, lx, ly - 20 * u, { size: 16 * u, family: mono, colour: ink, alpha: 0.8, spacing: 0.15, align: al });
-      text(ctx, val, lx, ly + 20 * u, { size: 22 * u, family: mono, weight: 600, colour: acc, align: al });
+      text(ctx, a.t(`Callout ${i + 1}`, name), lx, ly - 20 * u, { size: 16 * u, maxW: 300 * u, family: mono, colour: ink, alpha: 0.8, spacing: 0.15, align: al });
+      text(ctx, a.t(`Callout ${i + 1} value`, val), lx, ly + 20 * u, { size: 22 * u, maxW: 300 * u, family: mono, weight: 600, colour: acc, align: al });
     });
     // telemetry
     const tx = a.wide ? 80 * u : W * 0.07, ty = a.wide ? 100 * u : H * 0.66;
-    text(ctx, `${v.code}  ·  ${v.mission}`, tx, ty, { size: 17 * u, family: mono, colour: acc, spacing: 0.2 });
-    text(ctx, v.clock, tx - 3 * u, ty + 62 * u, { size: 54 * u, family: mono, weight: 500, colour: ink });
+    const code = a.t('Mission code', v.code), mission = a.t('Mission name', v.mission);
+    text(ctx, `${code}  ·  ${mission}`, tx, ty, { size: 17 * u, family: mono, colour: acc, spacing: 0.2 });
+    text(ctx, a.t('Clock', v.clock), tx - 3 * u, ty + 62 * u, { size: 54 * u, maxW: a.wide ? W * 0.3 : W - 2 * tx, family: mono, weight: 500, colour: ink });
     v.telemetry.forEach(([k, val], i) => {
       const y = ty + 112 * u + i * 38 * u;
       ctx.fillStyle = css(ink, 0.18); ctx.fillRect(tx, y - 26 * u, 330 * u, Math.max(1, u));
-      text(ctx, k, tx, y, { size: 17 * u, family: mono, colour: ink, alpha: 0.6, spacing: 0.15 });
-      text(ctx, val, tx + 330 * u, y, { size: 17 * u, family: mono, colour: ink, align: 'right' });
+      text(ctx, a.t(`Reading ${i + 1}`, k), tx, y, { size: 17 * u, maxW: 150 * u, family: mono, colour: ink, alpha: 0.6, spacing: 0.15 });
+      text(ctx, a.t(`Reading ${i + 1} value`, val), tx + 330 * u, y, { size: 17 * u, maxW: 170 * u, family: mono, colour: ink, align: 'right' });
     });
     // mission patch
     const PRr = a.wide ? H * 0.15 : W * 0.15, px = a.wide ? W - 90 * u - PRr : W * 0.8, py = a.wide ? 90 * u + PRr : H * 0.75;
     circle(ctx, px, py, PRr); ctx.fillStyle = css(acc); ctx.fill();
     circle(ctx, px, py, PRr * 0.74); ctx.fillStyle = css(sp1); ctx.fill(); ctx.lineWidth = 3 * u; ctx.strokeStyle = css(ink); ctx.stroke();
     circle(ctx, px, py, PRr - 2 * u); ctx.lineWidth = 4 * u; ctx.strokeStyle = css(ink); ctx.stroke();
-    arcText(ctx, v.mission, px, py, PRr * 0.87, PRr * 0.13, wide, sp0, { weight: 400, spacing: 0.12 });
-    arcText(ctx, `${v.code} · ${new Date().getFullYear()}`, px, py, PRr * 0.87, PRr * 0.13, wide, sp0, { weight: 400, spacing: 0.12, bottom: true });
+    arcText(ctx, a.t('Patch top', mission), px, py, PRr * 0.87, PRr * 0.13, wide, sp0, { weight: 400, spacing: 0.12 });
+    arcText(ctx, a.t('Patch bottom', `${code} · ${new Date().getFullYear()}`), px, py, PRr * 0.87, PRr * 0.13, wide, sp0, { weight: 400, spacing: 0.12, bottom: true });
     ctx.save(); circle(ctx, px, py, PRr * 0.74); ctx.clip();
     circle(ctx, px, py + PRr * 0.95, PRr * 0.7); ctx.fillStyle = css(p1); ctx.fill();
     ctx.strokeStyle = css(ink); ctx.lineWidth = 2.5 * u; ctx.beginPath(); ctx.ellipse(px, py + PRr * 0.1, PRr * 0.62, PRr * 0.2, -0.3, 0, TAU); ctx.stroke();
@@ -261,28 +262,31 @@ const crt = {
     const fs = 22 * u, lh = fs * 1.6, x0 = 80 * u;
     let y = a.wide ? 110 * u : clockLine(a) + 60 * u;
     const say = (s, o = {}) => { text(ctx, s, x0, y, { size: fs, family: mono, colour: o.colour ?? t2, maxW: a.wide ? win.x - x0 - 60 * u : W - 2 * x0 }); y += lh; };
-    say(`${v.os}  ${v.year}`, { colour: t3 }); say('');
-    v.lines.forEach((l) => say(l));
+    say(a.t('Header', `${v.os}  ${v.year}`), { colour: t3 }); say('');
+    a.list('Boot log', v.lines).forEach((l) => say(l));
     say('');
-    const meters = () => { v.meters.forEach(([k, f]) => { const n = 16, on = Math.round(n * f); say(`${k.padEnd(6)} [${'#'.repeat(on)}${'.'.repeat(n - on)}] ${String(Math.round(f * 100)).padStart(3)}%`); }); };
+    const meters = () => { v.meters.forEach(([k, f], i) => { // the bar follows the number typed in its value
+      const name = a.t(`Meter ${i + 1}`, k), val = a.t(`Meter ${i + 1} value`, `${Math.round(f * 100)}%`), n = 16, on = Math.round(n * clamp((parseFloat(val) || 0) / 100, 0, 1));
+      say(`${name.padEnd(6)} [${'#'.repeat(on)}${'.'.repeat(n - on)}] ${val.padStart(4)}`);
+    }); };
     if (a.wide) { meters(); say(''); }
-    const pw = text(ctx, `${v.prompt} TYPE `, x0, y, { size: fs, family: mono, colour: t2 });
+    const pw = text(ctx, `${a.t('Prompt', `${v.prompt} TYPE`)} `, x0, y, { size: fs, family: mono, colour: t2 });
     ctx.fillStyle = css(t2); ctx.fillRect(x0 + pw, y - fs * 0.85, fs * 0.6, fs);
     if (a.phone) { y = win.y + win.h + 80 * u; meters(); } // on a phone the meters sit under the window
     // a box-drawn window round the board
     ctx.save(); ctx.fillStyle = css(t0, 0.85); ctx.fillRect(win.x, win.y, win.w, win.h);
     ctx.strokeStyle = css(t2); ctx.lineWidth = 2.5 * u; ctx.strokeRect(win.x, win.y, win.w, win.h); ctx.strokeRect(win.x + 8 * u, win.y + 8 * u, win.w - 16 * u, win.h - 16 * u);
-    const tl = `[ ${a.title ? upper(a.title) : v.window} ]`, tw = measure(ctx, tl, fs, mono) + 30 * u;
+    const tl = `[ ${upper(a.t('Window title', a.title || v.window))} ]`, tw = measure(ctx, tl, fs, mono) + 30 * u;
     ctx.fillStyle = css(t2); ctx.fillRect(win.x + win.w / 2 - tw / 2, win.y - fs * 0.7, tw, fs * 1.4);
     text(ctx, tl, win.x + win.w / 2, win.y + fs * 0.05, { size: fs, family: mono, colour: t0, align: 'center', baseline: 'middle' });
-    text(ctx, a.sub ? upper(a.sub) : 'STATUS: READY', win.x + 30 * u, win.y + win.h - 30 * u, { size: fs * 0.8, family: mono, colour: t2, alpha: 0.8 });
+    text(ctx, upper(a.t('Status', a.sub || 'STATUS: READY')), win.x + 30 * u, win.y + win.h - 30 * u, { size: fs * 0.8, family: mono, colour: t2, alpha: 0.8 });
     ctx.restore();
     a.boards({ look: { kind: 'tritone', colours: [t0, t1, t2, t3], contrast: 1.25 } });
     // the function key bar
     const by = a.wide ? H - 80 * u : H * 0.9;
     ctx.fillStyle = css(t2); ctx.fillRect(0, by - fs, W, fs * 1.6);
-    const kw = (W - 2 * x0) / v.keys.length;
-    v.keys.forEach((k, i) => text(ctx, k, x0 + i * kw, by + fs * 0.25, { size: fs, family: mono, colour: t0, maxW: kw - 20 * u }));
+    const fkeys = a.list('Function keys', v.keys), kw = (W - 2 * x0) / fkeys.length;
+    fkeys.forEach((k, i) => text(ctx, k, x0 + i * kw, by + fs * 0.25, { size: fs, family: mono, colour: t0, maxW: kw - 20 * u }));
     // phosphor and glass
     a.bloom(0.5);
     scanlines(ctx, W, H, Math.max(3, 4 * u), 0.28);
@@ -359,13 +363,13 @@ const pulp = {
     const top = a.wide ? 0 : clockLine(a) - 10 * u, mh = a.wide ? 92 * u : 110 * u;
     ctx.fillStyle = css(paper); ctx.fillRect(0, top, W, mh);
     ctx.fillStyle = css(red); ctx.fillRect(0, top + mh, W, 8 * u);
-    text(ctx, v.mag, a.wide ? 60 * u : W / 2, top + mh * 0.66, { size: mh * 0.5, maxW: a.wide ? W * 0.6 : W * 0.8, family: g, weight: 700, colour: red, spacing: 0.04, align: a.wide ? 'left' : 'center' });
-    if (a.wide) text(ctx, v.issue, W - 230 * u, top + mh * 0.62, { size: 22 * u, family: g, weight: 600, colour: ink, spacing: 0.1, align: 'right' });
+    text(ctx, a.t('Masthead', v.mag), a.wide ? 60 * u : W / 2, top + mh * 0.66, { size: mh * 0.5, maxW: a.wide ? W * 0.6 : W * 0.8, family: g, weight: 700, colour: red, spacing: 0.04, align: a.wide ? 'left' : 'center' });
+    if (a.wide) text(ctx, a.t('Issue', v.issue), W - 230 * u, top + mh * 0.62, { size: 22 * u, maxW: W * 0.4 - 300 * u, family: g, weight: 600, colour: ink, spacing: 0.1, align: 'right' });
     const pcx = a.wide ? W - 120 * u : W * 0.86, pcy = top + mh + (a.wide ? 40 * u : 60 * u), pr = a.wide ? 62 * u : 56 * u;
     circle(ctx, pcx, pcy, pr); ctx.fillStyle = css(red); ctx.fill(); ctx.lineWidth = 4 * u; ctx.strokeStyle = css(paper); ctx.stroke();
-    text(ctx, v.price, pcx, pcy + 4 * u, { size: pr * 0.7, family: serif, weight: 900, colour: paper, align: 'center', baseline: 'middle' });
+    text(ctx, a.t('Price', v.price), pcx, pcy + 4 * u, { size: pr * 0.7, maxW: pr * 1.5, family: serif, weight: 900, colour: paper, align: 'center', baseline: 'middle' });
     // the headline
-    const head = a.title ? upper(a.title) : v.headline;
+    const head = upper(a.t('Headline', a.title || v.headline));
     if (a.wide) {
       const size = fit(ctx, head, g, W * 0.74, 150 * u, 700, 'normal', 0.01);
       extruded(ctx, head, W / 2, mh + 60 * u + size * 0.8, size, g, yel, red, ink, size * 0.14);
@@ -375,7 +379,7 @@ const pulp = {
       extruded(ctx, l1, W / 2, top + mh + 70 * u + size * 0.8, size, g, yel, red, ink, size * 0.14);
       extruded(ctx, l2, W / 2, top + mh + 70 * u + size * 1.85, size, g, yel, red, ink, size * 0.14);
     }
-    text(ctx, a.sub ? upper(a.sub) : v.credits, W / 2, H - (a.wide ? 46 * u : H * 0.06), { size: 22 * u, maxW: W * 0.9, family: g, weight: 700, colour: paper, spacing: 0.16, align: 'center' });
+    text(ctx, upper(a.t('Credits', a.sub || v.credits)), W / 2, H - (a.wide ? 46 * u : H * 0.06), { size: 22 * u, maxW: W * 0.9, family: g, weight: 700, colour: paper, spacing: 0.16, align: 'center' });
     // aged paper: halftone, sepia, scratches, worn edges
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; dots(ctx, 0, 0, W, H, 10 * u, mix(paper, [140, 90, 50], 0.35), () => 0.32, true);
     ctx.fillStyle = css(paper, 0.3); ctx.fillRect(0, 0, W, H); ctx.restore();

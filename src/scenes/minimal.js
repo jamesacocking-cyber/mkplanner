@@ -23,11 +23,11 @@ const gallery = {
     a.boards({ shadow: { alpha: 0.26, blur: 30 * u, dx: 6 * u, dy: 28 * u }, contact: { alpha: 0.12, at: 1.06, spread: 0.5, height: 0.1 } });
     const lw = 300 * u, lh = 130 * u, lbx = a.wide ? kb.x + kb.w + 80 * u : kb.x, lby = a.wide ? kb.y + kb.h - lh : kb.y + kb.h + 90 * u;
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.12)'; ctx.shadowBlur = 6 * u; ctx.shadowOffsetY = 3 * u; ctx.fillStyle = '#fbfaf7'; ctx.fillRect(lbx, lby, lw, lh); ctx.restore();
-    text(ctx, a.title || 'Untitled (Keyboard)', lbx + 20 * u, lby + 34 * u, { size: 17 * u, maxW: lw - 40 * u, family: sans, weight: 600, colour: ink });
-    text(ctx, String(year()), lbx + 20 * u, lby + 58 * u, { size: 14 * u, family: sans, colour: ink, alpha: 0.75 });
-    wrap(ctx, v.medium, lw - 40 * u, 13 * u, sans).slice(0, 2).forEach((t, i) => text(ctx, t, lbx + 20 * u, lby + 80 * u + i * 17 * u, { size: 13 * u, family: sans, colour: ink, alpha: 0.7 }));
-    text(ctx, a.sub || v.credit, lbx + 20 * u, lby + lh - 12 * u, { size: 11 * u, family: sans, style: 'italic', colour: ink, alpha: 0.55 });
-    text(ctx, v.room, 70 * u, clockLine(a) + 80 * u, { size: 13 * u, family: sans, weight: 500, colour: ink, alpha: 0.45, spacing: 0.3 });
+    text(ctx, a.t('Title', a.title || 'Untitled (Keyboard)'), lbx + 20 * u, lby + 34 * u, { size: 17 * u, maxW: lw - 40 * u, family: sans, weight: 600, colour: ink });
+    text(ctx, a.t('Year', String(year())), lbx + 20 * u, lby + 58 * u, { size: 14 * u, maxW: lw - 40 * u, family: sans, colour: ink, alpha: 0.75 });
+    wrap(ctx, a.t('Medium', v.medium), lw - 40 * u, 13 * u, sans).slice(0, 2).forEach((t, i) => text(ctx, t, lbx + 20 * u, lby + 80 * u + i * 17 * u, { size: 13 * u, family: sans, colour: ink, alpha: 0.7 }));
+    text(ctx, a.t('Credit', a.sub || v.credit), lbx + 20 * u, lby + lh - 12 * u, { size: 11 * u, maxW: lw - 40 * u, family: sans, style: 'italic', colour: ink, alpha: 0.55 });
+    text(ctx, a.t('Room', v.room), 70 * u, clockLine(a) + 80 * u, { size: 13 * u, family: sans, weight: 500, colour: ink, alpha: 0.45, spacing: 0.3 });
   },
 };
 
@@ -48,13 +48,13 @@ const swiss = {
     if (a.wide) { ctx.fillStyle = css(acc); circle(ctx, col(9) + cw / 2, H * 0.4, H * 0.3); ctx.fill(); }
     else { ctx.fillStyle = css(acc); circle(ctx, W * 0.7, H * 0.43, W * 0.3); ctx.fill(); }
     ctx.fillStyle = css(ink); ctx.fillRect(M, top + 100 * u, W - 2 * M, 3 * u);
-    text(ctx, v.number, M, top + 78 * u, { size: 64 * u, family: sans, weight: 700, colour: ink, spacing: -0.03 });
+    text(ctx, a.t('Number', v.number), M, top + 78 * u, { size: 64 * u, family: sans, weight: 700, colour: ink, spacing: -0.03 });
     const lx = a.wide ? col(2) : col(4);
-    v.lines.forEach((t, i) => text(ctx, t, lx, top + 28 * u + i * 20 * u, { size: 15 * u, family: sans, weight: i ? 400 : 600, colour: ink }));
-    text(ctx, `${String(new Date().getMonth() + 1).padStart(2, '0')}.${year()}`, W - M, top + 28 * u, { size: 15 * u, family: sans, weight: 600, colour: ink, align: 'right' });
-    text(ctx, upper(a.sub || 'Form follows function'), W - M, top + 48 * u, { size: 12 * u, family: sans, colour: ink, align: 'right', spacing: 0.12 });
+    a.list('Lines', v.lines).forEach((t, i) => text(ctx, t, lx, top + 28 * u + i * 20 * u, { size: 15 * u, family: sans, weight: i ? 400 : 600, colour: ink }));
+    text(ctx, a.t('Date', `${String(new Date().getMonth() + 1).padStart(2, '0')}.${year()}`), W - M, top + 28 * u, { size: 15 * u, family: sans, weight: 600, colour: ink, align: 'right' });
+    text(ctx, upper(a.t('Tagline', a.sub || 'Form follows function')), W - M, top + 48 * u, { size: 12 * u, family: sans, colour: ink, align: 'right', spacing: 0.12 });
     a.boards({ shadow: { alpha: 0.18, blur: 16 * u, dy: 12 * u } });
-    const word = (a.title || v.word).toLowerCase();
+    const word = a.t('Word', a.title || v.word).toLowerCase();
     if (a.wide) {
       const size = fit(ctx, word, sans, col(7) + cw - M, H * 0.5, 800, 'normal', -0.05);
       text(ctx, word, M - size * 0.04, H - M, { size, family: sans, weight: 800, colour: ink, spacing: -0.05 });
@@ -83,9 +83,9 @@ const dark = {
     ctx.fillStyle = linear(ctx, 0, 0, W, 0, [[0, ink, 0], [0.5, ink, 0.16], [1, ink, 0]]); ctx.fillRect(0, hz, W, Math.max(1, u));
     a.boards({ contact: { alpha: 0.7, spread: 0.5, height: 0.08 }, reflection: { alpha: 0.07 } });
     grain(ctx, W, H, 0.05, 'screen', 4);
-    const cap = `${upper(a.title || 'Keyboard')}  —  ${upper(a.sub || v.caption)}`;
+    const cap = upper(a.t('Caption', `${a.title || 'Keyboard'}  —  ${a.sub || v.caption}`));
     text(ctx, cap, W / 2, hz + (a.wide ? 110 * u : 150 * u), { size: 15 * u, family: mono, colour: ink, alpha: 0.6, spacing: 0.45, align: 'center' });
-    text(ctx, '01 / 05', W - 70 * u, H - (a.phone ? H * 0.06 : 60 * u), { size: 12 * u, family: mono, colour: ink, alpha: 0.35, spacing: 0.3, align: 'right' });
+    text(ctx, a.t('Page number', '01 / 05'), W - 70 * u, H - (a.phone ? H * 0.06 : 60 * u), { size: 12 * u, family: mono, colour: ink, alpha: 0.35, spacing: 0.3, align: 'right' });
     ctx.fillStyle = css(ink, 0.35); ctx.fillRect(70 * u, clockLine(a) + 70 * u, 40 * u, Math.max(1, u));
   },
 };
@@ -105,8 +105,9 @@ const horizon = {
     glow(ctx, W * 0.25, H * 0.2, Math.max(W, H) * 0.5, [255, 250, 240], 0.25);
     grain(ctx, W, H, 0.06, 'overlay', 5);
     a.boards({ cast: { alpha: 0.22, skew: -1.4, flat: 0.32, blur: 10 * u, colour: shade(floor, -0.7) }, contact: { alpha: 0.35, spread: 0.52, height: 0.08, colour: shade(floor, -0.7) } });
-    text(ctx, a.title || v.note, 70 * u, H - (a.phone ? H * 0.07 : 64 * u), { size: 20 * u, family: a.fonts.serif, style: 'italic', colour: ink, alpha: 0.75 });
-    if (a.sub) text(ctx, upper(a.sub), W - 70 * u, H - (a.phone ? H * 0.07 : 64 * u), { size: 13 * u, family: a.fonts.sans, colour: ink, alpha: 0.6, spacing: 0.3, align: 'right' });
+    text(ctx, a.t('Note', a.title || v.note), 70 * u, H - (a.phone ? H * 0.07 : 64 * u), { size: 20 * u, family: a.fonts.serif, style: 'italic', colour: ink, alpha: 0.75 });
+    const corner = a.t('Corner text', a.sub);
+    if (corner) text(ctx, upper(corner), W - 70 * u, H - (a.phone ? H * 0.07 : 64 * u), { size: 13 * u, family: a.fonts.sans, colour: ink, alpha: 0.6, spacing: 0.3, align: 'right' });
   },
 };
 
@@ -135,10 +136,10 @@ const ma = {
     for (let k = 40; k >= 0; k--) { const t = k / 40; ctx.lineTo(x0 + (x1 - x0) * t, y0 + Math.sin(Math.PI * t) ** 0.6 * 3 * u * (1 - t * 0.6)); }
     ctx.closePath(); ctx.fill();
     // vertical type
-    const word = (a.title || v.word).toLowerCase(), vx = a.wide ? W * 0.88 : W * 0.88, step = 46 * u;
+    const word = a.t('Word', a.title || v.word).toLowerCase(), vx = a.wide ? W * 0.88 : W * 0.88, step = 46 * u;
     let vy = a.wide ? H * 0.18 : clockLine(a) + 60 * u;
     for (const ch of word) { if (ch !== ' ') text(ctx, ch, vx, vy, { size: 34 * u, family: serif, weight: 300, colour: ink, align: 'center', baseline: 'middle' }); vy += ch === ' ' ? step * 0.7 : step; }
-    const s = 64 * u, seal = upper((a.sub || v.seal).slice(0, 2));
+    const s = 64 * u, seal = upper(a.t('Seal', (a.sub || v.seal).slice(0, 2)).slice(0, 2));
     ctx.fillStyle = css(sun); rrect(ctx, vx - s / 2, vy + 10 * u, s, s, 6 * u); ctx.fill();
     text(ctx, seal, vx, vy + 10 * u + s / 2 + 2 * u, { size: 26 * u, family: serif, weight: 600, colour: paper, align: 'center', baseline: 'middle' });
   },

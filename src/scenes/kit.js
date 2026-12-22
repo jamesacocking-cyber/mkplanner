@@ -10,7 +10,9 @@
 // v (version parameters over the layout's defaults), cols(list) (a version's colours, or the board's
 // hues when "From my board" is picked), pal (board palette) and accent, title, sub, opt(k),
 // dense (decoration amount, 1 = default), kb (the boards' box) and boxes, frame, fonts,
-// boards(fx), blurLayer(draw, amount, alpha), bloom(amount), img (preloaded pictures).
+// boards(fx), blurLayer(draw, amount, alpha), bloom(amount), img (preloaded pictures),
+// t(label, default) and list(label, defaults): every word or number a layout draws goes through one of
+// these, so it can be changed on the page ("Words in this version"). See docs/wallpaper-editions.md.
 
 export const TAU = Math.PI * 2;
 export const rgb = (c) => (Array.isArray(c) ? c : [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)));

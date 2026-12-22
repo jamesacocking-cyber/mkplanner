@@ -65,7 +65,7 @@ const clash = {
       ctx.save(); ctx.translate(x, y); ctx.rotate(range(r, -0.2, 0.2)); ctx.beginPath(); ctx.rect(-w / 2, -h / 2, w, h); ctx.clip();
       patternPanel(ctx, i % 3, w, h, 22 * u, pick(r, [ink, paper]), cols[3 + (i % 3)] ?? cols[i % cols.length]); ctx.restore();
     }
-    const word = upper(a.title || v.word);
+    const word = upper(a.t('Big word', a.title || v.word));
     ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(range(r, -0.12, -0.04));
     const size = fit(ctx, word, sans, W * 1.1, H * 0.42, 900, 'normal', -0.04);
     text(ctx, word, 0, -size * 0.55, { size, family: sans, weight: 900, spacing: -0.04, align: 'center', baseline: 'middle', colour: v.type === 'outline' ? null : ink, stroke: v.type === 'outline' ? ink : null, strokeWidth: 5 * u });
@@ -78,7 +78,7 @@ const clash = {
       for (let k = 0; k <= 20; k++) ctx.lineTo(-w / 2 + (w * k) / 20, -h / 2 + range(r, -5, 5) * u);
       for (let k = 0; k <= 20; k++) ctx.lineTo(w / 2 - (w * k) / 20, h / 2 + range(r, -5, 5) * u);
       ctx.closePath(); ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 10 * u; ctx.shadowOffsetY = 4 * u; ctx.fill(); ctx.shadowColor = 'transparent';
-      text(ctx, pick(r, v.phrases), 0, 0, { size: 18 * u, family: a.fonts.mono, weight: 600, colour: ink, align: 'center', baseline: 'middle' });
+      text(ctx, pick(r, a.list('Note phrases', v.phrases)), 0, 0, { size: 18 * u, family: a.fonts.mono, weight: 600, colour: ink, align: 'center', baseline: 'middle' });
       ctx.restore();
     }
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -91,11 +91,11 @@ const clash = {
     a.boards({ outline: { colour: [255, 255, 255], width: 14 * u }, hard: { colour: ink, dx: 18 * u, dy: 18 * u } });
     for (let i = 0; i < n(v.stars); i++) {
       const [x, y] = i === 0 ? [kb.x + kb.w * 0.95, kb.y + kb.h * 0.05] : freeSpot(a, 30 * u);
-      sticker(ctx, x, y, range(r, 70, 110) * u, pick(r, ['burst', 'circle', 'pill']), cols[(i * 3 + 2) % cols.length], { ink, word: pick(r, v.starWords), rot: range(r, -0.4, 0.4), u, family: sans, cut: 0 });
+      sticker(ctx, x, y, range(r, 70, 110) * u, pick(r, ['burst', 'circle', 'pill']), cols[(i * 3 + 2) % cols.length], { ink, word: pick(r, a.list('Sticker words', v.starWords)), rot: range(r, -0.4, 0.4), u, family: sans, cut: 0 });
     }
     if (v.tape) { ctx.fillStyle = 'rgba(240,228,190,.82)'; for (const [x, y] of [[kb.x + 10 * u, kb.y + 10 * u], [kb.x + kb.w - 10 * u, kb.y + kb.h - 10 * u]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(-0.7); ctx.fillRect(-70 * u, -18 * u, 140 * u, 36 * u); ctx.restore(); } }
     if (v.arrow) {
-      const label2 = upper(a.sub || 'this one is mine'), ax = kb.x + kb.w * 0.15, ay = Math.min(H - 110 * u, kb.y + kb.h + 90 * u);
+      const label2 = upper(a.t('Arrow note', a.sub || 'this one is mine')), ax = kb.x + kb.w * 0.15, ay = Math.min(H - 110 * u, kb.y + kb.h + 90 * u);
       ctx.strokeStyle = css(ink); ctx.lineWidth = 6 * u;
       ctx.beginPath(); ctx.moveTo(ax - 120 * u, ay + 30 * u); ctx.quadraticCurveTo(ax - 140 * u, ay - 40 * u, ax - 20 * u, ay - 70 * u); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(ax - 50 * u, ay - 90 * u); ctx.lineTo(ax - 20 * u, ay - 70 * u); ctx.lineTo(ax - 52 * u, ay - 48 * u); ctx.stroke();
@@ -130,11 +130,11 @@ const zine = {
     const cw = a.wide ? (col.w - 40 * u) / 2 : col.w, ncols = a.wide ? 2 : 1;
     for (let c = 0; c < ncols; c++) {
       let y = col.y; const x = col.x + c * (cw + 40 * u);
-      text(ctx, c ? 'THE SOUND' : 'WHY THIS ONE', x, y, { size: 22 * u, family: a.fonts.mono, weight: 800, colour: ink, spacing: 0.08 }); y += 34 * u;
+      text(ctx, c ? a.t('Column 2 heading', 'THE SOUND') : a.t('Column 1 heading', 'WHY THIS ONE'), x, y, { size: 22 * u, family: a.fonts.mono, weight: 800, colour: ink, spacing: 0.08 }); y += 34 * u;
       while (y < col.y + col.h) { const para = 3 + Math.floor(r() * 4); for (let k = 0; k < para && y < col.y + col.h; k++, y += 20 * u) { ctx.fillStyle = css(ink, 0.55); ctx.fillRect(x, y, cw * (k === para - 1 ? range(r, 0.3, 0.7) : range(r, 0.9, 1)), 8 * u); } y += 14 * u; }
     }
     // ransom-note headline
-    const word = upper(a.title || v.word), letters = [...word];
+    const word = upper(a.t('Headline', a.title || v.word)), letters = [...word];
     const hx = a.wide ? W * 0.06 : W * 0.06, hy = a.wide ? H * 0.17 : clockLine(a) + H * 0.06, maxW = a.wide ? W * 0.55 : W * 0.88;
     const size = Math.min(maxW / (letters.length * 0.9), a.wide ? H * 0.22 : H * 0.07);
     let x = hx + size / 2;
@@ -154,7 +154,7 @@ const zine = {
     const iy = hy + size * 0.95;
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = css(spot, 0.8);
     poly(ctx, [[hx - 10 * u, iy - 26 * u], [hx + 420 * u, iy - 32 * u], [hx + 432 * u, iy + 10 * u], [hx - 4 * u, iy + 14 * u]]); ctx.fill(); ctx.restore();
-    text(ctx, upper(a.sub || `${v.issue} · CUT · COPY · STAPLE`), hx + 8 * u, iy, { size: 22 * u, family: a.fonts.mono, weight: 700, colour: ink, spacing: 0.1 });
+    text(ctx, upper(a.t('Issue line', a.sub || `${v.issue} · CUT · COPY · STAPLE`)), hx + 8 * u, iy, { size: 22 * u, family: a.fonts.mono, weight: 700, colour: ink, spacing: 0.1 });
     a.boards({ look: { kind: 'photocopy', colours: [ink, paper], contrast: 1.2 }, outline: { colour: paper, width: 10 * u }, shadow: { alpha: 0.3, blur: 10 * u, dy: 6 * u } });
     // tape on two corners
     ctx.fillStyle = 'rgba(232,224,200,.75)';
@@ -163,10 +163,10 @@ const zine = {
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.strokeStyle = css(spot, 0.85); ctx.lineWidth = 9 * u; ctx.lineCap = 'round';
     for (let k = 0; k < 2; k++) { ctx.beginPath(); ctx.ellipse(kb.x + kb.w / 2 + k * 8 * u, kb.y + kb.h / 2 - k * 6 * u, kb.w * 0.58 + k * 14 * u, kb.h * 0.62, range(r, -0.05, 0.05), 0.2 + k * 0.4, TAU * 0.96 + k * 0.4); ctx.stroke(); }
     ctx.restore();
-    sticker(ctx, kb.x + kb.w * 0.96, kb.y + kb.h * 0.02, 70 * u, 'burst', spot, { ink, word: '1/1', rot: 0.3, u, family: a.fonts.sans, cut: 0 });
-    text(ctx, `${v.note} →`, kb.x - 10 * u, kb.y - 26 * u, { size: 30 * u, family: a.fonts.serif, style: 'italic', weight: 500, colour: ink, rotate: -0.06 });
+    sticker(ctx, kb.x + kb.w * 0.96, kb.y + kb.h * 0.02, 70 * u, 'burst', spot, { ink, word: a.t('Sticker', '1/1'), rot: 0.3, u, family: a.fonts.sans, cut: 0 });
+    text(ctx, a.t('Note', `${v.note} →`), kb.x - 10 * u, kb.y - 26 * u, { size: 30 * u, family: a.fonts.serif, style: 'italic', weight: 500, colour: ink, rotate: -0.06 });
     for (const sx of [W * 0.3, W * 0.7]) { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(sx - 40 * u + 2 * u, (a.phone ? clockLine(a) - 30 * u : 22 * u) + 3 * u, 80 * u, 7 * u); ctx.fillStyle = linear(ctx, 0, 0, 0, 7 * u, ['#d8d8d8', '#8a8a8a']); ctx.fillRect(sx - 40 * u, a.phone ? clockLine(a) - 30 * u : 22 * u, 80 * u, 7 * u); }
-    text(ctx, `— ${String(2 + Math.floor(r() * 30)).padStart(2, '0')} —`, W / 2, H - (a.phone ? H * 0.04 : 34 * u), { size: 20 * u, family: a.fonts.mono, colour: ink, align: 'center' });
+    text(ctx, a.t('Page number', `— ${String(2 + Math.floor(r() * 30)).padStart(2, '0')} —`), W / 2, H - (a.phone ? H * 0.04 : 34 * u), { size: 20 * u, family: a.fonts.mono, colour: ink, align: 'center' });
     grain(ctx, W, H, 0.12, 'multiply', 9);
   },
 };
@@ -182,14 +182,14 @@ const bomb = {
     for (let y = -cell * 0.3; y < H + cell; y += cell * 0.8) for (let x = -cell * 0.3; x < W + cell; x += cell * 0.85) list.push([x + range(r, -0.35, 0.35) * cell, y + range(r, -0.35, 0.35) * cell]);
     for (const [x, y] of shuffle(r, list)) {
       const kind = pick(r, KINDS);
-      sticker(ctx, x, y, cell * range(r, 0.55, 0.85), kind, pick(r, cols), { ink, word: pick(r, v.words), rot: range(r, -0.6, 0.6), u, family: pick(r, [a.fonts.sans, a.fonts.grotesk]), cut: 5 });
+      sticker(ctx, x, y, cell * range(r, 0.55, 0.85), kind, pick(r, cols), { ink, word: pick(r, a.list('Sticker words', v.words)), rot: range(r, -0.6, 0.6), u, family: pick(r, [a.fonts.sans, a.fonts.grotesk]), cut: 5 });
     }
     a.boards({ outline: { colour: [255, 255, 255], width: 18 * u }, shadow: { alpha: 0.55, blur: 30 * u, dy: 16 * u } });
     // a few slapped over the board's edges
     for (let i = 0; i < Math.round(5 * a.dense); i++) {
       const side = i % 4, t = range(r, 0.1, 0.9);
       const [x, y] = side === 0 ? [kb.x + kb.w * t, kb.y] : side === 1 ? [kb.x + kb.w, kb.y + kb.h * t] : side === 2 ? [kb.x + kb.w * t, kb.y + kb.h] : [kb.x, kb.y + kb.h * t];
-      sticker(ctx, x, y, cell * range(r, 0.45, 0.6), pick(r, ['burst', 'circle', 'pill', 'star', 'heart']), pick(r, cols), { ink, word: pick(r, v.words), rot: range(r, -0.5, 0.5), u, family: a.fonts.sans, cut: 5 });
+      sticker(ctx, x, y, cell * range(r, 0.45, 0.6), pick(r, ['burst', 'circle', 'pill', 'star', 'heart']), pick(r, cols), { ink, word: pick(r, a.list('Sticker words', v.words)), rot: range(r, -0.5, 0.5), u, family: a.fonts.sans, cut: 5 });
     }
   },
 };
@@ -226,9 +226,9 @@ const card = {
     const nb = { x: inner.x, y: inner.y, w: inner.w, h: inner.h * (a.wide ? 0.12 : 0.085) };
     ctx.save(); rrect(ctx, inner.x, inner.y, inner.w, inner.h, c.w * 0.025); ctx.clip(); ctx.fillStyle = css(band); ctx.fillRect(nb.x, nb.y, nb.w, nb.h); ctx.restore();
     const bandInk = inkOn(band, [20, 20, 30]);
-    text(ctx, upper(a.title || 'PANGEA'), nb.x + 30 * u, nb.y + nb.h * 0.68, { size: nb.h * 0.55, maxW: nb.w * 0.6, family: sans, weight: 900, colour: bandInk, spacing: 0.02 });
-    text(ctx, 'HP', nb.x + nb.w - 240 * u * (a.wide ? 1 : 0.9), nb.y + nb.h * 0.66, { size: nb.h * 0.22, family: sans, weight: 800, colour: bandInk });
-    text(ctx, '104', nb.x + nb.w - 100 * u, nb.y + nb.h * 0.7, { size: nb.h * 0.5, family: sans, weight: 900, colour: bandInk, align: 'right' });
+    text(ctx, upper(a.t('Name', a.title || 'PANGEA')), nb.x + 30 * u, nb.y + nb.h * 0.68, { size: nb.h * 0.55, maxW: nb.w * 0.6, family: sans, weight: 900, colour: bandInk, spacing: 0.02 });
+    text(ctx, a.t('HP label', 'HP'), nb.x + nb.w - 240 * u * (a.wide ? 1 : 0.9), nb.y + nb.h * 0.66, { size: nb.h * 0.22, family: sans, weight: 800, colour: bandInk });
+    text(ctx, a.t('HP', '104'), nb.x + nb.w - 100 * u, nb.y + nb.h * 0.7, { size: nb.h * 0.5, family: sans, weight: 900, colour: bandInk, align: 'right' });
     ctx.fillStyle = css(bandInk); circle(ctx, nb.x + nb.w - 55 * u, nb.y + nb.h / 2, nb.h * 0.3); ctx.fill();
     ctx.fillStyle = css(band); rrect(ctx, nb.x + nb.w - 55 * u - nb.h * 0.15, nb.y + nb.h / 2 - nb.h * 0.13, nb.h * 0.3, nb.h * 0.26, nb.h * 0.05); ctx.fill();
     // art window
@@ -239,21 +239,22 @@ const card = {
     // info, ability, stats
     const info = a.wide ? { x: art.x + art.w + inner.w * 0.04, y: art.y, w: inner.x + inner.w - (art.x + art.w) - inner.w * 0.07 } : { x: art.x, y: art.y + art.h + 30 * u, w: art.w };
     let y = info.y + (a.wide ? 10 * u : 0);
-    text(ctx, 'Full-size keyboard · 104 keys · 2.4 kg', info.x, y + 22 * u, { size: 22 * u, maxW: info.w, family: a.fonts.serif, style: 'italic', colour: ink, alpha: 0.75 }); y += 70 * u;
-    text(ctx, `⚡ ${v.ability}`, info.x, y + 40 * u, { size: 44 * u, maxW: info.w * 0.75, family: sans, weight: 800, colour: ink });
-    text(ctx, String(v.power), info.x + info.w, y + 40 * u, { size: 54 * u, family: sans, weight: 900, colour: band, align: 'right' }); y += 70 * u;
-    const fl = wrap(ctx, v.flavour, info.w, 24 * u, sans, 400);
+    text(ctx, a.t('Type line', 'Full-size keyboard · 104 keys · 2.4 kg'), info.x, y + 22 * u, { size: 22 * u, maxW: info.w, family: a.fonts.serif, style: 'italic', colour: ink, alpha: 0.75 }); y += 70 * u;
+    text(ctx, a.t('Ability', `⚡ ${v.ability}`), info.x, y + 40 * u, { size: 44 * u, maxW: info.w * 0.75, family: sans, weight: 800, colour: ink });
+    text(ctx, a.t('Power', String(v.power)), info.x + info.w, y + 40 * u, { size: 54 * u, family: sans, weight: 900, colour: band, align: 'right' }); y += 70 * u;
+    const fl = wrap(ctx, a.t('Flavour text', v.flavour), info.w, 24 * u, sans, 400);
     fl.forEach((t, i) => text(ctx, t, info.x, y + 24 * u + i * 32 * u, { size: 24 * u, family: sans, colour: ink, alpha: 0.85 })); y += fl.length * 32 * u + 40 * u;
-    for (const [k, val] of v.stats) {
+    for (const [i, [k0, v0]] of v.stats.entries()) {
+      const k = a.t(`Stat ${i + 1}`, k0), val = a.t(`Stat ${i + 1} value`, String(v0)), num = clamp((parseFloat(val) || 0) / 100, 0, 1);
       text(ctx, k, info.x, y + 18 * u, { size: 18 * u, family: a.fonts.mono, weight: 700, colour: ink, spacing: 0.14, alpha: 0.85 });
-      text(ctx, String(val), info.x + info.w, y + 18 * u, { size: 18 * u, family: a.fonts.mono, weight: 700, colour: ink, align: 'right' });
+      text(ctx, val, info.x + info.w, y + 18 * u, { size: 18 * u, family: a.fonts.mono, weight: 700, colour: ink, align: 'right' });
       rrect(ctx, info.x, y + 28 * u, info.w, 14 * u, 7 * u); ctx.fillStyle = css(ink, 0.15); ctx.fill();
-      rrect(ctx, info.x, y + 28 * u, info.w * (val / 100), 14 * u, 7 * u); ctx.fillStyle = linear(ctx, info.x, 0, info.x + info.w, 0, [band, ray0]); ctx.fill();
+      rrect(ctx, info.x, y + 28 * u, info.w * num, 14 * u, 7 * u); ctx.fillStyle = linear(ctx, info.x, 0, info.x + info.w, 0, [band, ray0]); ctx.fill();
       y += 66 * u;
     }
     const fy = inner.y + inner.h - 34 * u;
-    text(ctx, '★★★', inner.x + 30 * u, fy, { size: 26 * u, family: sans, colour: band });
-    text(ctx, `${v.number} · ${a.sub || 'illus. by me'}`, inner.x + inner.w - 30 * u, fy, { size: 20 * u, family: a.fonts.mono, colour: ink, alpha: 0.7, align: 'right' });
+    text(ctx, a.t('Rarity', '★★★'), inner.x + 30 * u, fy, { size: 26 * u, family: sans, colour: band });
+    text(ctx, a.t('Card number', `${v.number} · ${a.sub || 'illus. by me'}`), inner.x + inner.w - 30 * u, fy, { size: 20 * u, family: a.fonts.mono, colour: ink, alpha: 0.7, align: 'right' });
     ctx.save(); rrect(ctx, c.x, c.y, c.w, c.h, c.w * 0.04); ctx.clip(); ctx.globalCompositeOperation = 'overlay';
     ctx.fillStyle = linear(ctx, c.x, c.y, c.x + c.w, c.y + c.h, [[0, [255, 255, 255], 0], [0.45, [255, 255, 255], 0], [0.5, [255, 255, 255], 0.35], [0.55, [255, 255, 255], 0], [1, [255, 255, 255], 0]]); ctx.fillRect(c.x, c.y, c.w, c.h); ctx.restore();
   },
@@ -277,7 +278,7 @@ const portrait = {
       { family: f.sans, weight: 900, spacing: -0.04 }, { family: f.serif, weight: 400, style: 'italic' }, { family: f.pixel, weight: 400 }, { family: f.mono, weight: 700, spacing: 0.2 },
       { family: f.sans, weight: 900, outline: true }, { family: f.soft, weight: 800 }, { family: f.grotesk, weight: 700 }, { family: f.wide, weight: 400 },
     ];
-    const name = a.title ? [upper(a.title)] : v.words;
+    const name = a.list('Words', a.title ? [upper(a.title)] : v.words);
     bands.forEach((b, i) => {
       const bg = cols[i % cols.length];
       ctx.fillStyle = css(bg); ctx.fillRect(0, b.y, W, b.h);
@@ -291,7 +292,8 @@ const portrait = {
       ctx.restore();
     });
     a.boards({ outline: { colour: [255, 255, 255], width: 12 * u }, hard: { colour: ink, dx: 16 * u, dy: 16 * u } });
-    if (a.sub) text(ctx, upper(a.sub), W - 40 * u, bands[mid].y + bands[mid].h - 24 * u, { size: 22 * u, family: f.mono, weight: 700, colour: inkOn(cols[mid % cols.length], ink, paper), align: 'right', spacing: 0.15 });
+    const cap = a.t('Caption', a.sub);
+    if (cap) text(ctx, upper(cap), W - 40 * u, bands[mid].y + bands[mid].h - 24 * u, { size: 22 * u, family: f.mono, weight: 700, colour: inkOn(cols[mid % cols.length], ink, paper), align: 'right', spacing: 0.15 });
   },
 };
 

@@ -93,7 +93,7 @@ const DEFAULTS = {
   preset: 'uw3440', cw: 3440, ch: 1440, guides: true, style: 'bloom', v: 2,
   grade: 'none', duoA: '#1d2340', duoB: '#f3c9a6', vignette: 0.25, grain: 0.15,
   title: '', subtitle: '', font: 'helvetica', textPos: 'bl', textSize: 1, textColor: 'white', accent: null,
-  opts: {},
+  opts: {}, upscale: true, texts: {},
 };
 const STORE_KEY = 'mkplanner-wallpaper';
 let S = load();
@@ -135,8 +135,8 @@ async function dbAll() {
 }
 async function dbPut(p) {
   const db = await DB; if (!db) return;
-  const { id, name, blob, on, fx, fy, zoom, order, cutBlob, places, turn } = p;
-  db.transaction('photos', 'readwrite').objectStore('photos').put({ id, name, blob, on, fx, fy, zoom, order, cutBlob, places, turn });
+  const { id, name, blob, on, fx, fy, zoom, order, cutBlob, upBlob, places, turn } = p;
+  db.transaction('photos', 'readwrite').objectStore('photos').put({ id, name, blob, on, fx, fy, zoom, order, cutBlob, upBlob, places, turn });
 }
 async function dbDel(id) { const db = await DB; if (db) db.transaction('photos', 'readwrite').objectStore('photos').delete(id); }
 const persistPhotos = debounce(() => photos.forEach((p, i) => { p.order = i; dbPut(p); }), 400);
@@ -160,11 +160,12 @@ async function addPhoto(blob, name, rec = {}) {
   const p = {
     id: rec.id ?? (crypto.randomUUID?.() ?? String(Math.random()).slice(2)), name, blob, img, w: img.width, h: img.height,
     url: URL.createObjectURL(blob), palette: paletteOf(img), on: rec.on ?? true, fx: rec.fx ?? 0.5, fy: rec.fy ?? 0.5, zoom: rec.zoom ?? 1, order: rec.order ?? photos.length,
-    cutBlob: rec.cutBlob ?? null, cut: null,
+    cutBlob: rec.cutBlob ?? null, cut: null, upBlob: rec.upBlob ?? null, up: null, // up: the AI-upscaled cut-out
     // where the board sits in each scene version (per screen shape), and how it's turned (degrees)
     places: rec.places ?? {}, turn: rec.turn ?? (rec.place?.r ? rec.place.r : undefined),
   };
   if (p.cutBlob) { try { setCut(p, cropAlpha(await decode(p.cutBlob))); } catch { p.cutBlob = null; } }
+  if (p.cut && p.upBlob) { try { p.up = await decode(p.upBlob); } catch { p.upBlob = null; } }
   photos.push(p);
   return p;
 }
@@ -583,6 +584,7 @@ function cropAlpha(img) {
   if (x1 < 0) return c;
   const pad = 2, out = canvas(x1 - x0 + 1 + pad * 2, y1 - y0 + 1 + pad * 2);
   out.getContext('2d').drawImage(c, x0 - pad, y0 - pad, out.width, out.height, 0, 0, out.width, out.height);
+  out.rect = { x: x0 - pad, y: y0 - pad, W: c.width, H: c.height }; // where it sits in the photo
   return out;
 }
 function setStatus(t) { const el = $('cutStatus'); el.textContent = t || ''; el.hidden = !t; }
@@ -593,6 +595,7 @@ function ensureCuts() {
   todo.forEach((p) => { p.cutting = true; });
   cutQueue = cutQueue.then(async () => {
     for (const [i, p] of todo.entries()) {
+      if (!photos.includes(p)) { p.cutting = false; continue; } // removed while it waited
       const label = `Cutting out ${todo.length > 1 ? `photo ${i + 1} of ${todo.length}` : 'your board'}`;
       setStatus(`${label}…`);
       try {
@@ -601,7 +604,7 @@ function ensureCuts() {
           publicPath: BG_PATH, model: 'medium', output: { format: 'image/png' },
           progress: (key, cur, total) => { if (/model|wasm/i.test(key) && total) setStatus(`${label}: downloading the cut-out model, ${Math.round((cur / total) * 100)}% (first time only)`); },
         });
-        p.cutBlob = out; setCut(p, cropAlpha(await decode(out))); dbPut(p);
+        p.cutBlob = out; setCut(p, cropAlpha(await decode(out))); if (photos.includes(p)) dbPut(p);
       } catch (e) {
         p.cutFailed = true; console.error(e);
         setStatus(`Couldn't cut out ${p.name}: ${e.message ?? e}. The scene uses the whole photo instead.`);
@@ -613,11 +616,67 @@ function ensureCuts() {
   });
 }
 
+// ---------- AI upscaling of small cut-outs ----------
+// A board from a small photo (a copy saved from a chat, say) would be stretched and soft on a big screen.
+// Real-ESRGAN's compact model (src/upscale.js) redraws it 4× bigger on the graphics card, once, and the
+// result is kept with the photo. The colours come from the photo itself, so the model sees the board's real
+// surroundings, and the cut-out's edge is enlarged smoothly and laid over it.
+const UPSCALE_BELOW = 2000, UPSCALE_TO = 4000; // cut-outs with a shorter long side get upscaled, to this size at most
+let upscaler = null;
+const srcOf = (p) => (S.upscale && p.up) || p.cut || p.img; // what a scene draws for a photo
+const srcTag = (p) => (S.upscale && p.up ? 'up' : p.cut ? 'cut' : 'photo');
+const needsUpscale = (p) => p.cut && Math.max(p.cut.width, p.cut.height) < UPSCALE_BELOW;
+async function upscaleCut(p, progress) {
+  const cut = p.cut, R = cut.rect;
+  let rgbSrc = cut;
+  const kx = R ? p.img.width / R.W : 0, ky = R ? p.img.height / R.H : 0;
+  if (R && Math.abs(kx - ky) < 0.02 * Math.max(kx, ky)) { // the photo and the cut-out line up (not turned by EXIF)
+    rgbSrc = canvas(cut.width, cut.height);
+    rgbSrc.getContext('2d').drawImage(p.img, R.x * kx, R.y * ky, cut.width * kx, cut.height * ky, 0, 0, cut.width, cut.height);
+  }
+  const up = await upscaler.upscale(rgbSrc, { target: UPSCALE_TO, progress });
+  // the edge: the cut-out's alpha enlarged smoothly, then tightened so it isn't blurry at the new size
+  const a = canvas(up.width, up.height), ax = a.getContext('2d', { willReadFrequently: true });
+  ax.imageSmoothingQuality = 'high'; ax.drawImage(cut, 0, 0, a.width, a.height);
+  const im = ax.getImageData(0, 0, a.width, a.height), d = im.data;
+  for (let i = 3; i < d.length; i += 4) { const t = Math.min(1, Math.max(0, (d[i] / 255 - 0.12) / 0.76)); d[i] = Math.round(t * t * (3 - 2 * t) * 255); }
+  ax.putImageData(im, 0, 0);
+  const ux = up.getContext('2d'); ux.globalCompositeOperation = 'destination-in'; ux.drawImage(a, 0, 0);
+  return up;
+}
+function ensureUpscales() {
+  if (!isScene() || !S.upscale) return;
+  const todo = used().slice(0, 4).filter((p) => needsUpscale(p) && !p.up && !p.upping && !p.upFailed);
+  if (!todo.length) return;
+  todo.forEach((p) => { p.upping = true; });
+  cutQueue = cutQueue.then(async () => {
+    for (const [i, p] of todo.entries()) {
+      if (!photos.includes(p)) { p.upping = false; continue; } // removed while it waited
+      const label = `Sharpening ${todo.length > 1 ? `board ${i + 1} of ${todo.length}` : 'your board'} with AI`;
+      setStatus(`${label}…`);
+      try {
+        upscaler ??= await import('./upscale.js');
+        setStatus(`${label}: loading the upscaler (2.4 MB, first time only)…`);
+        await upscaler.load();
+        p.up = await upscaleCut(p, (f) => setStatus(`${label}: ${Math.round(f * 100)}%`));
+        p.upBlob = await new Promise((r) => p.up.toBlob(r, 'image/png'));
+        if (photos.includes(p)) dbPut(p);
+      } catch (e) {
+        p.upFailed = true; console.error(e);
+        setStatus(`Couldn't upscale ${p.name}: ${e.message ?? e}. The scene uses the cut-out as it is.`);
+        await new Promise((r) => setTimeout(r, 4000));
+      }
+      p.upping = false; draw(); thumbs();
+    }
+    setStatus('');
+  });
+}
+
 const silCache = new Map();
 function silhouette(p, col) { // the cut-out filled with one colour
-  const key = `${p.id}:${p.cut ? 'cut' : 'photo'}:${col}`;
+  const key = `${p.id}:${srcTag(p)}:${col}`;
   if (silCache.has(key)) return silCache.get(key);
-  const src = p.cut ?? p.img, c = canvas(src.width, src.height), x = c.getContext('2d');
+  const src = srcOf(p), c = canvas(src.width, src.height), x = c.getContext('2d');
   x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height);
   if (silCache.size > 24) silCache.delete(silCache.keys().next().value);
   silCache.set(key, c);
@@ -629,8 +688,8 @@ function silhouette(p, col) { // the cut-out filled with one colour
 // (a few flat colours). Made once per photo and look, then kept.
 const lookCache = new Map();
 function boardLook(p, look) {
-  const src = p.cut ?? p.img, cols = (look.colours ?? []).map((c) => (typeof c === 'string' ? rgb(c) : c));
-  const key = `${p.id}:${p.cut ? 'cut' : 'photo'}:${look.kind}:${cols.map(hex).join(',')}:${look.contrast ?? 1}`;
+  const src = srcOf(p), cols = (look.colours ?? []).map((c) => (typeof c === 'string' ? rgb(c) : c));
+  const key = `${p.id}:${srcTag(p)}:${look.kind}:${cols.map(hex).join(',')}:${look.contrast ?? 1}`;
   if (lookCache.has(key)) return lookCache.get(key);
   const k = Math.min(1, 2400 / Math.max(src.width, src.height)), c = canvas(src.width * k, src.height * k);
   const x = c.getContext('2d', { willReadFrequently: true });
@@ -726,7 +785,7 @@ function placements(W, H, area, key, vTilt = 0) {
   const list = used().slice(0, 4), n = list.length;
   const size = opt(S.style, 'boardSize'), tilt = opt(S.style, 'boardTilt') + vTilt;
   const A = area ?? (W >= H ? { x: W * 0.13, y: H * 0.24, w: W * 0.74, h: H * 0.6 } : { x: W * 0.07, y: H * 0.35, w: W * 0.86, h: H * 0.52 });
-  const items = list.map((p) => { const src = p.cut ?? p.img, rot = ((turnOf(p) + tilt) * Math.PI) / 180; return { p, src, rot, tb: turnedBox(src, rot) }; });
+  const items = list.map((p) => { const src = srcOf(p), rot = ((turnOf(p) + tilt) * Math.PI) / 180; return { p, src, rot, tb: turnedBox(src, rot) }; });
   const fitIn = (cw, ch) => items.map((it) => Math.min(cw / it.tb.w, ch / it.tb.h));
   const rowFit = fitIn(A.w / n, A.h), colFit = fitIn(A.w, A.h / n);
   const area2 = (f) => f.reduce((s, k, i) => s + k * k * items[i].tb.w * items[i].tb.h, 0);
@@ -827,12 +886,22 @@ const sceneFonts = {
 };
 function drawScene(ctx, W, H, u, vIdx = versionIdx()) {
   if (!primary()) return;
-  ensureCuts();
+  ensureCuts(); ensureUpscales();
   const { layout, v, id } = sceneVersion(S.style, vIdx), seed = opt(S.style, 'seed') * 31 + 7;
   const pal = primary().boardPal ?? palette(), acc = S.accent ? rgb(S.accent) : accentOf(pal);
   const board = opt(S.style, 'colours') === 'board';
+  // Every word and number a layout draws goes through t(label, default) or list(label, defaults), so it
+  // can be changed on the page. Changes are kept per style and version; the preview lists the boxes.
+  const said = S.texts?.[S.style]?.[id] ?? {}, fields = ctx.canvas === view ? [] : null;
+  const field = (key, def, list) => { if (fields && !fields.some((f) => f.key === key)) fields.push({ key, def, list }); };
   const a = {
     ctx, W, H, u, wide: W >= H, phone: H > W, v, pal, accent: acc,
+    t: (key, def = '') => { const d = String(def ?? ''); field(key, d, false); return said[key] ?? d; },
+    list: (key, defs = []) => {
+      const d = defs.map(String).join('\n'); field(key, d, true);
+      const items = (said[key] ?? d).split('\n').map((x) => x.trim()).filter(Boolean);
+      return items.length ? items : [''];
+    },
     title: S.title.trim(), sub: S.subtitle.trim(), opt: (k) => opt(S.style, k), dense: opt(S.style, 'amount') / 0.6,
     cols: (list) => (board ? recolour(list, pal, acc) : list.map((c) => (typeof c === 'string' ? rgb(c) : c))),
     boardCols: (n) => boardColours(pal, acc, n), fonts: sceneFonts, img: IMG,
@@ -867,6 +936,7 @@ function drawScene(ctx, W, H, u, vIdx = versionIdx()) {
   a.boards = (fx) => drawBoards(ctx, W, H, pl, fx);
   a.r = rng(seed + 1);
   ctx.save(); layout.draw(a); ctx.restore();
+  if (fields) { sceneFields = { style: S.style, id, fields }; syncSceneText(); }
 }
 
 // Small previews of each version on the current screen shape and photos.
@@ -948,6 +1018,52 @@ function refreshPalette() {
 
 function changed() { save(); draw(); if (isScene()) thumbs(); }
 
+// ---------- the words in the current scene version ----------
+let sceneFields = null, sceneTextKey = '';
+function syncSceneText() {
+  const box2 = $('sceneText'), f = sceneFields;
+  const show = isScene() && !!primary() && !!f?.fields.length && f.style === S.style;
+  box2.hidden = !show;
+  if (!show) { sceneTextKey = ''; return; }
+  const store = () => (((S.texts ??= {})[f.style] ??= {})[f.id] ??= {});
+  const said = S.texts?.[f.style]?.[f.id] ?? {};
+  const key = `${f.style}:${f.id}:${f.fields.map((x) => x.key).join('|')}`;
+  if (key !== sceneTextKey) { // a different version or set of words: build the boxes again
+    sceneTextKey = key; box2.textContent = '';
+    const head = document.createElement('div'); head.className = 'st-head';
+    const h = document.createElement('h3'); h.textContent = 'Words in this version';
+    const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'btn small'; reset.textContent = 'Reset';
+    reset.title = 'Put back all the original words of this version';
+    reset.onclick = () => { if (S.texts?.[f.style]) delete S.texts[f.style][f.id]; sceneTextKey = ''; changed(); };
+    head.append(h, reset); box2.append(head);
+    for (const fd of f.fields) {
+      const row = document.createElement('label'); row.className = 'st-field'; row.dataset.key = fd.key;
+      const lab = document.createElement('span'); lab.textContent = fd.key;
+      const long = fd.list || fd.def.length > 34 || fd.def.includes('\n');
+      const el = document.createElement(long ? 'textarea' : 'input');
+      if (long) el.rows = fd.list ? Math.min(8, Math.max(2, fd.def.split('\n').length)) : 2; else el.type = 'text';
+      el.autocomplete = 'off'; el.spellcheck = false;
+      if (fd.list) el.placeholder = 'One per line';
+      const undo = document.createElement('button'); undo.type = 'button'; undo.className = 'st-undo'; undo.textContent = '↺';
+      undo.title = 'Put back the original'; undo.setAttribute('aria-label', `Put back the original ${fd.key}`);
+      el.oninput = () => {
+        const cur = sceneFields?.fields.find((x) => x.key === fd.key)?.def ?? fd.def;
+        if (el.value === cur) delete store()[fd.key]; else store()[fd.key] = el.value;
+        changed();
+      };
+      undo.onclick = (e) => { e.preventDefault(); delete store()[fd.key]; changed(); };
+      row.append(lab, el, undo); box2.append(row);
+    }
+  }
+  for (const row of box2.querySelectorAll('.st-field')) { // fill in the current words (defaults can follow the title)
+    const fd = f.fields.find((x) => x.key === row.dataset.key), el = row.querySelector('input, textarea');
+    const changedHere = fd.key in said;
+    if (document.activeElement !== el) el.value = changedHere ? said[fd.key] : fd.def;
+    row.classList.toggle('changed', changedHere);
+    row.querySelector('.st-undo').hidden = !changedHere;
+  }
+}
+
 function buildStyleOpts() {
   const wrap = $('styleOpts'); wrap.textContent = '';
   if (isScene() && versionList().length) {
@@ -1021,7 +1137,9 @@ function syncStyles() {
   const photoHead = [...wrap.querySelectorAll('.style-head')][1];
   if (isScene() && photoHead) wrap.insertBefore(optsEl, photoHead); else wrap.after(optsEl);
   for (const el of document.querySelectorAll('.overlay-only')) el.hidden = isScene();
+  for (const el of document.querySelectorAll('.scene-only')) el.hidden = !isScene();
   $('sceneNote').hidden = !isScene();
+  syncSceneText();
   $('hint').textContent = isScene() ? 'Drag a board to move it. Drag a corner handle to resize it and the round handle to turn it (or scroll / pinch to resize). Tap a board to pick it.' : 'Drag the picture to move it, scroll or pinch to zoom.';
   if (!isScene()) setStatus('');
 }
@@ -1054,6 +1172,7 @@ function bindControls() {
   syncSize();
 
   $('guides').checked = S.guides; $('guides').onchange = () => { S.guides = $('guides').checked; changed(); };
+  $('upscale').checked = S.upscale; $('upscale').onchange = () => { S.upscale = $('upscale').checked; changed(); };
   const simple = { grade: 'value', vignette: 'value', grain: 'value', title: 'value', subtitle: 'value', font: 'value', textPos: 'value', textSize: 'value', duoA: 'value', duoB: 'value' };
   for (const [id, prop] of Object.entries(simple)) {
     const el = $(id); el[prop] = S[id];
@@ -1073,7 +1192,7 @@ function bindControls() {
   syncTc();
 
   $('reset').onclick = () => {
-    const keep = { preset: S.preset, cw: S.cw, ch: S.ch, title: S.title, subtitle: S.subtitle };
+    const keep = { preset: S.preset, cw: S.cw, ch: S.ch, title: S.title, subtitle: S.subtitle, upscale: S.upscale, texts: S.texts };
     S = { ...structuredClone(DEFAULTS), ...keep };
     photos.forEach((p) => { p.fx = 0.5; p.fy = 0.5; p.zoom = 1; p.places = {}; p.turn = undefined; });
     for (const [id, prop] of Object.entries(simple)) $(id)[prop] = S[id];
@@ -1211,4 +1330,4 @@ for (const r of (await dbAll()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)))
   try { await addPhoto(r.blob, r.name, r); } catch { dbDel(r.id); }
 }
 refreshPhotos();
-window.__wp = { get S() { return S; }, handles: () => { const h = handleSpots(); return h && { corners: h.corners, rotate: h.rotate }; }, photos: () => photos, render, size, addFiles, versions: (st) => versionList(st) };
+window.__wp = { get S() { return S; }, handles: () => { const h = handleSpots(); return h && { corners: h.corners, rotate: h.rotate }; }, photos: () => photos, render, size, addFiles, versions: (st) => versionList(st), fields: () => sceneFields };

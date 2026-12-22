@@ -39,6 +39,24 @@ The page's own options apply to every version: board size, board tilt, "This ver
 (each colour takes a hue from the board and keeps its own lightness), the decoration amount and Shuffle. Each scene also
 sets the title and second line from the page into its design.
 
+### Words people can change
+
+Every word and number a version draws can be changed on the page, under "Words in this version", and the page keeps the
+changes per style and version id (`S.texts[style][versionId][label]`). So a layout never draws text straight from a string:
+
+- One piece of text: `a.t(label, default)` returns what was typed, or the default. The label (`'Headline'`, `'Price'`,
+  `` `Spec ${i + 1}` ``) is what the page shows beside the box and must be unique within the layout.
+- A list (menu items, ticker words, a boot log): `a.list(label, defaults)` returns an array. The page shows it as one box
+  with one item per line.
+- The page's title and second line are defaults, not the final text: `a.t('Headline', a.title || v.headline)`. Change the
+  case after `a.t` (`upper(a.t(…))`) when the design always sets that spot in capitals.
+- Call `a.t` only where the text is drawn (inside the branch that draws it), so the page lists only words that are visible.
+- A number that drives a shape (a battery ring, a chart, a meter, a stat bar) is read back from the text with `parseFloat`
+  and clamped, so the shape follows what was typed.
+- Give text a `maxW` (or `fit`) wherever a longer word would run into something, so it shrinks instead.
+- Texture stays automatic and isn't listed: ruler ticks and grid references, dimension figures, chart axis numbers,
+  barcodes, keycap legends and other marks that only read as pattern.
+
 ## Layouts and their parameters
 
 ### Hyper bloom (`bloom`, `src/scenes/bloom.js`)
@@ -122,5 +140,6 @@ sets the title and second line from the page into its design.
    parameters, so nothing repeats last month's version exactly.
 3. A layout has to work on any screen shape: ultrawide (21:9 and 32:9), 16:9 and phones. On a phone, keep text and busy
    detail below the lock screen clock (`clockLine(a)`, the top 27%). Size things with `u` (a thousandth of the short side).
-4. Render every version at 3440 × 1440, 1920 × 1080 and a phone size such as 1320 × 2868, look at each one, and fix
+4. Every word and number in a new layout goes through `a.t` or `a.list` (see "Words people can change" above).
+5. Render every version at 3440 × 1440, 1920 × 1080 and a phone size such as 1320 × 2868, look at each one, and fix
    anything that overlaps the board, runs off screen or is hard to read before opening the pull request.
