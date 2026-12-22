@@ -8,7 +8,7 @@ on:
     - cron: '7 8,20 * * *'   # twice a day: 7:07 am and 7:07 pm Sydney summer time
   workflow_dispatch:
   push:
-    branches: [claude/project-thread-2xk1gy, claude/project-thread-oz8iy8]
+    branches: [claude/project-thread-2xk1gy]
     paths: ['tools/update-news.mjs', 'src/news-lib.js', '.github/workflows/news.yml']
 
 concurrency:

@@ -19,6 +19,7 @@ assert.equal(atom.url, 'https://prototypist.net/blogs/j/open-day');
 assert.equal(atom.at, '2026-10-26T09:55:28.000Z');
 assert.equal(atom.summary, 'Come and visit .');
 assert.equal(atom.author, 'Jae Flynn');
+assert.equal(parseFeed('<entry><published>2026-10-26T09:55:28+00:00</published><link rel="alternate" href="https://prototypist.net/k"/><title>Keyboards</title><summary type="html"><![CDATA[<p>Log in?</p><p><a class="read-more" href="/k">More</a></p>]]></summary></entry>', sourceOf('prototypist'))[0].summary, 'Log in?');
 
 // Keebpedia's news page
 const [kp] = parseKeebpedia(`<article class="news-card"><figure><a href="/news/x"><img alt="A &gt; B" loading="lazy" srcSet="/a 1w" src="/_next/image?url=%2Fnews%2Fx.webp&amp;w=1600&amp;q=75"></a></figure>

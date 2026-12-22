@@ -3,6 +3,7 @@
 .story h2 a { color: inherit; text-decoration: none; }
 .story h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
 .story .pic { aspect-ratio: 16 / 9; overflow: hidden; }
+.story .pic span { font: 400 26px/1.1 var(--pixel); color: var(--muted); text-transform: uppercase; text-align: center; padding: 0 16px; }
 .story .meta { align-items: center; font-size: 12px; }
 .story .overview { color: var(--muted); }
 .story .chips { margin-top: auto; padding-top: 4px; }

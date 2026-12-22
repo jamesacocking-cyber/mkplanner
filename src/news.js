@@ -33,9 +33,12 @@ const isNew = (i) => since && Date.parse(i.added) > since;
 
 const link = (i, ...kids) => el('a', { href: i.url, target: '_blank', rel: 'noopener' }, ...kids);
 function card(i, lead) {
+  // no picture, or one that won't load: the site's name in its place
+  const name = () => el('span', {}, sourceOf(i.source).name);
   const pic = i.image && el('img', { src: i.image, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' });
-  const box = pic && el('a', { class: 'pic', href: i.url, target: '_blank', rel: 'noopener', tabindex: '-1', 'aria-hidden': 'true' }, pic);
-  if (pic) pic.addEventListener('error', () => box.remove());
+  if (pic) pic.addEventListener('error', () => pic.replaceWith(name()));
+  const box = el('a', { class: 'pic', href: i.url, target: '_blank', rel: 'noopener', tabindex: '-1', 'aria-hidden': 'true' }, pic || name());
+  const chips = i.topics.filter((t) => t !== 'switches' || !i.topics.includes('tactile'));
   return el('article', { class: `sw story${lead ? ' lead' : ''}` }, box,
     el('div', { class: 'body' },
       el('div', { class: 'meta' },
@@ -45,7 +48,7 @@ function card(i, lead) {
         el('span', {}, kindOf(i))),
       el('h2', {}, link(i, i.title)),
       i.summary && el('p', { class: 'overview' }, i.summary),
-      i.topics.length ? el('ul', { class: 'chips', 'aria-label': 'Topics' }, i.topics.map((t) => el('li', {}, topicOf(t).label))) : null));
+      chips.length ? el('ul', { class: 'chips', 'aria-label': 'Topics' }, chips.map((t) => el('li', {}, topicOf(t).label))) : null));
 }
 const pick = (p) => el('article', { class: 'sw story pick' }, el('div', { class: 'body' },
   el('div', { class: 'meta' }, el('span', {}, p.source), el('time', { datetime: p.at }, fmt(p.at)), el('span', {}, p.kind)),

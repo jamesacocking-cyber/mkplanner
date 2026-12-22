@@ -136,7 +136,7 @@ export const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) =
   const n = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : Number(e.slice(1));
   return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : '';
 });
-const plain = (html) => decode(html.replace(/<(script|style|figcaption)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const plain = (html) => decode(html.replace(/<a\b[^>]*class="[^"]*read-?more[^"]*"[^>]*>[\s\S]*?<\/a>/gi, ' ').replace(/<(script|style|figcaption)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 export function shorten(text, max = 200) {
   const t = text.replace(/\s*…\s*read more$/i, '').replace(/\s*(\[…\]|\[\.\.\.\])\s*$/, '…').replace(/\s*The post .{0,200} appeared first on .*$/, '').trim();
   if (t.length <= max) return t;
