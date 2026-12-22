@@ -8,6 +8,7 @@
     ['viewer.html', '3D keycap viewer'],
     ['switches.html', 'New tactile switches'],
     ['groupbuys.html', 'Group buys'],
+    ['news.html', 'Keyboard news'],
     ['planner.html', 'Build planner'],
     ['ec.html', 'EC builder'],
     ['wallpaper.html', 'Wallpapers'],

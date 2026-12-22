@@ -6,6 +6,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **Wallpaper creator** (`wallpaper.html`): make desktop and phone wallpapers from photos of my boards. See [Wallpaper creator](#wallpaper-creator).
 - **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
 - **EC builder** (`ec.html`, was `dynacap.html`): pick DynaCap or MetaPulse, then for one of my boards or any board I search for, whether there's a plate file for that system, how many housings it needs, which EC PCB fits and where it's in stock, and the cost of the parts, plate and PCB in AUD. See [EC builder](#ec-builder).
+- **Keyboard news** (`news.html`): news, reviews and commentary outside of group buys, with what's relevant to me first. See [Keyboard news](#keyboard-news).
 - **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with dates, prices in AUD, where to buy and the organiser's latest update. See [Group buy tracker](#group-buy-tracker).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
@@ -138,6 +139,17 @@ The same set from several sources becomes one card (matched on profile, name and
 The tracker also shows **From your Discord feed**: announcements from the keyboard servers I follow into my own Discord server (with Discord's **Follow** button on a server's announcements channel). A bot in my server reads every channel it can see every 3 hours (`.github/workflows/discord.yml`, `tools/update-discord.mjs`) and saves the last 120 days to `data/discord/announcements.json`. Only messages that arrived from a followed channel are saved, so anything typed in the server itself stays private. Each announcement is tagged (group buy, restock, interest check, shipping, sale, giveaway), and tracker cards that an announcement names get a "Discord" line linking to it.
 
 Setup: create an application in the Discord Developer Portal, turn on **Message Content Intent** on its Bot page, invite it to the server with **View Channels** and **Read Message History** (OAuth2 → URL Generator, scope `bot`), and save its token as the `DISCORD_BOT_TOKEN` repository secret. Without the secret the Action does nothing. `node tools/test-discord.mjs` checks the message handling.
+
+## Keyboard news
+
+`news.html` gathers keyboard news, reviews, commentary and forum discussion, and leaves out group buys, interest checks, pre-orders, raffles and sales (a group buy in trouble still counts as news).
+
+- **Sources** (`SOURCES` in `src/news-lib.js`): the feeds of KBD.news, Alexotos, ThereminGoat, proto[Typist], matt3o, Snacks & Clacks, Tom's Hardware, PC Gamer, TechRadar, Hackaday and KeebTalk, and Keebpedia's news page. Only the headline, a short extract, the picture's address and the link are saved.
+- **For you**: each story gets points for the topics it mentions (`TOPICS`: my boards, EC, tactiles, GMK/MTNU/DCS, security, shops and industry, makers, TKL and 60%…), in full for the title and half for the extract, and loses some for magnetic gaming boards, artisans, low profile and split boards. Three points or more is "For you". **Read first** is the most relevant of the last three weeks, newer ones favoured.
+- **Longer reads**: hand-picked in `data/news/picks.json`, each with why it's relevant.
+- "New" marks stories published since the last visit (saved in this browser).
+
+`.github/workflows/news.yml` runs `tools/update-news.mjs` twice a day and keeps four months of stories. A site that can't be read keeps its earlier stories and is named in the footer. `node tools/test-news.mjs` checks the logic.
 
 ## Wallpaper creator
 

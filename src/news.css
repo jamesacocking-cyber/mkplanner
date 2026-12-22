@@ -1,0 +1,18 @@
+/* Keyboard news (news.html). Builds on hub.css and skin.css. */
+.story h2 { font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+.story h2 a { color: inherit; text-decoration: none; }
+.story h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.story .pic { aspect-ratio: 16 / 9; overflow: hidden; }
+.story .meta { align-items: center; font-size: 12px; }
+.story .overview { color: var(--muted); }
+.story .chips { margin-top: auto; padding-top: 4px; }
+.firsts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.story.lead { border-top: 4px solid var(--accent) !important; }
+.story.lead h2 { font-size: 21px; letter-spacing: -.01em; }
+h2.section { margin-bottom: 18px; }
+#controls { margin-top: 24px; }
+#controls + #first h2.section, #latest h2.section { margin-top: 28px; }
+.pick .overview { color: var(--text); }
+#more { margin: 18px auto 0; display: block; }
+#more[hidden] { display: none; }
+@media (max-width: 1100px) { .firsts { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }

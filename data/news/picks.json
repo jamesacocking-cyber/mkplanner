@@ -1,0 +1,41 @@
+{
+  "about": "Hand-picked longer reads for the Keyboard news page, each read before it was added. `why` says why it is relevant to James. A pick with `until` stops showing after that date.",
+  "picks": [
+    {
+      "title": "Keychron warns of malware in official Assist and QMK Toolbox downloads",
+      "url": "https://www.guru3d.com/story/keychron-warns-of-malware-in-official-assist-and-qmk-toolbox-downloads",
+      "source": "Guru3D", "at": "2026-12-21", "kind": "Security", "until": "2027-01-31",
+      "why": "Worth a check if you flash your own firmware: copies of QMK Toolbox downloaded through Keychron's Launcher links from 5 to 9 December may have been malicious."
+    },
+    {
+      "title": "Boards and Burnout: Surviving 2025 and Building a Better 2026 for Keyboards",
+      "url": "https://prototypist.net/blogs/jaes_ramblings/boards-and-burnout-surviving-2025-and-building-a-better-2026-for-keyboards",
+      "source": "proto[Typist]", "at": "2026-01-03", "kind": "Commentary",
+      "why": "A vendor's own account of group buy fatigue, dead stock and shipping costs, which explains a lot about what shops now choose to run."
+    },
+    {
+      "title": "DIY Dynacap Disappointments",
+      "url": "https://www.keebtalk.com/t/diy-dynacap-disappointments/23689",
+      "source": "KeebTalk", "at": "2025-12-31", "kind": "Discussion",
+      "why": "Read before an EC build: loose sliders and rattly 2u stabilisers, with replies (one from DynaCap) putting much of it down to domes that don't sit flat in the housings."
+    },
+    {
+      "title": "Best-selling keyboard switches of November 2026",
+      "url": "https://kbd.news/Best-selling-keyboard-switches-of-November-2026-2945.html",
+      "source": "KBD.news", "at": "2026-12-07", "kind": "Data",
+      "why": "Four tactiles made the overall top ten, led by the Akko Penguin Silent, and the gap to linears is slowly closing."
+    },
+    {
+      "title": "PFF and PBS: It's a Penguin Party!",
+      "url": "https://matt3o.com/pff-and-pbs-its-a-penguin-party/",
+      "source": "matt3o", "at": "2026-03-23", "kind": "Commentary",
+      "why": "The designer of MTNU on two newer profiles: PBS for normal switches, and PFF for low profile ones."
+    },
+    {
+      "title": "Visiting GMK",
+      "url": "https://kbd.news/Visiting-GMK-1520.html",
+      "source": "KBD.news", "at": "2022-07-03", "kind": "Feature",
+      "why": "Oblotzky's tour of the factory behind your GMK sets. It's from 2022, so treat the lead times as history, but it shows how a set gets moulded and sorted."
+    }
+  ]
+}

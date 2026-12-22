@@ -1,0 +1,191 @@
+// Keyboard news: where it is read from, what is left out, and why a story is relevant to James.
+// Shared by tools/update-news.mjs (reads the sources), src/news.js (the page) and the hub.
+
+// type: 'feed' is RSS or Atom; 'keebpedia' is its news page, which has no feed.
+// `about: true` keeps only stories that are about keyboards, for sites that cover other things too.
+export const SOURCES = [
+  { id: 'kbdnews', name: 'KBD.news', kind: 'News', type: 'feed', url: 'https://kbd.news/rss.xml', site: 'https://kbd.news/' },
+  { id: 'keebpedia', name: 'Keebpedia', kind: 'News', type: 'keebpedia', url: 'https://keebpedia.com/news', site: 'https://keebpedia.com/news' },
+  { id: 'alexotos', name: 'Alexotos', kind: 'Review', type: 'feed', url: 'https://www.alexotos.com/feed/', site: 'https://www.alexotos.com/', about: true, base: 2 },
+  { id: 'theremingoat', name: 'ThereminGoat', kind: 'Review', type: 'feed', url: 'https://www.theremingoat.com/blog?format=rss', site: 'https://www.theremingoat.com/', base: 2 },
+  { id: 'prototypist', name: 'proto[Typist]', kind: 'Commentary', type: 'feed', url: 'https://prototypist.net/blogs/jaes_ramblings.atom', site: 'https://prototypist.net/blogs/jaes_ramblings', about: true, base: 2 },
+  { id: 'matt3o', name: 'matt3o', kind: 'Commentary', type: 'feed', url: 'https://matt3o.com/rss.xml', site: 'https://matt3o.com/', about: true, base: 2 },
+  { id: 'snacksclacks', name: 'Snacks & Clacks', kind: 'Review', type: 'feed', url: 'https://snacksclacks.com/feed/', site: 'https://snacksclacks.com/', about: true, base: 1 },
+  { id: 'tomshardware', name: "Tom's Hardware", kind: 'News', type: 'feed', url: 'https://www.tomshardware.com/feeds/tag/mechanical-keyboards', site: 'https://www.tomshardware.com/peripherals/mechanical-keyboards', about: true },
+  { id: 'pcgamer', name: 'PC Gamer', kind: 'News', type: 'feed', url: 'https://www.pcgamer.com/feeds/tag/gaming-keyboards', site: 'https://www.pcgamer.com/hardware/gaming-keyboards/', about: true },
+  { id: 'techradar', name: 'TechRadar', kind: 'News', type: 'feed', url: 'https://www.techradar.com/au/feeds/tag/keyboards', site: 'https://www.techradar.com/computing/keyboards', about: true },
+  { id: 'hackaday', name: 'Hackaday', kind: 'News', type: 'feed', url: 'https://hackaday.com/tag/keyboard/feed/', site: 'https://hackaday.com/tag/keyboard/', about: true },
+  { id: 'keebtalk', name: 'KeebTalk', kind: 'Discussion', type: 'feed', url: 'https://www.keebtalk.com/latest.rss', site: 'https://www.keebtalk.com/', forum: true },
+];
+export const sourceOf = (id) => SOURCES.find((s) => s.id === id);
+
+// Why a story might matter to James: his boards, what he buys and builds, and the things that
+// affect everyone in the hobby. `points` count in full for the title and half for the summary.
+export const TOPICS = [
+  { id: 'boards', label: 'Your boards', points: 5, re: /\bpangea\b|\bbowl keyboards?\b|\bneo ?65\b|\bae ?boards?\b|\bconstellation\b/i },
+  { id: 'ec', label: 'EC', points: 4, re: /electro-?\s?capacitive|\btopre\b|\brealforce\b|\bhhkb\b|\bdynacap\b|\bmetapulse\b|\bcipulot\b/i, cased: /\bEC\b/ },
+  { id: 'tactile', label: 'Tactile switches', points: 4, re: /\btactiles?\b|best-selling keyboard switches/i },
+  { id: 'gmk', label: 'GMK, MTNU and DCS', points: 4, re: /\bGMK\b|\bMTNU\b|\bDCS\b|\bsignature plastics\b|\bpenguin belly/i },
+  { id: 'safety', label: 'Security', points: 5, re: /\bmalware\b|\bvulnerabilit|\bsecurity (flaw|hole|issue|warning)|\bsoftware flaw\b|\bhacked\b|\bcompromised\b|\brecall(s|ed)?\b/i },
+  { id: 'industry', label: 'Shops and industry', points: 3, re: /\btariffs?\b|\bbankrupt|\binsolven|\bfinancial (trouble|difficult)|\brefunds?\b|\bclos(es|ing) (down|its|up shop)\b|\blast day\b|\bshut(s|ting)? down\b|\bdiscontinued\b|\blead times?\b|\bburnout\b|\bfactory\b/i },
+  { id: 'switches', label: 'Switches', points: 2, re: /\bswitch(es)?\b/i },
+  { id: 'size', label: 'TKL and 60%', points: 2, re: /\bTKL\b|\btenkeyless\b|\b60 ?%|\b80 ?%|\bneo ?(60|80)\b/i },
+  { id: 'makers', label: 'Makers you follow', points: 3, re: /\bqwertykeys\b|\bneo ?\d{2}\w*\b|\bmode (designs|envoy|prologue|sonnet)\b|\bgeon\b|\bswagkeys\b|\bkbdfans\b|\bomnitype\b|\bcannonkeys\b|\bnovelkeys\b|\bmilktooth\b|\bunikeys\b|\bkeebz ?n ?cables\b|\bswitchkeys\b|\boblotzky\b|\bmatt3o\b/i },
+  { id: 'firmware', label: 'QMK and firmware', points: 2, re: /\bQMK\b|\bfirmware\b/i, cased: /\bVIAL?\b/ },
+  { id: 'australia', label: 'Australia', points: 3, re: /\baustralian?\b|\bsydney\b|\bmelbourne\b/i },
+];
+export const topicOf = (id) => TOPICS.find((t) => t.id === id);
+
+// Outside what James is into: magnetic gaming boards, artisans, low profile and tiny or split boards.
+const LESS = [
+  [3, /\b(hall effect|magnetic|TMR|HE\d*|rapid trigger|8 ?khz)\b/i],
+  [3, /\bartisans?\b/i],
+  [2, /\blow[- ]profile\b|\bchoc\b|\bsplit\b|\bmacro ?pads?\b|\bkeypad\b|\b40 ?%|\bgaming\b/i],
+];
+
+// Group buys have their own page, and sales aren't news. A buy in trouble still is.
+const TRADE = /\bgroup[- ]buys?\b|\[(GB|IC|PO|WTB|WTS|WTT|H|W)\]|\binterest check\b|\bpre-?orders?\b|\braffles?\b|\bupcoming:/i;
+const DEALS = /\bdeals?\b|\bblack friday\b|\bcyber monday\b|\bprime day\b|\bhalf[- ]price\b|\b(now|just|only|for) (just )?(usd ?|[$£€])\d|(usd ?|[$£€])\d+ off\b|\d+ ?(%|percent) off\b|\blowest[- ]ever\b|\ball-time low\b|\bchristmas sale\b|\bgiveaway\b/i;
+const OTHER = /\bmouse\b|\bmice\b|\bdesk ?(mat|pad)s?\b|\bheadsets?\b|\bhow to buy\b/i;
+const ABOUT = /\bkeyboards?\b|\bkeycaps?\b|\bkeebs?\b|\bmechanical switch|\btactile|\bQMK\b|\bTKL\b|\b\d{2} ?% board/i;
+const FORUM_SKIP = /classified|group buys?|interest check|vendor|artisan|site feedback|introduc/i;
+
+export function wanted(item) {
+  const src = sourceOf(item.source);
+  if (!src || !item.title || !item.url || !item.at) return false;
+  const { points } = relevance(item, { trouble: true });
+  if (TRADE.test(item.title) && !points) return false;
+  if (DEALS.test(item.title)) return false;
+  if (OTHER.test(item.title) && !ABOUT.test(item.title)) return false;
+  if (item.section === 'Events' && src.type === 'keebpedia') return false;
+  if (src.about && !ABOUT.test(`${item.title} ${item.summary ?? ''}`)) return false;
+  // a forum has far more threads than news: keep only those about something James cares about
+  if (src.forum && (FORUM_SKIP.test(item.section ?? '') || relevance(item).points < FOR_YOU)) return false;
+  return true;
+}
+
+export const FOR_YOU = 3;
+const mentions = (topic, text) => topic.re.test(text) || !!topic.cased?.test(text); // `cased`: EC and VIA, but not "ec" or "via"
+
+// { points, topics: [ids] }. With `trouble`, counts only security and industry topics.
+export function relevance(item, { trouble = false } = {}) {
+  let points = trouble ? 0 : sourceOf(item.source)?.base ?? 0;
+  const topics = [];
+  for (const t of TOPICS) {
+    if (trouble && !['safety', 'industry'].includes(t.id)) continue;
+    const inTitle = mentions(t, item.title);
+    if (!inTitle && !mentions(t, item.summary ?? '')) continue;
+    topics.push(t.id);
+    points += inTitle ? t.points : t.points / 2;
+  }
+  if (!trouble) for (const [n, re] of LESS) if (re.test(item.title)) points -= n;
+  return { points, topics };
+}
+
+export const kindOf = (item) => {
+  const base = sourceOf(item.source)?.kind ?? 'News';
+  if (base === 'Discussion' || base === 'Commentary') return base;
+  return /\breview(ed)?\b|\bhands[- ]on\b/i.test(item.title) ? 'Review' : base === 'Review' ? 'Article' : base;
+};
+
+const titleKey = (t) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
+
+// New readings over old ones, newest first. The same headline from two places is listed once,
+// and a forum thread gives way to the article it is about.
+export function mergeNews(old, fresh, now = new Date(), { days = 120, max = 300 } = {}) {
+  const byUrl = new Map(old.map((i) => [i.url, i]));
+  for (const i of fresh) byUrl.set(i.url, { ...byUrl.get(i.url), ...i });
+  const cutoff = now.getTime() - days * 864e5;
+  const seen = new Map();
+  const list = [...byUrl.values()]
+    .filter((i) => wanted(i) && Date.parse(i.at) >= cutoff && Date.parse(i.at) <= now.getTime() + 864e5)
+    .sort((a, b) => Number(!!sourceOf(a.source).forum) - Number(!!sourceOf(b.source).forum) || a.at.localeCompare(b.at));
+  for (const i of list) if (!seen.has(titleKey(i.title))) seen.set(titleKey(i.title), i);
+  return [...seen.values()].sort((a, b) => b.at.localeCompare(a.at) || a.url.localeCompare(b.url)).slice(0, max);
+}
+
+// The few to read first: most relevant, with a point off for every four days of age.
+export function leads(items, now = new Date(), n = 3) {
+  const picked = [];
+  const ranked = items
+    .map((i) => ({ i, age: (now - Date.parse(i.at)) / 864e5, points: relevance(i).points }))
+    .filter((r) => r.age <= 21 && r.points >= FOR_YOU && kindOf(r.i) !== 'Discussion')
+    .sort((a, b) => (b.points - b.age / 4) - (a.points - a.age / 4));
+  for (const { i } of ranked) {
+    if (picked.length === n) break;
+    if (picked.filter((p) => p.source === i.source).length < 2) picked.push(i); // not all from one site
+  }
+  return picked;
+}
+
+// --- reading the sources ---
+
+const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”' };
+export const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+  if (e[0] !== '#') return NAMED[e.toLowerCase()] ?? m;
+  const n = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : Number(e.slice(1));
+  return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : '';
+});
+const plain = (html) => decode(html.replace(/<(script|style|figcaption)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+export function shorten(text, max = 200) {
+  const t = text.replace(/\s*(\[…\]|\[\.\.\.\])\s*$/, '…').replace(/\s*The post .{0,200} appeared first on .*$/, '').trim();
+  if (t.length <= max) return t;
+  return t.slice(0, max).replace(/\s+\S*$/, '').replace(/[\s,;:.–—-]+$/, '') + '…';
+}
+const https = (u, base) => {
+  try { const x = new URL(decode(u.trim()), base); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : null; } catch { return null; }
+};
+const iso = (s) => { const d = new Date(s ?? ''); return Number.isNaN(d.getTime()) ? null : d.toISOString(); };
+const canonical = (u) => { const x = new URL(u); for (const k of [...x.searchParams.keys()]) if (/^utm_/.test(k)) x.searchParams.delete(k); x.hash = ''; return x.href; };
+
+export function parseFeed(xml, source) {
+  const out = [];
+  for (const [, , block] of xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+    const raw = (tag) => {
+      const m = block.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`));
+      if (!m) return '';
+      const c = m[1].match(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/);
+      return c ? c[1] : decode(m[1]);
+    };
+    const link = raw('link').trim() || block.match(/<link\b[^>]*rel="alternate"[^>]*href="([^"]+)"/)?.[1] || block.match(/<link\b[^>]*href="([^"]+)"/)?.[1] || '';
+    const url = https(link, source.site);
+    const at = iso(raw('pubDate') || raw('published') || raw('updated'));
+    const title = plain(raw('title'));
+    if (!url || !at || !title) continue;
+    const desc = raw('description') || raw('summary');
+    const body = raw('content:encoded') || raw('content') || desc;
+    const pic = block.match(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*url="([^"]+)"/)?.[1]
+      ?? body.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1] ?? desc.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
+    const section = source.forum ? plain(raw('category')) : '';
+    out.push(clean({
+      url: canonical(url), title, source: source.id, at,
+      summary: shorten(plain(desc) || plain(body)),
+      image: pic ? https(pic, source.site) : null,
+      author: plain(raw('dc:creator') || block.match(/<author>\s*<name>([\s\S]*?)<\/name>/)?.[1] || ''),
+      section,
+    }));
+  }
+  return out;
+}
+
+export function parseKeebpedia(html, source) {
+  const out = [];
+  for (const [, block] of html.matchAll(/<article\b[^>]*class="[^"]*news-card[^"]*"[^>]*>([\s\S]*?)<\/article>/g)) {
+    const head = block.match(/<h[23][^>]*>\s*<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+    const at = iso(block.match(/<time\b[^>]*datetime="([^"]+)"/i)?.[1]);
+    if (!head || !at) continue;
+    const pic = block.match(/<img\b[^>]*\ssrc="([^"]+)"/)?.[1];
+    // their image resizer's address holds the picture's own address
+    const file = pic && decode(pic).match(/[?&]url=([^&]+)/)?.[1];
+    out.push(clean({
+      url: https(head[1], source.site), title: plain(head[2]), source: source.id, at,
+      summary: shorten(plain(block.match(/<\/h[23]>\s*<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '')),
+      image: pic ? https(file ? decodeURIComponent(file) : pic, source.site) : null,
+      section: plain(block.match(/class="news-category"[^>]*>([\s\S]*?)</)?.[1] ?? ''),
+    }));
+  }
+  return out;
+}
+
+const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== ''));
+export const parseSource = (text, source) => (source.type === 'keebpedia' ? parseKeebpedia : parseFeed)(text, source);
