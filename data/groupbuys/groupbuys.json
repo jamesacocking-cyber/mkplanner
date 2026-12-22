@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-22T08:05:57.867Z",
+ "checkedAt": "2026-12-22T08:37:05.551Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93425,
@@ -84,7 +84,7 @@
    "listings": [
     {
      "shop": "Bowl Keyboards",
-     "region": null,
+     "region": "US",
      "url": null,
      "price": null,
      "currency": null,
@@ -120,7 +120,7 @@
    "listings": [
     {
      "shop": "Bowl Keyboards",
-     "region": null,
+     "region": "US",
      "url": null,
      "price": null,
      "currency": null,
@@ -156,7 +156,7 @@
    "listings": [
     {
      "shop": "Bowl Keyboards",
-     "region": null,
+     "region": "US",
      "url": null,
      "price": null,
      "currency": null,
@@ -408,7 +408,7 @@
    "listings": [
     {
      "shop": "Unikeys",
-     "region": null,
+     "region": "CA",
      "url": null,
      "price": null,
      "currency": null,
@@ -912,7 +912,7 @@
     },
     {
      "shop": "GMK",
-     "region": null,
+     "region": "DE",
      "url": null,
      "price": null,
      "currency": null,
@@ -3386,7 +3386,7 @@
     },
     {
      "shop": "Geon Works",
-     "region": null,
+     "region": "KR",
      "url": null,
      "price": null,
      "currency": null,
@@ -5572,7 +5572,7 @@
     },
     {
      "shop": "Bowl Keyboards",
-     "region": null,
+     "region": "US",
      "url": null,
      "price": null,
      "currency": null,
@@ -6140,7 +6140,7 @@
    "listings": [
     {
      "shop": "Omnitype",
-     "region": null,
+     "region": "US",
      "url": null,
      "price": null,
      "currency": null,
@@ -6396,7 +6396,7 @@
    "listings": [
     {
      "shop": "Divinikey",
-     "region": null,
+     "region": "US",
      "url": null,
      "price": null,
      "currency": null,
@@ -6615,7 +6615,7 @@
    "listings": [
     {
      "shop": "Divinikey",
-     "region": null,
+     "region": "US",
      "url": null,
      "price": null,
      "currency": null,
@@ -6867,7 +6867,7 @@
    "listings": [
     {
      "shop": "Bowl",
-     "region": null,
+     "region": "US",
      "url": null,
      "price": null,
      "currency": null,
@@ -8456,7 +8456,7 @@
    "listings": [
     {
      "shop": "GMK",
-     "region": null,
+     "region": "DE",
      "url": null,
      "price": null,
      "currency": null,

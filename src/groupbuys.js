@@ -1,5 +1,5 @@
 // Renders data/groupbuys/groupbuys.json (written by tools/update-groupbuys.mjs).
-import { STATUSES, statusNow, toAUD, baseKit, isOceania, onTracker } from './groupbuys-lib.js';
+import { STATUSES, statusNow, toAUD, baseKit, isOceania, onTracker, closings, closing, clockTime, sydneyTime, sydneyToday } from './groupbuys-lib.js';
 import { TAGS, itemNeedle, mentions } from './discord-lib.js';
 import { calendarEvents, monthWeeks, calendarMonths, googleLink } from './groupbuys-calendar.js';
 
@@ -39,8 +39,7 @@ let discord = null;
 const discordFor = new Map();
 
 const now = new Date();
-// today where the reader is, not in UTC (which is still yesterday on a Sydney morning)
-const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+const today = sydneyToday(now); // closing times are in Sydney time, so days are counted there too
 const fmt = (d, opts = { day: 'numeric', month: 'short', year: 'numeric' }) => (d ? new Date(d + (d.length === 10 ? 'T00:00:00' : '')).toLocaleDateString(undefined, opts) : '');
 const daysUntil = (d) => Math.round((new Date(d + 'T00:00:00') - new Date(today + 'T00:00:00')) / DAY); // calendar days
 function range(a, b) {
@@ -81,13 +80,26 @@ function star(id, onChange) {
   return b;
 }
 
+// The day a buy closes in Sydney, or the closing date it's listed with when no shop's country is known.
+const closingDay = (i) => i.closing?.sydney.date ?? i.end;
+function closesIn(i) {
+  const d = daysUntil(closingDay(i));
+  const hours = i.closing ? (i.closing.at - now) / 36e5 : null;
+  if (hours == null ? d < 0 : hours <= 0) return 'May have closed';
+  if (hours != null && hours < 24) return hours < 1.5 ? 'Closes in about an hour' : `Closes in about ${Math.round(hours)} hours`;
+  return d === 0 ? 'Closes today' : d === 1 ? 'Closes tomorrow' : `Closes in ${d} days`;
+}
 function when(i, s) {
-  if (s === 'live' && i.end) {
-    const d = daysUntil(i.end);
-    return el('span', { class: 'when' + (d <= 7 ? ' soon' : '') }, d <= 0 ? 'Closes today' : d === 1 ? 'Closes tomorrow' : `Closes in ${d} days`);
-  }
+  if (s === 'live' && i.end) return el('span', { class: 'when' + (daysUntil(closingDay(i)) <= 7 ? ' soon' : '') }, closesIn(i));
   if (s === 'upcoming' && i.start) { const d = daysUntil(i.start); return el('span', { class: 'when' }, d <= 0 ? 'Opens today' : d === 1 ? 'Opens tomorrow' : `Opens in ${d} days`); }
   return null;
+}
+// "Closes about 4 pm Wed 23 Dec, Sydney time (Keybay, CA)"
+function closingLine(i) {
+  const c = i.closing;
+  return el('p', { class: 'closes', title: `Its closing date is ${fmt(c.end)}, with no time given, so this is the midnight that ends that day where the shop is. It can close earlier.` },
+    `${c.at > now ? 'Closes' : 'Was due to close'} ${c.sydney.time ? 'about' : 'at the'} `, el('b', {}, c.sydney.text), `, Sydney time (${c.name}, ${c.region})`,
+    c.others && el('span', {}, `; other shops up to ${c.others.text}`));
 }
 
 function card(i, rerender) {
@@ -106,8 +118,10 @@ function card(i, rerender) {
         el('td', {}, k.name), el('td', { class: 'num' }, audText(k)), el('td', { class: 'num reg' }, k.currency === 'AUD' ? '' : money(k.price, k.currency)))))) : null,
       vendors.length ? el('table', { class: 'buy' }, el('tbody', {}, vendors.map((v) => el('tr', { class: v.oce ? 'oce-row' : null },
         el('td', { class: 'reg' }, v.region ?? ''),
-        el('td', {}, v.url ? el('a', { href: v.url, target: '_blank', rel: 'noopener' }, v.name) : v.name, v.available === false ? el('span', { class: 'reg' }, ' sold out') : null),
-        el('td', { class: 'num' }, v.price ? `from ${audText(v)}` : ''))))) : null)
+        el('td', {}, v.url ? el('a', { href: v.url, target: '_blank', rel: 'noopener' }, v.name) : v.name, v.available === false ? el('span', { class: 'reg' }, ' sold out')
+          : v.at && s !== 'ic' ? el('span', { class: 'till' }, `${v.at > now ? 'closes' : 'was due to close'} ${sydneyTime(v.at).text}`) : null),
+        el('td', { class: 'num' }, v.price ? `from ${audText(v)}` : ''))))) : null,
+      vendors.some((v) => v.at) && s !== 'ic' ? el('p', { class: 'note' }, 'Closing times are estimates, in Sydney time.') : null)
     : null;
   return el('article', { class: 'sw gb' },
     star(i.id, rerender),
@@ -125,6 +139,7 @@ function card(i, rerender) {
         i.designer && el('span', {}, `by ${i.designer}`),
         i.eta && el('span', {}, `ETA ${i.eta.replace(/^eta[:\s]*/i, '')}`),
       ),
+      i.closing && s !== 'ic' && closingLine(i),
       base && el('div', { class: 'price' }, base.name === 'From' ? 'From ' : null, el('b', {}, audText(base)), base.name === 'From' ? null : ` ${kitLabel(base.name)}`,
         base.currency !== 'AUD' && aud(base) != null ? el('span', { class: 'orig' }, ` (${money(base.price, base.currency)})`) : null),
       vendors.length ? el('div', { class: 'oce' + (oce.length ? '' : ' none') },
@@ -143,14 +158,14 @@ function card(i, rerender) {
 
 // Adding a group buy's opening and closing days to a calendar: its own file (with reminders) or Google.
 function calendarMenu(i) {
-  const days = calendarEvents([i]).filter((e) => e.date >= today);
+  const days = calendarEvents([i], now).filter((e) => e.date >= today);
   if (!days.length) return null;
   const opts = { fx, site: new URL('.', location.href).href };
   return el('details', { class: 'more' },
     el('summary', {}, 'Add to calendar'),
     el('ul', { class: 'addcal' },
       i.ics && el('li', {}, el('a', { href: `data/groupbuys/${i.ics}` }, 'iPhone, Mac or Outlook (.ics file)'), ', with reminders'),
-      ...days.map((e) => el('li', {}, el('a', { href: googleLink(e, opts), target: '_blank', rel: 'noopener' }, `Google Calendar: the day it ${e.type}`)))));
+      ...days.map((e) => el('li', {}, el('a', { href: googleLink(e, opts), target: '_blank', rel: 'noopener' }, `Google Calendar: ${e.type === 'opens' ? 'opening day' : e.time ? 'closing time' : 'closing day'}`)))));
 }
 
 const ago = (iso) => {
@@ -210,18 +225,9 @@ function renderDiscord(data) {
   $('dc-more').textContent = `Show more (${list.length - state.dcShown} left)`;
 }
 
-// Shop listings, tracker vendor lists and the Geekhack vendor list, one row per shop, Oceania first.
+// One row per shop, Oceania first, then cheapest first.
 function whereToBuy(i) {
-  const rows = new Map();
-  const key = (n) => String(n ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  for (const l of i.listings ?? []) {
-    const k = key(l.shop);
-    const had = rows.get(k);
-    if (had && (had.price || !l.price)) continue;
-    rows.set(k, { name: l.shop, region: l.region, url: l.url, price: l.price, currency: l.currency, available: l.available });
-  }
-  for (const v of i.vendors ?? []) if (!rows.has(key(v.name))) rows.set(key(v.name), { name: v.name, region: v.region, url: v.url });
-  return [...rows.values()].map((v) => ({ ...v, oce: isOceania(v) }))
+  return closings(i).map((v) => ({ ...v, oce: isOceania(v) }))
     .sort((a, b) => b.oce - a.oce || (aud(a) ?? Infinity) - (aud(b) ?? Infinity));
 }
 
@@ -246,7 +252,7 @@ function render(data) {
     words.every((w) => hay(i).includes(w)));
   // open first, closing soonest; then opening soon, soonest first; then interest checks
   const order = (i) => ['live', 'upcoming', 'ic', 'unknown'].indexOf(statusNow(i, now));
-  const ending = (i) => (statusNow(i, now) === 'upcoming' ? i.start : i.end) ?? '9999';
+  const ending = (i) => (statusNow(i, now) === 'upcoming' ? i.start : (i.closing?.at ?? (i.end && clockTime(i.end, 24)))?.toISOString()) ?? '9999';
   const activity = (i) => String(i.update?.date > (i.lastPostAt ?? '') ? i.update.date : i.lastPostAt ?? i.postedAt ?? '');
   const price = (i) => { const b = baseKit(i.kits); return b ? aud(b) ?? Infinity : Infinity; };
   const by = {
@@ -288,7 +294,7 @@ function render(data) {
 // a group buy opens its card.
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 function renderCalendar(list, data, none) {
-  const events = calendarEvents(list);
+  const events = calendarEvents(list, now);
   const byDay = new Map();
   for (const ev of events) byDay.set(ev.date, [...(byDay.get(ev.date) ?? []), ev]);
   const months = none ? [] : calendarMonths(events, today);
@@ -307,7 +313,7 @@ function monthView({ year, month }, byDay, data) {
     const entries = byDay.get(d) ?? [];
     return el('div', { class: ['day', entries.length && 'has', d < today && 'past', d === today && 'today'].filter(Boolean).join(' ') },
       el('time', { class: 'd', datetime: d }, el('span', { class: 'wd' }, fmt(d, { weekday: 'short' }), ' '), String(Number(d.slice(8))), el('span', { class: 'mo' }, ' ', fmt(d, { month: 'short' }))),
-      entries.length ? el('div', { class: 'evs' }, entries.map((ev) => entryButton(ev.item, ev.type === 'opens' ? 'Opens' : 'Closes', ev.type, data))) : null);
+      entries.length ? el('div', { class: 'evs' }, entries.map((ev) => entryButton(ev.item, ev.type === 'opens' ? 'Opens' : ev.time ? `Closes ~${ev.time}` : 'Closes', ev.type, data))) : null);
   });
   return el('section', { class: 'cal-month', 'aria-label': name },
     el('h2', { class: 'section' }, name),
@@ -378,10 +384,11 @@ async function main() {
   fx = data.fx;
   // only group buys that are open or about to open, and interest checks (see onTracker)
   data.items = data.items.filter((i) => onTracker(i, now));
+  for (const i of data.items) i.closing = closing(i, now);
   const st = data.items.map((i) => statusNow(i, now));
   const live = data.items.filter((i) => statusNow(i, now) === 'live');
   const caps = live.filter((i) => i.category === 'keycaps').length;
-  const soon = live.filter((i) => i.end && daysUntil(i.end) <= 7).length;
+  const soon = live.filter((i) => i.end && daysUntil(closingDay(i)) <= 7).length;
   const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   $('summary').textContent = `${count(live.length, 'group buy')} open now (${count(caps, 'keycap set')} and ${count(live.length - caps, 'keyboard')}${soon ? `; ${soon} closing within a week` : ''}), `
     + `${st.filter((s) => s === 'upcoming').length} opening soon and ${count(st.filter((s) => s === 'ic').length, 'interest check')}. `

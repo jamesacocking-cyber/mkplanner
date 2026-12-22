@@ -253,10 +253,11 @@ export function parseMoney(text) {
 }
 const day = (d) => (d ? String(d).replace(/^\$D/, '').slice(0, 10) : null);
 // Some trackers get years wrong ("30 Nov - 20 Dec" saved as ending 2023): drop an end that's
-// before the start or more than five months after it.
+// before the start or more than five months after it, and anything that isn't a date.
 function saneDates(start, end) {
+  [start, end] = [start, end].map((d) => (/^\d{4}-\d\d-\d\d$/.test(d ?? '') ? d : null));
   if (start && end && (end < start || (new Date(end) - new Date(start)) / 864e5 > 150)) end = null;
-  return { start: start ?? null, end: end ?? null };
+  return { start, end };
 }
 function describe(name, { category, extra = '' } = {}) {
   const p = parseTitle(cleanName(name));
@@ -385,7 +386,7 @@ export function alexotosRecords(data) {
       ...saneDates(i.start, i.end), eta: i.ships ?? null, designer: i.designer ?? null, image: i.img ?? null,
       postedAt: i.added ?? null, priceText: i.price ?? null,
       kits: money ? [{ name: /base/i.test(i.price) ? 'Base' : 'From', price: money.price, currency: money.currency }] : [],
-      listings: (i.vendors ?? []).map((v) => ({ shop: v.n, region: v.r, url: v.u, ...(parseMoney(v.p) ?? { price: null, currency: null }), end: v.end ?? null })),
+      listings: (i.vendors ?? []).map((v) => ({ shop: v.n, region: v.r, url: v.u, ...(parseMoney(v.p) ?? { price: null, currency: null }), end: saneDates(i.start, v.end).end })),
     });
   }
   return out;
@@ -463,7 +464,8 @@ export function gmkRecord(product, html, now = new Date()) {
 }
 
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const sameShop = (a, b) => slug(a).replace(/-?(keyboards?|works|industries|store|studio)$/, '') === slug(b).replace(/-?(keyboards?|works|industries|store|studio)$/, '');
+const shopKey = (name) => slug(name).replace(/-?(keyboards?|works|industries|store|studio)$/, '');
+const sameShop = (a, b) => shopKey(a) === shopKey(b);
 
 // Files every record under its card. readSources: the sources that answered this run; a card keeps
 // the listings of a source that didn't, so one bad day doesn't strip its shops.
@@ -481,7 +483,8 @@ function nearKey(key, byKey) {
 
 export function mergeRecords(items, records, readSources, now = new Date()) {
   // Items that only the trackers and shops know about are rebuilt from this run's records when every one of their
-  // sources was read; one that has gone from them stays for 30 days after its end date, as closed.
+  // sources was read; one that has gone from them stays from its closing day (it can still be open in another
+  // time zone) until 30 days after, as closed.
   const today = now.toISOString().slice(0, 10);
   const rebuilt = new Map();
   for (const [id, item] of items) {
@@ -530,7 +533,7 @@ export function mergeRecords(items, records, readSources, now = new Date()) {
     fresh.set(item.id, list);
     if (r.parts?.length && item.category === 'keyboards') addParts(item, r.parts, r.source);
   }
-  for (const [id, item] of rebuilt) if (item.end && item.end < today && (now - new Date(item.end)) / 864e5 <= 30) items.set(id, item);
+  for (const [id, item] of rebuilt) if (item.end && item.end <= today && (now - new Date(item.end)) / 864e5 <= 30) items.set(id, item);
   for (const r of loose) {
     const item = byKey.get(r.attachTo);
     if (item?.category === 'keyboards') addParts(item, r.parts, r.source);
@@ -645,13 +648,23 @@ async function fetchFx(prev) {
   return prev ?? null;
 }
 
+// Fills in the country of a shop named without one (KeyAtlas gives only names) from SHOPS, or from another
+// buy that gives it, so its closing time can be worked out.
+export function fillRegions(list) {
+  const regions = new Map([['gmk', 'DE'], ...SHOPS.map((s) => [shopKey(s.name), s.region])]);
+  const nameOf = (s) => shopKey(s.shop ?? s.name);
+  for (const s of list.flatMap((i) => [...(i.listings ?? []), ...(i.vendors ?? [])])) if (s.region && !regions.has(nameOf(s))) regions.set(nameOf(s), s.region);
+  const fill = (s) => (!s.region && regions.has(nameOf(s)) ? { ...s, region: regions.get(nameOf(s)) } : s);
+  return list.map((i) => ({ ...i, ...(i.listings && { listings: i.listings.map(fill) }), ...(i.vendors && { vendors: i.vendors.map(fill) }) }));
+}
+
 // The calendar feed and a file for each listed buy with a date; files of buys no longer listed go.
 // Each buy gets its file's path (item.ics) for the page. The files only change when a buy does.
 async function writeCalendar(list, fx, now) {
   const listed = list.filter((i) => onTracker(i, now));
-  const { files, names } = calendarFiles(listed, { fx, site: SITE });
+  const { files, names } = calendarFiles(listed, { fx, site: SITE, now });
   await mkdir(CAL_DIR, { recursive: true });
-  await writeFile(FEED, toICS(listed, { fx, site: SITE, name: 'Group buys' }));
+  await writeFile(FEED, toICS(listed, { fx, site: SITE, now, name: 'Group buys' }));
   for (const [name, text] of files) await writeFile(join(CAL_DIR, name), text);
   for (const f of await readdir(CAL_DIR)) if (f.endsWith('.ics') && !files.has(f)) await unlink(join(CAL_DIR, f));
   for (const i of list) { if (names.has(i.id)) i.ics = `calendar/${names.get(i.id)}`; else delete i.ics; }
@@ -774,7 +787,7 @@ async function main() {
 
   let all = new Map([...items.values()].map((i) => enrich(i, sets)).map((i) => [i.id, i]));
   if (pendingRecords) all = mergeRecords(all, pendingRecords, new Set(sourcesRead), now);
-  const list = [...all.values()].map((i) => enrich(i, sets)).filter(inScope)
+  const list = fillRegions([...all.values()].map((i) => enrich(i, sets)).filter(inScope))
     .sort((a, b) => String(b.lastPostAt ?? b.postedAt).localeCompare(String(a.lastPostAt ?? a.postedAt)));
   const cal = await writeCalendar(list, fx, now);
   const data = { checkedAt: now.toISOString(), fx, sourcesRead, unreadable: UNREADABLE.map(([name, why]) => ({ name, why })), items: list };

@@ -237,6 +237,58 @@ assert.equal(statusNow({ source: 'shop:knc', sources: ['shop:knc', 'shop:kbdfans
 assert.equal(statusNow({ source: 'alexotos', sources: ['alexotos', 'shop:kbdfans'], status: 'live', start: null, end: null, postedAt: '2026-04-13' }, today), 'live', 'a tracker still lists it');
 assert.equal(statusNow({ source: 'shop:knc', sources: ['shop:knc'], status: 'live', start: null, end: '2027-01-10', postedAt: '2026-07-07' }, today), 'live', 'has an end date');
 
+// closing times in Sydney (James, 2026-12-22): a shop's date is taken to end at midnight where the shop is
+import { clockTime, sydneyTime, sydneyToday, closings, closing, closesOn } from '../src/groupbuys-lib.js';
+const at = (iso) => new Date(iso);
+const closesAt = (end, region) => { const c = closing({ end, listings: [{ shop: 'Shop', region }] }, today); return c && `${c.at.toISOString().slice(0, 16)}Z ${c.sydney.text}`; };
+assert.deepEqual(['US', 'Canada', 'UK', 'EU', 'DE', 'TR', 'IN', 'TH', 'CN', 'SG', 'KR', 'NZ', 'AU'].map((r) => closesAt('2026-12-22', r).slice(18)),
+  ['4 pm Wed 23 Dec', '4 pm Wed 23 Dec', '11 am Wed 23 Dec', '10 am Wed 23 Dec', '10 am Wed 23 Dec', '8 am Wed 23 Dec', '5:30 am Wed 23 Dec', '4 am Wed 23 Dec', '3 am Wed 23 Dec', '3 am Wed 23 Dec', '2 am Wed 23 Dec', '10 pm Tue 22 Dec', 'end of Tue 22 Dec']);
+// daylight saving: the US changes on 14 March 2027, Europe on 28 March and Sydney on 4 April
+assert.deepEqual([['2027-03-13', 'US'], ['2027-03-14', 'US'], ['2027-03-27', 'EU'], ['2027-03-28', 'EU'], ['2027-04-03', 'AU'], ['2027-04-04', 'AU'], ['2027-04-10', 'EU']].map((x) => closesAt(...x)),
+  ['2027-03-14T05:00Z 4 pm Sun 14 Mar', '2027-03-15T04:00Z 3 pm Mon 15 Mar', '2027-03-27T23:00Z 10 am Sun 28 Mar', '2027-03-28T22:00Z 9 am Mon 29 Mar', '2027-04-03T13:00Z end of Sat 3 Apr', '2027-04-04T14:00Z end of Sun 4 Apr', '2027-04-10T22:00Z 8 am Sun 11 Apr']);
+// how threads and trackers write regions; an unknown one has no estimate
+assert.deepEqual(['United States', 'NA', 'United Kingdom', 'EU and worldwide (lead)', 'SEA/SGP', 'Korea', 'Vietnam', 'OCE/AUS', 'Oceania', 'SA', '', null].map((r) => closesAt('2026-12-22', r)?.slice(18).split(' ').slice(0, 2).join(' ')),
+  ['4 pm', '4 pm', '11 am', '10 am', '3 am', '2 am', '4 am', 'end of', 'end of', undefined, undefined, undefined]);
+assert.equal(clockTime('2026-11-31', 24, 'UTC').toISOString(), '2026-12-02T00:00:00.000Z', '"31 Nov" in a post');
+assert.equal(clockTime('2026-12-22', 9).toISOString(), '2026-12-21T22:00:00.000Z', '9 am in Sydney');
+assert.deepEqual([sydneyToday(at('2026-12-21T12:59:00Z')), sydneyToday(at('2026-12-21T13:00:00Z'))], ['2026-12-21', '2026-12-22']);
+assert.deepEqual(sydneyTime(at('2026-12-31T13:00:00Z')), { date: '2026-12-31', day: 'Thu 31 Dec', time: null, text: 'end of Thu 31 Dec' });
+// which shop's time a card shows: Oceania's, else the one it links to, else the first to close; then the last still open
+const show = (item, now = today) => { const c = closing(item, now); return c && [c.name, c.sydney.text, c.others?.text ?? null]; };
+const class60 = { url: 'https://kbdfans.com/products/class60-v2', end: '2027-01-08', listings: [{ shop: 'KBDfans', region: 'CN', url: 'https://kbdfans.com/products/class60-v2' }, { shop: 'Divinikey', region: 'US' }, { shop: 'Toro Studio', region: 'AU' }] };
+assert.deepEqual(show(class60), ['Toro Studio', 'end of Fri 8 Jan', '4 pm Sat 9 Jan']);
+assert.deepEqual(show(class60, at('2027-01-08T13:00:00Z')), ['Divinikey', '4 pm Sat 9 Jan', null], 'once Toro has closed');
+assert.deepEqual(show({ ...class60, listings: class60.listings.slice(0, 2) }), ['KBDfans', '3 am Sat 9 Jan', '4 pm Sat 9 Jan']);
+assert.deepEqual(show({ ...class60, url: 'https://geekhack.org/index.php?topic=1', listings: class60.listings.slice(0, 2).reverse() }), ['KBDfans', '3 am Sat 9 Jan', '4 pm Sat 9 Jan'], 'a thread links to no shop');
+assert.deepEqual(show({ ...class60, listings: class60.listings.map((l) => ({ ...l, available: l.shop !== 'Toro Studio' })) }), ['KBDfans', '3 am Sat 9 Jan', '4 pm Sat 9 Jan'], 'Toro has sold out');
+assert.deepEqual(show({ ...class60, listings: class60.listings.map((l) => ({ ...l, available: false })) }), ['Toro Studio', 'end of Fri 8 Jan', '4 pm Sat 9 Jan'], 'nothing on sale yet');
+assert.equal(show({ ...class60, end: null }), null);
+// shops with a closing date of their own (KBDfans Ko-Onibi 60%, December 2026), one of them listed twice
+const koOnibi = { url: 'https://kbdfans.com/products/ko-onibi', status: 'live', start: '2026-12-15', end: '2027-01-15', listings: [
+  { shop: 'KBDfans', region: 'CN', url: 'https://kbdfans.com/products/ko-onibi', price: 99, currency: 'USD' }, { shop: 'Swag Keys', region: 'KR', price: 92, currency: 'USD' }, { shop: 'Swagkeys', region: 'KR', end: '2027-01-17' }], vendors: [{ name: 'Play Keyboard' }] };
+assert.deepEqual(closings(koOnibi).map((s) => [s.name, s.price, s.end, s.at && sydneyTime(s.at).text]), [['KBDfans', 99, '2027-01-15', '3 am Sat 16 Jan'], ['Swag Keys', 92, '2027-01-17', '2 am Mon 18 Jan'], ['Play Keyboard', undefined, '2027-01-15', null]]);
+assert.deepEqual([closesOn(koOnibi, today), closesOn(koOnibi, at('2027-01-15T16:00:00Z')), closesOn({ end: '2027-01-15' }, today), closesOn({}, today)], ['2027-01-16', '2027-01-18', '2027-01-15', null]);
+// a buy is live until its closing date has ended at every shop, in the time zone where it ends last
+const liveUntil = (item, iso) => [new Date(at(iso) - 1000), at(iso)].map((t) => statusNow({ status: 'live', start: '2026-12-01', ...item }, t));
+for (const [item, iso] of [
+  [{ end: '2026-12-22', listings: [{ shop: 'Bowl Keyboards', region: 'US' }] }, '2026-12-23T08:00:00Z'], // 7 pm on 23 December in Sydney
+  [{ end: '2026-12-22', listings: [{ shop: 'Toro Studio', region: 'AU' }] }, '2026-12-22T16:00:00Z'], // Perth
+  [{ end: '2026-12-22', vendors: [{ name: 'Prototypist', region: 'UK' }, { name: 'KLC', region: 'KR' }] }, '2026-12-23T00:00:00Z'],
+  [koOnibi, '2027-01-17T15:00:00Z'], // Swagkeys' own date
+  [{ end: '2026-12-22', vendors: [{ name: 'Play Keyboard' }] }, '2026-12-23T08:00:00Z'], // country not known
+  [{ end: '2026-12-22' }, '2026-12-23T08:00:00Z'],
+  [{ end: '2026-12-22', listings: [{ shop: 'KLC', region: 'KR', end: '2026-12-20' }] }, '2026-12-23T08:00:00Z'], // extended since the shop's date was read
+]) assert.deepEqual(liveUntil(item, iso), ['live', 'closed'], `${JSON.stringify(item)} until ${iso}`);
+// KeyAtlas names shops without a country: it comes from the shop list, or another buy that has it
+import { fillRegions } from './update-groupbuys.mjs';
+const unfilled = [{ listings: [{ shop: 'Bowl Keyboards', region: null }, { shop: 'Unikeys', region: null }, { shop: 'GMK', region: null }] }, { vendors: [{ name: 'UniKeys', region: 'CA' }, { name: 'Play Keyboard' }] }];
+assert.deepEqual(fillRegions(unfilled).flatMap((i) => (i.listings ?? i.vendors).map((s) => s.region)), ['US', 'CA', 'DE', 'CA', undefined]);
+assert.equal(unfilled[0].listings[0].region, null, 'the items it was given stay as they were');
+// a buy its trackers drop on its closing day stays, as it can still be open somewhere
+const closingToday = mergeRecords(new Map(), [{ ...kcBoard, end: '2026-12-19' }], new Set(['alexotos']), today);
+assert.equal(mergeRecords(closingToday, [], new Set(['alexotos']), at('2026-12-19T20:37:00Z')).size, 1);
+console.log('Closing times OK.');
+
 // what the page lists (James, 2026-12-21): open or upcoming group buys and interest checks only
 import { onTracker } from '../src/groupbuys-lib.js';
 import { shopKind, gmkListing, gmkRecord } from './update-groupbuys.mjs';
@@ -274,7 +326,7 @@ import { calendarEvents, monthWeeks, calendarMonths, foldLine, toICS, googleLink
 const liminal = { id: 'x-gmk-liminal-1', name: 'GMK CYL Liminal', start: '2026-11-16', end: '2026-12-22', firstSeen: '2026-12-19', url: 'https://deltakeyco.com/products/x', kits: [{ name: 'Base', price: 89, currency: 'EUR' }], vendors: [{ name: 'Delta Key Co', region: 'EU' }, { name: 'Keebz N Cables', region: 'AU' }] };
 const skies = { id: 'x-gmk-skies-1', name: 'GMK King of the Skies', start: '2026-12-22', end: null, kits: [], vendors: [] };
 const wavez = { id: 'x-gmk-wavez-2', name: 'GMK CYL Wavez R2', start: null, end: null };
-const evs = calendarEvents([skies, wavez, liminal, { ...skies, start: 'soon' }]);
+const evs = calendarEvents([skies, wavez, liminal, { ...skies, start: 'soon' }], today);
 assert.deepEqual(evs.map((e) => [e.date, e.type, e.item.name]), [['2026-11-16', 'opens', 'GMK CYL Liminal'], ['2026-12-22', 'closes', 'GMK CYL Liminal'], ['2026-12-22', 'opens', 'GMK King of the Skies']], 'closing first on a shared day; no dates, no entry');
 // December 2026 starts on a Tuesday, February 2027 on a Monday
 assert.deepEqual([monthWeeks(2026, 11).length, monthWeeks(2026, 11)[0].slice(0, 2), monthWeeks(2026, 11).at(-1).slice(2)], [5, [null, '2026-12-01'], ['2026-12-30', '2026-12-31', null, null, null]]);
@@ -287,17 +339,29 @@ const longLine = 'DESCRIPTION:' + '超新星 Supernova – €179, '.repeat(9);
 const folded = foldLine(longLine);
 assert.ok(folded.split('\r\n').every((l) => Buffer.byteLength(l) <= 75));
 assert.equal(folded.replace(/\r\n /g, ''), longLine);
-const ics = toICS([liminal], { fx: { perAUD: { EUR: 0.6013 } }, site: 'https://example.com/' });
+const ics = toICS([liminal], { fx: { perAUD: { EUR: 0.6013 } }, site: 'https://example.com/', now: today });
 const unfolded = ics.replace(/\r\n /g, '');
 assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\n') && ics.endsWith('END:VCALENDAR\r\n') && !/[^\r]\n/.test(ics));
-assert.ok(unfolded.includes('UID:x-gmk-liminal-1-closes@mkplanner\r\nDTSTAMP:20261219T000000Z\r\nDTSTART;VALUE=DATE:20261222\r\nDTEND;VALUE=DATE:20261223\r\nSUMMARY:GMK CYL Liminal closes'));
-assert.ok(unfolded.includes('DESCRIPTION:Group buy 16 Nov 2026 to 22 Dec 2026\\nBase kit A$148 (€89)\\nWhere to buy: Keebz N Cables (AU)\\, Delta Key Co (EU)\\nhttps://deltakeyco.com/products/x\\nOn the tracker: https://example.com/groupbuys.html?q=GMK%20CYL%20Liminal'));
+assert.ok(unfolded.includes('UID:x-gmk-liminal-1-closes@mkplanner\r\nDTSTAMP:20261219T000000Z\r\nDTSTART;VALUE=DATE:20261222\r\nDTEND;VALUE=DATE:20261223\r\nSUMMARY:GMK CYL Liminal closes\r\n'), 'its Oceania shop closes at the end of a Sydney day');
+const [opensText, closesText] = [...unfolded.matchAll(/\r\nDESCRIPTION:(Group.*)/g)].map((m) => m[1]);
+assert.equal(opensText, 'Group buy 16 Nov 2026 to 22 Dec 2026\\nBase kit A$148 (€89)\\nWhere to buy: Keebz N Cables (AU)\\, Delta Key Co (EU)\\nhttps://deltakeyco.com/products/x\\nOn the tracker: https://example.com/groupbuys.html?q=GMK%20CYL%20Liminal');
+assert.equal(closesText, 'Group buy 16 Nov 2026 to 22 Dec 2026\\nBase kit A$148 (€89)\\nEstimated closing times in Sydney:\\nKeebz N Cables (AU): end of Tue 22 Dec\\nDelta Key Co (EU): 10 am Wed 23 Dec\\nhttps://deltakeyco.com/products/x\\nOn the tracker: https://example.com/groupbuys.html?q=GMK%20CYL%20Liminal');
 assert.ok(unfolded.includes('TRIGGER:-PT15H') && unfolded.includes('TRIGGER:PT9H'), 'reminders: 9 am the day before it closes, 9 am the day it opens');
 assert.ok(!/X-WR-CALNAME|REFRESH/.test(ics), 'one buy is a file to import, not a feed');
-assert.ok(/X-WR-CALNAME:Group buys\r\nREFRESH-INTERVAL;VALUE=DURATION:PT12H/.test(toICS([liminal], { name: 'Group buys' })));
-assert.equal(toICS([liminal], {}), toICS([liminal], {}), 'the same buy writes the same file');
-assert.ok(toICS([{ ...liminal, end: '2026-12-31' }], {}).includes('DTEND;VALUE=DATE:20270101'));
+assert.ok(/X-WR-CALNAME:Group buys\r\nREFRESH-INTERVAL;VALUE=DURATION:PT12H/.test(toICS([liminal], { name: 'Group buys', now: today })));
+assert.equal(toICS([liminal], { now: today }), toICS([liminal], { now: at('2026-12-21T20:37:00Z') }), 'the same buy writes the same file');
+assert.ok(toICS([{ ...liminal, end: '2026-12-31' }], { now: today }).includes('DTEND;VALUE=DATE:20270101'));
 assert.ok(googleLink(evs[1], {}).startsWith('https://calendar.google.com/calendar/render?action=TEMPLATE&text=GMK%20CYL%20Liminal%20closes&dates=20261222/20261223&details='));
-const cals = calendarFiles([liminal, wavez, skies, { ...skies, id: 'X/GMK-Skies 1' }], {});
+// elsewhere it's an entry at the estimated time, with a reminder at 9 am in Sydney the day before
+const abroad = { ...liminal, vendors: [{ name: 'Bowl Keyboards', region: 'US', url: 'https://bowlkeyboards.com/x' }, { name: 'Delta Key Co', region: 'EU', url: 'https://deltakeyco.com/x' }] };
+const closingEntry = (item, now = today) => toICS([{ ...item, start: null }], { now }).replace(/\r\n /g, '').split('\r\n').filter((l) => /^(DT(START|END)|SUMMARY|DESCRIPTION:GMK CYL Liminal|TRIGGER)/.test(l));
+assert.deepEqual(closingEntry(abroad), ['DTSTART:20261222T230000Z', 'SUMMARY:GMK CYL Liminal closes (est.)', 'DESCRIPTION:GMK CYL Liminal closes tomorrow\\, about 10 am', 'TRIGGER:-PT25H']);
+assert.deepEqual(closingEntry(abroad, at('2026-12-23T00:00:00Z')), ['DTSTART:20261223T050000Z', 'SUMMARY:GMK CYL Liminal closes (est.)', 'DESCRIPTION:GMK CYL Liminal closes tomorrow\\, about 4 pm', 'TRIGGER:-PT31H'], 'the last shop, once the one it links to has closed');
+assert.equal(closingEntry({ ...abroad, vendors: [{ name: 'NeoMacro', region: 'IN' }] }).at(-1), 'TRIGGER:-PT20H30M');
+assert.equal(closingEntry({ ...abroad, end: '2027-04-03', vendors: [abroad.vendors[0]] }).at(-1), 'TRIGGER:-PT30H', '2 pm on the day Sydney’s clocks go back');
+const sameDay = calendarEvents([{ ...liminal, end: '2026-12-23' }, abroad, { ...abroad, name: 'Rin60', vendors: [{ name: 'KBDfans', region: 'CN' }] }, { ...skies, start: '2026-12-23' }], today).filter((e) => e.date === '2026-12-23');
+assert.deepEqual(sameDay.map((e) => [e.item.name, e.type, e.time]), [['Rin60', 'closes', '3 am'], ['GMK CYL Liminal', 'closes', '10 am'], ['GMK CYL Liminal', 'closes', undefined], ['GMK King of the Skies', 'opens', undefined]]);
+assert.ok(googleLink(calendarEvents([abroad], today)[1], {}).includes('text=GMK%20CYL%20Liminal%20closes%20(est.)&dates=20261222T230000Z/20261222T230000Z&details='));
+const cals = calendarFiles([liminal, wavez, skies, { ...skies, id: 'X/GMK-Skies 1' }], { now: today });
 assert.deepEqual([[...cals.files.keys()], cals.names.get('x-gmk-skies-1'), cals.names.has('x-gmk-wavez-2')], [['x-gmk-liminal-1.ics', 'x-gmk-skies-1.ics', 'x-gmk-skies-1-2.ics'], 'x-gmk-skies-1.ics', false]);
 console.log('Calendar OK.');
