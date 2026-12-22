@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-22T07:46:30.971Z",
+ "checkedAt": "2026-12-22T07:48:12.246Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93383,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2026-12-22T07:45:18.129Z",
+  "checkedAt": "2026-12-22T07:47:19.857Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -850,7 +850,7 @@
    "ok": true,
    "products": 285,
    "listings": 31,
-   "checkedAt": "2026-12-22T07:45:19.550Z"
+   "checkedAt": "2026-12-22T07:47:20.862Z"
   },
   {
    "id": "dailyclack",
@@ -861,7 +861,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2026-12-22T07:45:24.087Z"
+   "checkedAt": "2026-12-22T07:47:25.045Z"
   },
   {
    "id": "dynacap",
@@ -872,7 +872,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2026-12-22T07:45:24.751Z"
+   "checkedAt": "2026-12-22T07:47:25.361Z"
   },
   {
    "id": "cleverkeebs",
@@ -883,7 +883,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2026-12-22T07:45:25.046Z"
+   "checkedAt": "2026-12-22T07:47:25.586Z"
   },
   {
    "id": "cannonkeys",
@@ -894,7 +894,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2026-12-22T07:45:30.596Z"
+   "checkedAt": "2026-12-22T07:47:30.157Z"
   },
   {
    "id": "ktechs",
@@ -904,8 +904,8 @@
    "currency": "SGD",
    "ok": true,
    "products": 1414,
-   "listings": 69,
-   "checkedAt": "2026-12-22T07:45:38.644Z"
+   "listings": 202,
+   "checkedAt": "2026-12-22T07:47:33.679Z"
   },
   {
    "id": "prototypist",
@@ -914,9 +914,9 @@
    "country": "UK",
    "currency": "GBP",
    "ok": true,
-   "products": 4315,
+   "products": 4318,
    "listings": 80,
-   "checkedAt": "2026-12-22T07:46:07.577Z"
+   "checkedAt": "2026-12-22T07:47:49.365Z"
   },
   {
    "id": "oblotzky",
@@ -927,7 +927,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2026-12-22T07:46:10.540Z"
+   "checkedAt": "2026-12-22T07:47:50.903Z"
   },
   {
    "id": "geon",
@@ -938,7 +938,7 @@
    "ok": true,
    "products": 146,
    "listings": 0,
-   "checkedAt": "2026-12-22T07:46:11.198Z"
+   "checkedAt": "2026-12-22T07:47:51.287Z"
   },
   {
    "id": "deskhero",
@@ -949,7 +949,7 @@
    "ok": true,
    "products": 1339,
    "listings": 35,
-   "checkedAt": "2026-12-22T07:46:28.822Z"
+   "checkedAt": "2026-12-22T07:47:58.290Z"
   },
   {
    "id": "kbdfans",
@@ -959,8 +959,52 @@
    "currency": "USD",
    "ok": true,
    "products": 445,
-   "listings": 23,
-   "checkedAt": "2026-12-22T07:46:30.971Z"
+   "listings": 24,
+   "checkedAt": "2026-12-22T07:48:00.468Z"
+  },
+  {
+   "id": "metakeebs",
+   "name": "MetaKeebs",
+   "url": "https://metakeebs.com",
+   "country": "CN",
+   "currency": "USD",
+   "ok": true,
+   "products": 56,
+   "listings": 197,
+   "checkedAt": "2026-12-22T07:48:01.221Z"
+  },
+  {
+   "id": "divinikey",
+   "name": "Divinikey",
+   "url": "https://divinikey.com",
+   "country": "US",
+   "currency": "USD",
+   "ok": true,
+   "products": 1548,
+   "listings": 158,
+   "checkedAt": "2026-12-22T07:48:08.038Z"
+  },
+  {
+   "id": "unikeys",
+   "name": "UniKeys",
+   "url": "https://unikeyboards.com",
+   "country": "US",
+   "currency": "USD",
+   "ok": true,
+   "products": 579,
+   "listings": 114,
+   "checkedAt": "2026-12-22T07:48:09.973Z"
+  },
+  {
+   "id": "monacokeys",
+   "name": "Monacokeys",
+   "url": "https://monacokeys.de",
+   "country": "EU",
+   "currency": "EUR",
+   "ok": true,
+   "products": 427,
+   "listings": 31,
+   "checkedAt": "2026-12-22T07:48:12.246Z"
   }
  ],
  "items": [
@@ -8706,7 +8750,7 @@
    "product": "Enso-E Plate Kit",
    "variant": "Dynacap Copper",
    "url": "https://www.deskhero.ca/products/enso-e-plate-kit?variant=42751503204418",
-   "price": 66,
+   "price": 67,
    "currency": "CAD",
    "available": false,
    "type": "plate",
