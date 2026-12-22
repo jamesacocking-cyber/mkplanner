@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T21:16:22.805Z",
+ "checkedAt": "2026-12-22T07:46:18.117Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93425,
@@ -61,6 +61,111 @@
   }
  ],
  "items": [
+  {
+   "id": "x-dcs-at-1",
+   "source": "keyatlas",
+   "url": "https://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027",
+   "title": "DCS AT | 14 Jan - 15 Feb 2027 ",
+   "name": "DCS AT",
+   "category": "keycaps",
+   "profile": "DCS",
+   "layout": null,
+   "kind": "GB",
+   "status": "live",
+   "start": "2027-01-14",
+   "end": "2027-02-15",
+   "kits": [],
+   "vendors": [],
+   "eta": "ETA Q3 2027",
+   "designer": "Bowl + Brick + Manny + Egypt",
+   "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/d78819ab-9f53-4fe7-a842-e1f1906e9600/public",
+   "postedAt": "2026-12-22",
+   "firstSeen": "2026-12-22",
+   "sources": [
+    "keyatlas"
+   ],
+   "listings": [
+    {
+     "shop": "Bowl Keyboards",
+     "region": null,
+     "url": null,
+     "price": null,
+     "currency": null,
+     "source": "keyatlas"
+    }
+   ],
+   "viewerSet": null
+  },
+  {
+   "id": "x-gmk-materia-1",
+   "source": "keyatlas",
+   "url": "https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027",
+   "title": "GMK Materia | 31 Dec 2026 - 1 Feb 2027",
+   "name": "GMK Materia",
+   "category": "keycaps",
+   "profile": "GMK",
+   "layout": null,
+   "kind": "GB",
+   "status": "live",
+   "start": "2026-12-31",
+   "end": "2027-02-01",
+   "kits": [],
+   "vendors": [],
+   "eta": null,
+   "designer": "Bowl Keyboards + Aiglatson Studio",
+   "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/95e555b4-cbb3-4cf7-4e01-ff4784124f00/public",
+   "postedAt": "2026-12-22",
+   "firstSeen": "2026-12-22",
+   "sources": [
+    "keyatlas"
+   ],
+   "listings": [
+    {
+     "shop": "Bowl Keyboards",
+     "region": null,
+     "url": null,
+     "price": null,
+     "currency": null,
+     "source": "keyatlas"
+    }
+   ],
+   "viewerSet": null
+  },
+  {
+   "id": "x-gmk-king-of-the-skie-1",
+   "source": "keyatlas",
+   "url": "https://keyatlas.io/projects/gmk-king-of-the-skies-28-dec-2026-2-feb-2027",
+   "title": "GMK King of the Skies | 28 Dec 2026 - 2 Feb 2027",
+   "name": "GMK King of the Skies",
+   "category": "keycaps",
+   "profile": "GMK",
+   "layout": null,
+   "kind": "GB",
+   "status": "live",
+   "start": "2026-12-28",
+   "end": "2027-02-02",
+   "kits": [],
+   "vendors": [],
+   "eta": null,
+   "designer": "MiKeyDigit",
+   "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/0bd5fe19-2eac-4915-c4f0-85c9da94ec00/public",
+   "postedAt": "2026-12-22",
+   "firstSeen": "2026-12-22",
+   "sources": [
+    "keyatlas"
+   ],
+   "listings": [
+    {
+     "shop": "Bowl Keyboards",
+     "region": null,
+     "url": null,
+     "price": null,
+     "currency": null,
+     "source": "keyatlas"
+    }
+   ],
+   "viewerSet": null
+  },
   {
    "id": "gh-126849",
    "source": "geekhack",
@@ -148,14 +253,6 @@
      "currency": "SGD",
      "end": "2026-07-24",
      "source": "alexotos"
-    },
-    {
-     "shop": "KTechs",
-     "region": null,
-     "url": null,
-     "price": null,
-     "currency": null,
-     "source": "keyatlas"
     }
    ]
   },
@@ -258,9 +355,6 @@
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/2-07.png?v=1797847755&width=700",
    "postedAt": "2026-12-21",
    "firstSeen": "2026-12-21",
-   "sources": [
-    "alexotos"
-   ],
    "listings": [
     {
      "shop": "Prototypist",
@@ -272,6 +366,9 @@
      "source": "alexotos"
     }
    ],
+   "sources": [
+    "alexotos"
+   ],
    "viewerSet": null,
    "parts": [
     {
@@ -282,6 +379,41 @@
      "source": "kits"
     }
    ]
+  },
+  {
+   "id": "x-dcs-blue-eyes-1",
+   "source": "keyatlas",
+   "url": "https://keyatlas.io/projects/dcs-blue-eyes",
+   "title": "DCS Blue Eyes | GB January 2027",
+   "name": "DCS Blue Eyes",
+   "category": "keycaps",
+   "profile": "DCS",
+   "layout": null,
+   "kind": "GB",
+   "status": "live",
+   "start": "2027-01-15",
+   "end": null,
+   "kits": [],
+   "vendors": [],
+   "eta": null,
+   "designer": "Valkurize",
+   "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/478d848d-845b-4bf0-84eb-24a32a1bb000/public",
+   "postedAt": "2026-12-21",
+   "firstSeen": "2026-12-22",
+   "sources": [
+    "keyatlas"
+   ],
+   "listings": [
+    {
+     "shop": "Unikeys",
+     "region": null,
+     "url": null,
+     "price": null,
+     "currency": null,
+     "source": "keyatlas"
+    }
+   ],
+   "viewerSet": null
   },
   {
    "id": "gh-127328",
@@ -931,7 +1063,7 @@
     {
      "type": "kit",
      "name": "Neo80v2 Keyboard Kit",
-     "price": 183,
+     "price": 182,
      "available": true,
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1157,7 +1289,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "price": 476.49,
+     "price": 475.59,
      "currency": "GBP",
      "end": "2026-12-20",
      "source": "alexotos",
@@ -1184,7 +1316,7 @@
     {
      "type": "kit",
      "name": "BEACON 80% - WK F13 Mechanical Keyboard Kit Pre-Order",
-     "price": 476.49,
+     "price": 475.59,
      "available": true,
      "shop": "Thocc Exchange",
      "region": "UK",
@@ -1509,7 +1641,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-red-devil-r2",
-     "price": 24.15,
+     "price": 24.13,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -2337,7 +2469,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/dcs-soju-blue",
-     "price": 28.68,
+     "price": 28.66,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -2767,7 +2899,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/gmk-cyl-salamander-group-buy",
-     "price": 27.46,
+     "price": 27.41,
      "currency": "GBP",
      "end": "2026-11-09",
      "source": "alexotos",
@@ -2777,7 +2909,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-salamander",
-     "price": 30.19,
+     "price": 30.17,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3138,7 +3270,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-gorp-keycaps",
-     "price": 43.77,
+     "price": 43.74,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3255,7 +3387,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-pilot",
-     "price": 15.85,
+     "price": 15.84,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3854,7 +3986,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-denim-r2",
-     "price": 27.92,
+     "price": 27.9,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -4054,7 +4186,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-ghostship",
-     "price": 45.28,
+     "price": 45.25,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -5439,7 +5571,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-purple",
-     "price": 52.83,
+     "price": 52.79,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -5560,7 +5692,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/vortex-x-hololive-hakos-baelz-tkl-numpad-keyboard",
-     "price": 377.34,
+     "price": 377.07,
      "currency": "AUD",
      "available": false,
      "source": "shop:knc"
@@ -5570,7 +5702,7 @@
     {
      "type": "kit",
      "name": "Vortex x Hololive - Hakos Baelz TKL + Numpad Keyboard",
-     "price": 377.34,
+     "price": 377.07,
      "available": false,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -5810,7 +5942,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-burgundy-keycaps",
-     "price": 62.64,
+     "price": 62.59,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -5967,7 +6099,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-rainy-day-r3",
-     "price": 22.64,
+     "price": 22.62,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -6137,7 +6269,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-mtnu-dasher",
-     "price": 73.96,
+     "price": 73.91,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7077,7 +7209,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/nexus60",
-     "price": 150.94,
+     "price": 150.83,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7087,7 +7219,7 @@
     {
      "type": "kit",
      "name": "Nexus60 Custom Keyboard Kit",
-     "price": 150.94,
+     "price": 150.83,
      "available": true,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -7363,7 +7495,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-orange-alert",
-     "price": 41.51,
+     "price": 41.48,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -8250,41 +8382,6 @@
    ],
    "sources": [
     "shop:oblotzky"
-   ],
-   "viewerSet": null
-  },
-  {
-   "id": "x-dcs-vintage-motorsport-1",
-   "source": "keyatlas",
-   "url": "https://keyatlas.io/projects/dcs-vintage-motorsport",
-   "title": "DCS Vintage Motorsport | CANCELED 3 Jul 2026",
-   "name": "DCS Vintage Motorsport",
-   "category": "keycaps",
-   "profile": "DCS",
-   "layout": null,
-   "kind": "GB",
-   "status": "live",
-   "start": "2026-06-12",
-   "end": "2026-07-06",
-   "kits": [],
-   "vendors": [],
-   "eta": "CANCELED",
-   "designer": "madmax13",
-   "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/febe3545-a8e6-4df9-bb47-bd0d456f2d00/public",
-   "postedAt": "2026-05-24",
-   "firstSeen": "2026-12-19",
-   "listings": [
-    {
-     "shop": "Bowl Keyboards",
-     "region": null,
-     "url": null,
-     "price": null,
-     "currency": null,
-     "source": "keyatlas"
-    }
-   ],
-   "sources": [
-    "keyatlas"
    ],
    "viewerSet": null
   },
