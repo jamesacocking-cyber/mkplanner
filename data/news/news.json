@@ -1,9 +1,8 @@
 {
- "updatedAt": "2026-12-22T08:09:15.777Z",
+ "updatedAt": "2026-12-22T08:11:23.481Z",
  "sources": {
   "kbdnews": {
-   "ok": false,
-   "error": "HTTP 415"
+   "ok": true
   },
   "keebpedia": {
    "ok": true
@@ -608,7 +607,7 @@
    "source": "snacksclacks",
    "at": "2026-10-22T10:15:18.000Z",
    "summary": "LAZYDESIGNERS' Duo40 is sleek, customizable, and perfect for 40% keyboard newcomers.",
-   "image": "https://i0.wp.com/snacksclacks.com/wp-content/uploads/2026/10/img_3807.jpg?resize=2160%2C2160&ssl=1",
+   "image": "https://i0.wp.com/snacksclacks.com/wp-content/uploads/2026/10/img_3807.jpg?resize=1024%2C1024&ssl=1",
    "author": "iwilleatyrsnax"
   },
   {
@@ -776,7 +775,7 @@
    "source": "alexotos",
    "at": "2026-09-16T21:45:38.000Z",
    "summary": "My top five mechanical keyboard switches of 2026: HMX Yogurt S, TTC x PT, Wingtree Nezuko, Keygeek Y2, and TYPEPLUS Peacock. Plus a Cherry MX2A bonus pick.",
-   "image": "https://www.alexotos.com/wp-content/uploads/2026/09/Yogurt.mp3",
+   "image": "https://www.alexotos.com/wp-content/uploads/2020/09/Untitled-3.webp",
    "author": "Alexotos"
   },
   {
