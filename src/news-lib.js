@@ -6,10 +6,10 @@
 export const SOURCES = [
   { id: 'kbdnews', name: 'KBD.news', kind: 'News', type: 'feed', url: 'https://kbd.news/rss.xml', site: 'https://kbd.news/' },
   { id: 'keebpedia', name: 'Keebpedia', kind: 'News', type: 'keebpedia', url: 'https://keebpedia.com/news', site: 'https://keebpedia.com/news' },
-  { id: 'alexotos', name: 'Alexotos', kind: 'Review', type: 'feed', url: 'https://www.alexotos.com/feed/', site: 'https://www.alexotos.com/', about: true, base: 2 },
+  { id: 'alexotos', name: 'Alexotos', kind: 'Review', type: 'feed', url: 'https://www.alexotos.com/feed/', site: 'https://www.alexotos.com/', about: true, base: 3 },
   { id: 'theremingoat', name: 'ThereminGoat', kind: 'Review', type: 'feed', url: 'https://www.theremingoat.com/blog?format=rss', site: 'https://www.theremingoat.com/', base: 2 },
-  { id: 'prototypist', name: 'proto[Typist]', kind: 'Commentary', type: 'feed', url: 'https://prototypist.net/blogs/jaes_ramblings.atom', site: 'https://prototypist.net/blogs/jaes_ramblings', about: true, base: 2 },
-  { id: 'matt3o', name: 'matt3o', kind: 'Commentary', type: 'feed', url: 'https://matt3o.com/rss.xml', site: 'https://matt3o.com/', about: true, base: 2 },
+  { id: 'prototypist', name: 'proto[Typist]', kind: 'Commentary', type: 'feed', url: 'https://prototypist.net/blogs/jaes_ramblings.atom', site: 'https://prototypist.net/blogs/jaes_ramblings', about: true, base: 3 },
+  { id: 'matt3o', name: 'matt3o', kind: 'Commentary', type: 'feed', url: 'https://matt3o.com/rss.xml', site: 'https://matt3o.com/', about: true, base: 3 },
   { id: 'snacksclacks', name: 'Snacks & Clacks', kind: 'Review', type: 'feed', url: 'https://snacksclacks.com/feed/', site: 'https://snacksclacks.com/', about: true, base: 1 },
   { id: 'tomshardware', name: "Tom's Hardware", kind: 'News', type: 'feed', url: 'https://www.tomshardware.com/feeds/tag/mechanical-keyboards', site: 'https://www.tomshardware.com/peripherals/mechanical-keyboards', about: true },
   { id: 'pcgamer', name: 'PC Gamer', kind: 'News', type: 'feed', url: 'https://www.pcgamer.com/feeds/tag/gaming-keyboards', site: 'https://www.pcgamer.com/hardware/gaming-keyboards/', about: true },
@@ -23,11 +23,11 @@ export const sourceOf = (id) => SOURCES.find((s) => s.id === id);
 // affect everyone in the hobby. `points` count in full for the title and half for the summary.
 export const TOPICS = [
   { id: 'boards', label: 'Your boards', points: 5, re: /\bpangea\b|\bbowl keyboards?\b|\bneo ?65\b|\bae ?boards?\b|\bconstellation\b/i },
-  { id: 'ec', label: 'EC', points: 4, re: /electro-?\s?capacitive|\btopre\b|\brealforce\b|\bhhkb\b|\bdynacap\b|\bmetapulse\b|\bcipulot\b/i, cased: /\bEC\b/ },
+  { id: 'ec', label: 'EC', points: 4, re: /electro-?\s?capacitive|\btopre\b|\brealforce\b|\bhhkb\b(?! layout)|\bdynacap\b|\bmetapulse\b|\bcipulot\b/i, cased: /\bEC\b/ },
   { id: 'tactile', label: 'Tactile switches', points: 4, re: /\btactiles?\b|best-selling keyboard switches/i },
   { id: 'gmk', label: 'GMK, MTNU and DCS', points: 4, re: /\bGMK\b|\bMTNU\b|\bDCS\b|\bsignature plastics\b|\bpenguin belly/i },
   { id: 'safety', label: 'Security', points: 5, re: /\bmalware\b|\bvulnerabilit|\bsecurity (flaw|hole|issue|warning)|\bsoftware flaw\b|\bhacked\b|\bcompromised\b|\brecall(s|ed)?\b/i },
-  { id: 'industry', label: 'Shops and industry', points: 3, re: /\btariffs?\b|\bbankrupt|\binsolven|\bfinancial (trouble|difficult)|\brefunds?\b|\bclos(es|ing) (down|its|up shop)\b|\blast day\b|\bshut(s|ting)? down\b|\bdiscontinued\b|\blead times?\b|\bburnout\b|\bfactory\b/i },
+  { id: 'industry', label: 'Shops and industry', points: 3, re: /\btariffs?\b|\bbankrupt|\binsolven|\bfinancial (trouble|difficult)|\brefunds?\b|\bclos(es|ing) (down|its doors|up shop)\b|\blast day (in|at|of)\b|\bshut(s|ting)? down\b|\bdiscontinued\b|\blead times?\b|\bburnout\b|\bfactory\b/i },
   { id: 'switches', label: 'Switches', points: 2, re: /\bswitch(es)?\b/i },
   { id: 'size', label: 'TKL and 60%', points: 2, re: /\bTKL\b|\btenkeyless\b|\b60 ?%|\b80 ?%|\bneo ?(60|80)\b/i },
   { id: 'makers', label: 'Makers you follow', points: 3, re: /\bqwertykeys\b|\bneo ?\d{2}\w*\b|\bmode (designs|envoy|prologue|sonnet)\b|\bgeon\b|\bswagkeys\b|\bkbdfans\b|\bomnitype\b|\bcannonkeys\b|\bnovelkeys\b|\bmilktooth\b|\bunikeys\b|\bkeebz ?n ?cables\b|\bswitchkeys\b|\boblotzky\b|\bmatt3o\b/i },
@@ -41,11 +41,12 @@ const LESS = [
   [3, /\b(hall effect|magnetic|TMR|HE\d*|rapid trigger|8 ?khz)\b/i],
   [3, /\bartisans?\b/i],
   [2, /\blow[- ]profile\b|\bchoc\b|\bsplit\b|\bmacro ?pads?\b|\bkeypad\b|\b40 ?%|\bgaming\b/i],
+  [2, /\b(razer|logitech|corsair|steelseries|hyperx|roccat|asus)\b/i],
 ];
 
 // Group buys have their own page, and sales aren't news. A buy in trouble still is.
-const TRADE = /\bgroup[- ]buys?\b|\[(GB|IC|PO|WTB|WTS|WTT|H|W)\]|\binterest check\b|\bpre-?orders?\b|\braffles?\b|\bupcoming:/i;
-const DEALS = /\bdeals?\b|\bblack friday\b|\bcyber monday\b|\bprime day\b|\bhalf[- ]price\b|\b(now|just|only|for) (just )?(usd ?|[$£€])\d|(usd ?|[$£€])\d+ off\b|\d+ ?(%|percent) off\b|\blowest[- ]ever\b|\ball-time low\b|\bchristmas sale\b|\bgiveaway\b/i;
+const TRADE = /\bgroup[- ]buys?\b|\[(GB|IC|PO|WTB|WTS|WTT|H|W)\]|\binterest check\b|\bpre[- ]?orders?\b|\braffles?\b|\bupcoming:/i;
+const DEALS = /\bdeals?\b|\bblack friday\b|\bcyber monday\b|\bprime day\b|\bhalf[- ]price\b|\b(now|just|only|for) (just )?(usd ?|[$£€])\d|(usd ?|[$£€])\d+ off\b|\d+ ?(%|percent) off\b|\blowest[- ]ever\b|\ball-time low\b|\b(christmas|year-end) sale\b|\bcloses its\b.*\bsale\b|\bgiveaway\b/i;
 const OTHER = /\bmouse\b|\bmice\b|\bdesk ?(mat|pad)s?\b|\bheadsets?\b|\bhow to buy\b/i;
 const ABOUT = /\bkeyboards?\b|\bkeycaps?\b|\bkeebs?\b|\bmechanical switch|\btactile|\bQMK\b|\bTKL\b|\b\d{2} ?% board/i;
 const FORUM_SKIP = /classified|group buys?|interest check|vendor|artisan|site feedback|introduc/i;
@@ -53,10 +54,11 @@ const FORUM_SKIP = /classified|group buys?|interest check|vendor|artisan|site fe
 export function wanted(item) {
   const src = sourceOf(item.source);
   if (!src || !item.title || !item.url || !item.at) return false;
-  const { points } = relevance(item, { trouble: true });
-  if (TRADE.test(item.title) && !points) return false;
+  // the address often says what the headline doesn't ("…-60-interest-check")
+  const named = `${item.title} | ${decodeURIComponent(new URL(item.url).pathname).replace(/[-_/]+/g, ' ')}`;
+  if (TRADE.test(named) && !relevance(item, { trouble: true }).points) return false;
   if (DEALS.test(item.title)) return false;
-  if (OTHER.test(item.title) && !ABOUT.test(item.title)) return false;
+  if (OTHER.test(named) && !ABOUT.test(item.title)) return false;
   if (item.section === 'Events' && src.type === 'keebpedia') return false;
   if (src.about && !ABOUT.test(`${item.title} ${item.summary ?? ''}`)) return false;
   // a forum has far more threads than news: keep only those about something James cares about
@@ -74,10 +76,11 @@ export function relevance(item, { trouble = false } = {}) {
   for (const t of TOPICS) {
     if (trouble && !['safety', 'industry'].includes(t.id)) continue;
     const inTitle = mentions(t, item.title);
-    if (!inTitle && !mentions(t, item.summary ?? '')) continue;
+    if (!inTitle && !mentions(t, `${item.summary ?? ''} ${item.section ?? ''}`)) continue;
     topics.push(t.id);
     points += inTitle ? t.points : t.points / 2;
   }
+  if (!trouble && item.section === 'Linear switch') points -= 2; // James is after tactiles
   if (!trouble) for (const [n, re] of LESS) if (re.test(item.title)) points -= n;
   return { points, topics };
 }
@@ -128,7 +131,7 @@ export const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) =
 });
 const plain = (html) => decode(html.replace(/<(script|style|figcaption)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 export function shorten(text, max = 200) {
-  const t = text.replace(/\s*(\[…\]|\[\.\.\.\])\s*$/, '…').replace(/\s*The post .{0,200} appeared first on .*$/, '').trim();
+  const t = text.replace(/\s*…\s*read more$/i, '').replace(/\s*(\[…\]|\[\.\.\.\])\s*$/, '…').replace(/\s*The post .{0,200} appeared first on .*$/, '').trim();
   if (t.length <= max) return t;
   return t.slice(0, max).replace(/\s+\S*$/, '').replace(/[\s,;:.–—-]+$/, '') + '…';
 }
@@ -137,6 +140,13 @@ const https = (u, base) => {
 };
 const iso = (s) => { const d = new Date(s ?? ''); return Number.isNaN(d.getTime()) ? null : d.toISOString(); };
 const canonical = (u) => { const x = new URL(u); for (const k of [...x.searchParams.keys()]) if (/^utm_/.test(k)) x.searchParams.delete(k); x.hash = ''; return x.href; };
+
+// A switch review's headline rarely says whether it's a tactile; the review itself does, over and over.
+export function switchType(text) {
+  const count = (re) => (text.match(re) ?? []).length;
+  const [tactile, linear] = [count(/\btactil/gi), count(/\blinear/gi)];
+  return tactile + linear < 5 ? '' : tactile > linear * 1.5 ? 'Tactile switch' : linear > tactile * 1.5 ? 'Linear switch' : '';
+}
 
 export function parseFeed(xml, source) {
   const out = [];
@@ -156,7 +166,7 @@ export function parseFeed(xml, source) {
     const body = raw('content:encoded') || raw('content') || desc;
     const pic = block.match(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*url="([^"]+)"/)?.[1]
       ?? body.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1] ?? desc.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
-    const section = source.forum ? plain(raw('category')) : '';
+    const section = source.forum ? plain(raw('category')) : /\bswitch(es)? review\b/i.test(title) ? switchType(plain(body)) : '';
     out.push(clean({
       url: canonical(url), title, source: source.id, at,
       summary: shorten(plain(desc) || plain(body)),

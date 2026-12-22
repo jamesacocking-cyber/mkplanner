@@ -1,7 +1,7 @@
 // Checks src/news-lib.js: reading the feeds, what is left out, relevance and merging.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { SOURCES, sourceOf, parseFeed, parseKeebpedia, wanted, relevance, mergeNews, leads, kindOf, shorten, FOR_YOU } from '../src/news-lib.js';
+import { SOURCES, sourceOf, parseFeed, parseKeebpedia, wanted, relevance, mergeNews, leads, kindOf, shorten, switchType, FOR_YOU } from '../src/news-lib.js';
 
 // RSS, as KBD.news writes it: a picture and a line of text in CDATA
 const rss = parseFeed(`<rss><channel><title>KBD</title><link>https://kbd.news</link>
@@ -33,6 +33,8 @@ for (const [t, s, x] of [
   ['NyxKeys Scarab interest check', 'keebpedia'], ['[GB] Artisan keycaps', 'keebtalk'], ['Upcoming: DSS Neon Nights R2', 'snacksclacks', { summary: 'keycaps' }],
   ["Get $70 off Keychron's K2 HE keyboard", 'tomshardware'], ['Keyboard is now just USD69', 'tomshardware'], ['Six gaming keyboard deals', 'pcgamer'],
   ['Meletrix takes $10 off every $100 for Christmas', 'keebpedia', { section: 'Events' }], ["Keychron's G24 HE Haptic mouse", 'keebpedia'],
+  ['NyxKeys proposes a Scarab in WK and HHKB layouts', 'keebpedia', { url: 'https://keebpedia.com/news/nyxkeys-scarab-60-interest-check' }],
+  ['Swagkeys serves up a salmon fillet', 'keebpedia', { url: 'https://keebpedia.com/news/swagkeys-salmon-deskmats' }], ['Hello? Caps closes its US$110 Vagabond sale', 'keebpedia'],
   ['Installing NZBGet on Rootless Podman', 'matt3o'], ['Selling a GMK set', 'keebtalk', { section: 'Classifieds' }], ['Wired or wireless?', 'keebtalk', { section: 'Custom keyboards' }],
 ]) assert.equal(wanted(item(t, s, x)), false, t);
 // kept
@@ -48,6 +50,12 @@ assert.ok(pts('Epomaker HE75 V2 TMR review') < FOR_YOU);
 assert.ok(pts('Lazy Dragon 64') < FOR_YOU);
 assert.deepEqual(relevance(item('How second-hand specs help')).topics, [], 'EC only matches as a capitalised word');
 assert.equal(kindOf(item('Phenom Mini review')), 'Review');
+
+assert.equal(switchType('tactile '.repeat(9) + 'linear '.repeat(2)), 'Tactile switch');
+assert.equal(switchType('linear '.repeat(9) + 'tactile '.repeat(2)), 'Linear switch');
+assert.equal(switchType('tactile'), '');
+assert.ok(relevance(item('Bluebell Switch Review', 'theremingoat', { section: 'Tactile switch' })).topics.includes('tactile'));
+assert.ok(pts('Cthulhu Switch Review', 'theremingoat', { section: 'Linear switch' }) < FOR_YOU);
 
 // merging: one story per headline, articles before forum threads, old ones dropped
 const now = new Date('2026-12-22T00:00:00Z');
