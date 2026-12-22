@@ -21,7 +21,7 @@ function ago(at) {
   return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : d < 7 ? `${d} days ago` : fmt(at);
 }
 
-// "New" is anything that arrived since the last visit. A reload within the hour is the same visit.
+// "New" is anything gathered since the last visit. A reload within the hour is the same visit.
 let since = null;
 try {
   const v = JSON.parse(localStorage.getItem(VISIT) ?? 'null');
@@ -29,7 +29,7 @@ try {
   since = same ? v.since : v?.at ?? null;
   localStorage.setItem(VISIT, JSON.stringify({ at: same ? v.at : now.getTime(), since }));
 } catch { /* storage unavailable */ }
-const isNew = (i) => since && Date.parse(i.at) > since;
+const isNew = (i) => since && Date.parse(i.added) > since;
 
 const link = (i, ...kids) => el('a', { href: i.url, target: '_blank', rel: 'noopener' }, ...kids);
 function card(i, lead) {

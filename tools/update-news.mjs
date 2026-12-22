@@ -6,7 +6,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SOURCES, parseSource, mergeNews } from '../src/news-lib.js';
+import { SOURCES, parseSource, mergeNews, wanted } from '../src/news-lib.js';
 
 const OUT = fileURLToPath(new URL('../data/news/news.json', import.meta.url));
 const UA = 'mkplanner-news/1.0 (personal feed reader)';
@@ -39,7 +39,8 @@ for (const s of SOURCES) {
     if (!found.length) throw new Error('nothing readable on the page');
     fresh.push(...found);
     sources[s.id] = { ok: true };
-    console.log(`${s.name}: ${found.length} read`);
+    const skipped = found.filter((i) => !wanted(i)).map((i) => i.title);
+    console.log(`${s.name}: ${found.length} read, ${skipped.length} left out${skipped.length ? `:\n  ${skipped.join('\n  ')}` : ''}`);
   } catch (e) {
     // its earlier stories stay; the page says it couldn't be read
     sources[s.id] = { ok: false, error: e.message };

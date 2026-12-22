@@ -2,7 +2,8 @@
 // Shared by tools/update-news.mjs (reads the sources), src/news.js (the page) and the hub.
 
 // type: 'feed' is RSS or Atom; 'keebpedia' is its news page, which has no feed.
-// `about: true` keeps only stories that are about keyboards, for sites that cover other things too.
+// `about: true` keeps only stories that are about keyboards, for sites that cover other things too:
+// ones that say so in the headline or extract, or mention keyboards at least three times.
 export const SOURCES = [
   { id: 'kbdnews', name: 'KBD.news', kind: 'News', type: 'feed', url: 'https://kbd.news/rss.xml', site: 'https://kbd.news/' },
   { id: 'keebpedia', name: 'Keebpedia', kind: 'News', type: 'keebpedia', url: 'https://keebpedia.com/news', site: 'https://keebpedia.com/news' },
@@ -22,25 +23,27 @@ export const sourceOf = (id) => SOURCES.find((s) => s.id === id);
 // Why a story might matter to James: his boards, what he buys and builds, and the things that
 // affect everyone in the hobby. `points` count in full for the title and half for the summary.
 export const TOPICS = [
-  { id: 'boards', label: 'Your boards', points: 5, re: /\bpangea\b|\bbowl keyboards?\b|\bneo ?65\b|\bae ?boards?\b|\bconstellation\b/i },
+  { id: 'boards', label: 'Your boards', points: 5, re: /\bpangea\b|\bbowl keyboards?\b|\bneo ?65\w*|\bae ?boards?\b|\bconstellation\b/i },
   { id: 'ec', label: 'EC', points: 4, re: /electro-?\s?capacitive|\btopre\b|\brealforce\b|\bhhkb\b(?! layout)|\bdynacap\b|\bmetapulse\b|\bcipulot\b/i, cased: /\bEC\b/ },
   { id: 'tactile', label: 'Tactile switches', points: 4, re: /\btactiles?\b|best-selling keyboard switches/i },
   { id: 'gmk', label: 'GMK, MTNU and DCS', points: 4, re: /\bGMK\b|\bMTNU\b|\bDCS\b|\bsignature plastics\b|\bpenguin belly/i },
   { id: 'safety', label: 'Security', points: 5, re: /\bmalware\b|\bvulnerabilit|\bsecurity (flaw|hole|issue|warning)|\bsoftware flaw\b|\bhacked\b|\bcompromised\b|\brecall(s|ed)?\b/i },
   { id: 'industry', label: 'Shops and industry', points: 3, re: /\btariffs?\b|\bbankrupt|\binsolven|\bfinancial (trouble|difficult)|\brefunds?\b|\bclos(es|ing) (down|its doors|up shop)\b|\blast day (in|at|of)\b|\bshut(s|ting)? down\b|\bdiscontinued\b|\blead times?\b|\bburnout\b|\bfactory\b/i },
   { id: 'switches', label: 'Switches', points: 2, re: /\bswitch(es)?\b/i },
-  { id: 'size', label: 'TKL and 60%', points: 2, re: /\bTKL\b|\btenkeyless\b|\b60 ?%|\b80 ?%|\bneo ?(60|80)\b/i },
+  { id: 'size', label: 'TKL and 60%', points: 2, re: /\bTKL\b|\btenkeyless\b|\b60 ?%|\b80 ?%|\bneo ?(60|80)\w*/i },
   { id: 'makers', label: 'Makers you follow', points: 3, re: /\bqwertykeys\b|\bneo ?\d{2}\w*\b|\bmode (designs|envoy|prologue|sonnet)\b|\bgeon\b|\bswagkeys\b|\bkbdfans\b|\bomnitype\b|\bcannonkeys\b|\bnovelkeys\b|\bmilktooth\b|\bunikeys\b|\bkeebz ?n ?cables\b|\bswitchkeys\b|\boblotzky\b|\bmatt3o\b/i },
   { id: 'firmware', label: 'QMK and firmware', points: 2, re: /\bQMK\b|\bfirmware\b/i, cased: /\bVIAL?\b/ },
-  { id: 'australia', label: 'Australia', points: 3, re: /\baustralian?\b|\bsydney\b|\bmelbourne\b/i },
+  { id: 'australia', label: 'Australia', points: 5, re: /\baustralian?\b|\bsydney\b|\bmelbourne\b/i },
 ];
 export const topicOf = (id) => TOPICS.find((t) => t.id === id);
 
-// Outside what James is into: magnetic gaming boards, artisans, low profile and tiny or split boards.
+// Outside what James is into: magnetic gaming boards, artisans, low profile and tiny or split boards,
+// and meetups he can't get to (an Australian one makes the points back).
 const LESS = [
   [3, /\b(hall effect|magnetic|TMR|HE\d*|rapid trigger|8 ?khz)\b/i],
   [3, /\bartisans?\b/i],
   [2, /\blow[- ]profile\b|\bchoc\b|\bsplit\b|\bmacro ?pads?\b|\bkeypad\b|\b40 ?%|\bgaming\b/i],
+  [2, /\bmeet-?ups?\b|\bopen day\b/i],
   [2, /\b(razer|logitech|corsair|steelseries|hyperx|roccat|asus)\b/i],
 ];
 
@@ -49,18 +52,22 @@ const TRADE = /\bgroup[- ]buys?\b|\[(GB|IC|PO|WTB|WTS|WTT|H|W)\]|\binterest chec
 const DEALS = /\bdeals?\b|\bblack friday\b|\bcyber monday\b|\bprime day\b|\bhalf[- ]price\b|\b(now|just|only|for) (just )?(usd ?|[$£€])\d|(usd ?|[$£€])\d+ off\b|\d+ ?(%|percent) off\b|\blowest[- ]ever\b|\ball-time low\b|\b(christmas|year-end) sale\b|\bcloses its\b.*\bsale\b|\bgiveaway\b/i;
 const OTHER = /\bmouse\b|\bmice\b|\bdesk ?(mat|pad)s?\b|\bheadsets?\b|\bhow to buy\b/i;
 const ABOUT = /\bkeyboards?\b|\bkeycaps?\b|\bkeebs?\b|\bmechanical switch|\btactile|\bQMK\b|\bTKL\b|\b\d{2} ?% board/i;
+const aboutKeyboards = (lead, body) => ABOUT.test(lead) || (body.match(new RegExp(ABOUT.source, 'gi')) ?? []).length >= 3;
 const FORUM_SKIP = /classified|group buys?|interest check|vendor|artisan|site feedback|introduc/i;
+
+const unescaped = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 
 export function wanted(item) {
   const src = sourceOf(item.source);
-  if (!src || !item.title || !item.url || !item.at) return false;
+  if (!src || !item.title || !item.url || !item.at || item.offTopic) return false;
   // the address often says what the headline doesn't ("…-60-interest-check")
-  const named = `${item.title} | ${decodeURIComponent(new URL(item.url).pathname).replace(/[-_/]+/g, ' ')}`;
-  if (TRADE.test(named) && !relevance(item, { trouble: true }).points) return false;
+  const named = `${item.title} | ${unescaped(new URL(item.url).pathname).replace(/[-_/]+/g, ' ')}`;
+  // and a product announcement that mentions a raffle or group buy is there to sell it
+  const offer = item.section === 'Product announcements' ? `${named} | ${item.summary ?? ''}` : named;
+  if (TRADE.test(offer) && !relevance(item, { trouble: true }).points) return false;
   if (DEALS.test(item.title)) return false;
   if (OTHER.test(named) && !ABOUT.test(item.title)) return false;
   if (item.section === 'Events' && src.type === 'keebpedia') return false;
-  if (src.about && !ABOUT.test(`${item.title} ${item.summary ?? ''}`)) return false;
   // a forum has far more threads than news: keep only those about something James cares about
   if (src.forum && (FORUM_SKIP.test(item.section ?? '') || relevance(item).points < FOR_YOU)) return false;
   return true;
@@ -93,11 +100,11 @@ export const kindOf = (item) => {
 
 const titleKey = (t) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
 
-// New readings over old ones, newest first. The same headline from two places is listed once,
+// New readings over old ones, newest first; `added` is when a story was first gathered. The same headline from two places is listed once,
 // and a forum thread gives way to the article it is about.
 export function mergeNews(old, fresh, now = new Date(), { days = 120, max = 300 } = {}) {
   const byUrl = new Map(old.map((i) => [i.url, i]));
-  for (const i of fresh) byUrl.set(i.url, { ...byUrl.get(i.url), ...i });
+  for (const i of fresh) byUrl.set(i.url, { added: now.toISOString(), ...byUrl.get(i.url), ...i });
   const cutoff = now.getTime() - days * 864e5;
   const seen = new Map();
   const list = [...byUrl.values()]
@@ -138,6 +145,8 @@ export function shorten(text, max = 200) {
 const https = (u, base) => {
   try { const x = new URL(decode(u.trim()), base); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : null; } catch { return null; }
 };
+// Some sites' feeds point at pictures far bigger than a card; ask their servers for a smaller copy.
+const cardSize = (u) => u && u.replace(/(squarespace-cdn\.com\/.*[?&]format=)\d+w/, '$1750w').replace(/(futurecdn\.net\/\w+)-1920-80\./, '$1-970-80.');
 const iso = (s) => { const d = new Date(s ?? ''); return Number.isNaN(d.getTime()) ? null : d.toISOString(); };
 const canonical = (u) => { const x = new URL(u); for (const k of [...x.searchParams.keys()]) if (/^utm_/.test(k)) x.searchParams.delete(k); x.hash = ''; return x.href; };
 
@@ -167,12 +176,13 @@ export function parseFeed(xml, source) {
     const pic = block.match(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*url="([^"]+)"/)?.[1]
       ?? body.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1] ?? desc.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
     const section = source.forum ? plain(raw('category')) : /\bswitch(es)? review\b/i.test(title) ? switchType(plain(body)) : '';
+    const summary = shorten(plain(desc) || plain(body));
     out.push(clean({
-      url: canonical(url), title, source: source.id, at,
-      summary: shorten(plain(desc) || plain(body)),
-      image: pic ? https(pic, source.site) : null,
+      url: canonical(url), title, source: source.id, at, summary,
+      image: pic ? cardSize(https(pic, source.site)) : null,
       author: plain(raw('dc:creator') || block.match(/<author>\s*<name>([\s\S]*?)<\/name>/)?.[1] || ''),
       section,
+      offTopic: source.about && !aboutKeyboards(`${title} ${summary}`, plain(body)) ? true : null,
     }));
   }
   return out;
@@ -190,7 +200,7 @@ export function parseKeebpedia(html, source) {
     out.push(clean({
       url: https(head[1], source.site), title: plain(head[2]), source: source.id, at,
       summary: shorten(plain(block.match(/<\/h[23]>\s*<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '')),
-      image: pic ? https(file ? decodeURIComponent(file) : pic, source.site) : null,
+      image: pic ? https(file ? unescaped(file) : pic, source.site) : null,
       section: plain(block.match(/class="news-category"[^>]*>([\s\S]*?)</)?.[1] ?? ''),
     }));
   }

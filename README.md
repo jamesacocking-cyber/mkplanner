@@ -147,7 +147,7 @@ Setup: create an application in the Discord Developer Portal, turn on **Message 
 - **Sources** (`SOURCES` in `src/news-lib.js`): the feeds of KBD.news, Alexotos, ThereminGoat, proto[Typist], matt3o, Snacks & Clacks, Tom's Hardware, PC Gamer, TechRadar, Hackaday and KeebTalk, and Keebpedia's news page. Only the headline, a short extract, the picture's address and the link are saved.
 - **For you**: each story gets points for the topics it mentions (`TOPICS`: my boards, EC, tactiles, GMK/MTNU/DCS, security, shops and industry, makers, TKL and 60%…), in full for the title and half for the extract, and loses some for magnetic gaming boards, artisans, low profile and split boards. Three points or more is "For you". **Read first** is the most relevant of the last three weeks, newer ones favoured.
 - **Longer reads**: hand-picked in `data/news/picks.json`, each with why it's relevant.
-- "New" marks stories published since the last visit (saved in this browser).
+- "New" marks stories gathered since the last visit (saved in this browser).
 
 `.github/workflows/news.yml` runs `tools/update-news.mjs` twice a day and keeps four months of stories. A site that can't be read keeps its earlier stories and is named in the footer. `node tools/test-news.mjs` checks the logic.
 

@@ -26,6 +26,12 @@ const [kp] = parseKeebpedia(`<article class="news-card"><figure><a href="/news/x
 <h2><a href="/news/x">Archetype says financial trouble puts deliveries in doubt</a></h2><p>Text here.</p></article>`, sourceOf('keebpedia'));
 assert.deepEqual(kp, { url: 'https://keebpedia.com/news/x', title: 'Archetype says financial trouble puts deliveries in doubt', source: 'keebpedia', at: '2026-12-20T21:39:00.000Z', summary: 'Text here.', image: 'https://keebpedia.com/news/x.webp', section: 'Business' });
 
+// a site that covers other things too: judged on the headline, the extract, then the whole post
+const post = (title, body) => parseFeed(`<item><title>${title}</title><link>https://prototypist.net/x</link><pubDate>Fri, 04 Sep 2026 00:00:00 +0000</pubDate><description><![CDATA[Short.]]></description><content:encoded><![CDATA[<p>${body}</p>]]></content:encoded></item>`, sourceOf('prototypist'))[0];
+assert.equal(wanted(post('I am a hypocrite', 'keyboards '.repeat(3))), true);
+assert.equal(wanted(post("You Can't Reproduce Terry", 'cars and one keyboard')), false);
+assert.equal(wanted(post('A new keycap', '')), true);
+
 const item = (title, source = 'kbdnews', extra = {}) => ({ title, source, url: `https://x.test/${encodeURIComponent(title)}`, at: '2026-12-20T00:00:00.000Z', ...extra });
 // left out: group buys, raffles, sales, things that aren't keyboards
 for (const [t, s, x] of [
@@ -35,7 +41,8 @@ for (const [t, s, x] of [
   ['Meletrix takes $10 off every $100 for Christmas', 'keebpedia', { section: 'Events' }], ["Keychron's G24 HE Haptic mouse", 'keebpedia'],
   ['NyxKeys proposes a Scarab in WK and HHKB layouts', 'keebpedia', { url: 'https://keebpedia.com/news/nyxkeys-scarab-60-interest-check' }],
   ['Swagkeys serves up a salmon fillet', 'keebpedia', { url: 'https://keebpedia.com/news/swagkeys-salmon-deskmats' }], ['Hello? Caps closes its US$110 Vagabond sale', 'keebpedia'],
-  ['Installing NZBGet on Rootless Podman', 'matt3o'], ['Selling a GMK set', 'keebtalk', { section: 'Classifieds' }], ['Wired or wireless?', 'keebtalk', { section: 'Custom keyboards' }],
+  ['GSK puts a wind-up monkey in its Toybox', 'keebpedia', { section: 'Product announcements', summary: 'A 12-hour raffle covers ten.' }],
+  ['Selling a GMK set', 'keebtalk', { section: 'Classifieds' }], ['Wired or wireless?', 'keebtalk', { section: 'Custom keyboards' }],
 ]) assert.equal(wanted(item(t, s, x)), false, t);
 // kept
 for (const [t, s, x] of [
@@ -45,6 +52,9 @@ for (const [t, s, x] of [
 
 const pts = (t, s, x) => relevance(item(t, s, x)).points;
 assert.ok(pts('Neo65 Cu review') >= FOR_YOU);
+assert.ok(relevance(item('Neo60cu & Neo65cu Review')).topics.includes('boards'));
+assert.ok(pts('Toronto Mini Keyboard Meetup', 'alexotos') < FOR_YOU);
+assert.ok(pts('Sydney keyboard meetup', 'keebpedia') >= FOR_YOU);
 assert.ok(pts('DIY DynaCap build') >= FOR_YOU);
 assert.ok(pts('Epomaker HE75 V2 TMR review') < FOR_YOU);
 assert.ok(pts('Lazy Dragon 64') < FOR_YOU);
@@ -64,8 +74,15 @@ const article = item('Wingtree Bluebell Tactile Switch Review', 'theremingoat', 
 const merged = mergeNews([thread, item('Old', 'kbdnews', { at: '2026-01-01T00:00:00.000Z' })], [article, { ...article, title: 'Wingtree Bluebell Tactile Switch Review' }], now);
 assert.deepEqual(merged.map((i) => i.url), ['https://x.test/article']);
 assert.deepEqual(mergeNews(merged, [], now), merged, 'nothing new, nothing changes');
+assert.equal(merged[0].added, now.toISOString());
+assert.deepEqual(mergeNews(merged, [article], new Date('2026-12-23T00:00:00Z')), merged, 'reading it again keeps when it was first gathered');
+const picture = (u) => parseFeed(`<item><title>T</title><link>https://kbd.news/x</link><pubDate>Fri, 04 Sep 2026 00:00:00 +0000</pubDate><enclosure url="${u}"/></item>`, sourceOf('kbdnews'))[0].image;
+assert.equal(picture('https://cdn.mos.cms.futurecdn.net/LN8CSse-1920-80.jpg'), 'https://cdn.mos.cms.futurecdn.net/LN8CSse-970-80.jpg');
+assert.equal(picture('https://images.squarespace-cdn.com/a/cover.JPG?format=1500w'), 'https://images.squarespace-cdn.com/a/cover.JPG?format=750w');
 assert.ok(leads([1, 2, 3, 4].map((n) => item(`Topre part ${n}`)), now).length === 2, 'at most two leads from one site');
 assert.equal(shorten('word '.repeat(100)).length <= 201, true);
+
+assert.equal(wanted(item('Odd address', 'kbdnews', { url: 'https://kbd.news/%E0%A4%A' })), true, 'a malformed address is not a crash');
 
 assert.equal(new Set(SOURCES.map((s) => s.id)).size, SOURCES.length);
 const { picks } = JSON.parse(await readFile(new URL('../data/news/picks.json', import.meta.url)));
