@@ -5,7 +5,8 @@
   "description": "Personal 3D keyboard and keycap set visualiser",
   "type": "module",
   "scripts": {
-    "test": "node tools/validate.mjs && node tools/test-switches.mjs && node tools/test-groupbuys.mjs && node tools/test-dynacap.mjs",
+    "test": "node tools/validate.mjs && node tools/test-switches.mjs && node tools/test-groupbuys.mjs && node tools/test-dynacap.mjs && node tools/test-news.mjs",
+    "news": "node tools/update-news.mjs",
     "dynacap": "node tools/update-dynacap.mjs",
     "preview": "node tools/validate.mjs --preview",
     "switches": "node tools/update-tactile-switches.mjs",
