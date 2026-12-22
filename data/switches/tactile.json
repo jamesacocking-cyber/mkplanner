@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-22T16:02:42.651Z",
+ "checkedAt": "2026-12-22T19:09:44.297Z",
  "seededOn": "2026-12-16",
  "count": 297,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-22T16:02:42.651Z",
+   "checkedAt": "2026-12-22T19:09:44.297Z",
    "count": 51
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-22T16:02:42.651Z",
+   "checkedAt": "2026-12-22T19:09:44.297Z",
    "count": 19
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-22T16:02:42.651Z",
+   "checkedAt": "2026-12-22T19:09:44.297Z",
    "count": 5
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-22T16:02:42.651Z",
+   "checkedAt": "2026-12-22T19:09:44.297Z",
    "count": 11
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-22T16:02:42.651Z",
+   "checkedAt": "2026-12-22T19:09:44.297Z",
    "count": 71
   },
   "milktooth": {
@@ -76,7 +76,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-22T16:02:42.651Z",
+   "checkedAt": "2026-12-22T19:09:44.297Z",
    "count": 140
   }
  },
@@ -8121,7 +8121,7 @@
    "vendor": "Huano",
    "url": "https://www.keebzncables.com/products/huano-sakura-v2-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/SakuraTactile1_msr9ozxw.avif?v=1793935021",
-   "price": 4.92,
+   "price": 4.91,
    "currency": "AUD",
    "pack": null,
    "available": true,
@@ -8174,7 +8174,7 @@
    "vendor": "F-ROW",
    "url": "https://www.keebzncables.com/products/f-row-hollow-tips-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSC00989.jpg?v=1790666756",
-   "price": 18.91,
+   "price": 18.9,
    "currency": "AUD",
    "pack": 35,
    "available": true,
@@ -9190,7 +9190,7 @@
    "vendor": "HMX",
    "url": "https://www.keebzncables.com/products/hmx-firecracker-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_8305_8b074079-f1a2-4105-b424-dcb8720514d5.jpg?v=1761725902",
-   "price": 4.92,
+   "price": 4.91,
    "currency": "AUD",
    "pack": null,
    "available": true,
@@ -10047,7 +10047,7 @@
    "vendor": "Gateron",
    "url": "https://www.keebzncables.com/products/gateron-pom-banana-smoothie-heavy-tactile-switches-1",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/quality_q_100_6_76392de6-8f26-4987-96b8-b79109e53074.webp?v=1771570741",
-   "price": 4.92,
+   "price": 4.91,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -10754,7 +10754,7 @@
    "vendor": "Gateron",
    "url": "https://www.keebzncables.com/products/gateron-full-pom-smoothie-chocolate-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/Gateron_Pom_Chocolate_Smoothie_Product_WEB-1.jpg?v=1768547449",
-   "price": 37.44,
+   "price": 37.43,
    "currency": "AUD",
    "pack": 90,
    "available": true,
@@ -12590,7 +12590,7 @@
    "vendor": "",
    "url": "https://www.keebzncables.com/products/keebzncables-x-clickpig-mountain-king-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/keebz-n-cables-keyboard-switches-10-keebzncables-x-clickpig-mountain-king-tactile-switches-44109004833077.jpg?v=1745915219",
-   "price": 3.03,
+   "price": 3.02,
    "currency": "AUD",
    "pack": 10,
    "available": true,
