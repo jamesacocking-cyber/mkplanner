@@ -278,14 +278,32 @@ function smooth(t) {
   return t * t * (3 - 2 * t);
 }
 
-function prepareLight(l, scale = 1) {
+// Soft lighter and darker strips across everything above the horizon, for polished metal to
+// reflect: in an even white studio it is plain white and reads as plastic. Matte surfaces average
+// them out. The live view's mirror draws the same strips (see mirror.js).
+const strip = (x, y, z) => (y > 0 ? 1 + 0.5 * Math.sin((14 * x + 8 * z) / (y + 0.35) + 1) : 1);
+
+function prepareLight(l, scale = 1, strips = false) {
   const c = dirFromAzEl(l.az, l.el);
   const up = Math.abs(c.y) > 0.98 ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0);
   const r = new THREE.Vector3().crossVectors(up, c).normalize();
   const u = new THREE.Vector3().crossVectors(c, r).normalize();
+  const hx = Math.tan(rad(l.w / 2)), hy = Math.tan(rad(l.h / 2));
+  // the strips' average over the light, by what a surface facing up gets from it: divided by
+  // this, a light gives as much with them as without, even one that fits inside a strip
+  let sum = 0, all = 0;
+  for (let a = -0.975; strips && a < 1; a += 0.05) {
+    for (let b = -0.975; b < 1; b += 0.05) {
+      const p = c.clone().addScaledVector(r, a * hx).addScaledVector(u, b * hy);
+      const weight = Math.max(0, p.y) / p.length() ** 4;
+      p.normalize();
+      sum += weight * strip(p.x, p.y, p.z);
+      all += weight;
+    }
+  }
   return {
-    c, r, u,
-    hx: Math.tan(rad(l.w / 2)), hy: Math.tan(rad(l.h / 2)),
+    c, r, u, hx, hy,
+    mean: all ? sum / all : 1,
     soft: l.soft ?? 0.12,
     full: l.color.map((v) => v * l.radiance),
     rgb: l.color.map((v) => v * l.radiance * scale),
@@ -301,17 +319,18 @@ export function keyIndex(preset) {
  * Bake a preset into an HDR equirectangular texture (half float, three's equirect layout:
  * u = atan(z, x) / 2pi + 0.5, v = asin(y) / pi + 0.5, row 0 at the bottom).
  * keyShare: fraction of the key light left out (the live view draws it as a directional light).
+ * strips: whether to add them, for polished metal to reflect.
  *
  * userData:
  *   upIrradiance    irradiance on an upward-facing surface from this texture
  *   keyUpIrradiance the full key light's part of that (before keyShare)
  *   keyIrradiance   irradiance from the full key light on a surface facing it
  */
-export function buildEnvironment(preset, width = 1024, { keyShare = 0 } = {}) {
+export function buildEnvironment(preset, width = 1024, { keyShare = 0, strips = false } = {}) {
   const W = width, H = width / 2;
   const out = new Uint16Array(W * H * 4);
   const ki = keyIndex(preset);
-  const lights = preset.lights.map((l, i) => prepareLight(l, i === ki ? 1 - keyShare : 1));
+  const lights = preset.lights.map((l, i) => prepareLight(l, i === ki ? 1 - keyShare : 1, strips));
   const room = preset.room;
   const { ceiling, horizon } = room;
   const toHalf = THREE.DataUtils.toHalfFloat;
@@ -334,7 +353,8 @@ export function buildEnvironment(preset, width = 1024, { keyShare = 0 } = {}) {
     for (let i = 0; i < W; i++) {
       const phi = ((i + 0.5) / W - 0.5) * 2 * Math.PI;
       const dx = cy * Math.cos(phi), dz = cy * Math.sin(phi);
-      rgb[0] = base[0]; rgb[1] = base[1]; rgb[2] = base[2];
+      const s = strips ? strip(dx, y, dz) : 1;
+      rgb[0] = base[0] * s; rgb[1] = base[1] * s; rgb[2] = base[2] * s;
       for (let n = 0; n < lights.length; n++) {
         const L = lights[n];
         const cosA = dx * L.c.x + y * L.c.y + dz * L.c.z;
@@ -344,7 +364,7 @@ export function buildEnvironment(preset, width = 1024, { keyShare = 0 } = {}) {
         const ax = Math.abs(px) / L.hx, ay = Math.abs(py) / L.hy;
         if (ax >= 1 || ay >= 1) continue;
         // soft edge, slightly brighter centre like a diffused softbox
-        const m = smooth((1 - ax) / L.soft) * smooth((1 - ay) / L.soft) * (0.88 + 0.12 * (1 - ax * ax) * (1 - ay * ay));
+        const m = (s / L.mean) * smooth((1 - ax) / L.soft) * smooth((1 - ay) / L.soft) * (0.88 + 0.12 * (1 - ax * ax) * (1 - ay * ay));
         rgb[0] += L.rgb[0] * m; rgb[1] += L.rgb[1] * m; rgb[2] += L.rgb[2] * m;
         if (n === ki) {
           const wk = m * cosA * wPix;
