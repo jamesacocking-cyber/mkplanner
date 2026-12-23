@@ -4,6 +4,8 @@
 
 import { SCENES, SCENE_COMMON, FONTS, IMG, preloadScenes, loadSceneFonts } from './scenes/index.js';
 import { recolour, boardColours } from './scenes/kit.js';
+import { cutOut } from './cutout.js';
+import { boxOf } from './cutout-edge.js';
 
 // ---------- screens ----------
 const PRESETS = [
@@ -121,6 +123,7 @@ const FILTER_OK = (() => { const c = canvas(2, 2).getContext('2d'); if (!('filte
 
 // ---------- photos (IndexedDB) ----------
 let photos = []; // { id, name, blob, img, w, h, url, palette, on, fx, fy, zoom }
+const LIGHT = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory ?? 8) < 4; // phones and tablets: smaller pictures and a smaller cut-out model
 const DB = new Promise((res) => {
   try {
     const r = indexedDB.open('mkplanner-wallpaper', 1);
@@ -135,8 +138,8 @@ async function dbAll() {
 }
 async function dbPut(p) {
   const db = await DB; if (!db) return;
-  const { id, name, blob, on, fx, fy, zoom, order, cutBlob, upBlob, places, turn } = p;
-  db.transaction('photos', 'readwrite').objectStore('photos').put({ id, name, blob, on, fx, fy, zoom, order, cutBlob, upBlob, places, turn });
+  const { id, name, blob, on, fx, fy, zoom, order, cutBlob, cutInfo, upBlob, places, turn } = p;
+  db.transaction('photos', 'readwrite').objectStore('photos').put({ id, name, blob, on, fx, fy, zoom, order, cutBlob, cutInfo, upBlob, places, turn });
 }
 async function dbDel(id) { const db = await DB; if (db) db.transaction('photos', 'readwrite').objectStore('photos').delete(id); }
 const persistPhotos = debounce(() => photos.forEach((p, i) => { p.order = i; dbPut(p); }), 400);
@@ -146,11 +149,11 @@ async function decode(blob) {
   try { img = await createImageBitmap(blob, { imageOrientation: 'from-image' }); } catch {
     img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(blob); });
   }
-  const w = img.width, h = img.height, max = 6000;
-  if (Math.max(w, h) > max) { // very large photos: keep a 6000 px copy so exports stay quick
-    const k = max / Math.max(w, h), c = canvas(w * k, h * k);
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    img = c;
+  const w = img.width, h = img.height, max = LIGHT ? 3000 : 6000;
+  if (Math.max(w, h) > max) { // very large photos: keep a smaller copy, so exports stay quick and a phone's memory doesn't fill up
+    const k = max / Math.max(w, h), c = canvas(w * k, h * k), x = c.getContext('2d');
+    x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
+    img.close?.(); img = c;
   }
   return img;
 }
@@ -160,11 +163,11 @@ async function addPhoto(blob, name, rec = {}) {
   const p = {
     id: rec.id ?? (crypto.randomUUID?.() ?? String(Math.random()).slice(2)), name, blob, img, w: img.width, h: img.height,
     url: URL.createObjectURL(blob), palette: paletteOf(img), on: rec.on ?? true, fx: rec.fx ?? 0.5, fy: rec.fy ?? 0.5, zoom: rec.zoom ?? 1, order: rec.order ?? photos.length,
-    cutBlob: rec.cutBlob ?? null, cut: null, upBlob: rec.upBlob ?? null, up: null, // up: the AI-upscaled cut-out
+    cutBlob: rec.cutBlob ?? null, cutInfo: rec.cutInfo ?? null, cut: null, upBlob: rec.upBlob ?? null, up: null, // up: the AI-upscaled cut-out
     // where the board sits in each scene version (per screen shape), and how it's turned (degrees)
     places: rec.places ?? {}, turn: rec.turn ?? (rec.place?.r ? rec.place.r : undefined),
   };
-  if (p.cutBlob) { try { setCut(p, cropAlpha(await decode(p.cutBlob))); } catch { p.cutBlob = null; } }
+  if (p.cutBlob) { try { setCut(p, restoreCut(await decode(p.cutBlob), p.cutInfo)); p.cutOld = p.cutInfo?.v !== CUT_VERSION; } catch { p.cutBlob = null; } }
   if (p.cut && p.upBlob) { try { p.up = await decode(p.upBlob); } catch { p.upBlob = null; } }
   photos.push(p);
   return p;
@@ -568,30 +571,38 @@ function handleAt(px, py) {
 
 
 // ---------- cut-outs (deep etch) ----------
-// IMG.LY's open-source background remover (ISNet model, AGPL) runs in the browser:
-// the photo never leaves the device. The model (about 80 MB) downloads once and is cached.
-const BG_PATH = window.__wpBgPath; // tests point this at a local copy; normally IMG.LY's CDN
-let remover = null, cutQueue = Promise.resolve();
-function cropAlpha(img) {
-  const c = canvas(img.width, img.height), x = c.getContext('2d', { willReadFrequently: true });
-  x.drawImage(img, 0, 0);
+// src/cutout.js cuts the boards out, in the browser: a photo never leaves the device. The model (88 MB, or 44 MB
+// on a phone) downloads once and is cached.
+const CUT_VERSION = 2; // boards cut out by an older version of the page are cut out again
+let cutQueue = Promise.resolve(), doing = '';
+// A saved cut-out, ready to draw. `rect` says where it sits in the photo.
+function restoreCut(img, info) {
+  const c = canvas(img.width, img.height), x = c.getContext('2d', { willReadFrequently: !info });
+  x.drawImage(img, 0, 0); img.close?.();
+  if (info) { c.rect = { x: info.x, y: info.y, W: info.W, H: info.H }; return c; }
+  // from before the cut-outs were cropped when saved: still the whole photo's size, with a faint haze of desk shadow
   const px = x.getImageData(0, 0, c.width, c.height), d = px.data;
-  // drop the faint haze the model keeps from desk shadows, keep the board's own soft edges
   for (let i = 3; i < d.length; i += 4) d[i] = d[i] < 70 ? 0 : d[i] > 190 ? 255 : Math.round(((d[i] - 70) / 120) * 255);
   x.putImageData(px, 0, 0);
-  let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
-  for (let y = 0; y < c.height; y++) for (let i = 0; i < c.width; i++) if (d[(y * c.width + i) * 4 + 3] > 24) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-  if (x1 < 0) return c;
-  const pad = 2, out = canvas(x1 - x0 + 1 + pad * 2, y1 - y0 + 1 + pad * 2);
-  out.getContext('2d').drawImage(c, x0 - pad, y0 - pad, out.width, out.height, 0, 0, out.width, out.height);
-  out.rect = { x: x0 - pad, y: y0 - pad, W: c.width, H: c.height }; // where it sits in the photo
+  const b = boxOf(d, c.width, c.height); if (!b) return c;
+  const out = canvas(b.w, b.h);
+  out.getContext('2d').drawImage(c, -b.x, -b.y);
+  out.rect = { x: b.x, y: b.y, W: c.width, H: c.height };
   return out;
 }
-function setStatus(t) { const el = $('cutStatus'); el.textContent = t || ''; el.hidden = !t; }
+function setStatus(t) { doing = t || ''; showStatus(); }
+function showStatus() { // what's being worked on, or else which photo couldn't be cut out, until it's tried again
+  const el = $('cutStatus'), bad = doing || !isScene() ? null : used().find((p) => p.cutFailed && !p.cutting);
+  const t = !isScene() ? '' : doing || (bad ? `Couldn't cut out ${bad.name}, so the scene shows ${bad.cut ? 'the earlier cut-out' : 'the whole photo'}. ${bad.cutFailed}` : '');
+  if (el.firstElementChild.textContent !== t) el.firstElementChild.textContent = t;
+  el.hidden = !t; el.classList.toggle('bad', !!bad); $('cutRetry').hidden = !bad;
+}
+const cutProblem = (e) => (e.plain ? e.message : /memory|alloc|RangeError|out of bounds|^\d+$/i.test(e.message) // the model reports a full memory as a bare number
+  ? 'This device ran out of memory. Closing other tabs and apps can help.' : `(${e.message})`);
 function ensureCuts() {
   if (!isScene()) return;
-  const todo = used().filter((p) => !p.cut && !p.cutting && !p.cutFailed);
-  if (!todo.length) return;
+  const todo = used().filter((p) => (!p.cut || p.cutOld) && !p.cutting && !p.cutFailed);
+  if (!todo.length) { showStatus(); return; }
   todo.forEach((p) => { p.cutting = true; });
   cutQueue = cutQueue.then(async () => {
     for (const [i, p] of todo.entries()) {
@@ -599,17 +610,13 @@ function ensureCuts() {
       const label = `Cutting out ${todo.length > 1 ? `photo ${i + 1} of ${todo.length}` : 'your board'}`;
       setStatus(`${label}…`);
       try {
-        remover ??= await import('../vendor/background-removal/background-removal.js');
-        const out = await remover.removeBackground(p.blob, {
-          publicPath: BG_PATH, model: 'medium', output: { format: 'image/png' },
-          progress: (key, cur, total) => { if (/model|wasm/i.test(key) && total) setStatus(`${label}: downloading the cut-out model, ${Math.round((cur / total) * 100)}% (first time only)`); },
-        });
-        p.cutBlob = out; setCut(p, cropAlpha(await decode(out))); if (photos.includes(p)) dbPut(p);
-      } catch (e) {
-        p.cutFailed = true; console.error(e);
-        setStatus(`Couldn't cut out ${p.name}: ${e.message ?? e}. The scene uses the whole photo instead.`);
-        await new Promise((r) => setTimeout(r, 4000));
-      }
+        const cut = await cutOut(p.img, { light: LIGHT, say: (t) => setStatus(`${label}: ${t}${LIGHT ? '. Keep this page open.' : ''}`) });
+        setCut(p, cut); p.cutOld = false; p.cutInfo = { v: CUT_VERSION, ...cut.rect };
+        p.up = p.upBlob = null; p.upFailed = false;
+        draw();
+        p.cutBlob = await new Promise((r) => cut.toBlob(r, 'image/png'));
+        if (photos.includes(p)) dbPut(p);
+      } catch (e) { console.error(e); p.cutFailed = cutProblem(e); }
       p.cutting = false; draw(); thumbs();
     }
     setStatus('');
@@ -621,18 +628,21 @@ function ensureCuts() {
 // Real-ESRGAN's compact model (src/upscale.js) redraws it 4× bigger on the graphics card, once, and the
 // result is kept with the photo. The colours come from the photo itself, so the model sees the board's real
 // surroundings, and the cut-out's edge is enlarged smoothly and laid over it.
-const UPSCALE_BELOW = 2000, UPSCALE_TO = 4000; // cut-outs with a shorter long side get upscaled, to this size at most
+const UPSCALE_BELOW = LIGHT ? 1400 : 2000, UPSCALE_TO = LIGHT ? 2800 : 4000; // cut-outs with a shorter long side get upscaled, to this size at most
 let upscaler = null;
 const srcOf = (p) => (S.upscale && p.up) || p.cut || p.img; // what a scene draws for a photo
-const srcTag = (p) => (S.upscale && p.up ? 'up' : p.cut ? 'cut' : 'photo');
-const needsUpscale = (p) => p.cut && Math.max(p.cut.width, p.cut.height) < UPSCALE_BELOW;
+const srcTag = (p) => `${S.upscale && p.up ? 'up' : p.cut ? 'cut' : 'photo'}${p.cutNo ?? 0}`;
+const needsUpscale = (p) => p.cut && !p.cutOld && Math.max(p.cut.width, p.cut.height) < UPSCALE_BELOW;
 async function upscaleCut(p, progress) {
   const cut = p.cut, R = cut.rect;
   let rgbSrc = cut;
   const kx = R ? p.img.width / R.W : 0, ky = R ? p.img.height / R.H : 0;
   if (R && Math.abs(kx - ky) < 0.02 * Math.max(kx, ky)) { // the photo and the cut-out line up (not turned by EXIF)
     rgbSrc = canvas(cut.width, cut.height);
-    rgbSrc.getContext('2d').drawImage(p.img, R.x * kx, R.y * ky, cut.width * kx, cut.height * ky, 0, 0, cut.width, cut.height);
+    const x = rgbSrc.getContext('2d'); x.drawImage(p.img, R.x * kx, R.y * ky, cut.width * kx, cut.height * ky, 0, 0, cut.width, cut.height);
+    // the board's own colours, spread two pixels past its edge, so none of the desk ends up in the enlarged edge
+    for (const r of [2, 1]) for (let i = 0; i < 8; i++) x.drawImage(cut, Math.round(Math.cos((i * Math.PI) / 4) * r), Math.round(Math.sin((i * Math.PI) / 4) * r));
+    x.drawImage(cut, 0, 0);
   }
   const up = await upscaler.upscale(rgbSrc, { target: UPSCALE_TO, progress });
   // the edge: the cut-out's alpha enlarged smoothly, then tightened so it isn't blurry at the new size
@@ -672,15 +682,21 @@ function ensureUpscales() {
   });
 }
 
+// Pictures made from a cut-out are kept while there's room: about 200 MB of them, or 50 MB on a phone.
+function keep(cache, key, c) {
+  cache.set(key, c);
+  let n = 0; for (const v of cache.values()) n += v.width * v.height;
+  for (const [k, v] of cache) { if (n <= (LIGHT ? 6e6 : 25e6) || v === c) break; cache.delete(k); n -= v.width * v.height; }
+  return c;
+}
 const silCache = new Map();
 function silhouette(p, col) { // the cut-out filled with one colour
   const key = `${p.id}:${srcTag(p)}:${col}`;
   if (silCache.has(key)) return silCache.get(key);
-  const src = srcOf(p), c = canvas(src.width, src.height), x = c.getContext('2d');
-  x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height);
-  if (silCache.size > 24) silCache.delete(silCache.keys().next().value);
-  silCache.set(key, c);
-  return c;
+  const src = srcOf(p), k = Math.min(1, (LIGHT ? 1500 : 2400) / Math.max(src.width, src.height)), c = canvas(src.width * k, src.height * k), x = c.getContext('2d');
+  x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height);
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height);
+  return keep(silCache, key, c);
 }
 
 // Board looks a scene can ask for, made with plain pixel maths so they work in every browser:
@@ -691,7 +707,7 @@ function boardLook(p, look) {
   const src = srcOf(p), cols = (look.colours ?? []).map((c) => (typeof c === 'string' ? rgb(c) : c));
   const key = `${p.id}:${srcTag(p)}:${look.kind}:${cols.map(hex).join(',')}:${look.contrast ?? 1}`;
   if (lookCache.has(key)) return lookCache.get(key);
-  const k = Math.min(1, 2400 / Math.max(src.width, src.height)), c = canvas(src.width * k, src.height * k);
+  const k = Math.min(1, (LIGHT ? 1500 : 2400) / Math.max(src.width, src.height)), c = canvas(src.width * k, src.height * k);
   const x = c.getContext('2d', { willReadFrequently: true });
   x.drawImage(src, 0, 0, c.width, c.height);
   const im = x.getImageData(0, 0, c.width, c.height), d = im.data;
@@ -714,9 +730,7 @@ function boardLook(p, look) {
     d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2];
   }
   x.putImageData(im, 0, 0);
-  if (lookCache.size > 16) lookCache.delete(lookCache.keys().next().value);
-  lookCache.set(key, c);
-  return c;
+  return keep(lookCache, key, c);
 }
 
 // Opaque points of a cut-out (on a coarse grid), so a turned board's real extent can be measured.
@@ -750,7 +764,7 @@ function straighten(src) {
   const deg = (-0.5 * Math.atan2(2 * sxy, sxx - syy) * 180) / Math.PI;
   return Math.abs(deg) < 1.5 ? 0 : Math.round(deg * 10) / 10;
 }
-function setCut(p, cut) { p.cut = cut; p.autoTurn = straighten(cut); p.boardPal = paletteOf(cut); }
+function setCut(p, cut) { p.cut = cut; p.cutNo = (p.cutNo ?? 0) + 1; p.autoTurn = straighten(cut); p.boardPal = paletteOf(cut); }
 const turnOf = (p) => p.turn ?? p.autoTurn ?? 0;
 
 // ---------- monthly editions: five versions of each scene style ----------
@@ -1141,10 +1155,11 @@ function syncStyles() {
   $('sceneNote').hidden = !isScene();
   syncSceneText();
   $('hint').textContent = isScene() ? 'Drag a board to move it. Drag a corner handle to resize it and the round handle to turn it (or scroll / pinch to resize). Tap a board to pick it.' : 'Drag the picture to move it, scroll or pinch to zoom.';
-  if (!isScene()) setStatus('');
+  showStatus();
 }
 
 function bindControls() {
+  $('cutRetry').onclick = () => { for (const p of photos) p.cutFailed = null; draw(); };
   const sel = $('preset');
   let group;
   for (const p of PRESETS) {

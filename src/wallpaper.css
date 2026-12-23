@@ -91,6 +91,8 @@ input[type=color] { width: 40px; height: 28px; padding: 0 2px; border: 1px solid
 .cut-status { margin: 0; font-size: 13px; color: var(--text); background: var(--chip); border-radius: 8px; padding: 6px 10px; }
 .cut-status::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--link); margin-right: 8px; animation: cutpulse 1s ease-in-out infinite; }
 @keyframes cutpulse { 50% { opacity: .25; } }
+.cut-status.bad::before { background: var(--accent, #d33); animation: none; }
+.cut-status .btn { margin-left: 10px; }
 
 /* versions of a scene style (monthly editions) */
 .versions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
