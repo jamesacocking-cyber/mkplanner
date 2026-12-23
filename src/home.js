@@ -67,14 +67,15 @@ label(); tick(); loop();
 
 // ---- happening now
 const day = (d) => new Date(d).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
-// A shop's or site's own picture; if it can't load, the panel keeps its plain colour.
-function picture(url, width) {
+// A shop's or site's own picture (`small`: a card-sized copy of it, if known); if neither can
+// load, the panel keeps its plain colour.
+function picture(url, width, small = url) {
   const img = document.createElement('img');
   img.alt = '';
   img.referrerPolicy = 'no-referrer';
   let retried = false; // once more at the original address, in case the sized one is refused
   img.addEventListener('error', () => { if (retried) img.remove(); else { retried = true; img.src = url; } });
-  let src = url.replace(/^https?:\/\/imgur\.com\//, 'https://i.imgur.com/');
+  let src = small.replace(/^https?:\/\/imgur\.com\//, 'https://i.imgur.com/');
   if (/cdn\.shopify\.com|\/cdn\/shop\//.test(src)) { // Shopify serves any size asked for
     const u = new URL(src);
     u.searchParams.set('width', width);
@@ -83,14 +84,14 @@ function picture(url, width) {
   img.src = src;
   return img;
 }
-function today(id, { title, note, href, image, soon = false }) {
+function today(id, { title, note, href, image, small, soon = false }) {
   const a = $(id);
   a.querySelector('b').textContent = title;
   a.querySelector('small').textContent = note;
   a.querySelector('small').classList.toggle('soon', soon);
-  a.querySelector('.pic').replaceChildren(...(image ? [picture(image, 900)] : []));
+  a.querySelector('.pic').replaceChildren(...(image ? [picture(image, 900, small)] : []));
   a.href = href;
-  a.hidden = false;
+  a.classList.remove('filling');
 }
 const ROWS = 5;
 function list(id, rows) {
@@ -105,6 +106,7 @@ function list(id, rows) {
     li.append(a);
     return li;
   }));
+  $(id).classList.remove('filling');
 }
 const json = async (url) => (await fetch(url, { cache: 'no-cache' })).json();
 
@@ -140,12 +142,14 @@ async function switches() {
   list('l-sw', rest.map((g) => row(g, stock(g))));
 }
 async function news() {
-  const { leads, sourceOf } = await import('./news-lib.js');
+  const { leads, sourceOf, cardImage } = await import('./news-lib.js');
   const [first] = leads((await json('data/news/news.json')).items);
-  if (first) today('t-news', { title: first.title, note: sourceOf(first.source).name, href: first.url, image: first.image });
+  if (first) today('t-news', { title: first.title, note: sourceOf(first.source).name, href: first.url, image: first.image, small: cardImage(first.image) ?? undefined });
 }
+// Each panel and list keeps its place on the page (class `filling`, src/hub.css) until it is filled.
 const parts = [groupBuys, switches, news].map((part) => part().catch(() => { /* not fetched yet */ }));
 
 // ---- the film starts last, once the page and its panels are in
+Promise.all(parts).then(() => { for (const a of document.querySelectorAll('.panel.filling')) a.hidden = true; }); // nothing to show there
 const loaded = new Promise((r) => { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); });
 Promise.all([loaded, ...parts]).then(() => { pageReady = true; if (wanted && inView) play(); });
