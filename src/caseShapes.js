@@ -138,15 +138,22 @@ function paletteFinish(paletteId, choice, stock) {
 export const anodisedColours = {
   black: 0x1b1c1f,
   silver: 0xc6c9cc,
-  red: 0xa8232b,
-  blue: 0x2552b0,
-  green: 0x2e7a48,
-  lilac: 0xb7a0d6,
+  // Constellation plates and accents, measured on the shop's flat-lay photo of all the plates
+  // (keyboardtreehouse.com, constellation-aluminium-plate) against its white backdrop. The
+  // renderer's tone mapping deepens dark colours, so these are the paler values that come out
+  // of it (studio lighting) the way the photo shows the parts.
+  red: 0xac444f,
+  blue: 0x38455c, // sold as Navy
+  green: 0x546d64,
+  lilac: 0x8669a8,
 };
 const BRASS = 0xd4ad66;
+// The brass accents are bead-blasted: paler and greener than the weight. Measured the same way,
+// against the white label in the shop's photo of the bagged accents.
+const BLASTED_BRASS = 0xb9aa79;
 
 function finishMaterial(choice, roughness) {
-  if (choice === 'brass') return metal(BRASS, 0.26);
+  if (choice === 'brass') return metal(BLASTED_BRASS, roughness);
   return anodised(anodisedColours[choice] ?? anodisedColours.black, roughness);
 }
 

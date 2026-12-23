@@ -53,16 +53,16 @@ export default {
   size: { widthU: 16, heightU: 5 },
   keys,
   // Finish choices (owner's request, 2026-12-15): the accent piece and the plate can be
-  // brass or anodised in these colours. Plates default to black on every board.
+  // brass or anodised in these colours (the shop's blue is a navy). Plates default to black on every board.
   finishes: {
     accent: {
       label: 'Accent colour',
-      choices: { brass: 'Brass', red: 'Red', blue: 'Blue', green: 'Green', lilac: 'Lilac' },
+      choices: { brass: 'Brass', red: 'Red', blue: 'Navy blue', green: 'Green', lilac: 'Lilac' },
       default: 'brass',
     },
     plate: {
       label: 'Plate colour',
-      choices: { black: 'Black', red: 'Red', blue: 'Blue', green: 'Green', lilac: 'Lilac' },
+      choices: { black: 'Black', red: 'Red', blue: 'Navy blue', green: 'Green', lilac: 'Lilac' },
       default: 'black',
     },
   },
@@ -80,6 +80,8 @@ export default {
     'https://raw.githubusercontent.com/qmk/qmk_firmware/master/keyboards/aeboards/constellation/rev3/keyboard.json',
     'https://aeboards.com (Constellation page, product photos)',
     'https://milktooth.com/catalog/item/aeboards-constellation-0291-polycarbonate',
+    'https://keyboardtreehouse.com/products/constellation-interchangeable-accents (accent colours)',
+    'https://keyboardtreehouse.com/products/constellation-aluminium-plate (plate colours)',
     'AEBoards resources page: CONSTELLATION_RENDER_FILES.rar (STEP files for top, bottom, weight, accents, plate)',
   ],
 };
