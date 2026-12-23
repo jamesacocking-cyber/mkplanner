@@ -4,9 +4,11 @@ import { palettes } from '../data/finishes/cerakote.js';
 // How each board's case is built and finished.
 //
 // Pangea Glacier: from the owner's reference photos (top, three-quarter, front-side and
-//   bottom views). Frosted polycarbonate top case forming a thick slab, mirror-polished
-//   stainless top frame with separate windows per key group, silver bottom case with a
-//   coved belly under the slab and a stainless wedge weight set into it.
+//   bottom views). Semi-frosted polycarbonate top case forming a thick slab, with the switches
+//   and plate showing through its walls. Two top frames: mirror-polished stainless steel round
+//   the outside and beside the numpad, satin silver anodised aluminium between the other key
+//   groups. Silver bottom case with a coved belly under the slab and a stainless wedge weight
+//   set into it.
 // Neo65: measured from Qwertykeys' product renders and published size: a 17 mm slab lying at
 //   the typing angle, ultra-slim side bezels, and a faceted wedge belly that grows from nothing
 //   at the front edge to its full depth at the back. Unibody black anodised aluminium. Underneath: the Mirror
@@ -32,18 +34,44 @@ export const metal = (color, roughness) => new THREE.MeshPhysicalMaterial({ colo
 // (`userData.transmission`) because the path tracer's own light through it adds the rest.
 // (With much less transmission and no glow it reads as bead-blasted aluminium.)
 // `thickness` is how deep the light travels through it (mm), for the refraction. The live view
-// blurs what is behind by the roughness however near it is; `ior` towards 1 takes that away.
+// blurs what is behind by the roughness, on a coarse grid and however near it is. `blurMm`
+// blurs it by a size in mm instead: `skirt` up to the deck height `below`, where the frosting
+// lies against the part behind it, and `inside` above that, where there is air in between.
 export const frostedPC = (color, {
   roughness = 0.45, transmission = 0.7, glow = 0.3, thickness = 12,
-  photo = { transmission: Math.min(transmission, 0.5), glow: glow * 0.6 }, ior = 1.585,
+  photo = { transmission: Math.min(transmission, 0.5), glow: glow * 0.6 }, blurMm = null,
 } = {}) => {
   const m = new THREE.MeshPhysicalMaterial({
-    color, metalness: 0, roughness, transmission, thickness, ior,
+    color, metalness: 0, roughness, transmission, thickness, ior: 1.585,
     attenuationColor: new THREE.Color(color), attenuationDistance: 80, specularIntensity: 1,
     emissive: new THREE.Color(color), emissiveIntensity: 0,
   });
   m.userData.pcGlow = { live: glow, photo: photo.glow };
   m.userData.transmission = { live: transmission, photo: photo.transmission };
+  if (blurMm) {
+    m.userData.blurMm = blurMm;
+    m.onBeforeCompile = (shader) => {
+      shader.uniforms.frost = { value: new THREE.Vector3(blurMm.inside, blurMm.skirt, blurMm.below) };
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying float vDeckY;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvDeckY = position.y;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform vec3 frost;\nvarying float vDeckY;')
+        .replace('#include <transmission_pars_fragment>', THREE.ShaderChunk.transmission_pars_fragment.replace(
+          /float lod = [^;]*;\s*return [^;]*;/,
+          `float mm = mix( frost.y, frost.x, smoothstep( - 0.3, 0.3, vDeckY - frost.z ) );
+          // that many pixels here; then 24 samples spread out as a Gaussian, along a spiral
+          float px = max( 0.3, mm * projectionMatrix[ 1 ][ 1 ] * transmissionSamplerSize.y / ( 2.0 * vViewPosition.z ) );
+          vec4 sum = vec4( 0.0 );
+          for ( int i = 0; i < 24; i ++ ) {
+            float r = sqrt( - 2.0 * log( 1.0 - ( float( i ) + 0.5 ) / 24.0 ) ), a = 2.4 * float( i );
+            vec2 at = fragCoord + px * r * vec2( cos( a ), sin( a ) ) / transmissionSamplerSize;
+            sum += textureLod( transmissionSamplerMap, at, max( 0.0, log2( px * ( 0.6 + 0.3 * r ) ) ) );
+          }
+          return sum / 24.0;`));
+    };
+    m.customProgramCacheKey = () => 'frosted-mm';
+  }
   return m;
 };
 // Semi-frosted polycarbonate (Constellation): clear PC with a light bead-blast. It softens
@@ -55,6 +83,45 @@ export const semiFrostedPC = (color) => frostedPC(color, {
   photo: { transmission: 0.8, glow: 0.1 },
 });
 const rubber = () => new THREE.MeshPhysicalMaterial({ color: 0x0e0e0f, roughness: 0.9, metalness: 0 });
+const plastic = (color, roughness) => new THREE.MeshPhysicalMaterial({ color, roughness, metalness: 0 });
+// A part inside the case. Light reaches it only through the frosted walls and between the
+// keycaps, but the live view's room light casts no shadows, so there a part gets a `share` of
+// it, fading out between two depths in from the case's edge (`fadeMm`, as measured on the
+// owner's side photo). `glow` is light coming through from the far side: looking in at the
+// side, the gaps between the outermost switches show it. Photo mode works all of this out for
+// itself.
+const inside = (material, { share, fadeMm = [1e5, 1e6], glow = 0 }) => {
+  const uniforms = {
+    caseEdges: { value: new THREE.Vector4() }, // x0, x1, z0, z1; set when the case is built
+    insideLight: { value: new THREE.Vector3(share, ...fadeMm) },
+  };
+  material.userData.caseEdges = uniforms.caseEdges.value;
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vDeck;\nvarying vec3 vDeckUp;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvDeck = position.xz;\nvDeckUp = normalMatrix * vec3( 0.0, 1.0, 0.0 );');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec4 caseEdges;\nuniform vec3 insideLight;\nvarying vec2 vDeck;\nvarying vec3 vDeckUp;')
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        vec2 toEdge = min( vDeck - caseEdges.xz, caseEdges.yw - vDeck );
+        float depth = min( toEdge.x, toEdge.y );
+        vec3 deckUp = normalize( vDeckUp );
+        float sideways = 1.0 - abs( dot( normalize( vViewPosition ), deckUp ) );
+        float behind = depth + 4.0 * max( 0.0, dot( normal, deckUp ) ); // the plate shows it sooner
+        totalEmissiveRadiance *= smoothstep( 12.5, 15.0, behind ) * sideways * sideways;`)
+      .replace('#include <lights_fragment_maps>', `#include <lights_fragment_maps>
+        float lit = insideLight.x * ( 1.0 - smoothstep( insideLight.y, insideLight.z, depth ) );
+        radiance *= lit;
+        iblIrradiance *= lit;`);
+  };
+  material.customProgramCacheKey = () => 'inside';
+  if (glow) {
+    material.emissive.set(0xffffff);
+    material.userData.pcGlow = { live: glow, photo: 0 };
+  }
+  return material;
+};
 // Cerakote: a satin ceramic coat with a soft, wide highlight and no metal reflection, except
 // in the metallic shades, whose flake gives a muted metal sheen. Gloss Black is glossy.
 export const cerakoteCoat = ({ hex, metallic, gloss }) => new THREE.MeshPhysicalMaterial({
@@ -265,6 +332,32 @@ function pangeaWeight(spec) {
   });
 }
 
+function pangeaMaterials(finish) {
+  const silver = () => anodised(anodisedColours.silver, 0.4);
+  const base = () => paletteFinish('cerakote', finish.base, silver); // silver, or Cerakote coated
+  const dark = { share: 0.4, glow: 0.12 };
+  return {
+    // clear enough that the switches and the plate show through it as a soft dark band, as on
+    // the owner's side photo; the skirt lies against the bottom case, which shows more sharply
+    topCase: frostedPC(0xf0f4f7, {
+      roughness: 0.35, transmission: 0.92, glow: 0.06, thickness: 4.3,
+      blurMm: { inside: 0.45, skirt: 0.15, below: -2.9 },
+      photo: { transmission: 0.97, glow: 0.04 },
+    }),
+    topFrame: metal(0xd6d7d8, 0.035), // mirror-polished stainless
+    innerFrame: silver(),
+    innerRim: inside(silver(), { share: 0.85 }),
+    bottomCase: base(),
+    insideCase: inside(base(), { share: 0.9, fadeMm: [2, 9.5] }),
+    switchTop: inside(plastic(0x26272a, 0.45), dark),
+    switchBottom: inside(plastic(0x141517, 0.6), dark),
+    plate: inside(anodised(anodisedColours.black, 0.5), dark),
+    rubber: rubber(),
+    weightFace: pangeaWeight({ widthMm: 374.5, depthMm: 52 }),
+    weightEdge: metal(0xc9cacb, 0.3),
+  };
+}
+
 function chromaWeight(spec) {
   const { map, roughnessMap } = chromaWeightTextures(spec.widthMm, spec.depthMm);
   return {
@@ -292,7 +385,8 @@ export function caseDesign(board, finish = {}) {
           underside: { slabMm: 18.8, footMm: 34.75, scoopMm: 20.1 },
           parts: [
             {
-              // Frosted top case: a 4.3 mm wall
+              // Frosted top case: a 4.3 mm wall standing on the bottom case's rim, with a
+              // 1.1 mm skirt that carries on down over the bottom case
               material: 'topCase',
               closeLoop: true,
               creaseDeg: 25,
@@ -301,21 +395,11 @@ export function caseDesign(board, finish = {}) {
                 { inset: 0.8, top: 0 },
                 { inset: 0.25, top: 0.25 },
                 { inset: 0, top: 0.8 },
-                { inset: 0, top: 11.5 },
-                { inset: 4.3, top: 11.5 },
-              ],
-            },
-            {
-              // that thins to a 1.1 mm skirt over the bottom case, which shows through it
-              material: 'topSkirt',
-              closeLoop: true,
-              creaseDeg: 25,
-              rings: [
-                { inset: 0, top: 11.5 },
                 { inset: 0, under: 0.4 },
                 { inset: 0.4, under: 0 },
                 { inset: 1.15, under: 0 }, // a hair into the metal: a gap here draws a broken dark line
-                { inset: 1.15, top: 11.5 },
+                { inset: 1.15, top: 10.85 },
+                { inset: 4.3, top: 10.85 },
               ],
             },
           ],
@@ -337,8 +421,20 @@ export function caseDesign(board, finish = {}) {
             ],
             feetHeightMm: 1.2,
           },
-          frame: { inset: 4.3, drop: 0.35, thicknessMm: 3, material: 'topFrame', bevel: 0.45 },
+          // Two frames on top: a mirror-polished steel ring with one full-depth bar, between
+          // the numpad and the rest, and in its two openings satin anodised aluminium: the
+          // strip under the F row, the short bars beside it and the block around the arrows.
+          // The ring goes a hair into the wall: a gap here, too, draws a broken dark line.
+          frame: {
+            inset: 4.22, drop: 0.35, thicknessMm: 3, material: 'topFrame', edge: 0.4, windowRadius: 1, mirror: true,
+            inner: { material: 'innerFrame', drop: 0.2, gapMm: 0.15, rimMm: 1.6, edge: 0.25 },
+          },
+          showsInside: true,
         },
+        openings: [
+          { x: 0, y: 0, w: 18.25, h: 6.25, cluster: 'main' },
+          { x: 18.5, y: 0, w: 4, h: 6.25, cluster: 'numpad' },
+        ],
         // Separate windows per key group, as on the real frames (units, before southpaw)
         windows: [
           { x: 0, y: 0, w: 1, h: 1, cluster: 'main' },
@@ -354,19 +450,7 @@ export function caseDesign(board, finish = {}) {
           { x: 15.25, y: 5.25, w: 3, h: 1, cluster: 'nav' },
           { x: 18.5, y: 1.25, w: 4, h: 5, cluster: 'numpad' },
         ],
-        materials: {
-          topCase: frostedPC(0xf0f4f7),
-          // the same frosting, but thin and lying against the base: it lights less from within
-          // and hardly blurs the metal (blurred, light from above the metal bled along the seam)
-          topSkirt: frostedPC(0xf0f4f7, { transmission: 0.9, glow: 0.12, thickness: 1.1, ior: 1.1 }),
-          // the base: stock silver anodised, or Cerakote coated
-          bottomCase: paletteFinish('cerakote', finish.base, () => anodised(anodisedColours.silver, 0.4)),
-          topFrame: metal(0xdfe2e6, 0.035), // mirror-polished stainless
-          plate: anodised(anodisedColours.black, 0.5),
-          rubber: rubber(),
-          weightFace: pangeaWeight({ widthMm: 374.5, depthMm: 52 }),
-          weightEdge: metal(0xc9cacb, 0.3),
-        },
+        materials: pangeaMaterials(finish),
       };
     case 'neo65':
       return {

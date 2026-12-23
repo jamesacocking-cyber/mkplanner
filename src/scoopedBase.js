@@ -149,7 +149,7 @@ function deskFace(outline, holes, y, slope, uv) {
  * @param spec      see `base` in the Pangea's design (caseShapes.js)
  * @param outline   { x0, x1, z0, z1, radius } the case's outer footprint
  * @param deck      { angle, topY, deskY(z), underY(z), sideStations(zBack, zFront) }
- * @param materials bottomCase, weightFace, weightEdge, rubber
+ * @param materials bottomCase, insideCase (its rim and pocket), weightFace, weightEdge, rubber
  */
 export function buildScoopedBase(spec, outline, deck, materials) {
   const group = new THREE.Group();
@@ -222,11 +222,15 @@ export function buildScoopedBase(spec, outline, deck, materials) {
   // The case is a tray: a wide rim round a pocket that holds the plate, PCB and foam
   const rimY = flat + spec.rimMm, wall = spec.wallMm;
   const pocket = wall + spec.rimWidthMm, floorY = rimY - spec.pocketMm;
-  const loops = [
+  const inner = [
     evenLoop(pocket + 5, () => floorY),
     evenLoop(pocket, () => floorY),
     evenLoop(pocket, () => rimY),
     evenLoop(wall + 0.3, () => rimY),
+  ];
+  add(toCreasedNormals(skin(inner, { capTop: true }), THREE.MathUtils.degToRad(28)), materials.insideCase);
+  const loops = [
+    inner[3],
     evenLoop(wall, () => rimY - 0.3),
     evenLoop(wall, (z) => underY(z) + 0.1),
     evenLoop(wall + 0.1, underY),
@@ -263,7 +267,7 @@ export function buildScoopedBase(spec, outline, deck, materials) {
     const px = x - Math.sign(x - mid[0]), pz = z - Math.sign(z - mid[1]);
     return [px, deskY(pz) + 0.03, pz];
   }));
-  add(toCreasedNormals(skin(loops, { capTop: true }), THREE.MathUtils.degToRad(28)), materials.bottomCase);
+  add(toCreasedNormals(skin(loops), THREE.MathUtils.degToRad(28)), materials.bottomCase);
 
   // Base, with the weight's window: a chamfered edge and walls down to a floor behind the weight
   const w = spec.weight;
