@@ -301,8 +301,9 @@ export function keycapWithAtlasUV(base, rect) {
   const src = base.attributes.uv.array;
   const n = base.attributes.position.count;
   const uvs = new Float32Array(n * 2);
-  // bottom-right of the top surface: legends never reach it
-  const plainU = rect.u0 + 0.9 * rect.du, plainV = rect.v0 + 0.1 * rect.dv;
+  // the very front-right corner of the top surface: no legend reaches it (Cyrillic letters
+  // with a tail come within 1.5 mm)
+  const plainU = rect.u0 + 0.97 * rect.du, plainV = rect.v0 + 0.03 * rect.dv;
   for (let i = 0; i < n; i++) {
     uvs[i * 2] = plainU;
     uvs[i * 2 + 1] = plainV;
