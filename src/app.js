@@ -13,8 +13,9 @@ import { buildLoftCase, buildModelCase, buildUnderside, CAP_BOTTOM_Y } from './c
 import { caseDesign } from './caseShapes.js';
 import { slabEdge, sideStations } from './scoopedBase.js';
 import { loadLegendFont, buildLegendAtlas } from './legends.js';
-import { lightingPresets, DEFAULT_LIGHTING, buildEnvironment, keyLight, keyIndex, luminance } from './lighting.js';
-import { scenes, DEFAULT_SCENE, deskmats, buildScene, buildDeskmat, DESKMAT } from './scenes.js';
+import { lightingPresets, DEFAULT_LIGHTING, fitToRoom, buildEnvironment, keyLight, keyIndex, luminance } from './lighting.js';
+import { scenes, DEFAULT_SCENE, deskmats, buildScene, buildDeskmat, DESKMAT, fixtures } from './scenes.js';
+import { contactShadow, lightPoolTexture } from './sceneTextures.js';
 import { palettes } from '../data/finishes/cerakote.js';
 
 const deg = (d) => (d * Math.PI) / 180;
@@ -44,6 +45,7 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDra
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.VSMShadowMap;
+renderer.shadowMap.autoUpdate = false; // redrawn when something moves (fitShadows), not on every camera move
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -68,8 +70,20 @@ sun.shadow.bias = -0.0005;
 sun.shadow.blurSamples = 16;
 scene.add(sun, sun.target);
 
+// The lamp or monitor in a home office, when the preset hands it the key light. Used in both
+// the live view and Photo mode (where `radius`, read by the path tracer, softens its shadows).
+const fixture = new THREE.SpotLight(0xffffff, 1);
+fixture.castShadow = true;
+fixture.visible = false;
+fixture.shadow.mapSize.set(SHADOW_MAP, SHADOW_MAP);
+fixture.shadow.blurSamples = 16;
+fixture.shadow.bias = -0.0004;
+scene.add(fixture, fixture.target);
+
 // Desk: a matte surface whose far edge blends into the background (see updateBackground)
 const groundMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 1, metalness: 0, specularIntensity: 0 });
+const POOL_EDGE = 0.62; // how far the studio's light falls off towards the backdrop
+groundMat.map = lightPoolTexture(POOL_EDGE, 0.36);
 const ground = new THREE.Mesh(new THREE.CircleGeometry(5000, 96), groundMat);
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
@@ -88,6 +102,7 @@ composer.addPass(new OutputPass());
 let boardGroup = null;
 let sceneGroup = null; // office scene (desk, wall, objects); null for the studio backdrop
 let deskmatGroup = null;
+let boardContact = null; // soft contact shadow under the board
 
 // ---------------------------------------------------------------- lookups
 const currentBoard = () => boards.find((b) => b.id === state.boardId) ?? boards[0];
@@ -99,16 +114,18 @@ const currentLighting = () => lightingPresets[state.lighting] ?? lightingPresets
 // ---------------------------------------------------------------- lighting
 // live: environment with part of the key light taken out (the shadow-casting sun has it)
 // full: the whole room, for Photo mode (built when first needed)
-const light = { preset: null, share: 0, live: null, full: null, fullUp: [1, 1, 1] };
+const light = { preset: null, share: 0, live: null, full: null, fullUp: [1, 1, 1], dir: new THREE.Vector3(0, 1, 0), blurMm: 4 };
 
 function applyLighting() {
-  const preset = currentLighting();
-  const share = keyIndex(preset) >= 0 ? (preset.key.share ?? 0.7) : 0;
+  const preset = fitToRoom(currentLighting(), sceneGroup ? { indoor: true, ground: sceneGroup.userData.ground } : {});
+  const fx = preset.fixture ? fixtures[preset.fixture] : null;
+  // a lamp or screen on the desk takes the whole key light out of the environment
+  const share = fx ? 1 : keyIndex(preset) >= 0 ? (preset.key.share ?? 0.7) : 0;
   for (const t of new Set([light.live, light.full])) t?.dispose();
   const live = buildEnvironment(preset, 1024, { keyShare: share });
   const u = live.userData;
   Object.assign(light, {
-    preset, share, live, full: share > 0 ? null : live,
+    preset, share, live, full: share > 0 && !fx ? null : live,
     // what an upward-facing surface receives from the whole room
     fullUp: u.upIrradiance.map((v, i) => v + share * u.keyUpIrradiance[i]),
   });
@@ -122,18 +139,65 @@ function applyLighting() {
   } else {
     sun.intensity = preset.key.intensity;
   }
-  sun.position.copy(k.dir).multiplyScalar(1500);
+  light.dir.copy(k.dir);
+  // presets give the blur in texels of the original 680 mm, 2048 px map
+  light.blurMm = Math.max(2, preset.key.shadowRadius ?? 12) * (680 / 2048);
+  if (fx) applyFixture(fx, k.color, sun.intensity);
+  fixture.visible = Boolean(fx);
+  const idle = (fx ? sun : fixture).shadow; // free the idle light's shadow maps
+  idle.map?.dispose();
+  idle.mapPass?.dispose();
+  if (sceneGroup) {
+    // light from inside the lampshade is not blocked by it, and only a hard sun is cut by the
+    // window frame: a big soft window has no crisp edge to throw
+    for (const m of sceneGroup.userData.lampShade) setBlocksLight(m, preset.fixture !== 'lamp');
+    for (const m of sceneGroup.userData.windowWall) setBlocksLight(m, Boolean(preset.sunlit));
+  }
   fitShadows();
   groundMat.color.set(preset.ground);
   // automatic exposure: a white card facing up comes out white (times the preset's mood)
   renderer.toneMappingExposure = ((preset.exposure ?? 1) * Math.PI) / Math.max(1e-4, luminance(light.fullUp));
   applyEnvironment();
-  if (photo.active && photo.tracer && !photo.needsScene) {
-    photo.tracer.updateMaterials();
-    photo.tracer.updateEnvironment();
-    photoLoop();
-  }
+  if (photo.active) { photo.needsScene = true; photoLoop(); } // lights, glow and blockers may all differ
   render();
+}
+
+function setBlocksLight(m, on) {
+  m.castShadow = on;
+  m.material.castShadow = on; // read by the path tracer
+}
+
+// The desk's own light source: as strong at the board as the preset's key light, but close by.
+// `E` is the irradiance it gives a surface facing it, per unit of its colour.
+function applyFixture(fx, color, E) {
+  fixture.position.copy(fx.from);
+  fixture.target.position.copy(fx.to);
+  fixture.color.copy(color);
+  fixture.intensity = E * fx.from.distanceToSquared(fx.to);
+  fixture.angle = deg(fx.angle);
+  fixture.penumbra = fx.penumbra;
+  fixture.radius = fx.radius;
+  Object.assign(fixture.shadow.camera, { near: fx.near, far: fx.far });
+  const up = fx.from.clone().sub(fx.to).normalize().y; // on the desk rather than facing the light
+  light.fullUp = light.live.userData.upIrradiance.map((v, i) => v + E * up * color.toArray()[i]);
+}
+
+// Screen, bulb and window view: their brightness is relative to white paper on the desk, so
+// they hold up at any exposure.
+const LAMP_GLOW = { color: new THREE.Color('#ffdcb0'), level: 2.6 };
+function updateGlow() {
+  if (!sceneGroup) return;
+  const p = light.preset;
+  const white = luminance(light.fullUp) / Math.PI / (p.exposure ?? 1);
+  const [skyColour, skyLevel] = p.outside ?? ['#dde4ea', 1.1];
+  sceneGroup.traverse((o) => {
+    const m = o.material;
+    if (!m?.userData?.glow) return;
+    const kind = m.userData.glow;
+    if (kind === 'screen') m.emissiveIntensity = white * (p.screen ?? 0.7);
+    if (kind === 'lamp') { m.emissive.copy(LAMP_GLOW.color); m.emissiveIntensity = p.fixture === 'lamp' ? white * LAMP_GLOW.level : 0; }
+    if (kind === 'outside') { m.emissive.set(skyColour); m.emissiveIntensity = white * skyLevel; }
+  });
 }
 
 function applyEnvironment() {
@@ -143,8 +207,10 @@ function applyEnvironment() {
   } else {
     scene.environment = light.live;
   }
-  sun.visible = !photo.active; // in Photo mode the room's own key light does it all
+  sun.visible = !photo.active && !light.preset.fixture; // in Photo mode the room's own key light does it all
+  scene.traverse((o) => { if (o.userData.liveOnly) o.visible = !photo.active; });
   updatePCGlow();
+  updateGlow();
   updateBackground();
 }
 
@@ -166,7 +232,7 @@ function updatePCGlow() {
 function updateBackground() {
   const albedo = sceneGroup ? new THREE.Color(sceneGroup.userData.wall) : groundMat.color; // linear
   const E = light.fullUp.slice();
-  if (!photo.active && light.share > 0) {
+  if (!photo.active && light.share > 0 && !light.preset.fixture) {
     // live: the sun stands in for its share of the key light
     const k = keyLight(light.preset);
     const sunUp = sun.intensity * Math.max(0, k.dir.y);
@@ -175,7 +241,8 @@ function updateBackground() {
     E[1] += sunUp * k.color.g - light.share * keyUp[1];
     E[2] += sunUp * k.color.b - light.share * keyUp[2];
   }
-  scene.background = new THREE.Color((albedo.r * E[0]) / Math.PI, (albedo.g * E[1]) / Math.PI, (albedo.b * E[2]) / Math.PI);
+  const level = (sceneGroup ? 1 : POOL_EDGE) / Math.PI; // the studio floor's far edge
+  scene.background = new THREE.Color(albedo.r * E[0] * level, albedo.g * E[1] * level, albedo.b * E[2] * level);
 }
 
 // ---------------------------------------------------------------- scene and desk mat
@@ -187,18 +254,16 @@ function applyScene({ suggestLighting = true } = {}) {
   sceneGroup = buildScene(state.scene);
   if (sceneGroup) scene.add(sceneGroup);
   ground.visible = !sceneGroup; // the studio's seamless floor
-  fitShadows();
   // stay above the desk in an office (the Bottom view turns the board over instead)
   controls.maxPolarAngle = sceneGroup ? deg(86) : Math.PI;
-  controls.maxDistance = sceneGroup ? 2600 : 6000;
+  controls.maxDistance = sceneGroup ? 1700 : 6000; // stay inside the room
   const suggested = scenes[state.scene]?.lighting;
   if (suggestLighting && suggested && suggested !== state.lighting) {
     state.lighting = suggested;
     $('lighting').value = suggested;
-    applyLighting();
-  } else if (light.live) {
-    updateBackground();
   }
+  placeBoard();
+  applyLighting(); // the room decides how the preset's lights arrive
   if (photo.active) { photo.needsScene = true; photoLoop(); }
   render();
 }
@@ -233,7 +298,7 @@ function disposeGroup(group) {
   });
   for (const m of mats) {
     if (m.userData.keep) continue;
-    for (const key of ['map', 'roughnessMap', 'normalMap']) if (m[key]) m[key].dispose();
+    for (const key of ['map', 'roughnessMap', 'normalMap', 'emissiveMap']) if (m[key]) m[key].dispose();
     m.dispose();
   }
 }
@@ -362,14 +427,24 @@ async function build() {
 // Rest the board on the desk, centred. Turned over (on its keycaps) for the Bottom view,
 // like a product photo of the underside: back edge at the top of the picture.
 function placeBoard() {
+  const onMat = deskmatGroup ? DESKMAT.thickness : 0;
+  const mouse = sceneGroup?.getObjectByName('mouse');
+  if (mouse) mouse.position.y = onMat; // the mouse shares the mat
   if (!boardGroup) return;
   boardGroup.position.set(0, 0, 0);
   boardGroup.rotation.set(0, 0, state.flipped ? Math.PI : 0);
   boardGroup.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(boardGroup, true);
-  const onMat = deskmatGroup ? DESKMAT.thickness : 0;
   boardGroup.position.set(-(box.min.x + box.max.x) / 2, onMat - box.min.y, -(box.min.z + box.max.z) / 2);
   boardGroup.updateMatrixWorld(true);
+  if (boardContact) {
+    scene.remove(boardContact);
+    disposeGroup(boardContact);
+  }
+  boardContact = contactShadow(box.max.x - box.min.x - 8, box.max.z - box.min.z - 8, { spread: 20, strength: 0.45 });
+  boardContact.position.y += onMat;
+  boardContact.visible = !photo.active;
+  scene.add(boardContact);
   fitShadows();
 }
 
@@ -380,24 +455,30 @@ function placeBoard() {
 // so a 2.4 m range quantised depth into ~1 mm steps, which showed as a sawtooth on the
 // cap walls on some GPUs. Fitted to the board it is a fraction of a millimetre.
 function fitShadows() {
-  let r = 900;
-  if (!sceneGroup && boardGroup) {
+  let r = 1100, back = 0; // an office: the desk and the wall behind it
+  sun.target.position.set(0, 0, 0);
+  if (sceneGroup) {
+    sun.target.position.set(0, 100, -150);
+    if (light.preset?.sunlit) back = 1500; // reach back to the window, whose frame cuts the sun
+  } else if (boardGroup) {
     const box = new THREE.Box3().setFromObject(boardGroup, true);
     const size = box.getSize(new THREE.Vector3());
     r = Math.min(340, Math.hypot(size.x, size.y, size.z) / 2 + 20);
   }
-  sun.position.normalize().multiplyScalar(r + 60);
-  Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 20, far: 2 * r + 100 });
+  sun.position.copy(sun.target.position).addScaledVector(light.dir, r + back + 60);
+  Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 20, far: 2 * r + back + 100 });
   sun.shadow.camera.updateProjectionMatrix();
   const texel = (2 * r) / SHADOW_MAP;
   sun.shadow.normalBias = Math.max(0.35, 2.5 * texel);
-  // presets give the blur in texels of the original 680 mm, 2048 px map: keep it the same
-  // size in millimetres
-  const blurMm = Math.max(2, light.preset?.key.shadowRadius ?? 12) * (680 / 2048);
-  sun.shadow.radius = blurMm / texel;
+  sun.shadow.radius = light.blurMm / texel;
+  if (light.preset?.fixture) {
+    const near = (2 * Math.tan(fixture.angle) * fixture.position.distanceTo(fixture.target.position)) / SHADOW_MAP;
+    fixture.shadow.normalBias = Math.max(0.35, 2 * near);
+    fixture.shadow.radius = light.blurMm / near;
+  }
+  renderer.shadowMap.needsUpdate = true;
   render();
 }
-
 // ---------------------------------------------------------------- camera presets
 // Directions from the target; the distance is fitted so the whole board is in view.
 const views = {
@@ -434,6 +515,7 @@ function setView(name) {
 
 function onCameraChange() {
   if (photo.active && photo.tracer && !photo.needsScene) {
+    syncPhotoCamera();
     photo.tracer.updateCamera();
     photoLoop();
   }
@@ -492,8 +574,21 @@ async function setPhoto(on) {
 function preparePhotoScene() {
   applyEnvironment(); // whole room, no sun
   ground.visible = !sceneGroup && camera.position.y > 0;
-  photo.tracer.setScene(scene, camera);
+  syncPhotoCamera();
+  photo.tracer.setScene(scene, photo.camera);
   photo.needsScene = false;
+}
+
+// Photo mode's camera has a real lens: focused on the board, with a small aperture, so in a
+// home office the monitor and wall behind fall gently out of focus. The studio stays sharp.
+const APERTURE_MM = 4;
+function syncPhotoCamera() {
+  photo.camera ??= new photo.module.PhysicalCamera();
+  const c = photo.camera;
+  THREE.PerspectiveCamera.prototype.copy.call(c, camera);
+  c.updateMatrixWorld(true);
+  c.focusDistance = camera.position.distanceTo(controls.target);
+  c.bokehSize = sceneGroup ? APERTURE_MM * 1000 : 0; // the tracer divides by 1000 (it assumes metres)
 }
 
 function photoRenderScale() {
@@ -832,7 +927,7 @@ function resize() {
     composer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    if (photo.active && photo.tracer && !photo.needsScene) photo.tracer.updateCamera();
+    if (photo.active && photo.tracer && !photo.needsScene) { syncPhotoCamera(); photo.tracer.updateCamera(); }
   }
 }
 function renderNow() {
@@ -840,6 +935,28 @@ function renderNow() {
   if (photo.active) return; // the photo loop owns the canvas
   ground.visible = !sceneGroup && camera.position.y > 0;
   composer.render();
+  if (sharpenShadowDepth()) composer.render();
+}
+
+// three.js keeps soft (VSM) shadow depth in half floats: about 2 mm steps across a room, which
+// show as contour lines on curved surfaces. Where the GPU can filter full floats, swap them
+// in once the map exists. Returns true when the shadows need drawing again.
+const FULL_FLOAT_SHADOWS = SHADOW_MAP === 4096 && renderer.extensions.has('EXT_color_buffer_float') && renderer.extensions.has('OES_texture_float_linear');
+function sharpenShadowDepth() {
+  if (!FULL_FLOAT_SHADOWS) return false;
+  let changed = false;
+  for (const l of [sun, fixture]) {
+    const { map, mapPass } = l.shadow;
+    if (!l.visible || !map || !mapPass || map.texture.type === THREE.FloatType) continue;
+    for (const t of [map, mapPass]) {
+      t.dispose();
+      t.texture.type = THREE.FloatType;
+      t.texture.needsUpdate = true;
+    }
+    changed = true;
+  }
+  if (changed) renderer.shadowMap.needsUpdate = true;
+  return changed;
 }
 let pending = false;
 function render() {
@@ -853,7 +970,6 @@ function render() {
 window.addEventListener('resize', () => { render(); if (photo.active) photoLoop(); });
 
 initUI();
-applyLighting();
 applyScene({ suggestLighting: !params.get('light') });
 applyDeskmat();
 build();
@@ -867,4 +983,4 @@ if (params.get('cam')) {
 if (params.get('photo') === '1') setPhoto(true);
 
 // For automated checks
-window.__mk = { state, build, setView, setPhoto, photo, renderNow, scene, camera, applyLighting, applyScene, applyDeskmat, light, renderer };
+window.__mk = { state, build, setView, setPhoto, photo, renderNow, scene, camera, applyLighting, applyScene, applyDeskmat, light, renderer, sun, fixture };
