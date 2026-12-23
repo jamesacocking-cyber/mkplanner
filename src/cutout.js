@@ -108,8 +108,26 @@ async function inSteps(img, { light = false, say = () => {} }) {
   }
   out ??= await run(whole, first);
   if (!out.box) throw Object.assign(new Error('No keyboard found in this photo.'), { plain: true });
-  const { box, k } = out, c = document.createElement('canvas'); c.width = box.w; c.height = box.h;
-  c.getContext('2d').putImageData(new ImageData(out.photo, box.w, box.h), 0, 0);
+  return picture(out, img, out.k, area);
+}
+
+// The same along lines that were fitted by hand (src/outline-editor.js), without the model. Their points are in
+// shares of the photo's width and height.
+export async function cutAlong(img, lines, { light = false } = {}) {
+  const span = (i, size) => { // the part of the photo that's needed, with a bit of room
+    let a = 1, b = 0; for (const l of lines) for (const p of l.points) { a = Math.min(a, p[i]); b = Math.max(b, p[i]); }
+    const room = 0.02 * (b - a) * size + 8, from = Math.max(0, Math.floor(a * size - room)); return [from, Math.min(size, Math.ceil(b * size + room)) - from];
+  };
+  const [x, w] = span(0, img.width), [y, h] = span(1, img.height), longest = Math.max(w, h), k = Math.min(1, (light ? LIGHT : FULL).most / longest), W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));
+  const near = lines.map(({ points, free }) => ({ free, points: points.map((p) => [(p[0] * img.width - x) / w, (p[1] * img.height - y) / h]) })), photo = pixels(img, { x, y, w, h }, W, H);
+  const out = await work({ job: 'cut', lines: near, grow: Math.max(img.width, img.height) / longest, photo, W, H }, [photo.buffer]);
+  if (!out.box) throw Object.assign(new Error('There is nothing inside this outline.'), { plain: true });
+  return picture(out, img, k, { x, y });
+}
+
+function picture({ box, photo }, img, k, area) { // the worker's answer as a canvas that knows where it sits in the photo
+  const c = document.createElement('canvas'); c.width = box.w; c.height = box.h;
+  c.getContext('2d').putImageData(new ImageData(photo, box.w, box.h), 0, 0);
   c.rect = { x: box.x + area.x * k, y: box.y + area.y * k, W: img.width * k, H: img.height * k };
   return c;
 }

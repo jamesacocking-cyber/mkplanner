@@ -34,8 +34,11 @@
             </div>
           </div>
         </div>
-        <div class="cut-status" id="cutStatus" role="status" hidden><span></span><button class="btn small primary" type="button" id="cutRetry" hidden>Try again</button></div>
-        <p class="hint" id="hint">Drag the picture to move it, scroll or pinch to zoom.</p>
+        <div class="cut-status" id="cutStatus" role="status" hidden><span></span><button class="btn small primary" type="button" id="cutRetry" hidden>Try again</button><button class="btn small" type="button" id="cutByHand" hidden>Cut out by hand</button></div>
+        <div class="under">
+          <p class="hint" id="hint">Drag the picture to move it, scroll or pinch to zoom.</p>
+          <button class="btn" type="button" id="fixOutline" title="Move the edge of the cut-out where it isn't right" hidden>Fix outline</button>
+        </div>
         <div class="export">
           <span class="size" id="sizeLabel"></span>
           <select id="format" aria-label="File format">
@@ -128,6 +131,39 @@
       </aside>
     </div>
   </div>
+
+  <dialog class="fit" id="fit" aria-labelledby="fitTitle">
+    <div class="fit-top">
+      <button class="btn" type="button" id="fitCancel">Cancel</button>
+      <h2 id="fitTitle">Fit the outline by hand</h2>
+      <button class="btn primary" type="button" id="fitSave">Save</button>
+    </div>
+    <p class="fit-hint">Drag the points onto the board's edge.
+      <span class="by-mouse">Click the line to add a point, double-click a point to remove it. Scroll to zoom in.</span>
+      <span class="by-touch">Tap the line to add a point, double-tap a point to remove it. Pinch to zoom in.</span></p>
+    <p class="cut-status bad" id="fitSay" role="alert" hidden></p>
+    <div class="fit-photo">
+      <canvas id="fitView" tabindex="0" aria-label="The photo with the board's outline. Arrow keys move the chosen point, Delete removes it."></canvas>
+      <div class="fit-zoom">
+        <button class="btn" type="button" id="fitOut" aria-label="Zoom out">−</button>
+        <button class="btn" type="button" id="fitWhole">Whole photo</button>
+        <button class="btn" type="button" id="fitIn" aria-label="Zoom in">+</button>
+      </div>
+      <div class="fit-ask" id="fitAsk" role="alertdialog" aria-labelledby="fitAskText" hidden>
+        <p id="fitAskText"></p>
+        <button class="btn primary" type="button" id="fitStay">Keep editing</button>
+        <button class="btn" type="button" id="fitLeave"></button>
+      </div>
+    </div>
+    <div class="fit-tools">
+      <button class="btn" type="button" id="fitUndo">Undo</button>
+      <button class="btn" type="button" id="fitRemove" title="Take the chosen point away">Remove point</button>
+      <button class="btn" type="button" id="fitCorners" title="Start again with a point at each corner">4 corners</button>
+      <button class="btn" type="button" id="fitAuto" title="Back to the automatic outline">Automatic</button>
+      <label class="check"><input type="checkbox" id="fitSnap"> <span>Snap to the board's edge</span></label>
+      <label class="fit-round"><span>Round corners</span><input type="range" id="fitRound" min="0" max="80" step="1"></label>
+    </div>
+  </dialog>
   <script src="src/theme.js"></script>
   <script type="module" src="src/wallpaper.js"></script>
 </body>

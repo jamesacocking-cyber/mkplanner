@@ -5,7 +5,7 @@ import { setPictureSize } from './onnx-size.js';
 import { resizeMap, shrink } from './cutout-tools.js';
 import { addRoom, middle } from './cutout-room.js';
 import { outline } from './cutout-mask.js';
-import { finish, boxOf } from './cutout-edge.js';
+import { boxOf, finish, finishByHand } from './cutout-edge.js';
 
 // One look at the photo: how much each spot belongs to the main thing in it (0..1), size × size. With `room`
 // the photo is smaller than that (room × room, really `shape` times as wide as high) and gets room around it.
@@ -25,12 +25,14 @@ async function look({ model, runtime, runtimeName, size, photo, room, shape }) {
   return [{ size: room || size, room: !!room, data }, [data.buffer]];
 }
 
-// All looks together: the finished cut-out, cropped to the board.
-function cut({ looks, photo, W, H }) {
-  const k = Math.min(1, 512 / Math.max(W, H)), w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k));
-  const maps = (room) => looks.filter((l) => l.room === room).map((l) => resizeMap(l.data, l.size, l.size, w, h));
-  const body = outline(maps(false), w, h, shrink(photo, W, H, w, h), maps(true));
-  finish(body, w, h, looks, photo, W, H);
+// The finished cut-out, cropped to the board: from all looks together, or along `lines` that were fitted by hand.
+function cut({ looks, lines, grow, photo, W, H }) {
+  if (lines) finishByHand(lines, grow, photo, W, H);
+  else {
+    const k = Math.min(1, 512 / Math.max(W, H)), w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k));
+    const maps = (room) => looks.filter((l) => l.room === room).map((l) => resizeMap(l.data, l.size, l.size, w, h));
+    finish(outline(maps(false), w, h, shrink(photo, W, H, w, h), maps(true)), w, h, looks, photo, W, H);
+  }
   const box = boxOf(photo, W, H); if (!box) return [{ box: null }, []];
   const out = new Uint8ClampedArray(box.w * box.h * 4);
   for (let y = 0; y < box.h; y++) {
