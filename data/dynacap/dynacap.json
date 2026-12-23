@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23T09:45:51.586Z",
+ "checkedAt": "2026-12-23T13:38:59.073Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93383,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2026-12-23T09:44:40.486Z",
+  "checkedAt": "2026-12-23T13:38:03.312Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -848,9 +848,9 @@
    "country": "AU",
    "currency": "AUD",
    "ok": true,
-   "products": 285,
+   "products": 283,
    "listings": 31,
-   "checkedAt": "2026-12-23T09:44:41.405Z"
+   "checkedAt": "2026-12-23T13:38:04.581Z"
   },
   {
    "id": "dailyclack",
@@ -861,7 +861,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2026-12-23T09:44:45.790Z"
+   "checkedAt": "2026-12-23T13:38:08.475Z"
   },
   {
    "id": "dynacap",
@@ -872,7 +872,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2026-12-23T09:44:46.370Z"
+   "checkedAt": "2026-12-23T13:38:08.824Z"
   },
   {
    "id": "cleverkeebs",
@@ -883,7 +883,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2026-12-23T09:44:46.545Z"
+   "checkedAt": "2026-12-23T13:38:09.039Z"
   },
   {
    "id": "cannonkeys",
@@ -894,7 +894,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2026-12-23T09:44:50.749Z"
+   "checkedAt": "2026-12-23T13:38:12.779Z"
   },
   {
    "id": "ktechs",
@@ -905,7 +905,7 @@
    "ok": true,
    "products": 1414,
    "listings": 202,
-   "checkedAt": "2026-12-23T09:44:58.355Z"
+   "checkedAt": "2026-12-23T13:38:20.011Z"
   },
   {
    "id": "prototypist",
@@ -916,7 +916,7 @@
    "ok": true,
    "products": 4325,
    "listings": 80,
-   "checkedAt": "2026-12-23T09:45:27.326Z"
+   "checkedAt": "2026-12-23T13:38:37.318Z"
   },
   {
    "id": "oblotzky",
@@ -927,7 +927,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2026-12-23T09:45:29.000Z"
+   "checkedAt": "2026-12-23T13:38:40.258Z"
   },
   {
    "id": "geon",
@@ -938,7 +938,7 @@
    "ok": true,
    "products": 146,
    "listings": 0,
-   "checkedAt": "2026-12-23T09:45:29.381Z"
+   "checkedAt": "2026-12-23T13:38:40.732Z"
   },
   {
    "id": "deskhero",
@@ -949,7 +949,7 @@
    "ok": true,
    "products": 1339,
    "listings": 35,
-   "checkedAt": "2026-12-23T09:45:39.121Z"
+   "checkedAt": "2026-12-23T13:38:47.109Z"
   },
   {
    "id": "kbdfans",
@@ -960,7 +960,7 @@
    "ok": true,
    "products": 446,
    "listings": 24,
-   "checkedAt": "2026-12-23T09:45:41.173Z"
+   "checkedAt": "2026-12-23T13:38:49.047Z"
   },
   {
    "id": "metakeebs",
@@ -971,7 +971,7 @@
    "ok": true,
    "products": 56,
    "listings": 197,
-   "checkedAt": "2026-12-23T09:45:41.959Z"
+   "checkedAt": "2026-12-23T13:38:49.782Z"
   },
   {
    "id": "divinikey",
@@ -982,7 +982,7 @@
    "ok": true,
    "products": 1550,
    "listings": 158,
-   "checkedAt": "2026-12-23T09:45:48.122Z"
+   "checkedAt": "2026-12-23T13:38:54.932Z"
   },
   {
    "id": "unikeys",
@@ -993,7 +993,7 @@
    "ok": true,
    "products": 581,
    "listings": 114,
-   "checkedAt": "2026-12-23T09:45:49.750Z"
+   "checkedAt": "2026-12-23T13:38:56.936Z"
   },
   {
    "id": "monacokeys",
@@ -1004,7 +1004,7 @@
    "ok": true,
    "products": 428,
    "listings": 31,
-   "checkedAt": "2026-12-23T09:45:51.586Z"
+   "checkedAt": "2026-12-23T13:38:59.073Z"
   }
  ],
  "items": [
@@ -7264,7 +7264,7 @@
    "product": "Derivative Dynacap EC Plate Kit (Group Buy)",
    "variant": "Derivative Dynacap EC Plate Kit - WK 7u Layout",
    "url": "https://prototypist.net/products/derivative-dynacap-ec-plate-kit-group-buy?variant=57675302240634",
-   "price": 167,
+   "price": 166,
    "currency": "GBP",
    "available": true,
    "type": "plate",
@@ -7279,7 +7279,7 @@
    "product": "Derivative Dynacap EC Plate Kit (Group Buy)",
    "variant": "Derivative Dynacap EC Plate Kit - WKL 7u Layout",
    "url": "https://prototypist.net/products/derivative-dynacap-ec-plate-kit-group-buy?variant=57675302273402",
-   "price": 167,
+   "price": 166,
    "currency": "GBP",
    "available": true,
    "type": "plate",
@@ -7294,7 +7294,7 @@
    "product": "Derivative Dynacap EC Plate Kit (Group Buy)",
    "variant": "Derivative Dynacap EC Plate Kit - HHKB 7u Layout",
    "url": "https://prototypist.net/products/derivative-dynacap-ec-plate-kit-group-buy?variant=57675302306170",
-   "price": 167,
+   "price": 166,
    "currency": "GBP",
    "available": true,
    "type": "plate",
@@ -8182,7 +8182,7 @@
    "product": "Enso-E Keyboard Kit (Group Buy)",
    "variant": "Snow / Yes - I want a DynaPak / EC",
    "url": "https://prototypist.net/products/group-buy-enso-e-keyboard-kit?variant=56280756224378",
-   "price": 598,
+   "price": 597,
    "currency": "GBP",
    "available": false,
    "type": "dynapak",
@@ -8198,7 +8198,7 @@
    "product": "Enso-E Keyboard Kit (Group Buy)",
    "variant": "Botanical / Yes - I want a DynaPak / EC",
    "url": "https://prototypist.net/products/group-buy-enso-e-keyboard-kit?variant=56280756355450",
-   "price": 598,
+   "price": 597,
    "currency": "GBP",
    "available": false,
    "type": "dynapak",
@@ -8214,7 +8214,7 @@
    "product": "Enso-E Keyboard Kit (Group Buy)",
    "variant": "Stone / Yes - I want a DynaPak / EC",
    "url": "https://prototypist.net/products/group-buy-enso-e-keyboard-kit?variant=56280756486522",
-   "price": 668,
+   "price": 667,
    "currency": "GBP",
    "available": false,
    "type": "dynapak",
@@ -8230,7 +8230,7 @@
    "product": "Enso-E Keyboard Kit (Group Buy)",
    "variant": "Sand / Yes - I want a DynaPak / EC",
    "url": "https://prototypist.net/products/group-buy-enso-e-keyboard-kit?variant=56280756617594",
-   "price": 668,
+   "price": 667,
    "currency": "GBP",
    "available": false,
    "type": "dynapak",
@@ -17287,7 +17287,7 @@
    "url": "https://monacokeys.de/products/metapulse-blue-series-bs-domes?variant=53688235819341",
    "price": 22.61,
    "currency": "EUR",
-   "available": true,
+   "available": false,
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-65",
