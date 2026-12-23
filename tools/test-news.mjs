@@ -1,7 +1,7 @@
 // Checks src/news-lib.js: reading the feeds, what is left out, relevance and merging.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { SOURCES, sourceOf, parseFeed, parseKeebpedia, wanted, relevance, mergeNews, leads, kindOf, shorten, switchType, FOR_YOU } from '../src/news-lib.js';
+import { SOURCES, sourceOf, parseFeed, parseKeebpedia, wanted, relevance, mergeNews, leads, kindOf, shorten, switchType, FOR_YOU, cardImage } from '../src/news-lib.js';
 
 // RSS, as KBD.news writes it: a picture and a line of text in CDATA
 const rss = parseFeed(`<rss><channel><title>KBD</title><link>https://kbd.news</link>
@@ -89,6 +89,15 @@ assert.equal(mergeNews([{ ...bare, added: 'before' }], [bare], now)[0].added, 'b
 const picture = (u) => parseFeed(`<item><title>T</title><link>https://kbd.news/x</link><pubDate>Fri, 04 Sep 2026 00:00:00 +0000</pubDate><enclosure url="${u}"/></item>`, sourceOf('kbdnews'))[0].image;
 assert.equal(picture('https://cdn.mos.cms.futurecdn.net/LN8CSse-1920-80.jpg'), 'https://cdn.mos.cms.futurecdn.net/LN8CSse-970-80.jpg');
 assert.equal(picture('https://images.squarespace-cdn.com/a/cover.JPG?format=1500w'), 'https://images.squarespace-cdn.com/a/cover.JPG?format=750w');
+// a WordPress feed lists each picture's sizes: take the smallest that fills a card, not the full photo
+const wp = (sizes) => parseFeed(`<item><title>Keyboards</title><link>https://www.alexotos.com/k/</link><pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate><content:encoded><![CDATA[<img height="3000" src="https://www.alexotos.com/a.jpg" srcset="${sizes}">]]></content:encoded></item>`, sourceOf('alexotos'))[0].image;
+assert.equal(wp('https://www.alexotos.com/a.jpg 2000w, https://www.alexotos.com/a-333x500.jpg 333w, https://www.alexotos.com/a-1024x1536.jpg 1024w, https://www.alexotos.com/a-768x1152.jpg 768w'), 'https://www.alexotos.com/a-768x1152.jpg');
+assert.equal(wp('https://www.alexotos.com/a-333x500.jpg 333w'), 'https://www.alexotos.com/a.jpg');
+assert.equal(cardImage('https://keebpedia.com/news/x.webp'), 'https://keebpedia.com/_next/image?url=%2Fnews%2Fx.webp&w=640&q=75');
+assert.equal(cardImage('https://hackaday.com/wp-content/uploads/2026/12/a.jpg'), 'https://hackaday.com/wp-content/uploads/2026/12/a.jpg?w=700');
+assert.equal(cardImage('https://i0.wp.com/snacksclacks.com/a.jpg?resize=1024%2C1024&ssl=1'), 'https://i0.wp.com/snacksclacks.com/a.jpg?w=700&ssl=1');
+assert.equal(cardImage('https://cdn.mos.cms.futurecdn.net/LN8CSse-970-80.jpg'), 'https://cdn.mos.cms.futurecdn.net/LN8CSse-650-80.jpg');
+assert.equal(cardImage('https://kbd.news/a.jpg'), 'https://kbd.news/a.jpg', 'other sites offer no smaller copy');
 assert.ok(leads([1, 2, 3, 4].map((n) => item(`Topre part ${n}`)), now).length === 2, 'at most two leads from one site');
 assert.equal(shorten('word '.repeat(100)).length <= 201, true);
 

@@ -99,6 +99,24 @@ gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, radiu
 composer.addPass(gtao);
 composer.addPass(new OutputPass());
 
+// The soft shading above is most of the cost of a frame (about 35 ms against 16 ms without it in
+// a large window on James's integrated graphics), so it is left out while the view is dragged or
+// zoomed and drawn again as soon as the view rests. Only for moves made by hand: a camera set
+// from code always gets the full picture.
+const REST_MS = 160;
+let handMoving = false, restTimer = 0;
+controls.addEventListener('start', () => { handMoving = true; });
+controls.addEventListener('end', () => { handMoving = false; });
+function lightenWhileMoving() {
+  gtao.enabled = false;
+  clearTimeout(restTimer);
+  restTimer = setTimeout(() => { atRest(); render(); }, REST_MS);
+}
+function atRest() {
+  clearTimeout(restTimer);
+  gtao.enabled = true;
+}
+
 let boardGroup = null;
 let sceneGroup = null; // office scene (desk, wall, objects); null for the studio backdrop
 let deskmatGroup = null;
@@ -421,6 +439,7 @@ async function build() {
   updateKitNotes(caps);
   if (photo.active) { photo.needsScene = true; photoLoop(); }
   render();
+  document.documentElement.classList.add('view-ready');
   window.__mkBuilt = seq;
 }
 
@@ -514,6 +533,7 @@ function setView(name) {
 }
 
 function onCameraChange() {
+  if (handMoving && !photo.active) lightenWhileMoving();
   if (photo.active && photo.tracer && !photo.needsScene) {
     syncPhotoCamera();
     photo.tracer.updateCamera();
@@ -644,7 +664,7 @@ downloadsReady?.then((dl) => { if (!dl) $('save').hidden = true; });
 const SAVE_UNAVAILABLE = new Set(['unavailable', 'host_unavailable', 'not_granted', 'capability_disabled', 'capability_removed']);
 
 async function saveImage() {
-  if (!photo.active) renderNow();
+  if (!photo.active) { atRest(); renderNow(); }
   const board = currentBoard(), profile = currentProfile();
   const set = currentSet();
   const kits = set.options.map((o) => (state.kits[o.id] !== o.choices[0][0] ? `-${state.kits[o.id]}` : '')).join('');
@@ -989,6 +1009,7 @@ function render() {
 window.addEventListener('resize', () => { render(); if (photo.active) photoLoop(); });
 
 initUI();
+document.querySelector('aside').classList.remove('filling');
 applyScene({ suggestLighting: !params.get('light') });
 applyDeskmat();
 build();

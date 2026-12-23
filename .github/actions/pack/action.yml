@@ -1,0 +1,15 @@
+# Used by every workflow that publishes the site: makes the copy to publish in _site, with the 3D
+# viewer packed into a few small files (tools/pack-site.mjs). Needs the repository checked out.
+name: Pack the site
+description: Copies the site to _site with the 3D viewer's code packed
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    # without the packer the site is still published, just with a slower first visit to the viewer
+    - shell: bash
+      run: npm ci --no-audit --no-fund || echo "::warning::Couldn't install the packer."
+    - shell: bash
+      run: node tools/pack-site.mjs _site

@@ -69,6 +69,7 @@
 
     nav.append(bar, menu);
     document.body.prepend(nav);
+    root.classList.add('sitenav-ready');
 
     // The sidebar carries the name and mascot now, so page headers keep only the Sydney clock;
     // the big pixel title below each header still names the page.
@@ -88,6 +89,8 @@
     document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setOpen(false); });
     matchMedia('(min-width: 900px)').addEventListener('change', () => setOpen(false));
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  // as soon as the page is parsed; DOMContentLoaded would also wait for the page's own modules,
+  // and the 3D viewer's take a while on a first visit
+  if (document.readyState === 'loading') document.addEventListener('readystatechange', build, { once: true });
   else build();
 })();

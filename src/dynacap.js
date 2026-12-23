@@ -602,4 +602,4 @@ async function main() {
   render();
 }
 
-main();
+main().finally(() => document.querySelector('.filling')?.classList.remove('filling'));

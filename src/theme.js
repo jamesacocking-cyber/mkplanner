@@ -21,13 +21,3 @@ if (h1) {
   setInterval(tick, 30_000);
   (h1.querySelector('.crumb') ?? h1.lastElementChild ?? h1).after(clock);
 }
-
-// The page name again as a big pixel-font title under the header, like the reference's section titles.
-const crumb = document.querySelector('.top h1 .crumb');
-if (crumb) {
-  const title = document.createElement('p');
-  title.className = 'pagetitle';
-  title.setAttribute('aria-hidden', 'true');
-  title.textContent = crumb.textContent.replace(/^\s*\/\s*/, '');
-  document.querySelector('.top').after(title);
-}
