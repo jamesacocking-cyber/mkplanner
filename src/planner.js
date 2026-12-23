@@ -524,4 +524,4 @@ async function main() {
   renderAll();
   window.__planner = { store, lines: () => lines(cur()), boards, switches };
 }
-main();
+main().finally(() => document.querySelector('.filling')?.classList.remove('filling'));

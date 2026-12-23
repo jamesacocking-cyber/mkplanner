@@ -421,4 +421,4 @@ function sourcesNote(data) {
     + (out.length ? `Not read: ${out.join('; ')}. Their group buys still show up when Alexotos, KeyAtlas or Geekhack lists them.` : '');
 }
 
-main();
+main().finally(() => document.querySelector('.filling')?.classList.remove('filling'));

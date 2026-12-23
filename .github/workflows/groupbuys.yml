@@ -67,10 +67,12 @@ jobs:
         if: steps.pages.outputs.build_type == 'workflow'
         with:
           ref: ${{ github.ref_name }}
+      - uses: ./.github/actions/pack
+        if: steps.pages.outputs.build_type == 'workflow'
       - uses: actions/upload-pages-artifact@v3
         if: steps.pages.outputs.build_type == 'workflow'
         with:
-          path: .
+          path: _site
       # GitHub sometimes can't find the artifact it has just stored ("Found 0 artifact(s)");
       # wait and try once more before failing
       - uses: actions/deploy-pages@v4

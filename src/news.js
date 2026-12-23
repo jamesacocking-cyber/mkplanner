@@ -1,5 +1,5 @@
 // Renders data/news/news.json (written by tools/update-news.mjs) and data/news/picks.json.
-import { SOURCES, TOPICS, FOR_YOU, relevance, topicOf, sourceOf, kindOf, leads } from './news-lib.js';
+import { SOURCES, TOPICS, FOR_YOU, relevance, topicOf, sourceOf, kindOf, leads, cardImage } from './news-lib.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -33,10 +33,10 @@ const isNew = (i) => since && Date.parse(i.added) > since;
 
 const link = (i, ...kids) => el('a', { href: i.url, target: '_blank', rel: 'noopener' }, ...kids);
 function card(i, lead) {
-  // no picture, or one that won't load: the site's name in its place
+  // a small copy of the picture, else the whole one; no picture, or none that loads: the site's name in its place
   const name = () => el('span', {}, sourceOf(i.source).name);
-  const pic = i.image && el('img', { src: i.image, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' });
-  if (pic) pic.addEventListener('error', () => pic.replaceWith(name()));
+  const pic = i.image && el('img', { src: cardImage(i.image), alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' });
+  if (pic) pic.addEventListener('error', () => { if (pic.src !== i.image && !pic.dataset.full) { pic.dataset.full = '1'; pic.src = i.image; } else pic.replaceWith(name()); });
   const box = el('a', { class: 'pic', href: i.url, target: '_blank', rel: 'noopener', tabindex: '-1', 'aria-hidden': 'true' }, pic || name());
   const chips = i.topics.filter((t) => t !== 'switches' || !i.topics.includes('tactile'));
   return el('article', { class: `sw story${lead ? ' lead' : ''}` }, box,
@@ -85,7 +85,7 @@ function render(all) {
 
 const json = async (path) => { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); };
 
-json('data/news/picks.json').then(({ picks }) => {
+const picksShown = json('data/news/picks.json').then(({ picks }) => {
   const live = picks.filter((p) => !p.until || now <= new Date(`${p.until}T23:59:59`));
   $('picks').hidden = !live.length;
   $('picks-list').replaceChildren(...live.map(pick));
@@ -111,3 +111,5 @@ try {
   $('latest').hidden = true;
   $('summary').textContent = "The news hasn't been gathered yet. It fills in after the first run of the Keyboard news Action.";
 }
+await picksShown;
+document.querySelector('.filling')?.classList.remove('filling');
