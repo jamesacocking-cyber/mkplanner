@@ -6,7 +6,8 @@ import * as THREE from 'three';
 // face, and the face shows that picture wherever something is reflected and the room elsewhere.
 // The room gets soft lighter and darker strips there: a studio's even light has no edges for a
 // mirror to show, as any real room has, and in a dark one the strips keep it from going black.
-// Photo mode traces its own reflections and has no use for this.
+// Photo mode traces its own reflections and has no use for this; there the strips are in the light
+// itself (see lighting.js).
 
 const SCALE = 0.5; // the picture's resolution against the view's
 const CLEAR = 0.05; // mm above the face where the picture starts

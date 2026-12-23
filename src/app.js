@@ -134,18 +134,19 @@ const currentLighting = () => lightingPresets[state.lighting] ?? lightingPresets
 // ---------------------------------------------------------------- lighting
 // live: environment with part of the key light taken out (the shadow-casting sun has it)
 // full: the whole room, for Photo mode (built when first needed)
-const light = { preset: null, share: 0, live: null, full: null, fullUp: [1, 1, 1], dir: new THREE.Vector3(0, 1, 0), blurMm: 4 };
+// strips: the same with soft strips in it, for a polished frame to reflect
+const light = { preset: null, share: 0, live: null, full: null, strips: null, fullUp: [1, 1, 1], dir: new THREE.Vector3(0, 1, 0), blurMm: 4 };
 
 function applyLighting() {
   const preset = fitToRoom(currentLighting(), sceneGroup ? { indoor: true, ground: sceneGroup.userData.ground } : {});
   const fx = preset.fixture ? fixtures[preset.fixture] : null;
   // a lamp or screen on the desk takes the whole key light out of the environment
   const share = fx ? 1 : keyIndex(preset) >= 0 ? (preset.key.share ?? 0.7) : 0;
-  for (const t of new Set([light.live, light.full])) t?.dispose();
+  for (const t of new Set([light.live, light.full, light.strips])) t?.dispose();
   const live = buildEnvironment(preset, 1024, { keyShare: share });
   const u = live.userData;
   Object.assign(light, {
-    preset, share, live, full: share > 0 && !fx ? null : live,
+    preset, share, live, full: share > 0 && !fx ? null : live, strips: null,
     // what an upward-facing surface receives from the whole room
     fullUp: u.upIrradiance.map((v, i) => v + share * u.keyUpIrradiance[i]),
   });
@@ -222,8 +223,9 @@ function updateGlow() {
 
 function applyEnvironment() {
   if (photo.active) {
-    light.full ??= buildEnvironment(light.preset, 1024, { keyShare: 0 });
-    scene.environment = light.full;
+    const kind = mirror.mesh && !sceneGroup ? 'strips' : 'full'; // an office has enough to reflect
+    light[kind] ??= buildEnvironment(light.preset, 1024, { keyShare: 0, strips: kind === 'strips' });
+    scene.environment = light[kind];
   } else {
     scene.environment = light.live;
   }
