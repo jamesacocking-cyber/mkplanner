@@ -272,20 +272,22 @@ async function build() {
     const sp = board.southpaw;
     const moved = southpawActive(board, opts);
     const shiftX = (r) => !moved ? r.x : r.cluster === sp.cluster ? r.x - sp.fromX + sp.toX : r.x + sp.shiftOthers;
-    const toRect = (r, m) => {
+    const toRect = (r, m, mz = m) => {
       const p = toDeck(shiftX(r), r.y), q = toDeck(shiftX(r) + r.w, r.y + r.h);
-      return { x0: p.x - m, z0: p.z - m, x1: q.x + m, z1: q.z + m };
+      return { x0: p.x - m, z0: p.z - mz, x1: q.x + m, z1: q.z + mz };
     };
-    const windows = design.windows.map((r) => toRect(r, 0.6));
-    const fillers = (design.fillers ?? []).map((r) => toRect(r, 0.7));
+    const windows = design.windows.map((r) => toRect(r, design.windowGapMm?.side ?? 0.6, design.windowGapMm?.ends ?? 0.6));
+    const fillers = (design.fillers ?? []).map((r) => toRect(r, design.fillerGapMm ?? 0.7));
     // World height of the deck origin so the case's top front edge sits at its front height
     const topY = design.shape.topY;
     const Y0 = design.frontHeightMm - topY * Math.cos(angle) + outline.z1 * Math.sin(angle);
     const heightToDeckY = (h, z) => (h - Y0 + z * Math.sin(angle)) / Math.cos(angle);
     const deskY = (z) => heightToDeckY(0, z);
-    // The case's lower edge: on the desk, or a slab standing on a front foot (Pangea)
+    // The case's lower edge: on the desk, a slab standing on a front foot (Pangea), or a plain
+    // slab over a wedge belly (Neo65)
     const us = design.shape.underside;
-    const underY = us ? slabEdge(us, topY, outline.z1, deskY) : deskY;
+    const { slabMm } = design.shape;
+    const underY = us ? slabEdge(us, topY, outline.z1, deskY) : slabMm ? () => topY - slabMm : deskY;
     const deck = {
       angle, deskY, underY,
       // A ring sits a fixed distance below the case top (top), a fixed height above the desk

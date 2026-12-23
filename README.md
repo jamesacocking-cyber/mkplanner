@@ -55,7 +55,7 @@ Run `npm test` to check every layout (no overlaps, keys inside the board, rows m
 | Case angles, Neo65 footprint, Pangea front height | Vendor spec pages | High |
 | Constellation case | AEBoards' own CAD (render STEP files), converted to `models/constellation.json` | High |
 | Pangea Glacier case | Measured from Bowl's exploded and underside renders (scaled by the switch plate's 19.05 mm grid), checked against the owner's side and bottom photos | Medium-high |
-| Neo65 case and chroma weight | Official footprint, Qwertykeys renders, bottom photo measured in pixels | Medium-high |
+| Neo65 case and chroma weight | Official size (310.35 × 107.8 mm, 17 mm front height, 8°); slab, belly facets and bezels measured from Qwertykeys' side, top and bottom renders | Medium-high |
 | GMK Cherry profile | KeyV2 model based on a GMK set | Good |
 | DCS profile | KeyV2 model from SP's specifications | Good |
 | MTNU profile | Designer's comparison render, footprint estimated | Estimate |
