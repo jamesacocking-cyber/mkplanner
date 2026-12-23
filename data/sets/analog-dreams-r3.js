@@ -23,7 +23,7 @@ const ACCENT_IDS = new Set(['esc', 'enter', 'kp_enter']);
 
 const TEXT = {
   esc: 'Esc', prtsc: 'Print', scrlk: 'Scroll', pause: 'Pause', ins: 'Insert', home: 'Home', pgup: 'PgUp',
-  del: 'Delete', end: 'End', pgdn: 'PgDn', numlock: 'Num', fn: 'Fn', caps: 'Caps Lock', caps_stepped: 'Caps Lock', menu: 'Menu',
+  del: 'Delete', end: 'End', pgdn: 'PgDn', numlock: 'Num', fn: 'Fn', caps: 'Caps Lock', menu: 'Menu',
 };
 // numpad keys: the digit with its nav function printed below it
 const KP_NAV = {
@@ -58,6 +58,7 @@ export function analogDreamsCap(key, { accent = 'mint' } = {}) {
   else if (id === 'tab') print = { kind: 'tabtext', text: 'Tab' };
   else if (id === 'kp_enter') print = { kind: 'textover', text: 'Enter', icon: 'kpenter' };
   else if (modText(key)) print = { kind: 'text', text: modText(key) };
+  else if (id === 'caps' && key.stepped) print = { kind: 'text', text: 'Caps\nLock' };
   else if (TEXT[id]) print = { kind: 'text', text: TEXT[id] };
   else if (KP_NAV[id]) {
     const digit = id === 'kp_dot' ? '.' : id.slice(2);
