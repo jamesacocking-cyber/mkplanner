@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { boxBlur, count, distanceTo, resizeMap, shrink } from '../src/cutout-tools.js';
 import { addRoom, middle, rimDesk } from '../src/cutout-room.js';
 import { boardLike, fillGaps, outline } from '../src/cutout-mask.js';
-import { boxOf, cover, finish, paths } from '../src/cutout-edge.js';
+import { boxOf, cover, finish, finishByHand, paths } from '../src/cutout-edge.js';
+import { addDot, fourCorners, lineOf, loopFrom, moveDot, removeDot, settle } from '../src/outline-path.js';
 import { setPictureSize } from '../src/onnx-size.js';
 
 // ---- drawing: a shape is a function of x, y that says whether a spot is in it
@@ -90,6 +91,42 @@ const is = (got, shape, name, least = 0.985) => { const s = same(got, mask(shape
   assert.ok(Math.abs(sum / size - 1) < 0.004, `the cut-out has the board's size (${(sum / size).toFixed(4)})`);
   assert.ok(off < 0.004 * sum, `${off} pixels on the wrong side of the edge`); assert.ok(wrong < 40, `${wrong} pixels still have the desk's colour`);
   const b = boxOf(photo, w, h); assert.ok(b.x > 100 && b.w < w - 200, 'cropped to the board');
+}
+
+// ---- the outline fitted by hand
+{
+  const corners = (cx, cy, w, h, deg, r) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => { // the middles of the round corners
+    const a = (deg * Math.PI) / 180, x = u * (w / 2 - r * (1 - Math.SQRT1_2)), y = v * (h / 2 - r * (1 - Math.SQRT1_2)); return [cx + x * Math.cos(a) - y * Math.sin(a), cy + x * Math.sin(a) + y * Math.cos(a)];
+  });
+  const by = (dots, off, slack = 4) => ({ dots: dots.map(([x, y], i) => [x + off[i][0], y + off[i][1], slack]), lines: dots.map(() => null) }); // points placed by hand, each a bit off
+  const filled = (line, w = W, h = H) => Uint8Array.from(cover([line.points], 1, 1, w, 0, h), (v) => (v > 0.5 ? 1 : 0)), text = (points) => points.map(String).sort();
+  const size = [256, 200, 380, 150, 8, 8], board = block(...size), photo = paint(scene(board)), path = paths(look(board), W, H)[0], auto = loopFrom(path, W, H), n = auto.dots.length;
+
+  assert.ok(n >= 4 && n <= 8, `${n} points on a plain board`);
+  assert.deepEqual(text(lineOf(auto, 8, W, H).points), text(path), 'an outline nobody touched is the automatic one');
+  const line = auto.lines[0], half = line[Math.floor(line.length / 2)], more = addDot(auto, 0, [...half, 4]);
+  assert.equal(more.dots.length, n + 1); assert.deepEqual(text(lineOf(more, 8, W, H).points), text(path), 'another point on the line leaves it as it is');
+  const moved = moveDot(auto, 1, [300, 90, 4]); assert.deepEqual(moved.lines.map((l, i) => l === auto.lines[i]), auto.lines.map((_, i) => i > 1), 'only the lines next to a moved point change');
+  assert.ok(auto.lines.every(Boolean) && auto.dots.length === n, 'and the outline from before is still there, to undo it');
+  assert.deepEqual(removeDot(more, 1).lines.map(Boolean), auto.lines.map((_, i) => i > 0), 'a straight line where a point was taken away');
+
+  const rough = by(corners(...size), [[3, -2], [-2, 3], [2, 3], [-3, -3]]), raw = lineOf(rough, 8, W, H), done = settle(raw, photo, W, H);
+  assert.ok(same(filled(raw), mask(board)) < 0.98, 'points placed roughly …'); is(filled(done), board, '… and the lines find the edge', 0.99);
+  assert.ok(done.points.every((p, i) => Math.hypot(p[0] - raw.points[i][0], p[1] - raw.points[i][1]) <= raw.free[i] * 1.5 + 0.5), 'without going far');
+  const lit = paint((x, y) => { const at = board(x, y); return at ? (at[0] < 5 ? [186, 188, 184] : CASE) : [238, 236, 232]; }); // a bright desk, and light on the left bevel
+  const m = filled(settle(lineOf(by(corners(...size), [[3, 0], [0, 0], [0, 0], [3, 0]]), 8, W, H), lit, W, H)); let kept = 0, whole = 0; each(W, H, (x, y, q) => { const at = board(x, y); if (at && at[0] < 5) { whole++; kept += m[q]; } });
+  assert.ok(kept / whole > 0.95, `the bevel is a part of the board, even if the points sit nearer to its inner edge: ${((100 * kept) / whole).toFixed(0)}% of it kept`);
+  const four = fourCorners(path, 8, W, H); assert.equal(four.dots.length, 4); is(filled(settle(lineOf(four, 8, W, H), photo, W, H)), board, 'four corners from the automatic outline', 0.99);
+  const start = fourCorners(null, 8, W, H), first = lineOf(start, 8, W, H); assert.ok(start.dots.every(([x, y]) => x > 0 && y > 0 && x < W && y < H)); assert.deepEqual(settle(first, photo, W, H).points, first.points, 'the first rectangle waits to be moved');
+
+  const off = block(430, 190, 460, 170), some = by([[200, 105], [W, 105], [W, 275], [200, 275]], [[3, 2], [0, -3], [0, 3], [-2, -3]]), end = settle(lineOf(some, 0, W, H), paint(scene(off)), W, H);
+  is(filled(end), off, 'half a board, by hand', 0.99); assert.ok(end.points.filter((p) => p[0] === W).length > 150, 'it still ends at the edge of the photo');
+
+  const k = 3, w = W * k, h = H * k, times = (m) => size.map((v, i) => (i === 4 ? v : v * m)), big = block(...times(k)), large = paint((x, y) => (big(x, y) ? CASE : DESK), w, h), all = (380 * 150 - (4 - Math.PI) * 64) * k * k;
+  const close = settle(lineOf(by(corners(...times(2)), [[5, -4], [-4, 5], [4, 5], [-5, -5]], 8), 16, W * 2, H * 2), shrink(large, w, h, W * 2, H * 2), W * 2, H * 2);
+  finishByHand([{ points: close.points.map(([x, y]) => [x / W / 2, y / H / 2]), free: close.free }], 1, large, w, h);
+  let sum = 0, wrong = 0; each(w, h, (x, y, i) => { sum += large[i * 4 + 3] / 255; if (large[i * 4 + 3] > 20 && Math.abs(large[i * 4] - CASE[0]) > 14) wrong++; });
+  assert.ok(Math.abs(sum / all - 1) < 0.006, `cut along the line: ${(sum / all).toFixed(4)} of the board`); assert.ok(wrong < 60, `${wrong} pixels still have the desk's colour`);
 }
 
 // ---- the model file, rewritten for another picture size: a tiny file with the same parts

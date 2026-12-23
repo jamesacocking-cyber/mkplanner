@@ -65,11 +65,14 @@ function evenly(p) { // the same path with a point every pixel or so
 
 // Pull a path onto the nearest clear edge in a photo (RGBA, sx × sy times as big as the path's own scale), at
 // most `reach` to either side, as one smooth line: of all ways to run along the path, the one that follows the
-// photo's edges best. `step` is how finely it looks, `span` how wide an edge it looks for.
-export function snap(path, photo, sx, sy, W, H, { reach = 7, step = 0.5, span = 1 } = {}) {
-  const p = evenly(path), n = p.length, at = (i) => p[((i % n) + n) % n], w = W / sx, h = H / sy;
+// photo's edges best. `step` is how finely it looks, `span` how wide an edge it looks for, and the more `stiff` the
+// line, the less it wavers. An edge is clear if it has a share of the strongest one's contrast, or else just a lot of
+// it: that's `clear`. With `out` it prefers what's to the left of the path, outside one that runs clockwise. A path
+// that already has a point every pixel or so can say how far each of them may move, with `free` (0: stays put).
+export function snap(path, photo, sx, sy, W, H, { reach = 7, step = 0.5, span = 1, stiff = 0.12, clear = [0.5, 30], out = 0, free = null } = {}) {
+  const p = free ? path : evenly(path), n = p.length, at = (i) => p[((i % n) + n) % n], w = W / sx, h = H / sy;
   const mid = Math.round(reach / step), steps = mid * 2 + 1, wide = Math.max(1, Math.round(span / step));
-  const rim = p.map(([x, y]) => x < 0.75 || y < 0.75 || x > w - 0.75 || y > h - 0.75); // on the photo's own edge: stays put
+  const rim = p.map(([x, y], i) => x < 0.75 || y < 0.75 || x > w - 0.75 || y > h - 0.75 || free?.[i] <= 0); // on the photo's own edge: stays put
   const inward = p.map((_, i) => { const a = at(i - 3), b = at(i + 3), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
   const colour = (x, y, o) => {
     const u = clamp(x * sx - 0.5, 0, W - 1), v = clamp(y * sy - 0.5, 0, H - 1), x0 = Math.floor(u), y0 = Math.floor(v), x1 = Math.min(W - 1, x0 + 1), y1 = Math.min(H - 1, y0 + 1), tx = u - x0, ty = v - y0;
@@ -88,12 +91,12 @@ export function snap(path, photo, sx, sy, W, H, { reach = 7, step = 0.5, span = 
       let top = 0, m = 0; sum.fill(0); // a real edge changes the same way all along the path, grain and dust don't
       for (let e = Math.max(0, k - 4); e <= Math.min(count - 1, k + 4); e++, m++) for (let d = 0, o = idx(e) * steps * 3; d < sum.length; d++) sum[d] += change[o + d];
       for (let d = 0; d < steps; d++) { g[d] = Math.hypot(sum[d * 3], sum[d * 3 + 1], sum[d * 3 + 2]) / m; if (g[d] > top) top = g[d]; }
-      const enough = clamp(top * 0.5, 8, 30); // any clear edge will do, it needn't be the strongest: the nearest wins
+      const enough = clamp(top * clear[0], 8, clear[1]); // it needn't be the strongest: of the clear ones, the nearest wins
       for (let d = 0; d < steps; d++) {
         let peak = 1e-6; for (let q = Math.max(0, d - wide); q <= Math.min(steps - 1, d + wide); q++) if (g[q] > peak) peak = g[q];
-        const off = (d - mid) / mid, here = Math.min(1, g[d] / enough) * (g[d] / peak) ** 2 - 0.5 * off * off;
+        const off = (d - mid) / mid, here = Math.min(1, g[d] / enough) * (g[d] / peak) ** 2 - 0.5 * off * off - out * off - (free && Math.abs(d - mid) * step > free[idx(k)] ? 9 : 0);
         let b = 0, from = 0;
-        if (k) { b = -1e9; for (let t = -1; t <= 1; t++) { const q = d + t; if (q < 0 || q >= steps) continue; const v = best[(k - 1) * steps + q] - (t ? 0.12 : 0); if (v > b) { b = v; from = t; } } }
+        if (k) { b = -1e9; for (let t = -1; t <= 1; t++) { const q = d + t; if (q < 0 || q >= steps) continue; const v = best[(k - 1) * steps + q] - (t ? stiff : 0); if (v > b) { b = v; from = t; } } }
         best[k * steps + d] = b + here; back[k * steps + d] = from;
       }
     }
@@ -135,18 +138,35 @@ export function cover(list, sx, sy, W, y0, y1) {
       acc[o + c1] += d * (1 - before);
     }
   }
-  for (let y = 0; y < rows; y++) { let s = 0; for (let x = 0; x < W; x++) { s += acc[y * row + x]; out[y * W + x] = clamp(s, 0, 1); } }
+  for (let y = 0; y < rows; y++) { let s = 0; for (let x = 0; x < W; x++) { s += acc[y * row + x]; out[y * W + x] = Math.min(1, Math.abs(s)); } } // either way round
   return out;
 }
 
-// Cut the board out of the full-size photo (RGBA bytes, changed in place). The outermost pixels always hold
-// some of the desk's colour, which would follow the board as a thin line onto another background, so they
-// take the colour found just inside.
+// The size paths are drawn at: a photo's own, but at most 1024 px long.
+export function pathSize(W, H) { const m = Math.min(1, 1024 / Math.max(W, H)), w = Math.max(1, Math.round(W * m)), h = Math.max(1, Math.round(H * m)); return { w, h, sx: W / w, sy: H / h }; }
+const FINE = { reach: 1.5, step: 0.25, span: 0.5 }; // the last bit, on a large photo: it shows finer edges
+
+// Cut the board out of the full-size photo (RGBA bytes, changed in place), from its rough outline.
 export function finish(body, gw, gh, looks, photo, W, H) {
-  const m = Math.min(1, 1024 / Math.max(W, H)), w = Math.max(1, Math.round(W * m)), h = Math.max(1, Math.round(H * m)), sx = W / w, sy = H / h;
-  const small = shrink(photo, W, H, w, h), RIM = (1.7 + 0.8 * (sx - 1)) / sx; // about 1.7 pixels of a small photo, 4 of a large one
-  const near = paths(edgeMap(body, gw, gh, looks, w, h), w, h), list = sx < 1.5 ? near.map((p) => snap(p, small, 1, 1, w, h))
-    : near.map((p) => snap(snap(p, photo, sx, sy, W, H, { span: 0.5 }), photo, sx, sy, W, H, { reach: 1.5, step: 0.25, span: 0.5 })); // a large photo shows finer edges
+  const { w, h, sx, sy } = pathSize(W, H), near = paths(edgeMap(body, gw, gh, looks, w, h), w, h), small = sx < 1.5 ? shrink(photo, W, H, w, h) : null;
+  return cutAlong(near.map((p) => (small ? snap(p, small, 1, 1, w, h) : snap(snap(p, photo, sx, sy, W, H, { span: 0.5 }), photo, sx, sy, W, H, FINE))), photo, W, H);
+}
+
+// The same with an outline fitted by hand (src/outline-path.js). Its lines have a point every pixel or so of a copy
+// of the photo, in shares of this picture's width and height, and `free` says how far each may still move. This
+// picture is `grow` times closer to the board than that copy.
+export function finishByHand(lines, grow, photo, W, H) {
+  const { w, h, sx, sy } = pathSize(W, H);
+  return cutAlong(lines.map(({ points, free }) => {
+    const p = points.map(([x, y]) => [x * w, y * h]); if (sx * grow < 1.5) return p; // the copy was as sharp as the photo
+    return snap(p, photo, sx, sy, W, H, { ...FINE, reach: FINE.reach * grow, free: free.map((f) => f * grow) });
+  }), photo, W, H);
+}
+
+// Cut along paths. The outermost pixels always hold some of the desk's colour, which would follow the board as a
+// thin line onto another background, so they take the colour found just inside.
+function cutAlong(list, photo, W, H) {
+  const { w, h, sx, sy } = pathSize(W, H), RIM = (1.7 + 0.8 * (sx - 1)) / sx; // about 1.7 pixels of a small photo, 4 of a large one
   const on = cover(list, 1, 1, w, 0, h), soft = boxBlur(boxBlur(on, w, h, 1), w, h, 2), toOut = distanceTo(over(on), 0, w, h), toIn = distanceTo(over(on), 1, w, h);
   const deep = Float32Array.from(on, (v, i) => (v > 0 && v < 1 ? v - 0.5 : v ? Math.min(99, toOut[i]) - 0.5 : 0.5 - Math.min(99, toIn[i])));
   const alpha = new Uint8Array(W * H), rimAt = [], rimCol = [];

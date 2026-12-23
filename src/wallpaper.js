@@ -138,18 +138,18 @@ async function dbAll() {
 }
 async function dbPut(p) {
   const db = await DB; if (!db) return;
-  const { id, name, blob, on, fx, fy, zoom, order, cutBlob, cutInfo, upBlob, places, turn } = p;
-  db.transaction('photos', 'readwrite').objectStore('photos').put({ id, name, blob, on, fx, fy, zoom, order, cutBlob, cutInfo, upBlob, places, turn });
+  const { id, name, blob, on, fx, fy, zoom, order, cutBlob, cutInfo, hand, upBlob, places, turn } = p;
+  db.transaction('photos', 'readwrite').objectStore('photos').put({ id, name, blob, on, fx, fy, zoom, order, cutBlob, cutInfo, hand, upBlob, places, turn });
 }
 async function dbDel(id) { const db = await DB; if (db) db.transaction('photos', 'readwrite').objectStore('photos').delete(id); }
 const persistPhotos = debounce(() => photos.forEach((p, i) => { p.order = i; dbPut(p); }), 400);
 
-async function decode(blob) {
+async function decode(blob, max = LIGHT ? 3000 : 6000) {
   let img;
   try { img = await createImageBitmap(blob, { imageOrientation: 'from-image' }); } catch {
     img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(blob); });
   }
-  const w = img.width, h = img.height, max = LIGHT ? 3000 : 6000;
+  const w = img.width, h = img.height;
   if (Math.max(w, h) > max) { // very large photos: keep a smaller copy, so exports stay quick and a phone's memory doesn't fill up
     const k = max / Math.max(w, h), c = canvas(w * k, h * k), x = c.getContext('2d');
     x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
@@ -163,11 +163,12 @@ async function addPhoto(blob, name, rec = {}) {
   const p = {
     id: rec.id ?? (crypto.randomUUID?.() ?? String(Math.random()).slice(2)), name, blob, img, w: img.width, h: img.height,
     url: URL.createObjectURL(blob), palette: paletteOf(img), on: rec.on ?? true, fx: rec.fx ?? 0.5, fy: rec.fy ?? 0.5, zoom: rec.zoom ?? 1, order: rec.order ?? photos.length,
-    cutBlob: rec.cutBlob ?? null, cutInfo: rec.cutInfo ?? null, cut: null, upBlob: rec.upBlob ?? null, up: null, // up: the AI-upscaled cut-out
+    cutBlob: rec.cutBlob ?? null, cutInfo: rec.cutInfo ?? null, cut: null, hand: rec.hand ?? null, // hand: the outline, if it was fitted by hand
+    upBlob: rec.upBlob ?? null, up: null, // up: the AI-upscaled cut-out
     // where the board sits in each scene version (per screen shape), and how it's turned (degrees)
     places: rec.places ?? {}, turn: rec.turn ?? (rec.place?.r ? rec.place.r : undefined),
   };
-  if (p.cutBlob) { try { setCut(p, restoreCut(await decode(p.cutBlob), p.cutInfo)); p.cutOld = p.cutInfo?.v !== CUT_VERSION; } catch { p.cutBlob = null; } }
+  if (p.cutBlob) { try { setCut(p, restoreCut(await decode(p.cutBlob, Infinity), p.cutInfo)); p.cutOld = !p.hand && p.cutInfo?.v !== CUT_VERSION; } catch { p.cutBlob = p.hand = null; } }
   if (p.cut && p.upBlob) { try { p.up = await decode(p.upBlob); } catch { p.upBlob = null; } }
   photos.push(p);
   return p;
@@ -573,7 +574,7 @@ function handleAt(px, py) {
 // ---------- cut-outs (deep etch) ----------
 // src/cutout.js cuts the boards out, in the browser: a photo never leaves the device. The model (88 MB, or 44 MB
 // on a phone) downloads once and is cached.
-const CUT_VERSION = 2; // boards cut out by an older version of the page are cut out again
+const CUT_VERSION = 2; // boards cut out by an older version of the page are cut out again, unless their outline was fitted by hand
 let cutQueue = Promise.resolve(), doing = '';
 // A saved cut-out, ready to draw. `rect` says where it sits in the photo.
 function restoreCut(img, info) {
@@ -595,7 +596,8 @@ function showStatus() { // what's being worked on, or else which photo couldn't 
   const el = $('cutStatus'), bad = doing || !isScene() ? null : used().find((p) => p.cutFailed && !p.cutting);
   const t = !isScene() ? '' : doing || (bad ? `Couldn't cut out ${bad.name}, so the scene shows ${bad.cut ? 'the earlier cut-out' : 'the whole photo'}. ${bad.cutFailed}` : '');
   if (el.firstElementChild.textContent !== t) el.firstElementChild.textContent = t;
-  el.hidden = !t; el.classList.toggle('bad', !!bad); $('cutRetry').hidden = !bad;
+  el.hidden = !t; el.classList.toggle('bad', !!bad); $('cutRetry').hidden = $('cutByHand').hidden = !bad;
+  $('fixOutline').hidden = !isScene() || !primary();
 }
 const cutProblem = (e) => (e.plain ? e.message : /memory|alloc|RangeError|out of bounds|^\d+$/i.test(e.message) // the model reports a full memory as a bare number
   ? 'This device ran out of memory. Closing other tabs and apps can help.' : `(${e.message})`);
@@ -606,21 +608,33 @@ function ensureCuts() {
   todo.forEach((p) => { p.cutting = true; });
   cutQueue = cutQueue.then(async () => {
     for (const [i, p] of todo.entries()) {
-      if (!photos.includes(p)) { p.cutting = false; continue; } // removed while it waited
+      if (!photos.includes(p) || (p.hand && !p.cutOld)) { p.cutting = false; continue; } // removed, or cut out by hand, while it waited
       const label = `Cutting out ${todo.length > 1 ? `photo ${i + 1} of ${todo.length}` : 'your board'}`;
       setStatus(`${label}…`);
       try {
         const cut = await cutOut(p.img, { light: LIGHT, say: (t) => setStatus(`${label}: ${t}${LIGHT ? '. Keep this page open.' : ''}`) });
-        setCut(p, cut); p.cutOld = false; p.cutInfo = { v: CUT_VERSION, ...cut.rect };
-        p.up = p.upBlob = null; p.upFailed = false;
-        draw();
-        p.cutBlob = await new Promise((r) => cut.toBlob(r, 'image/png'));
-        if (photos.includes(p)) dbPut(p);
-      } catch (e) { console.error(e); p.cutFailed = cutProblem(e); }
+        if (!p.hand || p.cutOld) await keepCut(p, cut); // or else somebody was quicker by hand
+      } catch (e) { console.error(e); if (!p.hand || p.cutOld) p.cutFailed = cutProblem(e); }
       p.cutting = false; draw(); thumbs();
     }
     setStatus('');
   });
+}
+async function keepCut(p, cut, hand = null) { // a new cut-out, used from now on and saved with the photo
+  setCut(p, cut); p.hand = hand; p.cutOld = false; p.cutFailed = null; p.cutInfo = { v: CUT_VERSION, ...cut.rect };
+  p.up = p.upBlob = null; p.upFailed = false; draw();
+  const blob = await new Promise((r) => cut.toBlob(r, 'image/png'));
+  if (p.cut === cut) { p.cutBlob = blob; if (photos.includes(p)) dbPut(p); }
+}
+
+// The outline can also be fitted by hand (src/outline-editor.js), when the automatic one isn't right.
+let editor = null;
+async function fixOutline(p) {
+  if (!p) return;
+  try { editor ??= await import('./outline-editor.js'); } catch (e) { console.error(e); alert("The outline tool didn't load. Check the connection and try again."); return; }
+  const out = await editor.fitOutline({ img: p.img, cut: p.cut, hand: p.hand, light: LIGHT }); if (!out || !photos.includes(p)) return;
+  if (out.again) { p.cutOld = true; p.cutFailed = null; draw(); return; } // the automatic one, please: what was made by hand stays until it's there
+  await keepCut(p, out.cut, out.hand); thumbs();
 }
 
 // ---------- AI upscaling of small cut-outs ----------
@@ -668,9 +682,8 @@ function ensureUpscales() {
         upscaler ??= await import('./upscale.js');
         setStatus(`${label}: loading the upscaler (2.4 MB, first time only)…`);
         await upscaler.load();
-        p.up = await upscaleCut(p, (f) => setStatus(`${label}: ${Math.round(f * 100)}%`));
-        p.upBlob = await new Promise((r) => p.up.toBlob(r, 'image/png'));
-        if (photos.includes(p)) dbPut(p);
+        const { cut } = p, up = await upscaleCut(p, (f) => setStatus(`${label}: ${Math.round(f * 100)}%`)), blob = await new Promise((r) => up.toBlob(r, 'image/png'));
+        if (p.cut === cut) { p.up = up; p.upBlob = blob; if (photos.includes(p)) dbPut(p); } // unless its outline was changed meanwhile
       } catch (e) {
         p.upFailed = true; console.error(e);
         setStatus(`Couldn't upscale ${p.name}: ${e.message ?? e}. The scene uses the cut-out as it is.`);
@@ -1012,7 +1025,7 @@ function refreshPhotos() {
     ul.append(li);
   });
   $('thumbNote').hidden = photos.length < 2;
-  refreshPalette();
+  refreshPalette(); showStatus();
   draw();
 }
 
@@ -1160,6 +1173,8 @@ function syncStyles() {
 
 function bindControls() {
   $('cutRetry').onclick = () => { for (const p of photos) p.cutFailed = null; draw(); };
+  $('cutByHand').onclick = () => fixOutline(used().find((p) => p.cutFailed && !p.cutting));
+  $('fixOutline').onclick = () => fixOutline(lastPl.find((b) => b.p.id === selected)?.p ?? primary()); // the board with the handles
   const sel = $('preset');
   let group;
   for (const p of PRESETS) {
