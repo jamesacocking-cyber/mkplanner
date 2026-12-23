@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T09:44:34.732Z",
+ "updatedAt": "2026-12-23T20:42:37.273Z",
  "sources": {
   "kbdnews": {
    "ok": true
@@ -39,6 +39,24 @@
   }
  },
  "items": [
+  {
+   "added": "2026-12-23T20:42:37.131Z",
+   "url": "https://kbd.news/Behind-the-scenes-220-2955.html",
+   "title": "Behind the scenes #220",
+   "source": "kbdnews",
+   "at": "2026-12-23T17:00:00.000Z",
+   "summary": "Behind the scenes with the November switch ranking, Womier WD75 HE and Epomaker HE75 reviews, Ceremony interview, etc.",
+   "image": "https://kbd.news/pic/2026/220/480/2955.jpg"
+  },
+  {
+   "added": "2026-12-23T20:42:37.131Z",
+   "url": "https://kbd.news/Fat-Bee-V2-2954.html",
+   "title": "Fat Bee V2",
+   "source": "kbdnews",
+   "at": "2026-12-23T13:10:00.000Z",
+   "summary": "Cassio Zen's Fat Bee features ergonomic characteristics while looking more like a normal keyboard.",
+   "image": "https://kbd.news/pic/2026/220/480/2954.jpg"
+  },
   {
    "added": "2026-12-22T08:00:40.721Z",
    "url": "https://keebpedia.com/news/archetype-evolv-chronos-r4-orders",
@@ -847,16 +865,6 @@
    "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1788056443293-R8MMFPKUV1ZH1FJJH333/occver.JPG?format=750w",
    "author": "Benjamin Rudzinski",
    "section": "Tactile switch"
-  },
-  {
-   "added": "2026-12-22T08:00:40.721Z",
-   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/be-quiet-light-mount-tkl-review/",
-   "title": "Be Quiet! Light Mount TKL wired mechanical gaming keyboard",
-   "source": "pcgamer",
-   "at": "2026-08-25T11:00:00.000Z",
-   "summary": "A very welcome TKL update that didn't quite leave me speechless.",
-   "image": "https://cdn.mos.cms.futurecdn.net/EKFS9yyRcpyGXg4u2d9d7o-970-80.jpg",
-   "author": "Jess Kinghorn"
   }
  ]
 }
