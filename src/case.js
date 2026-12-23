@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildScoopedBase } from './scoopedBase.js';
+import { flatPart, traceOutline, grow } from './flatParts.js';
+import { buildInternals } from './internals.js';
 
 // Case models.
 //
@@ -16,8 +18,10 @@ import { buildScoopedBase } from './scoopedBase.js';
 //    distance below the case top (parallel to it) or a fixed height above the desk. That
 //    is enough to describe chamfers, inward-sloping edges, slabs and recessed bases. The
 //    Neo65's last ring is a wedge base: a flat base whose edge follows its faceted belly.
-//    A top frame with key windows sits inside the outline. The Pangea's bottom case, with
-//    its coved belly and wedge weight, is built by scoopedBase.js.
+//    A top frame with key windows sits inside the outline; it may be two frames, one inside
+//    the other's openings. The Pangea's bottom case, with its coved belly and wedge weight,
+//    is built by scoopedBase.js, and the switches and plate seen through its walls by
+//    internals.js.
 
 export const CAP_BOTTOM_Y = 6.8; // keycap bottom edge above the plate top (unpressed MX switch)
 
@@ -163,92 +167,79 @@ function loftPart(spec, outline, deck) {
   return g;
 }
 
-function roundedRectPath(path, x0, z0, x1, z1, r) {
-  r = Math.max(0.01, Math.min(r, (x1 - x0) / 2, (z1 - z0) / 2));
-  path.moveTo(x0 + r, z0);
-  path.lineTo(x1 - r, z0);
-  path.quadraticCurveTo(x1, z0, x1, z0 + r);
-  path.lineTo(x1, z1 - r);
-  path.quadraticCurveTo(x1, z1, x1 - r, z1);
-  path.lineTo(x0 + r, z1);
-  path.quadraticCurveTo(x0, z1, x0, z1 - r);
-  path.lineTo(x0, z0 + r);
-  path.quadraticCurveTo(x0, z0, x0 + r, z0);
-  return path;
-}
-
 /**
  * Procedural loft case.
  * @param shape   case shape spec (src/caseShapes.js)
  * @param outline { x0, x1, z0, z1, radius } outer footprint in deck mm
- * @param windows [{ x0, x1, z0, z1 }] key windows in deck mm
- * @param fillers [{ x0, x1, z0, z1 }] solid areas inside windows, flush with the frame
+ * @param layout  the keys and what frames them, all in deck mm:
+ *                windows, openings, fillers [{ x0, x1, z0, z1 }] key windows, the openings of
+ *                an outer frame that has an inner one, and solid areas flush with the frame;
+ *                keyArea { x0, x1, z0, z1 }; keys [{ x, z, w, h }] centres, and sizes in units
  * @param materials named materials
  * @param deck    { ringY(ring, z) } converts a ring's height rule to deck y; with a scooped
  *                base also { angle, deskY(z), underY(z), sideStations(zBack, zFront) }
  */
-export function buildLoftCase(shape, outline, windows, fillers, materials, deck) {
+export function buildLoftCase(shape, outline, { windows, openings, fillers, keyArea, keys }, materials, deck) {
   const group = new THREE.Group();
-  for (const part of shape.parts) {
-    const mesh = new THREE.Mesh(loftPart(part, outline, deck), materials[part.material]);
+  const add = (geometry, material) => {
+    const mesh = new THREE.Mesh(geometry, material);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     group.add(mesh);
-  }
+    return mesh;
+  };
+  // parts inside the case are lit by how far in they are (see caseShapes.js)
+  for (const m of Object.values(materials)) m.userData.caseEdges?.set(outline.x0, outline.x1, outline.z0, outline.z1);
+  for (const part of shape.parts) add(loftPart(part, outline, deck), materials[part.material]);
   if (shape.base) group.add(buildScoopedBase(shape.base, outline, deck, materials));
 
   // Top frame: a plate with the key windows cut out, reaching down to the switch plate unless
-  // the design gives its thickness.
+  // the design gives its thickness. A rounded edge catches the light, which is what makes
+  // polished metal read as polished.
   const f = shape.frame;
-  const fi = f.inset;
   const top = shape.topY - (f.drop ?? 0);
-  const b0 = f.bevel ?? 0;
-  const s = roundedRectPath(new THREE.Shape(), outline.x0 + fi + b0, outline.z0 + fi + b0, outline.x1 - fi - b0, outline.z1 - fi - b0, Math.max(0.5, outline.radius - fi - b0));
-  for (const w of windows) s.holes.push(roundedRectPath(new THREE.Path(), w.x0 - b0, w.z0 - b0, w.x1 + b0, w.z1 + b0, (f.windowRadius ?? 0.8) + b0));
-  // A small bevel catches the light along every edge, which is what makes polished metal
-  // read as polished.
-  const bv = f.bevel ?? 0;
-  const frameGeo = new THREE.ExtrudeGeometry(s, {
-    depth: (f.thicknessMm ?? top) - 2 * bv, bevelEnabled: bv > 0, bevelThickness: bv, bevelSize: bv, bevelSegments: 3, curveSegments: 8,
-  });
-  frameGeo.rotateX(Math.PI / 2); // shape XY -> deck XZ, extrusion goes down
-  const frame = new THREE.Mesh(frameGeo, materials[f.material]);
-  frame.position.y = top - bv;
-  frame.castShadow = true;
-  frame.receiveShadow = true;
-  group.add(frame);
+  const bottom = f.thicknessMm ? top - f.thicknessMm : 0;
+  const plan = grow(outline, -f.inset);
+  const corners = { convex: Math.max(0.5, outline.radius - f.inset), concave: f.windowRadius ?? 0.8 };
+  const frame = add(flatPart(traceOutline([plan], f.inner ? openings : windows), { top, bottom, edge: f.edge ?? 0, ...corners }), materials[f.material]);
+  if (f.mirror) frame.userData.mirrorY = top; // see mirror.js
+
+  // An inner frame in each of its openings holds the bars between the key groups. They end in
+  // a rim that lies under the outer frame, out of sight but for what shows through the walls.
+  if (f.inner) {
+    const { material, drop = 0, gapMm, rimMm, edge } = f.inner;
+    const inRow = [...openings].sort((a, b) => a.x0 - b.x0);
+    inRow.forEach((o, i) => {
+      const half = (a, b) => (a.x1 + b.x0) / 2; // of the outer frame's bar between two openings
+      const rim = {
+        ...plan,
+        x0: i ? half(inRow[i - 1], o) + gapMm : plan.x0,
+        x1: i < inRow.length - 1 ? half(o, inRow[i + 1]) - gapMm : plan.x1,
+      };
+      add(flatPart(traceOutline([grow(o, -gapMm)], windows), { top: top - drop, bottom: bottom - rimMm, edge, convex: edge, concave: corners.concave }), materials[material]);
+      add(flatPart(traceOutline([rim], [o]), { top: bottom, bottom: bottom - rimMm, edge: 0.1, ...corners }), materials.innerRim);
+    });
+  }
 
   for (const b of fillers) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(b.x1 - b.x0, top, b.z1 - b.z0), materials[f.fillerMaterial ?? f.material]);
+    const m = add(new THREE.BoxGeometry(b.x1 - b.x0, top, b.z1 - b.z0), materials[f.fillerMaterial ?? f.material]);
     m.position.set((b.x0 + b.x1) / 2, top / 2, (b.z0 + b.z1) / 2);
-    m.castShadow = true;
-    m.receiveShadow = true;
-    group.add(m);
   }
 
-  // under a thin frame they reach up to it, so no daylight shows through the gap
-  group.add(internals(windows, materials.internals, f.thicknessMm ? top - f.thicknessMm : undefined));
-
-  // Plate visible through the windows
-  for (const w of windows) {
-    const p = new THREE.Mesh(new THREE.BoxGeometry(w.x1 - w.x0, 1.5, w.z1 - w.z0), materials.plate);
-    p.position.set((w.x0 + w.x1) / 2, -0.75, (w.z0 + w.z1) / 2);
-    p.visible = false; // hidden by the switches block; kept for boards without one
-    p.receiveShadow = true;
-    group.add(p);
-  }
+  // a clear enough case shows the plate and switches; behind any other a dark block will do
+  group.add(shape.showsInside ? buildInternals(keys, keyArea, materials) : internals(windows));
   return group;
 }
 
 // PCB, switch bottoms and foam below the plate: a dark block that shows through
 // translucent cases the way the real internals do.
 const internalsMat = new THREE.MeshStandardMaterial({ color: 0x18191b, roughness: 0.8 });
-function internals(windows, material = internalsMat, top = 3) {
+function internals(windows) {
   const x0 = Math.min(...windows.map((w) => w.x0)), x1 = Math.max(...windows.map((w) => w.x1));
   const z0 = Math.min(...windows.map((w) => w.z0)), z1 = Math.max(...windows.map((w) => w.z1));
   // from below the PCB up to the switch housings (between the caps it reads as switches)
-  const bottom = -6;
-  const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, top - bottom, z1 - z0), material);
+  const top = 3, bottom = -6;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, top - bottom, z1 - z0), internalsMat);
   m.position.set((x0 + x1) / 2, (top + bottom) / 2, (z0 + z1) / 2);
   return m;
 }

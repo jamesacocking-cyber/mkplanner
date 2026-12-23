@@ -12,6 +12,7 @@ import { keycapGeometry, keycapWithAtlasUV } from './keycap.js';
 import { buildLoftCase, buildModelCase, buildUnderside, CAP_BOTTOM_Y } from './case.js';
 import { caseDesign } from './caseShapes.js';
 import { slabEdge, sideStations } from './scoopedBase.js';
+import { PlanarMirror } from './mirror.js';
 import { loadLegendFont, buildLegendAtlas } from './legends.js';
 import { lightingPresets, DEFAULT_LIGHTING, fitToRoom, buildEnvironment, keyLight, keyIndex, luminance } from './lighting.js';
 import { scenes, DEFAULT_SCENE, deskmats, buildScene, buildDeskmat, DESKMAT, fixtures } from './scenes.js';
@@ -98,6 +99,7 @@ gtao.updateGtaoMaterial({ radius: 7, distanceExponent: 1.4, thickness: 2.5, dist
 gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, radiusExponent: 1, rings: 2, samples: 16 });
 composer.addPass(gtao);
 composer.addPass(new OutputPass());
+const mirror = new PlanarMirror(); // reflections in a polished frame
 
 // The soft shading above is most of the cost of a frame (about 35 ms against 16 ms without it in
 // a large window on James's integrated graphics), so it is left out while the view is dragged or
@@ -227,6 +229,7 @@ function applyEnvironment() {
   }
   sun.visible = !photo.active && !light.preset.fixture; // in Photo mode the room's own key light does it all
   scene.traverse((o) => { if (o.userData.liveOnly) o.visible = !photo.active; });
+  mirror.white.fromArray(light.fullUp).multiplyScalar(1 / Math.PI);
   updatePCGlow();
   updateGlow();
   updateBackground();
@@ -241,7 +244,7 @@ function updatePCGlow() {
     const m = o.material;
     if (!m?.userData?.pcGlow) return;
     m.emissiveIntensity = m.userData.pcGlow[mode] * level;
-    m.transmission = m.userData.transmission[mode];
+    if (m.userData.transmission) m.transmission = m.userData.transmission[mode];
   });
 }
 
@@ -359,8 +362,14 @@ async function build() {
       const p = toDeck(shiftX(r), r.y), q = toDeck(shiftX(r) + r.w, r.y + r.h);
       return { x0: p.x - m, z0: p.z - mz, x1: q.x + m, z1: q.z + mz };
     };
-    const windows = design.windows.map((r) => toRect(r, design.windowGapMm?.side ?? 0.6, design.windowGapMm?.ends ?? 0.6));
-    const fillers = (design.fillers ?? []).map((r) => toRect(r, design.fillerGapMm ?? 0.7));
+    const gap = { side: 0.6, ends: 0.6, ...design.windowGapMm };
+    const layout = {
+      windows: design.windows.map((r) => toRect(r, gap.side, gap.ends)),
+      openings: (design.openings ?? []).map((r) => toRect(r, gap.side, gap.ends)),
+      fillers: (design.fillers ?? []).map((r) => toRect(r, design.fillerGapMm ?? 0.7)),
+      keyArea: { x0: a.x, x1: b.x, z0: a.z, z1: b.z },
+      keys: keys.filter((k) => !k.blocked).map((k) => ({ ...toDeck(k.x + k.w / 2, k.y + k.h / 2), w: k.w, h: k.h })),
+    };
     // World height of the deck origin so the case's top front edge sits at its front height
     const topY = design.shape.topY;
     const Y0 = design.frontHeightMm - topY * Math.cos(angle) + outline.z1 * Math.sin(angle);
@@ -381,7 +390,7 @@ async function build() {
       },
       sideStations: us ? sideStations(us, outline.z1) : undefined,
     };
-    caseObj = buildLoftCase(design.shape, outline, windows, fillers, design.materials, deck);
+    caseObj = buildLoftCase(design.shape, outline, layout, design.materials, deck);
     deckGroup.add(caseObj);
     deskLevel = -Y0;
   } else {
@@ -433,6 +442,12 @@ async function build() {
   }
   boardGroup = group;
   scene.add(boardGroup);
+  let polished = null;
+  boardGroup.traverse((o) => { if (o.userData.mirrorY !== undefined) polished = o; });
+  mirror.set(polished);
+  // frosting that blurs by the millimetre looks the same with half the detail behind it, and the
+  // picture of what is behind it is a good part of a frame's cost
+  renderer.transmissionResolutionScale = Object.values(design.materials).some((m) => m.userData.blurMm) ? 0.5 : 1;
   updatePCGlow();
   placeBoard();
   updateCapsTable(board, profile, keys);
@@ -973,8 +988,12 @@ function renderNow() {
   resize();
   if (photo.active) return; // the photo loop owns the canvas
   ground.visible = !sceneGroup && camera.position.y > 0;
-  composer.render();
-  if (sharpenShadowDepth()) composer.render();
+  const draw = () => {
+    mirror.update(renderer, scene, camera);
+    composer.render();
+  };
+  draw();
+  if (sharpenShadowDepth()) draw();
 }
 
 // three.js keeps soft (VSM) shadow depth in half floats: about 2 mm steps across a room, which
@@ -1023,4 +1042,4 @@ if (params.get('cam')) {
 if (params.get('photo') === '1') setPhoto(true);
 
 // For automated checks
-window.__mk = { state, build, setView, setPhoto, photo, renderNow, scene, camera, applyLighting, applyScene, applyDeskmat, light, renderer, sun, fixture };
+window.__mk = { state, build, setView, setPhoto, photo, renderNow, scene, camera, applyLighting, applyScene, applyDeskmat, light, renderer, sun, fixture, mirror };
