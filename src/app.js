@@ -682,6 +682,24 @@ async function saveImage() {
 }
 
 // ---------------------------------------------------------------- UI
+// Move a filled select's options under <optgroup> headings (those without a group stay on top)
+function groupOptions(sel, groupOf) {
+  const groups = new Map();
+  const chosen = sel.value;
+  for (const opt of [...sel.options]) {
+    const name = groupOf(opt.value);
+    if (!name) continue;
+    if (!groups.has(name)) {
+      const g = document.createElement('optgroup');
+      g.label = name;
+      groups.set(name, g);
+      sel.append(g);
+    }
+    groups.get(name).append(opt);
+  }
+  sel.value = chosen;
+}
+
 function fillSelect(sel, items, value) {
   sel.innerHTML = '';
   for (const [v, label] of items) {
@@ -897,6 +915,7 @@ function initUI() {
   fillSelect($('lighting'), Object.entries(lightingPresets).map(([id, p]) => [id, p.name]), state.lighting);
   fillSelect($('scene'), Object.entries(scenes).map(([id, sc]) => [id, sc.name]), state.scene);
   fillSelect($('deskmat'), Object.entries(deskmats).map(([id, m]) => [id, m.name]), state.deskmat);
+  groupOptions($('deskmat'), (id) => deskmats[id].group);
   fillSelect($('set'), keycapSets.map((s) => [s.id, s.name]), state.setId);
   setKitUI();
   $('legends').checked = state.legends;
