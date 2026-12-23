@@ -61,7 +61,8 @@ const ALPHA_IDS = new Set([
 ]);
 const KP_WHITE = /^kp([0-9]|_dot)$/;
 
-// Base kit legends where they differ from the plain label: OG icon modifiers, full words
+// Base kit legends where they differ from the plain label: OG icon modifiers, full words in
+// a bold Helvetica (face: 'bold')
 const TEXT = {
   esc: 'Esc', prtsc: 'Print', scrlk: 'Scroll\nLock', pause: 'Pause', ins: 'Insert', home: 'Home',
   pgup: 'Page\nUp', del: 'Delete', end: 'End', pgdn: 'Page\nDown', numlock: 'Num\nLock', fn: 'Fn', menu: 'Menu',
@@ -111,7 +112,8 @@ export function prussianAlertCap(key, { alphas = 'base', alerts = 'alert' } = {}
   if (cyrillic && !alertless && (NUMBER_ROW.has(id) || (id === 'esc' && key.row === 'N')) && id !== 'bksp') {
     const sub = CYR_NUM_SUB[id];
     const print = id === 'grave' ? { kind: 'dual', top: '~', bottom: '`', subBottom: 'Ё' }
-      : sub ? { kind: 'dual', subTop: sub } : null;
+      : id === 'esc' ? { kind: 'text', text: TEXT.esc, face: 'bold' }
+        : sub ? { kind: 'dual', subTop: sub } : null;
     return { ...onBlue, sub: COLOURS.subOnBlue, kit: 'Cyrillic Alphas', print };
   }
   if (cyrillic && (CYR[id] || id === 'backslash' || id === 'slash')) {
@@ -139,8 +141,9 @@ export function prussianAlertCap(key, { alphas = 'base', alerts = 'alert' } = {}
 
   let print = null;
   if (ICONS[id]) print = { kind: 'icon', icon: ICONS[id] };
-  else if (modText(key)) print = { kind: 'text', text: modText(key) };
-  else if (TEXT[id]) print = { kind: 'text', text: TEXT[id] };
+  else if (modText(key)) print = { kind: 'text', text: modText(key), face: 'bold' };
+  else if (TEXT[id]) print = { kind: 'text', text: TEXT[id], face: 'bold' };
+  else if (/^f\d+$/.test(id)) print = { kind: 'text', text: key.label, face: 'bold' };
   else if (id === 'kp_minus') print = { kind: 'alpha', text: '−' };
   else if (id === 'kp_star') print = { kind: 'alpha', text: '*' };
   else if (id === 'kp_plus') print = { kind: 'alpha', text: '+' };
