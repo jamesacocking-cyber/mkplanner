@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23T09:17:11.422Z",
+ "checkedAt": "2026-12-23T20:15:21.964Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93425,
@@ -61,6 +61,117 @@
   }
  ],
  "items": [
+  {
+   "id": "gh-127331",
+   "source": "geekhack",
+   "url": "https://geekhack.org/index.php?topic=127331.0",
+   "title": "[Pre-order] GMK CYL Neon Vice | Nov 18 - Dec 15",
+   "starter": "Gtour",
+   "postedAt": "2026-11-16",
+   "lastPostAt": "2026-12-23",
+   "start": "2026-11-18",
+   "end": "2026-12-15",
+   "status": "live",
+   "kits": [
+    {
+     "name": "Grand Base",
+     "price": 149,
+     "currency": "EUR"
+    },
+    {
+     "name": "TKL Base",
+     "price": 109,
+     "currency": "EUR"
+    },
+    {
+     "name": "Translucent Neon Sign Novelties",
+     "price": 49,
+     "currency": "EUR"
+    },
+    {
+     "name": "International",
+     "price": 49,
+     "currency": "EUR"
+    }
+   ],
+   "vendors": [
+    {
+     "name": "GMK (lead)",
+     "region": "EU and worldwide"
+    },
+    {
+     "name": "NovelKeys and Omnitype",
+     "region": "USA"
+    },
+    {
+     "name": "Geonworks",
+     "region": "KR"
+    },
+    {
+     "name": "zFrontier",
+     "region": "CN"
+    }
+   ],
+   "eta": "Late Q1 2027 (March)",
+   "designer": "Gtour",
+   "image": "https://i.imgur.com/ktUXFHe.png",
+   "update": {
+    "date": "2026-12-23",
+    "text": "Just got confirmation from GMK that the three skulls will be included in both Base Kits! Now we wait. I'll keep you updated once I approve the production renders. Happy holidays to you all, while I'm at it!"
+   },
+   "firstSeen": "2026-12-18",
+   "kind": "Pre-order",
+   "name": "GMK CYL Neon Vice",
+   "note": "Nov 18 - Dec 15",
+   "profile": "GMK",
+   "category": "keycaps",
+   "viewerSet": null,
+   "layout": null,
+   "sources": [
+    "geekhack",
+    "alexotos",
+    "keyatlas",
+    "shop:omnitype"
+   ],
+   "listings": [
+    {
+     "shop": "Omnitype",
+     "region": "US",
+     "url": "https://omnitype.com/products/gmk-neon-vice-cyl",
+     "price": 45,
+     "currency": "USD",
+     "end": "2026-12-15",
+     "source": "alexotos",
+     "available": true
+    },
+    {
+     "shop": "NovelKeys",
+     "region": "US",
+     "url": "https://novelkeys.com/collections/frontpage/products/gmk-cyl-neon-vice-keycaps",
+     "price": null,
+     "currency": null,
+     "end": null,
+     "source": "alexotos"
+    },
+    {
+     "shop": "zFrontier",
+     "region": "CN",
+     "url": "https://en.zfrontier.com/products/pre-order-gmk-cyl-neon-vice",
+     "price": null,
+     "currency": null,
+     "end": null,
+     "source": "alexotos"
+    },
+    {
+     "shop": "GMK",
+     "region": "DE",
+     "url": null,
+     "price": null,
+     "currency": null,
+     "source": "keyatlas"
+    }
+   ]
+  },
   {
    "id": "x-dcs-at-1",
    "source": "keyatlas",
@@ -170,11 +281,21 @@
      "currency": "AUD",
      "available": false,
      "source": "shop:toro"
+    },
+    {
+     "shop": "GMK",
+     "region": "DE",
+     "url": "https://www.gmk.net/shop/en/gmk-cyl-king-of-the-skies-keycaps/gmk10161",
+     "price": null,
+     "currency": "EUR",
+     "available": false,
+     "source": "shop:gmk"
     }
    ],
    "sources": [
     "keyatlas",
-    "shop:toro"
+    "shop:toro",
+    "shop:gmk"
    ],
    "viewerSet": null,
    "ics": "calendar/x-gmk-king-of-the-skie-1.ics"
@@ -816,121 +937,6 @@
    "ics": "calendar/x-kb-kbdfan-ko-onibi60-1.ics"
   },
   {
-   "id": "gh-127331",
-   "source": "geekhack",
-   "url": "https://geekhack.org/index.php?topic=127331.0",
-   "title": "[Pre-order] GMK CYL Neon Vice | Nov 18 - Dec 15",
-   "starter": "Gtour",
-   "postedAt": "2026-11-16",
-   "lastPostAt": "2026-12-16",
-   "start": "2026-11-18",
-   "end": "2026-12-15",
-   "status": "live",
-   "kits": [
-    {
-     "name": "Grand Base",
-     "price": 149,
-     "currency": "EUR"
-    },
-    {
-     "name": "TKL Base",
-     "price": 109,
-     "currency": "EUR"
-    },
-    {
-     "name": "Translucent Neon Sign Novelties",
-     "price": 49,
-     "currency": "EUR"
-    },
-    {
-     "name": "International",
-     "price": 49,
-     "currency": "EUR"
-    }
-   ],
-   "vendors": [
-    {
-     "name": "GMK",
-     "region": "EU and worldwide (lead)"
-    },
-    {
-     "name": "NovelKeys",
-     "region": "US"
-    },
-    {
-     "name": "Omnitype",
-     "region": "US"
-    },
-    {
-     "name": "Geonworks",
-     "region": "KR"
-    },
-    {
-     "name": "zFrontier",
-     "region": "CN"
-    }
-   ],
-   "eta": "Late Q1 2027 (March)",
-   "designer": "Gtour",
-   "image": "https://i.imgur.com/ktUXFHe.png",
-   "update": {
-    "date": "2026-12-15",
-    "text": "Last day of the pre-order price. Euro prices include German VAT."
-   },
-   "firstSeen": "2026-12-18",
-   "kind": "Pre-order",
-   "name": "GMK CYL Neon Vice",
-   "note": "Nov 18 - Dec 15",
-   "profile": "GMK",
-   "category": "keycaps",
-   "viewerSet": null,
-   "layout": null,
-   "sources": [
-    "geekhack",
-    "alexotos",
-    "keyatlas",
-    "shop:omnitype"
-   ],
-   "listings": [
-    {
-     "shop": "Omnitype",
-     "region": "US",
-     "url": "https://omnitype.com/products/gmk-neon-vice-cyl",
-     "price": 45,
-     "currency": "USD",
-     "end": "2026-12-15",
-     "source": "alexotos",
-     "available": true
-    },
-    {
-     "shop": "NovelKeys",
-     "region": "US",
-     "url": "https://novelkeys.com/collections/frontpage/products/gmk-cyl-neon-vice-keycaps",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
-    },
-    {
-     "shop": "zFrontier",
-     "region": "CN",
-     "url": "https://en.zfrontier.com/products/pre-order-gmk-cyl-neon-vice",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
-    },
-    {
-     "shop": "GMK",
-     "region": "DE",
-     "url": null,
-     "price": null,
-     "currency": null,
-     "source": "keyatlas"
-    }
-   ]
-  },
-  {
    "id": "gh-127322",
    "source": "geekhack",
    "url": "https://geekhack.org/index.php?topic=127322.0",
@@ -1307,7 +1313,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "price": 476.5,
+     "price": 475.58,
      "currency": "GBP",
      "end": "2026-12-20",
      "source": "alexotos",
@@ -1334,7 +1340,7 @@
     {
      "type": "kit",
      "name": "BEACON 80% - WK F13 Mechanical Keyboard Kit Pre-Order",
-     "price": 476.5,
+     "price": 475.58,
      "available": true,
      "shop": "Thocc Exchange",
      "region": "UK",
@@ -1660,7 +1666,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-red-devil-r2",
-     "price": 24.17,
+     "price": 24.19,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -1866,7 +1872,7 @@
     {
      "type": "plate",
      "name": "Alu Plate",
-     "price": 30,
+     "price": 27,
      "currency": "SGD",
      "shop": "qwertyqop",
      "region": "SG",
@@ -1877,7 +1883,7 @@
     {
      "type": "plate",
      "name": "PP Plate",
-     "price": 30,
+     "price": 27,
      "currency": "SGD",
      "shop": "qwertyqop",
      "region": "SG",
@@ -1888,7 +1894,7 @@
     {
      "type": "plate",
      "name": "Carbon Fibre Plate",
-     "price": 37,
+     "price": 33.3,
      "currency": "SGD",
      "shop": "qwertyqop",
      "region": "SG",
@@ -1899,7 +1905,7 @@
     {
      "type": "plate",
      "name": "PEI Plate",
-     "price": 45,
+     "price": 40.5,
      "currency": "SGD",
      "shop": "qwertyqop",
      "region": "SG",
@@ -1910,7 +1916,7 @@
     {
      "type": "plate",
      "name": "Glossy-chamfer Alu Plate",
-     "price": 52,
+     "price": 46.8,
      "currency": "SGD",
      "shop": "qwertyqop",
      "region": "SG",
@@ -1976,7 +1982,7 @@
     {
      "type": "pcb",
      "name": "Solder PCB",
-     "price": 65,
+     "price": 58.5,
      "currency": "SGD",
      "shop": "qwertyqop",
      "region": "SG",
@@ -1987,7 +1993,7 @@
     {
      "type": "pcb",
      "name": "Wired ANSI Hotswap PCB",
-     "price": 78,
+     "price": 70.2,
      "currency": "SGD",
      "shop": "qwertyqop",
      "region": "SG",
@@ -1998,7 +2004,7 @@
     {
      "type": "pcb",
      "name": "Tri-mode ANSI Hotswap PCB",
-     "price": 85,
+     "price": 76.5,
      "currency": "SGD",
      "shop": "qwertyqop",
      "region": "SG",
@@ -2009,7 +2015,7 @@
     {
      "type": "pcb",
      "name": "Tri-mode ISO Hotswap PCB",
-     "price": 85,
+     "price": 76.5,
      "currency": "SGD",
      "shop": "qwertyqop",
      "region": "SG",
@@ -2064,7 +2070,7 @@
     {
      "type": "other",
      "name": "Extra SS Battery Compartment Fillers",
-     "price": 8,
+     "price": 7.2,
      "currency": "SGD",
      "shop": "qwertyqop",
      "region": "SG",
@@ -2075,7 +2081,7 @@
     {
      "type": "other",
      "name": "Extra Accessory Pack",
-     "price": 22,
+     "price": 19.8,
      "currency": "SGD",
      "shop": "qwertyqop",
      "region": "SG",
@@ -2488,7 +2494,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/dcs-soju-blue",
-     "price": 28.7,
+     "price": 28.73,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -2756,7 +2762,7 @@
      "shop": "SwitchKeys",
      "region": "AU",
      "url": "https://switchkeys.com.au/products/qk60he-case-kit-pre-order",
-     "price": 116,
+     "price": 117,
      "currency": "AUD",
      "available": true,
      "source": "shop:switchkeys"
@@ -2766,7 +2772,7 @@
     {
      "type": "kit",
      "name": "QK60HE Case Kit",
-     "price": 116,
+     "price": 117,
      "available": true,
      "shop": "SwitchKeys",
      "region": "AU",
@@ -2918,7 +2924,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/gmk-cyl-salamander-group-buy",
-     "price": 27.46,
+     "price": 27.41,
      "currency": "GBP",
      "end": "2026-11-09",
      "source": "alexotos",
@@ -2928,7 +2934,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-salamander",
-     "price": 30.21,
+     "price": 30.24,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3289,7 +3295,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-gorp-keycaps",
-     "price": 43.81,
+     "price": 43.84,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3406,7 +3412,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-pilot",
-     "price": 15.86,
+     "price": 15.87,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3491,7 +3497,7 @@
      "currency": "USD",
      "end": "2026-12-22",
      "source": "alexotos",
-     "available": true
+     "available": false
     },
     {
      "shop": "Pantheon Keys",
@@ -4003,7 +4009,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-denim-r2",
-     "price": 27.95,
+     "price": 27.97,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -4156,11 +4162,10 @@
      "shop": "NovelKeys",
      "region": "US",
      "url": "https://novelkeys.com/collections/frontpage/products/gmk-cyl-ghostship",
-     "price": 35,
-     "currency": "USD",
+     "price": null,
+     "currency": null,
      "end": "2026-12-20",
-     "source": "alexotos",
-     "available": true
+     "source": "alexotos"
     },
     {
      "shop": "Oblotzky Industries",
@@ -4203,7 +4208,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-ghostship",
-     "price": 45.32,
+     "price": 45.36,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -4222,7 +4227,6 @@
     "alexotos",
     "keyatlas",
     "shop:knc",
-    "shop:novelkeys",
     "shop:oblotzky",
     "shop:gmk"
    ],
@@ -4470,15 +4474,6 @@
      "currency": "USD",
      "available": false,
      "source": "shop:kbdfans"
-    },
-    {
-     "shop": "GMK",
-     "region": "DE",
-     "url": "https://www.gmk.net/shop/en/gmk-cyl-beige-boogaloo-keycaps/gmk10149",
-     "price": null,
-     "currency": "EUR",
-     "available": false,
-     "source": "shop:gmk"
     }
    ],
    "sources": [
@@ -4486,8 +4481,7 @@
     "keyatlas",
     "shop:oblotzky",
     "shop:kbdfans",
-    "shop:ilumkb",
-    "shop:gmk"
+    "shop:ilumkb"
    ],
    "viewerSet": null
   },
@@ -5579,7 +5573,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-purple",
-     "price": 52.87,
+     "price": 52.91,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -5691,7 +5685,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/vortex-x-hololive-hakos-baelz-tkl-numpad-keyboard",
-     "price": 377.64,
+     "price": 377.96,
      "currency": "AUD",
      "available": false,
      "source": "shop:knc"
@@ -5701,7 +5695,7 @@
     {
      "type": "kit",
      "name": "Vortex x Hololive - Hakos Baelz TKL + Numpad Keyboard",
-     "price": 377.64,
+     "price": 377.96,
      "available": false,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -5941,7 +5935,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-burgundy-keycaps",
-     "price": 62.69,
+     "price": 62.74,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -6098,7 +6092,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-rainy-day-r3",
-     "price": 22.66,
+     "price": 22.68,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -6268,7 +6262,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-mtnu-dasher",
-     "price": 74.02,
+     "price": 74.08,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7209,7 +7203,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/nexus60",
-     "price": 151.06,
+     "price": 151.18,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7219,7 +7213,7 @@
     {
      "type": "kit",
      "name": "Nexus60 Custom Keyboard Kit",
-     "price": 151.06,
+     "price": 151.18,
      "available": true,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -7495,7 +7489,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-orange-alert",
-     "price": 41.54,
+     "price": 41.58,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
