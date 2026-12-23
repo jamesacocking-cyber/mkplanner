@@ -14,7 +14,8 @@ import { buildScoopedBase } from './scoopedBase.js';
 //  - "loft": a procedural case. Each part is lofted through a list of rings that follow
 //    the case outline; each ring is inset from the outline and placed either a fixed
 //    distance below the case top (parallel to it) or a fixed height above the desk. That
-//    is enough to describe chamfers, inward-sloping edges, slabs and recessed bases.
+//    is enough to describe chamfers, inward-sloping edges, slabs and recessed bases. The
+//    Neo65's last ring is a wedge base: a flat base whose edge follows its faceted belly.
 //    A top frame with key windows sits inside the outline. The Pangea's bottom case, with
 //    its coved belly and wedge weight, is built by scoopedBase.js.
 
@@ -58,6 +59,60 @@ function ringPoints(x0, z0, x1, z1, r, sideStations) {
   return pts;
 }
 
+/**
+ * Points round a four-sided outline with rounded corners, in the same order and number as
+ * ringPoints, so the two can be lofted together.
+ * @param corners [back right, back left, front left, front right] as { x, z, r }
+ */
+function quadPoints(corners) {
+  const arcs = corners.map((c, i) => {
+    const unit = (to) => {
+      const dx = to.x - c.x, dz = to.z - c.z, len = Math.hypot(dx, dz);
+      return [dx / len, dz / len];
+    };
+    const u = unit(corners[(i + 3) % 4]), v = unit(corners[(i + 1) % 4]);
+    const half = Math.acos(u[0] * v[0] + u[1] * v[1]) / 2;
+    // centre of the corner's circle, and the points where it touches the two edges
+    const run = c.r / Math.tan(half), out = c.r / Math.sin(half);
+    const mid = [u[0] + v[0], u[1] + v[1]], ml = Math.hypot(...mid);
+    const o = [c.x + (mid[0] / ml) * out, c.z + (mid[1] / ml) * out];
+    const a = [c.x + u[0] * run - o[0], c.z + u[1] * run - o[1]];
+    const b = [c.x + v[0] * run - o[0], c.z + v[1] * run - o[1]];
+    const turn = Math.PI - 2 * half;
+    return Array.from({ length: CORNER_PTS }, (_, k) => {
+      const t = k / (CORNER_PTS - 1);
+      const wa = Math.sin((1 - t) * turn) / Math.sin(turn), wb = Math.sin(t * turn) / Math.sin(turn);
+      return [o[0] + a[0] * wa + b[0] * wb, o[1] + a[1] * wa + b[1] * wb];
+    });
+  });
+  const pts = [];
+  arcs.forEach((arc, i) => {
+    pts.push(...arc);
+    const [x0, z0] = arc[CORNER_PTS - 1], [x1, z1] = arcs[(i + 1) % 4][0];
+    for (let k = 1; k <= EDGE_PTS; k++) {
+      const t = k / (EDGE_PTS + 1);
+      pts.push([x0 + (x1 - x0) * t, z0 + (z1 - z0) * t]);
+    }
+  });
+  return pts;
+}
+
+/**
+ * The flat base of a wedge belly, on the desk plane. The belly's sides are flat facets that
+ * start at the slab's lower edge, so the base's edge comes in further the deeper the belly is.
+ */
+function wedgeBasePoints({ sideSlope, backMm, frontMm, radius }, outline, deck) {
+  const z0 = outline.z0 + backMm, z1 = outline.z1 - frontMm;
+  const side = (z) => sideSlope * (deck.underY(z) - deck.deskY(z));
+  const b = side(z0), f = side(z1);
+  return quadPoints([
+    { x: outline.x1 - b, z: z0, r: radius },
+    { x: outline.x0 + b, z: z0, r: radius },
+    { x: outline.x0 + f, z: z1, r: outline.radius },
+    { x: outline.x1 - f, z: z1, r: outline.radius },
+  ]).map(([x, z]) => [x, deck.deskY(z), z]);
+}
+
 /** Inset may be a number or { side, back, front }. */
 function insets(inset) {
   if (typeof inset === 'number') return { side: inset, back: inset, front: inset };
@@ -66,6 +121,7 @@ function insets(inset) {
 
 function loftPart(spec, outline, deck) {
   const rings = spec.rings.map((ring) => {
+    if (ring.wedgeBase) return wedgeBasePoints(ring.wedgeBase, outline, deck);
     const i = insets(ring.inset ?? 0);
     const r = ring.radius ?? Math.max(0.3, outline.radius - Math.min(i.side, i.back, i.front));
     const pts = ringPoints(outline.x0 + i.side, outline.z0 + i.back, outline.x1 - i.side, outline.z1 - i.front, r, deck.sideStations);
