@@ -59,9 +59,10 @@ export default {
     typingAngleDeg: 8,
     frontHeightMm: 17,
     // Official overall footprint: 310.35 × 107.8 mm. Layout is 304.8 × 95.25 mm, so the
-    // side bezels are ~2.8 mm; the top/bottom split of the remaining 12.55 mm is estimated.
+    // side bezels are ~2.8 mm; the back/front split of the remaining 12.55 mm is measured
+    // from Qwertykeys' top view of the bare case.
     dimensionsMm: { width: 310.35, depth: 107.8 },
-    estimated: { bezelSideMm: 2.775, bezelTopMm: 7.3, bezelBottomMm: 5.25 },
+    estimated: { bezelSideMm: 2.775, bezelTopMm: 7.2, bezelBottomMm: 5.35 },
     weightKgBuilt: 1.32,
     materials: {
       case: { material: 'aluminium', finish: 'black anodised', colour: '#1b1c1e' },

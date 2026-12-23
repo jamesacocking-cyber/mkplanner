@@ -14,6 +14,17 @@ import * as THREE from 'three';
 // Exposure is automatic: a white card facing up renders white, times the preset's
 // `exposure` (below 1 for a darker mood).
 //
+// In a home office (see scenes.js) the same preset is fitted to the room by fitToRoom():
+// - `fixture: 'lamp' | 'screen'` hands the key light to the lamp or monitor on the desk, a
+//   real light at a real distance, so it pools on the desk and falls off with distance.
+// - lights that would come through the back wall come in from the sides (key: the window).
+// - `outside` is the view through the window (colour, and brightness where 1 = white paper);
+//   `screen` is how bright the monitor's picture looks on the same scale.
+// - `sunlit: true` marks a small, hard sun: its light is cut by the window frame.
+//
+// White balance is part-automatic, like a camera's: `wb` (0 to 1, default 0.45) of the
+// light's colour cast is taken out, so warm light stays warm but keycap colours stay readable.
+//
 // Directions: azimuth 0 = towards the typist (front), 90 = right, -90 = left, 180 = behind.
 // Elevation 0 = level with the desk, 90 = straight above. Sizes are angular, in degrees.
 // Radiances are linear.
@@ -55,17 +66,20 @@ export const lightingPresets = {
     key: { light: 0, share: 0.65, shadowRadius: 16 },
     ground: '#b9a58c',
     exposure: 1,
+    screen: 0.7, outside: ['#e6eff8', 1.7],
   },
   lamp: {
     name: 'Warm desk lamp',
-    room: { ceiling: [0.03, 0.028, 0.026], horizon: [0.045, 0.038, 0.032], floor: [0.025, 0.02, 0.016] },
+    // lamplight bounced off the walls and ceiling keeps the shadows from going black
+    room: { ceiling: [0.42, 0.33, 0.25], horizon: [0.36, 0.28, 0.21], floor: [0.12, 0.09, 0.07] },
     lights: [
-      { az: 38, el: 58, w: 16, h: 16, radiance: 60, color: [1, 0.74, 0.44] }, // lamp head, above right
+      { az: 38, el: 58, w: 16, h: 16, radiance: 60, color: [1, 0.76, 0.5] }, // lamp head, above right
       { az: -125, el: 18, w: 60, h: 40, radiance: 0.22, color: [0.6, 0.72, 1] }, // cool spill from a window
     ],
     key: { light: 0, share: 0.85, shadowRadius: 5 },
     ground: '#4a3a2e',
-    exposure: 0.75,
+    exposure: 1.15,
+    fixture: 'lamp', screen: 0.72, outside: ['#23304f', 0.16],
   },
   soft: {
     name: 'Soft white (overcast)',
@@ -88,17 +102,19 @@ export const lightingPresets = {
     key: { light: 0, share: 0.6, shadowRadius: 8 },
     ground: '#1b1b20',
     exposure: 0.55,
+    wb: 0, screen: 0.5, outside: ['#1b2340', 0.1],
   },
   golden: {
     name: 'Golden hour sun',
-    room: { ceiling: [0.2, 0.26, 0.42], horizon: [0.42, 0.3, 0.22], floor: [0.14, 0.1, 0.07] },
+    room: { ceiling: [0.27, 0.27, 0.33], horizon: [0.4, 0.31, 0.24], floor: [0.14, 0.1, 0.07] },
     lights: [
-      { az: -105, el: 13, w: 5, h: 5, radiance: 900, color: [1, 0.6, 0.3] }, // low sun, left
-      { az: 80, el: 35, w: 100, h: 60, radiance: 0.35, color: [0.55, 0.68, 1] }, // blue sky fill, right
+      { az: -105, el: 13, w: 5, h: 5, radiance: 900, color: [1, 0.64, 0.36] }, // low sun, left
+      { az: 80, el: 35, w: 100, h: 60, radiance: 0.3, color: [0.72, 0.8, 1] }, // blue sky fill, right
     ],
     key: { light: 0, share: 0.9, shadowRadius: 3 },
     ground: '#b9987a',
-    exposure: 0.9,
+    exposure: 0.92,
+    sunlit: true, screen: 0.6, outside: ['#ffd9a6', 1.8],
   },
   // ---- more looks (2026-12-19): hard and soft, warm and cool, side, back and front light
   noon: {
@@ -111,6 +127,7 @@ export const lightingPresets = {
     key: { light: 0, share: 0.9, shadowRadius: 3 },
     ground: '#c9c2b6',
     exposure: 0.95,
+    screen: 0.65, outside: ['#dcebfb', 2],
   },
   sunsetBack: {
     name: 'Sunset backlight',
@@ -122,6 +139,7 @@ export const lightingPresets = {
     key: { light: 0, share: 0.9, shadowRadius: 6 },
     ground: '#5e5753',
     exposure: 0.9,
+    sunlit: true, screen: 0.6, outside: ['#ffb980', 1.4],
   },
   dramatic: {
     name: 'Dramatic side light',
@@ -133,6 +151,7 @@ export const lightingPresets = {
     key: { light: 0, share: 0.85, shadowRadius: 4 },
     ground: '#1e1e21',
     exposure: 0.7,
+    screen: 0.35, outside: ['#2a3040', 0.12],
   },
   ringLight: {
     name: 'Ring light (front)',
@@ -177,6 +196,7 @@ export const lightingPresets = {
     key: { light: 0, share: 0.6, shadowRadius: 22 },
     ground: '#9ea3a8',
     exposure: 1,
+    wb: 0.7, screen: 0.7, outside: ['#dfe8f4', 1.5],
   },
   candle: {
     name: 'Candlelight',
@@ -187,18 +207,20 @@ export const lightingPresets = {
     ],
     key: { light: 0, share: 0.85, shadowRadius: 6 },
     ground: '#2e2722',
-    exposure: 0.65,
+    exposure: 0.5,
+    screen: 0, outside: ['#18203a', 0.08],
   },
   monitor: {
     name: 'Monitor glow at night',
-    room: { ceiling: [0.006, 0.007, 0.01], horizon: [0.008, 0.009, 0.013], floor: [0.004, 0.004, 0.006] },
+    room: { ceiling: [0.05, 0.055, 0.075], horizon: [0.05, 0.055, 0.075], floor: [0.02, 0.02, 0.028] },
     lights: [
       { az: 180, el: 18, w: 60, h: 28, radiance: 3.2, color: [0.78, 0.88, 1.1] }, // monitor behind the board
       { az: 175, el: 4, w: 80, h: 5, radiance: 1.4, color: [0.55, 0.4, 1] }, // bias light under the monitor
     ],
-    key: { light: 0, share: 0.7, shadowRadius: 10 },
+    key: { light: 0, share: 0.7, shadowRadius: 26 },
     ground: '#16171c',
-    exposure: 0.55,
+    exposure: 0.6,
+    fixture: 'screen', screen: 1.05, outside: ['#141b30', 0.07],
   },
   neon: {
     name: 'Neon pink and teal',
@@ -211,6 +233,7 @@ export const lightingPresets = {
     key: { light: 0, share: 0.55, shadowRadius: 8 },
     ground: '#1c1820',
     exposure: 0.6,
+    wb: 0, screen: 0.45, outside: ['#1c1a38', 0.1],
   },
 };
 
@@ -220,6 +243,34 @@ const rad = (d) => (d * Math.PI) / 180;
 export function dirFromAzEl(az, el) {
   const a = rad(az), e = rad(el);
   return new THREE.Vector3(Math.cos(e) * Math.sin(a), Math.sin(e), Math.cos(e) * Math.cos(a));
+}
+
+/**
+ * The preset as this scene uses it: fitted to the room when `indoor` (see the top of this
+ * file), its ground set to the desk's colour, and part of the colour cast balanced out.
+ */
+export function fitToRoom(preset, { indoor = false, ground = preset.ground } = {}) {
+  const p = { ...preset, ground, lights: preset.lights.map((l) => ({ ...l })) };
+  if (indoor) {
+    p.lights.forEach((l, i) => {
+      if (p.sunlit && i === p.key.light) { l.az = -72; return; } // slants in between the window posts
+      if (Math.abs(l.az) <= 110 || l.el >= 76) return;
+      l.az = i === p.key.light ? -85 : 85 * Math.sign(l.az);
+      l.el = Math.max(l.el, 14);
+    });
+  } else {
+    p.fixture = undefined; // no lamp or monitor on a studio backdrop
+  }
+  // the light falling on the board, roughly: enough to judge its colour
+  const sum = [0, 1, 2].map((k) => Math.PI * 0.5 * (p.room.ceiling[k] + p.room.horizon[k])
+    + p.lights.reduce((s, l) => s + l.color[k] * l.radiance * rad(l.w) * rad(l.h) * Math.max(0, Math.sin(rad(l.el))), 0));
+  const raw = sum.map((v) => (luminance(sum) / Math.max(1e-6, v)) ** (p.wb ?? 0.45));
+  const level = luminance(sum) / luminance(sum.map((v, k) => v * raw[k])); // same brightness
+  const gain = raw.map((v) => v * level);
+  const tint = (c) => c.map((v, k) => v * gain[k]);
+  p.room = { ceiling: tint(p.room.ceiling), horizon: tint(p.room.horizon), floor: tint(p.room.floor) };
+  for (const l of p.lights) l.color = tint(l.color);
+  return p;
 }
 
 function smooth(t) {

@@ -7,10 +7,11 @@ import { palettes } from '../data/finishes/cerakote.js';
 //   bottom views). Frosted polycarbonate top case forming a thick slab, mirror-polished
 //   stainless top frame with separate windows per key group, silver bottom case with a
 //   coved belly under the slab and a stainless wedge weight set into it.
-// Neo65: from Qwertykeys' product renders and copy: ultra-slim side bezels, an
-//   inward-sloping lower edge, unibody black anodised aluminium. Underneath: the Mirror
-//   Chroma PVD weight (Qwertykeys' bottom-view render, measured at 289 x 57 mm, 11 mm in
-//   from the back and sides) and four rubber feet.
+// Neo65: measured from Qwertykeys' product renders and published size: a 17 mm slab lying at
+//   the typing angle, ultra-slim side bezels, and a faceted wedge belly that grows from nothing
+//   at the front edge to its full depth at the back. Unibody black anodised aluminium. Underneath: the Mirror
+//   Chroma PVD weight (Qwertykeys' bottom-view render, measured at 290 x 58 mm, 11 mm in
+//   from the back and 10 mm from the sides) and four rubber feet.
 // Constellation: AEBoards' own CAD (render STEP files) converted to models/constellation.json.
 //   Semi-frosted polycarbonate case: the plate, brass weight and accents show through it.
 //
@@ -371,32 +372,41 @@ export function caseDesign(board, finish = {}) {
       return {
         kind: 'loft',
         frontHeightMm: 17,
-        bezel: { side: 2.775, back: 7.3, front: 5.25 },
-        radius: 3.5,
+        // 310.35 x 107.8 mm along the deck; front and back split as in the top view
+        bezel: { side: 2.775, back: 7.2, front: 5.35 },
+        radius: 3,
+        // Measured from Qwertykeys' low side view, with its camera solved from the keycaps'
+        // 19.05 mm grid, and from their straight-on bottom view.
         shape: {
           topY: 7,
+          slabMm: 17, // the same thickness from front to back, walls square to the deck
           parts: [
             {
               material: 'case',
               closeBottom: true,
+              creaseDeg: 20, // the belly leaves the wall at about 30 degrees, as a crisp line
               rings: [
                 { inset: 2.2, top: 0 },
                 { inset: 0.5, top: 0 },
                 { inset: 0, top: 0.5 },
-                { inset: 0, top: 7.5 },
-                { inset: 5, desk: 0 },
+                { inset: 0, under: 0 },
+                { wedgeBase: { sideSlope: 0.587, backMm: 9.75, frontMm: 0.1, radius: 2 } },
               ],
             },
           ],
           frame: { inset: 2.0, material: 'case' },
         },
         windows: [{ x: 0, y: 0, w: 16, h: 5, cluster: 'main' }],
+        windowGapMm: { side: 0, ends: 0.6 },
+        // the case's own 9.1 mm post in the gap between Fn and the arrows
+        fillers: [{ x: 12.5, y: 4, w: 0.5, h: 1.1, cluster: 'main' }],
+        fillerGapMm: -0.2,
         // Underside, measured from Qwertykeys' bottom view (mm from the outer edges)
         underside: {
-          weight: { kind: 'chroma', fromSideMm: 10.8, fromBackMm: 11.1, depthMm: 57.3, thicknessMm: 2.5 },
+          weight: { kind: 'chroma', fromSideMm: 10.3, fromBackMm: 11, depthMm: 58, thicknessMm: 2.5 },
           feet: [
-            { fromSideMm: 15.3, fromFrontMm: 12.3, radiusMm: 3.2 },
-            { fromSideMm: 17.0, fromBackMm: 15.4, radiusMm: 2.9 },
+            { fromSideMm: 16.2, fromFrontMm: 13.8, radiusMm: 4 },
+            { fromSideMm: 15.7, fromBackMm: 16.3, radiusMm: 4 },
           ],
           feetHeightMm: 1.6,
         },
@@ -404,7 +414,7 @@ export function caseDesign(board, finish = {}) {
           case: anodised(anodisedColours.black, 0.46),
           plate: anodised(anodisedColours.black, 0.5),
           rubber: rubber(),
-          ...(() => { const m = chromaWeight({ widthMm: 288.8, depthMm: 57.3 }); return { weightFace: m.face, weightEdge: m.edge }; })(),
+          ...(() => { const m = chromaWeight({ widthMm: 289.75, depthMm: 58 }); return { weightFace: m.face, weightEdge: m.edge }; })(),
         },
       };
     case 'constellation':

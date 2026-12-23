@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T08:12:21.683Z",
+ "updatedAt": "2026-12-23T08:55:35.911Z",
  "sources": {
   "kbdnews": {
    "ok": true
@@ -98,16 +98,6 @@
    "summary": "What makes an HHKB feel like an HHKB once the capacitive switches are gone? PFU’s development team traces the decision back to hot-swap sockets and the home row.",
    "image": "https://keebpedia.com/news/studio-pfu.webp",
    "section": "Project updates"
-  },
-  {
-   "added": "2026-12-22T08:00:40.721Z",
-   "url": "https://keebpedia.com/news/chien-chaud-hot-dog-macropad",
-   "title": "Chien Chaud puts seven keys and two knobs in a hot dog bun",
-   "source": "keebpedia",
-   "at": "2026-12-19T21:16:00.000Z",
-   "summary": "CannonKeys announced a US$119 launch on December 22. The two dials come with the kit, but the pink keys that make up the hot dog are optional.",
-   "image": "https://keebpedia.com/news/chien-chaud.webp",
-   "section": "Product announcements"
   },
   {
    "added": "2026-12-22T08:00:40.721Z",
