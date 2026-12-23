@@ -9,7 +9,12 @@ const BOARDS = [
   { name: 'AEBoards Constellation', set: 'GMK CYL Prussian Alert, Cyrillic', q: 'board=constellation&set=prussian-alert&alphas=cyrillic&accent=blue&plate=blue' },
 ];
 const film = $('film'), pause = $('pause'), narrow = matchMedia('(max-width: 760px)');
-let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches; // still picture unless they press Play
+const STILL = 2.6; // the moment the still picture shows, so the film takes over from it unseen
+// The still picture stays, unless they press Play, for people who ask for less motion or less data
+let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  && !navigator.connection?.saveData && !matchMedia('(prefers-reduced-data: reduce)').matches;
+let pageReady = false, inView = true;
+let at = STILL; // where the film should be, kept while it has no file yet
 let showing = -1;
 
 const bars = BOARDS.map((b, i) => {
@@ -17,12 +22,12 @@ const bars = BOARDS.map((b, i) => {
   btn.type = 'button';
   btn.setAttribute('aria-label', `Show the ${b.name}`);
   btn.append(document.createElement('i'));
-  btn.addEventListener('click', () => { film.currentTime = i * SCENE + 1.6; tick(); });
+  btn.addEventListener('click', () => { open(); seek(i * SCENE + 1.6); });
   $('reel').append(btn);
   return btn;
 });
 function tick() {
-  const t = film.currentTime % (SCENE * BOARDS.length);
+  const t = position() % (SCENE * BOARDS.length);
   const i = Math.floor(t / SCENE);
   bars.forEach((b, j) => b.style.setProperty('--p', j < i ? 1 : j > i ? 0 : (t % SCENE) / SCENE));
   if (i === showing) return;
@@ -32,21 +37,33 @@ function tick() {
   bars.forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
 }
 const label = () => { pause.textContent = film.paused ? 'Play' : 'Pause'; };
-const play = () => film.play().catch(label);
-function source() {
-  const shape = narrow.matches ? 'tall' : 'wide', t = film.currentTime;
-  film.poster = `src/img/home/hero-${shape}.jpg`;
-  film.src = `src/img/home/hero-${shape}.mp4`;
-  if (t) film.addEventListener('loadedmetadata', () => { film.currentTime = t; }, { once: true });
-  if (wanted) play();
+const position = () => (film.readyState ? film.currentTime : at);
+function seek(t) {
+  at = t;
+  if (film.readyState) film.currentTime = t;
+  tick();
 }
-pause.addEventListener('click', () => { wanted = film.paused; if (wanted) play(); else film.pause(); });
+// Gives the video its file (2 to 4 MB). Nothing is downloaded before this.
+function open() {
+  const shape = narrow.matches ? 'tall' : 'wide';
+  if (film.dataset.shape === shape) return;
+  at = position();
+  film.dataset.shape = shape;
+  film.src = `src/img/home/hero-${shape}.mp4`;
+}
+function play() { open(); film.play().catch(label); }
+film.addEventListener('loadedmetadata', () => { film.currentTime = at; });
+for (const e of ['seeked', 'playing']) film.addEventListener(e, () => film.classList.add('on')); // over the still picture
 for (const e of ['play', 'pause']) film.addEventListener(e, label);
-const loop = () => { if (!film.paused) tick(); requestAnimationFrame(loop); };
-narrow.addEventListener('change', source);
+pause.addEventListener('click', () => { wanted = film.paused; if (wanted) play(); else film.pause(); });
+narrow.addEventListener('change', () => { if (!film.dataset.shape) return; open(); if (wanted && inView) play(); });
 // no need to play it while it is scrolled out of view
-new IntersectionObserver(([e]) => { if (!e.isIntersecting) film.pause(); else if (wanted) play(); }).observe($('hero'));
-source(); label(); tick(); loop();
+new IntersectionObserver(([e]) => {
+  inView = e.isIntersecting;
+  if (!inView) film.pause(); else if (wanted && pageReady) play();
+}).observe($('hero'));
+const loop = () => { if (!film.paused) tick(); requestAnimationFrame(loop); };
+label(); tick(); loop();
 
 // ---- happening now
 const day = (d) => new Date(d).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
@@ -127,4 +144,8 @@ async function news() {
   const [first] = leads((await json('data/news/news.json')).items);
   if (first) today('t-news', { title: first.title, note: sourceOf(first.source).name, href: first.url, image: first.image });
 }
-for (const part of [groupBuys, switches, news]) part().catch(() => { /* not fetched yet */ });
+const parts = [groupBuys, switches, news].map((part) => part().catch(() => { /* not fetched yet */ }));
+
+// ---- the film starts last, once the page and its panels are in
+const loaded = new Promise((r) => { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); });
+Promise.all([loaded, ...parts]).then(() => { pageReady = true; if (wanted && inView) play(); });

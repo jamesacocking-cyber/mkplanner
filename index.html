@@ -23,7 +23,11 @@
 
     <!-- The film is made by tools/film-hero.mjs from the 3D viewer's own boards -->
     <section class="hero" id="hero" aria-label="Introduction">
-      <video id="film" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      <picture>
+        <source media="(max-width: 760px)" srcset="src/img/home/hero-tall.jpg">
+        <img src="src/img/home/hero-wide.jpg" alt="" fetchpriority="high">
+      </picture>
+      <video id="film" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       <div class="pitch">
         <h1>See new keycaps on a real board before you buy</h1>
         <p>Turn it around in 3D, then check the group buy dates, switch prices and news.</p>
