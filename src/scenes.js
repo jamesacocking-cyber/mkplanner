@@ -90,12 +90,21 @@ export const DEFAULT_SCENE = 'studio';
 export const DESKMAT = { width: 900, depth: 450, thickness: 4, radius: 10, offsetX: 90, offsetZ: -10 };
 export const deskmats = {
   none: { name: 'No desk mat' },
-  pink: { name: 'Pastel pink', colour: '#f3c6cf' },
-  peach: { name: 'Peach', colour: '#f7d2b8' },
-  butter: { name: 'Butter yellow', colour: '#f2e3a6' },
-  mint: { name: 'Mint', colour: '#c2e5d1' },
-  blue: { name: 'Baby blue', colour: '#bcd5ec' },
-  lavender: { name: 'Lavender', colour: '#d6cbea' },
+  pink: { name: 'Pastel pink', colour: '#f3c6cf', group: 'Pastels' },
+  peach: { name: 'Peach', colour: '#f7d2b8', group: 'Pastels' },
+  butter: { name: 'Butter yellow', colour: '#f2e3a6', group: 'Pastels' },
+  mint: { name: 'Mint', colour: '#c2e5d1', group: 'Pastels' },
+  blue: { name: 'Baby blue', colour: '#bcd5ec', group: 'Pastels' },
+  lavender: { name: 'Lavender', colour: '#d6cbea', group: 'Pastels' },
+  lightGrey: { name: 'Light grey', colour: '#c6c6c4', group: 'Corporate' },
+  greige: { name: 'Greige', colour: '#bfb7aa', group: 'Corporate' },
+  taupe: { name: 'Taupe', colour: '#8f8478', group: 'Corporate' },
+  slate: { name: 'Slate grey', colour: '#6d757d', group: 'Corporate' },
+  steel: { name: 'Steel blue', colour: '#5b7085', group: 'Corporate' },
+  navy: { name: 'Navy', colour: '#26344a', group: 'Corporate' },
+  forest: { name: 'Deep green', colour: '#2f4238', group: 'Corporate' },
+  charcoal: { name: 'Charcoal', colour: '#3a3c40', group: 'Corporate' },
+  black: { name: 'Black', colour: '#1c1d1f', group: 'Corporate' },
 };
 
 // ---------------------------------------------------------------- helpers
@@ -485,19 +494,21 @@ export function buildDeskmat(id) {
   const { width: W, depth: D, thickness: T, radius: R } = DESKMAT;
   const g = new THREE.Group();
   const colour = new THREE.Color(m.colour);
-  // microfibre cloth: matte with a faint velvet sheen
+  // microfibre cloth: matte with a faint velvet sheen, less of it on darker cloth, which the
+  // pale sheen would otherwise wash out to grey (the pastels all get the full amount)
+  const velvet = Math.min(1, (0.2126 * colour.r + 0.7152 * colour.g + 0.0722 * colour.b) / 0.5);
   const weave = weaveNormal();
   weave.repeat.set(1 / 20, 1 / 20); // the slab's UVs are millimetres: threads 0.8 mm apart
   const cloth = new THREE.MeshPhysicalMaterial({
     normalMap: weave, normalScale: new THREE.Vector2(0.45, 0.45),
-    color: colour, roughness: 0.94, sheen: 0.5, sheenRoughness: 0.8, sheenColor: colour.clone().lerp(new THREE.Color(1, 1, 1), 0.5),
+    color: colour, roughness: 0.94, sheen: 0.5 * velvet, sheenRoughness: 0.8, sheenColor: colour.clone().lerp(new THREE.Color(1, 1, 1), 0.5),
   });
   const body = shadowed(new THREE.Mesh(slab(roundedRect(new THREE.Shape(), -W / 2 + 1.5, -D / 2 + 1.5, W / 2 - 1.5, D / 2 - 1.5, R - 1.5), T - 0.2, 0.6), cloth));
   g.add(body);
   // stitched edge: a slightly raised band in a deeper shade of the cloth
   const ring = roundedRect(new THREE.Shape(), -W / 2, -D / 2, W / 2, D / 2, R);
   ring.holes.push(roundedRect(new THREE.Path(), -W / 2 + 3, -D / 2 + 3, W / 2 - 3, D / 2 - 3, R - 3));
-  const stitchMat = new THREE.MeshPhysicalMaterial({ color: colour.clone().multiplyScalar(0.86), roughness: 0.75, sheen: 0.4, sheenRoughness: 0.5, sheenColor: 0xffffff });
+  const stitchMat = new THREE.MeshPhysicalMaterial({ color: colour.clone().multiplyScalar(0.86), roughness: 0.75, sheen: 0.4 * velvet, sheenRoughness: 0.5, sheenColor: 0xffffff });
   g.add(shadowed(new THREE.Mesh(slab(ring, T + 0.3, 0.8), stitchMat)));
   g.add(contactShadow(W, D, { spread: 10, strength: 0.4 }));
   g.position.set(DESKMAT.offsetX, 0, DESKMAT.offsetZ);
