@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>mkplanner – keyboard tools</title>
-  <meta name="claude:search" content="A home page for mechanical keyboard tools. It opens with a looping film of three 3D keyboards over moving graphics, then what is closing, new and in the news today, then the tools: a 3D keycap viewer, group buy tracker, tactile switch prices and stock, wallpaper maker, build planner, EC builder, keyboard news and typing test.">
+  <meta name="claude:search" content="A home page for mechanical keyboard tools. It opens with a looping film of three 3D keyboards over moving graphics, then picture panels for the group buy closing soonest, the newest tactile switch and the top keyboard story, then two columns: open group buys and new tactile switches. A side menu leads to every tool.">
   <meta name="description" content="See new keycap sets on a real keyboard in 3D, and keep track of group buys, tactile switches and keyboard news, with prices in AUD.">
   <meta property="og:title" content="mkplanner – keyboard tools">
   <meta property="og:description" content="See new keycap sets on a real keyboard in 3D, and keep track of group buys, tactile switches and keyboard news.">
@@ -37,53 +37,30 @@
     </section>
 
     <section class="today" aria-label="Happening now">
-      <a class="item" id="t-gb" href="groupbuys.html" hidden><span class="lab">Closing soonest</span><b></b><small></small></a>
-      <a class="item" id="t-sw" href="switches.html" hidden><span class="lab">Newest switch</span><b></b><small></small></a>
-      <a class="item" id="t-news" href="news.html" hidden><span class="lab">Top story</span><b></b><small></small></a>
-    </section>
-
-    <section class="main3" aria-label="Main tools">
-      <div class="big">
-        <a class="face pink" href="viewer.html" tabindex="-1" aria-hidden="true"><img src="src/img/home/viewer.jpg" alt=""></a>
-        <div class="body"><h2><a href="viewer.html">3D keycap viewer</a></h2><p>Put a keycap set on one of three keyboards and turn it around.</p>
-          <ul id="l-boards">
-            <li><a href="viewer.html?board=pangea-fullsize&amp;set=prussian-alert">Bowl Pangea<small>Prussian Alert</small></a></li>
-            <li><a href="viewer.html?board=neo65&amp;set=analog-dreams-r3&amp;accent=yellow">Neo65<small>Analog Dreams R3</small></a></li>
-            <li><a href="viewer.html?board=constellation&amp;set=prussian-alert&amp;alphas=cyrillic&amp;accent=blue&amp;plate=blue">Constellation<small>Prussian Alert Cyrillic</small></a></li>
-          </ul></div>
-      </div>
-      <div class="big">
-        <a class="face yellow" href="groupbuys.html" tabindex="-1" aria-hidden="true"><strong id="n-gb"></strong><span>open now</span></a>
-        <div class="body"><h2><a href="groupbuys.html">Group buys</a></h2><p>What you can order now, when it closes and what it costs in AUD.</p><ul id="l-gb"></ul></div>
-      </div>
-      <div class="big">
-        <a class="face violet" href="switches.html" tabindex="-1" aria-hidden="true"><strong id="n-sw"></strong><span>tactile switches</span></a>
-        <div class="body"><h2><a href="switches.html">New tactile switches</a></h2><p>Price, stock and sound tests across six shops.</p><ul id="l-sw"></ul></div>
-      </div>
-    </section>
-
-    <section class="more" aria-label="More tools">
-      <a class="wall" href="wallpaper.html">
-        <img src="src/img/home/wallpaper.jpg" alt="A wallpaper made with the tool: a grey keyboard with red, yellow and blue keys among large glowing flowers" loading="lazy">
-        <span class="txt"><h3>Wallpaper creator</h3><p>Turn a photo of your keyboard into a desktop or phone wallpaper.</p></span>
+      <a class="panel" id="t-gb" href="groupbuys.html" hidden>
+        <span class="pic"></span>
+        <span class="txt"><span class="lab">Closing soonest</span><b></b><small></small></span>
       </a>
-      <div class="minis">
-        <a class="mini" href="planner.html">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted)"><rect x="60" y="8" width="120" height="94" rx="8" fill="var(--card)"/><g fill="var(--chip)"><rect x="72" y="22" width="12" height="12" rx="2"/><rect x="72" y="44" width="12" height="12" rx="2"/><rect x="72" y="66" width="12" height="12" rx="2"/></g><path d="M75 28l3 3 5-6M75 50l3 3 5-6" stroke="var(--link)" stroke-width="2.5"/><path d="M94 28h44M94 50h52M94 72h36" /><path d="M72 90h96" stroke-width="2.5"/><path d="M150 28h18M156 50h12M140 72h28" stroke-width="1.5"/></svg></span>
-          <span class="txt"><h3>Build planner</h3><p>Add up the cost of a full keyboard build.</p></span>
-        </a>
-        <a class="mini" href="ec.html">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted)"><rect x="30" y="18" width="180" height="74" rx="6" fill="var(--card)"/><g fill="var(--chip)"><rect x="42" y="30" width="22" height="22" rx="3"/><rect x="70" y="30" width="22" height="22" rx="3"/><rect x="98" y="30" width="22" height="22" rx="3"/><rect x="126" y="30" width="50" height="22" rx="3"/><rect x="42" y="58" width="110" height="22" rx="3"/></g><circle cx="53" cy="41" r="6" stroke="var(--link)"/><circle cx="81" cy="41" r="6" stroke="var(--link)"/><circle cx="109" cy="41" r="6" stroke="var(--link)"/><path d="M160 69h36M178 60v18" stroke="var(--link)" stroke-width="2.5"/></svg></span>
-          <span class="txt"><h3>EC builder</h3><p>Find the parts to convert a board to electro-capacitive switches.</p></span>
-        </a>
-        <a class="mini" href="news.html">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted)"><path d="M184 34h20v54a8 8 0 0 1-8 8h-12" fill="var(--chip)"/><path d="M40 14h144v82H48a8 8 0 0 1-8-8z" fill="var(--card)"/><path d="M54 30h84" stroke="var(--link)" stroke-width="5"/><rect x="54" y="44" width="52" height="38" rx="3" fill="var(--chip)"/><path d="M60 70h40M62 60h6M74 60h6M86 60h6" stroke-width="3"/><path d="M118 46h52M118 58h52M118 70h52M118 82h34"/></svg></span>
-          <span class="txt"><h3>Keyboard news</h3><p>Reviews and stories from a dozen sites.</p></span>
-        </a>
-        <a class="mini" href="typing.html">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted)"><rect x="24" y="14" width="192" height="50" rx="6" fill="var(--card)"/><path d="M38 32h22M68 32h38M114 32h14" stroke="var(--text)" stroke-width="5"/><path d="M144 32h30M182 32h20M38 48h34M80 48h18M106 48h44M158 48h26" stroke-width="5" opacity=".45"/><path d="M136 24v16" stroke="var(--link)" stroke-width="3"/><path d="M24 98 C52 98 60 82 88 86 C116 90 124 76 150 80 C176 84 188 72 216 74" stroke="var(--link)" stroke-width="3"/><path d="M24 102h192" stroke-width="1.5"/></svg></span>
-          <span class="txt"><h3>Typing test</h3><p>Check your speed and find your slow keys.</p><p class="best" id="typing-best"></p></span>
-        </a>
+      <a class="panel" id="t-sw" href="switches.html" hidden>
+        <span class="pic"></span>
+        <span class="txt"><span class="lab">Newest switch</span><b></b><small></small></span>
+      </a>
+      <a class="panel" id="t-news" href="news.html" hidden>
+        <span class="pic"></span>
+        <span class="txt"><span class="lab">Top story</span><b></b><small></small></span>
+      </a>
+    </section>
+
+    <section class="cols" aria-label="Group buys and tactile switches">
+      <div class="col">
+        <h2 class="yellow"><a href="groupbuys.html"><strong id="n-gb"></strong><span>Group buys<small>open now</small></span></a></h2>
+        <ul id="l-gb"></ul>
+        <a class="all" href="groupbuys.html">See all group buys</a>
+      </div>
+      <div class="col">
+        <h2 class="violet"><a href="switches.html"><strong id="n-sw"></strong><span>Tactile switches<small>newest first</small></span></a></h2>
+        <ul id="l-sw"></ul>
+        <a class="all" href="switches.html">See all switches</a>
       </div>
     </section>
     <footer>Source on <a href="https://github.com/jamesacocking-cyber/mkplanner">GitHub</a>.</footer>

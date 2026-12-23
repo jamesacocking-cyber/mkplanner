@@ -1,6 +1,8 @@
 // Makes the home page's opening film from the 3D viewer itself, so new cases, colours or
 // lighting in the viewer show up the next time this runs:
-//   node tools/film-hero.mjs [work dir]     (about 20 minutes without a GPU; resumes if stopped)
+//   node tools/film-hero.mjs <work dir> [board id ...]
+// About 20 minutes without a GPU. It resumes from the frames in the work dir, so use a new one
+// after a change; naming boards films only those and leaves the video for a later run.
 // 1. films each board in viewer.html on a transparent background, one WebP per frame
 // 2. tools/hero/compose.html draws the moving graphics, the wipes and the boards for a time t
 // 3. ffmpeg writes src/img/home/hero-wide.mp4, hero-tall.mp4 and their still pictures
@@ -33,7 +35,7 @@ const server = http.createServer((req, res) => {
     if (p === '/src/app.js') { // a see-through canvas, and the live view's own renderer to film with
       const js = String(data);
       if (!js.includes('antialias: false')) throw new Error('src/app.js: renderer options changed, update tools/film-hero.mjs');
-      data = `${js.replace('antialias: false', 'alpha: true, antialias: false')}\nObject.assign(window.__mk, { composer, ground, resize });`;
+      data = `${js.replace('antialias: false', 'alpha: true, antialias: false')}\nwindow.__mkFilm = () => ({ ...window.__mk, composer, ground, resize, boardGroup, boardContact });`;
     }
     res.writeHead(200, { 'content-type': types[path.extname(file)] ?? 'application/octet-stream' });
     res.end(data);
@@ -54,12 +56,13 @@ async function filmBoard(board) {
   await page.waitForFunction(() => window.__mk && window.__mkBuilt, null, { timeout: 180000 });
   await page.addStyleTag({ content: 'aside,.sitenav{display:none!important}body{padding:0!important;display:block!important}main{position:fixed!important;inset:0!important;height:100vh!important}canvas{width:100vw!important;height:100vh!important}' });
   await page.evaluate(() => {
-    const m = window.__mk, cam = m.camera, gtao = m.composer.passes[1];
+    const m = window.__mkFilm(), cam = m.camera, gtao = m.composer.passes[1];
     m.scene.background = null;
     m.renderer.setClearColor(0x000000, 0);
+    m.boardContact.visible = false; // the film draws its own shadow
     let box = null;
-    m.scene.traverse((o) => {
-      if (!o.isMesh || o === m.ground) return;
+    m.boardGroup.traverse((o) => {
+      if (!o.isMesh) return;
       o.geometry.computeBoundingBox();
       const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
       box = box ? box.union(b) : b;
@@ -119,6 +122,7 @@ async function compose(shape, w, h, crf, still) {
   console.log('wrote', `hero-${shape}`);
 }
 
-await Promise.all(BOARDS.map(filmBoard));
-await Promise.all([compose('wide', 1920, 900, 25, 2.6), compose('tall', 880, 1180, 26, 2.6)]);
+const only = process.argv.slice(3);
+await Promise.all(BOARDS.filter((b) => !only.length || only.includes(b.id)).map(filmBoard));
+if (!only.length) await Promise.all([compose('wide', 1920, 900, 25, 2.6), compose('tall', 880, 1180, 26, 2.6)]);
 server.close();

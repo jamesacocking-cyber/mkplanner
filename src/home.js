@@ -50,20 +50,41 @@ source(); label(); tick(); loop();
 
 // ---- happening now
 const day = (d) => new Date(d).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
-function today(id, title, note, href, soon = false) {
+// A shop's or site's own picture; if it can't load, the panel keeps its plain colour.
+function picture(url, width) {
+  const img = document.createElement('img');
+  img.alt = '';
+  img.referrerPolicy = 'no-referrer';
+  let retried = false; // once more at the original address, in case the sized one is refused
+  img.addEventListener('error', () => { if (retried) img.remove(); else { retried = true; img.src = url; } });
+  let src = url.replace(/^https?:\/\/imgur\.com\//, 'https://i.imgur.com/');
+  if (/cdn\.shopify\.com|\/cdn\/shop\//.test(src)) { // Shopify serves any size asked for
+    const u = new URL(src);
+    u.searchParams.set('width', width);
+    src = u.href;
+  }
+  img.src = src;
+  return img;
+}
+function today(id, { title, note, href, image, soon = false }) {
   const a = $(id);
   a.querySelector('b').textContent = title;
   a.querySelector('small').textContent = note;
   a.querySelector('small').classList.toggle('soon', soon);
+  a.querySelector('.pic').replaceChildren(...(image ? [picture(image, 900)] : []));
   a.href = href;
   a.hidden = false;
 }
+const ROWS = 5;
 function list(id, rows) {
-  $(id).replaceChildren(...rows.map(([name, note, href]) => {
-    const li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('small');
-    s.textContent = note;
+  $(id).replaceChildren(...rows.slice(0, ROWS).map(({ title, note, href, image }) => {
+    const [li, a, pic, b, small] = ['li', 'a', 'span', 'b', 'small'].map((t) => document.createElement(t));
+    pic.className = 'pic';
+    if (image) pic.append(picture(image, 240));
+    b.textContent = title;
+    small.textContent = note;
     a.href = href;
-    a.append(name, s);
+    a.append(pic, b, small);
     li.append(a);
     return li;
   }));
@@ -74,37 +95,36 @@ async function groupBuys() {
   const { statusNow, inScope, onTracker, closesOn } = await import('./groupbuys-lib.js');
   const items = (await json('data/groupbuys/groupbuys.json')).items.filter((i) => inScope(i) && onTracker(i));
   const open = items.filter((i) => statusNow(i) === 'live').sort((a, b) => (closesOn(a) ?? '9').localeCompare(closesOn(b) ?? '9'));
-  const href = (i) => `groupbuys.html?q=${encodeURIComponent(i.name)}`;
+  const soon = items.filter((i) => statusNow(i) === 'upcoming').sort((a, b) => (a.start ?? '9').localeCompare(b.start ?? '9'));
+  const row = (i, note) => ({ title: i.name, note, image: i.image, href: `groupbuys.html?q=${encodeURIComponent(i.name)}` });
   $('n-gb').textContent = open.length;
   const [first, ...rest] = open;
   if (first) {
     const end = closesOn(first);
     const left = end ? Math.round((new Date(`${end}T00:00:00`) - new Date().setHours(0, 0, 0, 0)) / 864e5) : null;
     const when = left === null ? 'Open now' : left <= 0 ? 'Closes today' : left === 1 ? 'Closes tomorrow' : left < 7 ? `Closes in ${left} days` : `Closes ${day(`${end}T00:00:00`)}`;
-    today('t-gb', first.name, when, href(first), left !== null && left < 4);
+    today('t-gb', { ...row(first, when), soon: left !== null && left < 4 });
   }
-  list('l-gb', rest.slice(0, 3).map((i) => [i.name, closesOn(i) ? `to ${day(`${closesOn(i)}T00:00:00`)}` : 'open', href(i)]));
+  // the rest that are open, then the next to open
+  list('l-gb', [
+    ...rest.map((i) => row(i, closesOn(i) ? `Closes ${day(`${closesOn(i)}T00:00:00`)}` : 'Open now')),
+    ...soon.map((i) => row(i, i.start ? `Opens ${day(`${i.start.slice(0, 10)}T00:00:00`)}` : 'Opening soon')),
+  ]);
 }
 async function switches() {
   const { DATA_URL, groupSwitches } = await import('./switch-groups.js');
   const live = groupSwitches(await json(DATA_URL)).filter((g) => !g.gone)
     .sort((a, b) => String(b.listedAt ?? '').localeCompare(String(a.listedAt ?? '')));
-  const shops = (g) => { const n = g.offers.filter((o) => !o.gone && o.available).length; return n ? `in stock at ${n} shop${n === 1 ? '' : 's'}` : 'out of stock'; };
-  const href = (g) => `switches.html?show=all&q=${encodeURIComponent(g.name)}`;
+  const stock = (g) => { const n = g.offers.filter((o) => !o.gone && o.available).length; return n ? `In stock at ${n} shop${n === 1 ? '' : 's'}` : 'Out of stock'; };
+  const row = (g, note) => ({ title: g.name, note, image: g.image, href: `switches.html?show=all&q=${encodeURIComponent(g.name)}` });
   $('n-sw').textContent = live.length;
   const [first, ...rest] = live;
-  if (first) today('t-sw', first.name, `${first.listedAt ? `Listed ${day(first.listedAt)}, ` : ''}${shops(first)}`, href(first));
-  list('l-sw', rest.slice(0, 3).map((g) => [g.name, g.listedAt ? day(g.listedAt) : '', href(g)]));
+  if (first) today('t-sw', row(first, `${stock(first)}${first.listedAt ? `, listed ${day(first.listedAt)}` : ''}`));
+  list('l-sw', rest.map((g) => row(g, stock(g))));
 }
 async function news() {
   const { leads, sourceOf } = await import('./news-lib.js');
   const [first] = leads((await json('data/news/news.json')).items);
-  if (first) today('t-news', first.title, sourceOf(first.source).name, first.url);
+  if (first) today('t-news', { title: first.title, note: sourceOf(first.source).name, href: first.url, image: first.image });
 }
-async function typing() {
-  const results = JSON.parse(localStorage.getItem('mkplanner-typing-results')) ?? [];
-  const { records } = await import('./typing-lib.js');
-  const { fastest } = records(results);
-  if (fastest) $('typing-best').textContent = `Your best: ${Math.round(fastest.wpm)} wpm`;
-}
-for (const part of [groupBuys, switches, news, typing]) part().catch(() => { /* not fetched yet, or nothing saved */ });
+for (const part of [groupBuys, switches, news]) part().catch(() => { /* not fetched yet */ });
