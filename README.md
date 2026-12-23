@@ -25,7 +25,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 
 - **Keyboard** and, for the Constellation, **accent and plate colours** (brass, red, blue, green, lilac; plates default to black anodised on every board).
 - **Keycap set**: GMK CYL Prussian Alert or Analog Dreams R3, each with its own kit pickers. There is no profile picker: each set is drawn in its own profile (both are GMK CYL, Cherry profile), set by `profile` in its file under `data/sets/`. For Prussian Alert, pick the alphas (Base kit or Cyrillic Alphas kit) and the number row (the Base kit's blue alert keys or the Alertless kit). The kit list shows how many caps of each kit the board uses.
-- **Scene**: a seamless studio backdrop, or one of four minimalist home offices (light oak, walnut and plaster, white, evening dark oak) with a desk, wall, monitor and a few objects. Each office picks a matching lighting preset, which you can change.
+- **Scene**: a seamless studio backdrop, or one of four minimalist home offices (light oak, walnut and plaster, white, evening dark oak) with a timber or painted desk, a window, a monitor that is switched on, a working desk lamp, a mouse and a few objects. Each office picks a matching lighting preset, which you can change.
 - **Desk mat**: 900 × 450 mm, matte cloth with a stitched edge, in six pastels.
 - **Lighting**: studio softboxes (light or dark backdrop), daylight window, warm desk lamp, soft overcast, night with RGB accents, golden hour.
 - **Views**: Angled, Top, Front, Side, and Bottom (turns the board over, like a product shot of the underside, to show e.g. the Neo65's chroma weight).
@@ -67,7 +67,8 @@ Run `npm test` to check every layout (no overlaps, keys inside the board, rows m
 
 - Static page, no build step. Vendored: three.js r187 (`vendor/three`), three-mesh-bvh 0.9.18 and three-gpu-pathtracer 0.0.28 (the last WebGL release; later ones need WebGPU), loaded only when Photo mode is first used.
 - Legends use OpenCherry (`fonts/`, MIT), an open recreation of the Cherry doubleshot font GMK uses, laid out like GMK's standard sets. All cap colours and legends are drawn into one atlas texture, so every cap shares one material.
-- Lighting presets (`src/lighting.js`) are baked into HDR environments. The live view adds a shadow-casting light for part of the key light and ambient occlusion; Photo mode uses the whole environment. Exposure is automatic, so a white card facing up renders white.
+- Scene surfaces (`src/sceneTextures.js`) are generated in the browser: timber cut from simulated growth rings, plaster, cloth weave, the wallpaper on the monitor. Relief uses normal maps because Photo mode does not read bump maps. In a home office, Photo mode focuses on the board with a small lens aperture.
+- Lighting presets (`src/lighting.js`) are baked into HDR environments. The live view adds a shadow-casting light for part of the key light and ambient occlusion; Photo mode uses the whole environment. In a home office `fitToRoom` adapts the preset: the lamp or monitor on the desk can take over the key light (`fixture`), low sun comes through the window and is cut by its frame (`sunlit`), and the screen, bulb and window view keep a brightness relative to white paper. Part of the light's colour cast is balanced out, like a camera (`wb`). Exposure is automatic, so a white card facing up renders white.
 - The path tracer only supports one material per mesh, so every mesh is built that way.
 
 ES modules need a web server: from the repo folder run e.g. `python3 -m http.server` and open http://localhost:8000.
