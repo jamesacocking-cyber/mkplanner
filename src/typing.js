@@ -897,6 +897,7 @@ addEventListener('storage', (e) => {
 
 // ---------------------------------------------------------------- start
 
+document.querySelector('.filling')?.classList.remove('filling'); // before focusWords: hidden things can't take focus
 drawSetup();
 newTest();
 drawScores();

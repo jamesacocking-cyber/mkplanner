@@ -99,6 +99,15 @@ button.theme-toggle:hover, .views button:hover, .photo-row button:hover { backgr
 #caps div, .kits div { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px solid var(--row-line); }
 #caps .caps-total { font-weight: 600; }
 
+/* Until src/app.js has filled the controls they keep their place unseen, so they don't shuffle
+   down as they fill (after 4 seconds they show anyway); the 3D area says it is loading. */
+aside.filling > * { visibility: hidden; animation: filled 0s 4s forwards; }
+@keyframes filled { to { visibility: visible; } }
+html:not(.view-ready) main::after {
+  content: "Loading the 3D view…"; position: absolute; inset: 0; display: grid; place-items: center;
+  font: 500 12px/1 var(--mono); color: var(--muted); pointer-events: none;
+}
+
 /* Phones and narrow windows: the 3D view stays pinned at the top, controls scroll below it */
 @media (max-width: 820px) {
   html, body { height: auto; }

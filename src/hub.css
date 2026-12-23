@@ -76,6 +76,11 @@ button, input, select { font: inherit; color: inherit; }
 .empty { background: var(--card); border: 1px dashed var(--field-border); border-radius: 12px; padding: 24px; color: var(--muted); }
 .empty code { background: var(--chip); padding: 1px 4px; border-radius: 3px; }
 footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
+/* A page waits with its lists and forms until its script has filled them, then shows them in
+   place at once instead of shuffling down the screen. The script takes `filling` off; if it
+   can't, they show anyway after 4 seconds. */
+.filling > :not(.top, .pagetitle, .summary) { visibility: hidden; animation: filled 0s 4s forwards; }
+@keyframes filled { to { visibility: visible; } }
 @media (max-width: 560px) {
   .wrap { padding: 16px 12px 40px; }
   .top h1 { font-size: 19px; }

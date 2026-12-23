@@ -66,10 +66,12 @@ jobs:
         if: steps.pages.outputs.build_type == 'workflow'
         with:
           ref: ${{ github.ref_name }}
+      - uses: ./.github/actions/pack
+        if: steps.pages.outputs.build_type == 'workflow'
       - uses: actions/upload-pages-artifact@v3
         if: steps.pages.outputs.build_type == 'workflow'
         with:
-          path: .
+          path: _site
       - uses: actions/deploy-pages@v4
         id: deploy
         if: steps.pages.outputs.build_type == 'workflow'

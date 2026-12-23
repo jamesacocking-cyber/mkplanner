@@ -23,6 +23,7 @@
   background: transparent !important; color: var(--nav-ink) !important; font: 600 12px/1.2 "Geist Mono", ui-monospace, Menlo, monospace;
   letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
 }
+.sitenav .theme-toggle:empty::before { content: "\00a0"; } /* until the page's script labels it */
 .sitenav .theme-toggle:hover { background: rgb(0 0 0 / .1) !important; }
 .sitenav-burger {
   display: none; width: 44px; height: 44px; padding: 11px 10px; border: 0; border-radius: 8px; background: transparent;
@@ -33,6 +34,11 @@
 .sitenav.open .sitenav-burger span:nth-child(2) { opacity: 0; }
 .sitenav.open .sitenav-burger span:nth-child(3) { transform: translateY(-9.75px) rotate(-45deg); }
 .sitenav-moved { display: none !important; }
+/* What nav.js takes out of the page headers is left out from the first paint, and the Sydney
+   clock's line is held for it, so nothing moves when the bar and the clock arrive. */
+html.has-sitenav .top h1 { font-size: 0; min-height: 12px; }
+html.has-sitenav .top h1 > :not(.clock), html.has-sitenav .top .theme-toggle,
+html.has-sitenav aside > header { display: none; }
 
 /* Desktop: fixed sidebar down the left; the page sits to its right. */
 @media (min-width: 900px) {
@@ -44,6 +50,7 @@
 
 /* Phones: orange bar across the top that stays put, menu drops down under it. */
 @media (max-width: 899px) {
+  html.has-sitenav:not(.sitenav-ready) body { padding-top: var(--nav-h); } /* the bar's place until it's there */
   .sitenav { position: sticky; top: 0; order: -2; flex: none; width: 100%; }
   .sitenav-bar { height: var(--nav-h); padding: 0 8px 0 16px; }
   .sitenav-brand { font-size: 19px; }

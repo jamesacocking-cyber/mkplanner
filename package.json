@@ -9,7 +9,11 @@
     "news": "node tools/update-news.mjs",
     "dynacap": "node tools/update-dynacap.mjs",
     "preview": "node tools/validate.mjs --preview",
+    "pack": "node tools/pack-site.mjs",
     "switches": "node tools/update-tactile-switches.mjs",
     "groupbuys": "node tools/update-groupbuys.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

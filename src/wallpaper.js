@@ -1338,7 +1338,7 @@ async function exportImage(mode) {
 bindControls(); buildStyles(); buildStyleOpts(); bindDrag();
 preloadScenes().then(() => { draw(); thumbs(); });
 loadSceneFonts().then(() => { draw(); thumbs(); });
-loadEditions();
+loadEditions().finally(() => requestAnimationFrame(() => document.querySelector('.filling')?.classList.remove('filling'))); // once the first draw has sized the preview
 Promise.all(['Geist', 'Geist Mono', 'Geist Pixel'].map((f) => document.fonts.load(`20px "${f}"`).catch(() => {}))).then(draw);
 try { const f = new FontFace('OpenCherry', 'url(fonts/OpenCherry-Regular.otf)'); document.fonts.add(f); f.load().then(draw, () => {}); } catch { /* no FontFace */ }
 for (const r of (await dbAll()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))) {

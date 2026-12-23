@@ -370,4 +370,4 @@ async function main() {
   for (const b of document.querySelectorAll('[data-show]')) b.addEventListener('click', () => { state.show = b.dataset.show; render(); });
   render();
 }
-main();
+main().finally(() => document.querySelector('.filling')?.classList.remove('filling'));

@@ -148,6 +148,18 @@ const https = (u, base) => {
 };
 // Some sites' feeds point at pictures far bigger than a card; ask their servers for a smaller copy.
 const cardSize = (u) => u && u.replace(/(squarespace-cdn\.com\/.*[?&]format=)\d+w/, '$1750w').replace(/(futurecdn\.net\/\w+)-1920-80\./, '$1-970-80.');
+// The same for showing a story: the smaller copy the site's own server makes, about twice the width of
+// a card. Kept apart from the gathered address, which the page goes back to if the copy won't load.
+export const cardImage = (u) => u && u
+  .replace(/^https:\/\/keebpedia\.com(\/news\/[^?]+)$/, (_, file) => `https://keebpedia.com/_next/image?url=${encodeURIComponent(file)}&w=640&q=75`) // 640 is the only width near a card's it allows
+  .replace(/^(https:\/\/hackaday\.com\/wp-content\/uploads\/[^?]+)$/, '$1?w=700')
+  .replace(/^(https:\/\/i\d\.wp\.com\/[^?]+)\?.*$/, '$1?w=700&ssl=1')
+  .replace(/(futurecdn\.net\/\w+)-970-80\./, '$1-650-80.');
+// WordPress lists a picture's other sizes beside it: the smallest that still fills a card on a sharp screen.
+const listedSize = (tag) => {
+  const sizes = [...(tag.match(/\bsrcset="([^"]+)"/)?.[1] ?? '').matchAll(/(\S+)\s+(\d+)w/g)].map(([, u, w]) => [u, Number(w)]);
+  return sizes.filter(([, w]) => w >= 700).sort((a, b) => a[1] - b[1])[0]?.[0];
+};
 const iso = (s) => { const d = new Date(s ?? ''); return Number.isNaN(d.getTime()) ? null : d.toISOString(); };
 const canonical = (u) => { const x = new URL(u); for (const k of [...x.searchParams.keys()]) if (/^utm_/.test(k)) x.searchParams.delete(k); x.hash = ''; return x.href; };
 
@@ -183,8 +195,10 @@ export function parseFeed(xml, source) {
     if (!url || !at || !title) continue;
     const desc = raw('description') || raw('summary');
     const body = raw('content:encoded') || raw('content') || desc;
-    const inText = [...`${body} ${desc}`.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]);
-    const pic = [attachedPicture(block), ...inText].find((u) => u && !source.logo?.test(u));
+    const inText = [...`${body} ${desc}`.matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/g)];
+    const full = [attachedPicture(block), ...inText.map((m) => m[1])].find((u) => u && !source.logo?.test(u));
+    const tag = inText.find((m) => m[1] === full)?.[0];
+    const pic = (tag && listedSize(tag)) || full;
     const section = source.forum ? plain(raw('category')) : /\bswitch(es)? review\b/i.test(title) ? switchType(plain(body)) : '';
     const summary = shorten(plain(desc) || plain(body));
     out.push(clean({
