@@ -90,6 +90,7 @@ async function filmBoard(board) {
       m.ground.visible = false;
       m.scene.background = null;
       place(p, d);
+      m.mirror?.update(m.renderer, m.scene, cam); // what a polished frame reflects
       m.composer.render();
       m.renderer.shadowMap.autoUpdate = false; // only the camera moves, so one shadow map does
       return m.renderer.domElement.toDataURL('image/webp', 0.94);
