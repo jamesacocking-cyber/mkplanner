@@ -10,7 +10,8 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-2xk1gy]
-    paths-ignore: ['data/**']
+    # not the data the Actions save, but the hand-checked board prices go on the cards at once
+    paths: ['**', '!data/**', 'data/planner/board-prices.json']
 
 concurrency:
   group: groupbuys

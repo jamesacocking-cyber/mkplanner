@@ -3,7 +3,7 @@
 // daily update writes one feed with every listed buy (data/groupbuys/groupbuys.ics, to subscribe to)
 // and one file for each buy (data/groupbuys/calendar/). No DOM or Node here, so both sides share it.
 // Closing entries are at the estimated closing time in Sydney (see closing() in groupbuys-lib.js).
-import { baseKit, toAUD, money, isOceania, shopsOf, closingShops, closing, clockTime, sydneyTime } from './groupbuys-lib.js';
+import { priceOf, audText, money, isOceania, shopsOf, closingShops, closing, clockTime, sydneyTime } from './groupbuys-lib.js';
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -43,13 +43,12 @@ export function calendarMonths(events, today) {
 }
 
 // ---------- Calendar files ----------
+// "A$248 base kit at KLC (US$160)"
 function priceText(item, fx) {
-  const kit = baseKit(item.kits);
-  if (kit?.price == null) return null;
-  const orig = money(kit.price, kit.currency);
-  const aud = toAUD(kit.price, kit.currency, fx);
-  const price = kit.currency === 'AUD' || aud == null ? orig : `A$${Math.round(aud)} (${orig})`;
-  return kit.name === 'From' ? `From ${price}` : `${kit.name}${/kit\b/i.test(kit.name) ? '' : ' kit'} ${price}`;
+  const p = priceOf(item, fx);
+  if (!p) return null;
+  const [aud, orig] = [audText(p, fx), money(p.price, p.currency)];
+  return `${p.before}${aud}${p.after}${p.currency === 'AUD' || aud === orig ? '' : ` (${orig})`}`;
 }
 const shopName = (s) => (s.region ? `${s.name} (${s.region})` : s.name);
 // "Where to buy: Keebz N Cables (AU), Delta Key Co (EU)": Oceania shops first, at most six

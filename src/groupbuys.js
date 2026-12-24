@@ -1,5 +1,5 @@
 // Renders data/groupbuys/groupbuys.json (written by tools/update-groupbuys.mjs).
-import { STATUSES, statusNow, toAUD, money, baseKit, isOceania, onTracker, closings, closing, clockTime, sydneyTime, sydneyToday } from './groupbuys-lib.js';
+import { STATUSES, statusNow, toAUD, audText, money, priceOf, isOceania, onTracker, closings, closing, clockTime, sydneyTime, sydneyToday } from './groupbuys-lib.js';
 import { calendarEvents, monthWeeks, calendarMonths, googleLink } from './groupbuys-calendar.js';
 
 const $ = (id) => document.getElementById(id);
@@ -52,11 +52,8 @@ function el(tag, attrs = {}, ...kids) {
 
 let fx = null;
 const aud = (k) => toAUD(k.price, k.currency, fx);
-const audText = (k) => { const a = aud(k); return a == null ? money(k.price, k.currency) : `A$${Math.round(a)}`; };
 
 // Imgur's page links (imgur.com/x.jpg) aren't images; i.imgur.com serves the file.
-// "Base" → "Base kit", "Base (40s)" → "Base kit (40s)", "MX Base" → "MX Base kit"
-const kitLabel = (n) => (/kit\b/i.test(n) ? n : n.replace(/^([^(]*?)(\s*\(.*)?$/, (_, a, b) => `${a} kit${b ?? ''}`));
 const imageUrl = (u) => (u ? u.replace(/^https?:\/\/imgur\.com\//, 'https://i.imgur.com/') : null);
 
 function star(id, onChange) {
@@ -95,7 +92,7 @@ function closingLine(i) {
 
 function card(i, rerender) {
   const s = statusNow(i, now);
-  const base = baseKit(i.kits);
+  const price = priceOf(i, fx);
   const vendors = whereToBuy(i);
   const oce = vendors.filter((v) => v.oce);
   const img = imageUrl(i.image);
@@ -106,12 +103,13 @@ function card(i, rerender) {
     ? el('details', { class: 'more' },
       el('summary', {}, [i.kits?.length > 1 ? `${i.kits.length} kits` : null, vendors.length ? `Where to buy (${vendors.length})` : null].filter(Boolean).join(', ')),
       i.kits?.length > 1 ? el('table', {}, el('tbody', {}, i.kits.map((k) => el('tr', {},
-        el('td', {}, k.name), el('td', { class: 'num' }, audText(k)), el('td', { class: 'num reg' }, k.currency === 'AUD' ? '' : money(k.price, k.currency)))))) : null,
+        el('td', {}, k.name), el('td', { class: 'num' }, audText(k, fx)), el('td', { class: 'num reg' }, k.currency === 'AUD' ? '' : money(k.price, k.currency)))))) : null,
       vendors.length ? el('table', { class: 'buy' }, el('tbody', {}, vendors.map((v) => el('tr', { class: v.oce ? 'oce-row' : null },
         el('td', { class: 'reg' }, v.region ?? ''),
         el('td', {}, v.url ? el('a', { href: v.url, target: '_blank', rel: 'noopener' }, v.name) : v.name, v.available === false ? el('span', { class: 'reg' }, ' sold out')
           : v.at && s !== 'ic' ? el('span', { class: 'till' }, `${v.at > now ? 'closes' : 'was due to close'} ${sydneyTime(v.at).text}`) : null),
-        el('td', { class: 'num' }, v.price ? `from ${audText(v)}` : ''))))) : null,
+        el('td', { class: 'num' }, v.price ? `${v.base ? 'base' : 'from'} ${audText(v, fx)}${v.part ? '*' : ''}` : ''))))) : null,
+      ...priceNotes(i, vendors).map((t) => el('p', { class: 'note' }, t)),
       vendors.some((v) => v.at) && s !== 'ic' ? el('p', { class: 'note' }, 'Closing times are estimates, in Sydney time.') : null)
     : null;
   return el('article', { class: 'sw gb' },
@@ -131,8 +129,8 @@ function card(i, rerender) {
         i.eta && el('span', {}, `ETA ${i.eta.replace(/^eta[:\s]*/i, '')}`),
       ),
       i.closing && s !== 'ic' && closingLine(i),
-      base && el('div', { class: 'price' }, base.name === 'From' ? 'From ' : null, el('b', {}, audText(base)), base.name === 'From' ? null : ` ${kitLabel(base.name)}`,
-        base.currency !== 'AUD' && aud(base) != null ? el('span', { class: 'orig' }, ` (${money(base.price, base.currency)})`) : null),
+      price && el('div', { class: 'price' }, price.before, el('b', {}, audText(price, fx)), price.after,
+        price.currency !== 'AUD' && aud(price) != null ? el('span', { class: 'orig' }, ` (${money(price.price, price.currency)})`) : null),
       vendors.length ? el('div', { class: 'oce' + (oce.length ? '' : ' none') },
         oce.length ? `Oceania: ${oce.map((v) => v.name).join(', ')}` : 'No Oceania vendor listed') : null,
       i.update?.text && el('p', { class: 'update' }, el('time', { datetime: i.update.date }, `Update ${fmt(i.update.date)}`), i.update.text),
@@ -158,10 +156,16 @@ function calendarMenu(i) {
       ...days.map((e) => el('li', {}, el('a', { href: googleLink(e, opts), target: '_blank', rel: 'noopener' }, `Google Calendar: ${e.type === 'opens' ? 'opening day' : e.time ? 'closing time' : 'closing day'}`)))));
 }
 
-// One row per shop, Oceania first, then cheapest first.
+// One row per shop, Oceania first, then cheapest first, with prices for only part of a board after the rest.
 function whereToBuy(i) {
   return closings(i).map((v) => ({ ...v, oce: isOceania(v) }))
-    .sort((a, b) => b.oce - a.oce || (aud(a) ?? Infinity) - (aud(b) ?? Infinity));
+    .sort((a, b) => b.oce - a.oce || !!a.part - !!b.part || (aud(a) ?? Infinity) - (aud(b) ?? Infinity));
+}
+function priceNotes(i, shops) {
+  return [
+    shops.some((v) => v.part) && '* Well below a complete kit’s price, so probably for only part of the board.',
+    i.checked?.parts && `These prices can leave out the ${new Intl.ListFormat('en-AU').format(i.checked.parts)}, which you buy separately.`,
+  ].filter(Boolean);
 }
 
 const SOURCE_NAMES = { geekhack: 'Geekhack thread', communikeys: 'Communikeys', alexotos: 'Alexotos', keyatlas: 'KeyAtlas' };
@@ -187,7 +191,7 @@ function render(data) {
   const order = (i) => ['live', 'upcoming', 'ic', 'unknown'].indexOf(statusNow(i, now));
   const ending = (i) => (statusNow(i, now) === 'upcoming' ? i.start : (i.closing?.at ?? (i.end && clockTime(i.end, 24)))?.toISOString()) ?? '9999';
   const activity = (i) => String(i.update?.date > (i.lastPostAt ?? '') ? i.update.date : i.lastPostAt ?? i.postedAt ?? '');
-  const price = (i) => { const b = baseKit(i.kits); return b ? aud(b) ?? Infinity : Infinity; };
+  const price = (i) => { const p = priceOf(i, fx); return p ? aud(p) ?? Infinity : Infinity; };
   const by = {
     closing: (a, b) => order(a) - order(b) || (order(a) <= 1 ? ending(a).localeCompare(ending(b)) : activity(b).localeCompare(activity(a))),
     update: (a, b) => activity(b).localeCompare(activity(a)),
