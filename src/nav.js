@@ -20,7 +20,7 @@
     {
       id: 'racer', href: 'typing-racer.html', name: 'Racer',
       blurb: 'Your typing drives the car. Slip up and you skid.',
-      ready: false,
+      ready: true,
     },
     {
       id: 'shooter', href: 'typing-shooter.html', name: 'Shooter',
