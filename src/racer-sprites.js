@@ -38,7 +38,7 @@ export const LIVERIES = {
   pace: { body: '#e8c930', stripe: '#1c1c1c', keys: ['#1c1c1c', '#f6f3ee', '#1c1c1c'], css: '#e8c930' },
 };
 
-export const TURNS = 32; // views of each car, all the way round
+export const TURNS = 64; // views of each car, all the way round
 export const CAR = { w: 132, h: 92, foot: 62, wide: 60 }; // sprite size, ground line, and the car's own width
 
 /** What fills one voxel of the car: x across, y up, z from the back bumper to the nose. */
