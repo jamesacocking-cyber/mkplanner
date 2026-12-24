@@ -312,11 +312,20 @@ export function buildUnderside(spec, footprint, deskY, materials) {
     const z0 = footprint.z0 + w.fromBackMm, z1 = z0 + w.depthMm;
     const y = deskY - 0.25; // a hair proud of the case bottom
     // Face, seen from below with the back edge at the top: texture left = keyboard right.
-    const face = new THREE.BufferGeometry();
-    face.setAttribute('position', new THREE.Float32BufferAttribute([x1, y, z0, x0, y, z0, x1, y, z1, x0, y, z1], 3));
-    face.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0, 0, 1, 0], 2));
-    face.setAttribute('normal', new THREE.Float32BufferAttribute([0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0], 3));
-    face.setIndex([0, 2, 1, 1, 2, 3]);
+    const W = x1 - x0, H = w.depthMm, r = w.radiusMm;
+    const outline = new THREE.Shape();
+    outline.absarc(W - r, r, r, -Math.PI / 2, 0);
+    outline.absarc(W - r, H - r, r, 0, Math.PI / 2);
+    outline.absarc(r, H - r, r, Math.PI / 2, Math.PI);
+    outline.absarc(r, r, r, Math.PI, (3 * Math.PI) / 2);
+    const face = new THREE.ShapeGeometry(outline, 6);
+    const pos = face.attributes.position, uv = face.attributes.uv, normal = face.attributes.normal;
+    for (let i = 0; i < pos.count; i++) {
+      const u = pos.getX(i), v = pos.getY(i);
+      uv.setXY(i, u / W, v / H);
+      pos.setXYZ(i, x1 - u, y, z1 - v);
+      normal.setXYZ(i, 0, -1, 0);
+    }
     const faceMesh = new THREE.Mesh(face, materials.weightFace);
     faceMesh.receiveShadow = true;
     group.add(faceMesh);
