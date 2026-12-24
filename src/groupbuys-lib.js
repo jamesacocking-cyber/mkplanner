@@ -276,12 +276,12 @@ const kitLabel = (n) => (/kit\b/i.test(n) ? n : n.replace(/^([^(]*?)(\s*\(.*)?$/
 
 // The price a card leads with: a board's hand-checked one (item.checked, from the build planner's prices), else what a
 // shop charges for the base kit or the whole board (an Oceania shop's if one sells it, otherwise the cheapest), else
-// the thread's or tracker's. { price, currency, before, after }: "From" A$431 "for a complete kit at Thocc Exchange".
+// the thread's or tracker's. { price, currency, before, after, shop }: "From" A$431 "for a complete kit at Thocc Exchange".
 export function priceOf(item, fx) {
   const c = item.checked;
   if (c) {
     const parts = c.parts && new Intl.ListFormat('en-AU').format(c.parts);
-    return { price: c.price, currency: c.currency, before: c.built ? '' : 'From ',
+    return { price: c.price, currency: c.currency, shop: c.shop, before: c.built ? '' : 'From ',
       after: c.built ? ` built keyboard at ${c.shop}` : !parts ? ` for a complete kit at ${c.shop}`
         : c.kit ? ` with ${parts} at ${c.shop} (${audText({ ...c, price: c.kit }, fx)} without)` : ` at ${c.shop}, without ${parts}` };
   }
@@ -289,7 +289,7 @@ export function priceOf(item, fx) {
   const shops = shopsOf(item).filter((s) => s.price && s.available !== false && (keycaps ? s.base : !s.part));
   const near = shops.filter(isOceania);
   const best = (near.length ? near : shops).sort((a, b) => (toAUD(a.price, a.currency, fx) ?? Infinity) - (toAUD(b.price, b.currency, fx) ?? Infinity))[0];
-  if (best) return { ...best, before: keycaps ? '' : 'From ', after: keycaps ? ` base kit at ${best.name}` : ` at ${best.name}, may leave out parts` };
+  if (best) return { ...best, shop: best.name, before: keycaps ? '' : 'From ', after: keycaps ? ` base kit at ${best.name}` : ` at ${best.name}, may leave out parts` };
   const kit = baseKit(item.kits);
   return kit && { ...kit, before: kit.name === 'From' ? 'From ' : '', after: kit.name === 'From' ? '' : ` ${kitLabel(kit.name)}` };
 }
