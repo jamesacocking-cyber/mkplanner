@@ -19,8 +19,8 @@
 .controls select { min-width: 0; }
 [hidden] { display: none !important; }
 
-.ty-setup, .top, .pagetitle, #scores, #keys, .wrap > footer { transition: opacity .25s; }
-.ty-running .ty-setup, .ty-running .top, .ty-running .pagetitle, .ty-running #scores, .ty-running #keys, .ty-running .wrap > footer { opacity: .22; }
+.ty-setup, .top, .pagetitle, #games, #scores, #keys, .wrap > footer { transition: opacity .25s; }
+.ty-running .ty-setup, .ty-running .top, .ty-running .pagetitle, .ty-running #games, .ty-running #scores, .ty-running #keys, .ty-running .wrap > footer { opacity: .22; }
 
 /* the words */
 .ty-card { background: var(--card); border-radius: var(--radius); padding: 22px 26px; scroll-margin: 76px 0 16px; min-width: 0; }
@@ -121,6 +121,15 @@
 .chart-read { position: absolute; top: 4px; white-space: nowrap; }
 .chart-value { color: var(--text); font-weight: 600; }
 
+/* the games (cards made by src/typing-games.js) */
+.ty-games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.ty-game { display: block; overflow: hidden; background: var(--card); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+:root:not([data-theme="dark"]) .ty-game { box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 0 0 1px rgb(0 0 0 / .06); }
+.ty-game:hover { box-shadow: 0 0 0 2px var(--accent) !important; }
+.ty-game img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; image-rendering: pixelated; background: var(--chip); }
+.ty-game h3 { margin: 14px 18px 0; font: 400 24px/1.1 var(--pixel); text-transform: uppercase; }
+.ty-game p { margin: 6px 18px 18px; font-size: 14px; color: var(--muted); }
+
 /* scores */
 .ty-empty { color: var(--muted); }
 #filters { margin-top: 14px; }
@@ -161,7 +170,7 @@
 .ty-tip b { color: var(--text); }
 
 @media (max-width: 860px) {
-  .ty-charts { grid-template-columns: minmax(0, 1fr); }
+  .ty-charts, .ty-games { grid-template-columns: minmax(0, 1fr); }
   .ty-setup .ty-board, #drill { margin-left: 0; }
 }
 @media (max-width: 560px) {
@@ -180,5 +189,5 @@
   .ty-board-map { padding: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ty-caret, .ty-words, .ty-setup, .top, .pagetitle, #scores, #keys, .wrap > footer { transition: none; animation: none; }
+  .ty-caret, .ty-words, .ty-setup, .top, .pagetitle, #games, #scores, #keys, .wrap > footer { transition: none; animation: none; }
 }
