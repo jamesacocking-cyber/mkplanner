@@ -31,6 +31,10 @@ export function panel(side, label) {
   beside.addEventListener('change', () => { if (sheet.open) sheet.close(); else settle(); });
   pullDown(sheet);
   settle();
+  // the column reaches from where it starts to the foot of the window, so its buttons are always in view
+  const fit = () => { if (beside.matches && side) side.style.maxHeight = `${Math.max(Math.min(560, innerHeight - 32), innerHeight - Math.max(16, side.getBoundingClientRect().top) - 16)}px`; };
+  for (const e of ['scroll', 'resize']) addEventListener(e, fit, { passive: true });
+  if (side) new ResizeObserver(fit).observe(side.parentElement);
   return {
     content, sheet,
     open() { sheet.append(content); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; },
@@ -66,6 +70,25 @@ export function arrowKeys(list) {
     next.focus();
     if (beside.matches) next.click();
   });
+}
+
+/** Marks the row (by its data-id) whose details are showing. */
+export function mark(list, id) {
+  for (const r of list.querySelectorAll('.pg-row')) {
+    const on = r.dataset.id === String(id);
+    r.classList.toggle('on', on);
+    r.querySelector('.pg-open')?.setAttribute('aria-current', String(on));
+  }
+}
+
+/** A button (`box`'s first child) whose choices drop down under it. Phones show them in the filter panel instead. */
+export function menu(box) {
+  const button = box.firstElementChild;
+  const set = (on) => { box.classList.toggle('open', on); button.setAttribute('aria-expanded', String(on)); };
+  button.addEventListener('click', () => set(!box.classList.contains('open')));
+  document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) set(false); });
+  box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('open')) { set(false); button.focus(); } });
 }
 
 /** Phones keep the filters behind a button, which says how many are on. */
