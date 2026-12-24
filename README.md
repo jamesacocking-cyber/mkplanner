@@ -9,8 +9,10 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **Keyboard news** (`news.html`): news, reviews and commentary outside of group buys, with what's relevant to me first. See [Keyboard news](#keyboard-news).
 - **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with estimated closing times in Sydney, prices in AUD, where to buy, the organiser's latest update and a calendar of opening and closing days you can subscribe to on your phone. See [Group buy tracker](#group-buy-tracker).
 - **Typing test** (`typing.html`): timed, word-count, quote, letter-practice and no-mistakes tests with scores for speed and accuracy, personal bests, a comparison of my keyboards and a map of slow and missed keys. See [Typing test](#typing-test).
+- **Typing games** (`games.html`): a page with a card for each of the games below.
 - **Typing racer** (`typing-racer.html`): a retro arcade racing game driven by typing, with a pace car and a ghost of the best run on each of my keyboards. See [Typing racer](#typing-racer).
 - **Typing shooter** (`typing-shooter.html`): Bottom Out, a retro first-person shooter played by typing, with three floors, a boss on each and an endless night shift. See [Typing shooter](#typing-shooter).
+- **Typing RPG** (`typing-rpg.html`): an old school role-playing game where typing is your weapon, with extra practice on my weakest keys. See [Typing RPG](#typing-rpg).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
 **Profiles:** GMK (Cherry), MTNU, Keykobo (Cherry), PBS (Penguin Belly Slide), Signature Plastics DCS.
@@ -255,7 +257,7 @@ The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `
 
 ## Typing racer
 
-`typing-racer.html` is the first of the typing games. The games are listed once, in `GAMES` in `src/nav.js`: one with `ready: true` gets a link under "Typing test" in the site menu and a card on `typing.html`, with its picture from `src/img/games/<id>.png`.
+`typing-racer.html` is the first of the typing games. The games are listed once, in `GAMES` in `src/nav.js`: one with `ready: true` gets a link under "Typing games" in the site menu and a card on `games.html` (`src/games.js`), with its picture from `src/img/games/<id>.png`.
 
 - **Driving.** One right key is one key's length of road. The first slip in a word skids the car, and the next three right keys only steady it. Thirty clean keys in a row fire the nitro, worth three more. Going back to fix a slip is optional, and letters typed again don't pay twice.
 - **Tracks.** Sunset Coast (200 keys, common words), Neon City (260, keyboard talk), Keycap Canyon (300, capitals and punctuation) and Snow Pass (360, harder words). The words change every race; the road doesn't.
@@ -275,3 +277,15 @@ The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `
 - **Saved** in this browser's localStorage: `mkplanner-shooter` (settings) and `mkplanner-shooter-runs` (scores). Letters typed inside words also go into `mkplanner-typing-keys`, the typing test's key map.
 
 `node tools/test-typing-shooter.mjs` (part of `npm test`) walks every floor and has a pretend typist play them all: it must win at the pace that's set and lose at 40% of it. Add `-v` to see how each game went.
+
+## Typing RPG
+
+`typing-rpg.html`, *Legends of Thockmoor*: an old school role-playing game played by typing. You are an Escape keycap winning back the letters stolen from the Great Board, over five maps with a boss at the end of each but the first.
+
+- **Code.** `src/typing-rpg-lib.js` has the rules (typing, damage, levels, words) and touches no page, `src/typing-rpg-world.js` the maps (as text, with a key at the top), people, foes and lines, `src/typing-rpg-art.js` all the pixel art, drawn by code, `src/typing-rpg-sound.js` the sounds, and `src/typing-rpg.js` the game itself.
+- **Fights.** Each move shows words; typing them does the move. There is no clock on your turn. Speed is judged against the player's own running average (it starts from their latest typing test scores), so fights are as hard at 25 wpm as at 110. No slips is a critical hit. A foe's words must be typed before the bar runs out, and a clean block takes no damage.
+- **Focus** uses words full of the player's weakest letters, from the typing test's key figures (`mkplanner-typing-keys`). Keys typed in fights are added to those figures, but nothing is added to the typing test's scores.
+- **Keyboards.** The Pangea hits harder, the Neo65 gives more MP and time to block, the Constellation lands bigger criticals.
+- **Saving.** One game, in localStorage under `mkplanner-typing-rpg`, saved after every fight, conversation and change of map.
+
+`tools/test-typing-rpg.mjs` (part of `npm test`) checks that every map can be walked and is guarded by its boss, then has pretend typists of four kinds fight every foe and boss; add `--fights` to print how each boss went when changing the balance.
