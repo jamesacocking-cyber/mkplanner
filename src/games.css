@@ -10,3 +10,19 @@
 @media (max-width: 860px) {
   .gm-cards { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* backing up and restoring progress (src/games-backup.js) */
+.gm-backup { scroll-margin-top: 76px; }
+.gm-backup > p { max-width: 70ch; margin: 10px 0 0; }
+.gm-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.gm-buttons .btn { padding: 11px 18px; font-size: 14px; }
+.gm-restore { margin-top: 18px; padding: 18px 20px 20px; max-width: 760px; background: var(--card); border-radius: var(--radius); }
+:root:not([data-theme="dark"]) .gm-restore { box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 0 0 1px rgb(0 0 0 / .06); }
+.gm-restore h3 { margin: 0; font: 400 22px/1.1 var(--pixel); text-transform: uppercase; }
+.gm-restore > p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.gm-part { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent); cursor: pointer; }
+.gm-part input { grid-row: span 3; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+.gm-part b { font-weight: 600; }
+.gm-part span { font-size: 14px; color: var(--muted); }
+#said:empty { display: none; }
+#said .btn { margin-left: 10px; }

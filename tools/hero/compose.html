@@ -19,9 +19,9 @@ const bg=[
   if(!phone){const q=c.createLinearGradient(0,0,W*.5,0);q.addColorStop(0,'rgba(255,127,168,.85)');q.addColorStop(.6,'rgba(255,127,168,.6)');q.addColorStop(1,'rgba(255,127,168,0)');c.fillStyle=q;c.fillRect(0,0,W,H)}
   else{const q=c.createLinearGradient(0,0,0,H*.55);q.addColorStop(0,'rgba(255,127,168,.85)');q.addColorStop(.7,'rgba(255,127,168,.6)');q.addColorStop(1,'rgba(255,127,168,0)');c.fillStyle=q;c.fillRect(0,0,W,H)}},
  (c,t)=>{ // a wave through a field of pixels
-  c.fillStyle='#a98bff';c.fillRect(0,0,W,H);const s=phone?W/18:W/40;for(let y=s/2;y<H+s;y+=s)for(let x=s/2;x<W+s;x+=s){
+  c.fillStyle='#35e0c6';c.fillRect(0,0,W,H);const s=phone?W/18:W/40;for(let y=s/2;y<H+s;y+=s)for(let x=s/2;x<W+s;x+=s){
    const v=Math.sin(x/W*5+y/H*3-t*1.1)+Math.sin(Math.hypot(x-W*.7,y-H*.6)/W*13-t*1.6);const a=calm(x,y),k=cl((v+2)/4),z=s*(.12+.86*k)*(.45+.55*a);
-   c.fillStyle=v>1.25&&a>.6?'#ffffff':v>.75&&a>.6?'#33e0d0':v<-.9&&a>.5?'#6d3dff':'#8f6bff';c.fillRect(x-z/2,y-z/2,z,z)}}];
+   c.fillStyle=v>1.25&&a>.6?'#ffffff':v>.75&&a>.6?'#ffe14d':v<-.9&&a>.5?'#0a9c88':'#1fc7ae';c.fillRect(x-z/2,y-z/2,z,z)}}];
 const load=async(id,i)=>{const im=new Image();im.src=`/film/f/${id}/${String(i).padStart(3,'0')}.webp`;await im.decode();return im};
 const sil=document.createElement('canvas');
 async function board(i,lt,t){const im=await load(ids[i],Math.min(203,Math.round(lt*FPS)));const bw=phone?W*1.14:W*.67,bh=bw*im.height/im.width;let cx=phone?W*.5:W*.675,cy=phone?H*.665:H*.57;

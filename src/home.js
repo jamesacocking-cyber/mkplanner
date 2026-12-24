@@ -4,9 +4,9 @@ const $ = (id) => document.getElementById(id);
 // ---- the film (made by tools/film-hero.mjs; each board holds the screen for SCENE seconds)
 const SCENE = 7;
 const BOARDS = [
-  { name: 'Bowl Pangea', set: 'GMK CYL Prussian Alert', q: 'board=pangea-fullsize&set=prussian-alert' },
-  { name: 'Neo65', set: 'GMK CYL Analog Dreams R3', q: 'board=neo65&set=analog-dreams-r3&accent=yellow' },
-  { name: 'AEBoards Constellation', set: 'GMK CYL Prussian Alert, Cyrillic', q: 'board=constellation&set=prussian-alert&alphas=cyrillic&accent=blue&plate=blue' },
+  { name: 'Bowl Pangea', set: 'GMK CYL Dualshot R2, Accents', q: 'board=pangea-fullsize&set=dualshot-r2&addon=accent' },
+  { name: 'Neo65', set: 'GMK MTNU WoB', q: 'board=neo65&set=mtnu-wob' },
+  { name: 'AEBoards Constellation', set: 'GMK CYL Striker R2', q: 'board=constellation&set=striker-r2&accent=red' },
 ];
 const film = $('film'), pause = $('pause'), narrow = matchMedia('(max-width: 760px)');
 const STILL = 2.6; // the moment the still picture shows, so the film takes over from it unseen
