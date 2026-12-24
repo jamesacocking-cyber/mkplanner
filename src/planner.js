@@ -126,12 +126,31 @@ function load() {
     } catch { /* bad link: ignore */ }
     history.replaceState(null, '', location.pathname + location.search);
   }
+  // "Plan this build" on the group buy tracker links here with ?board=<its id>: open the build that has
+  // that board, else give it to a build with no board yet, else start one for it
+  const wanted = boards.find((x) => x.id === new URLSearchParams(location.search).get('board'));
+  if (wanted) {
+    let b = store.builds.find((x) => x.gb.id === wanted.id) ?? store.builds.find((x) => !x.gb.id);
+    if (!b) { b = newBuild(); store.builds.push(b); }
+    if (b.gb.id !== wanted.id) setBoard(b, wanted.id);
+    store.current = b.id;
+    save();
+    history.replaceState(null, '', location.pathname);
+  }
   if (!store.builds.length) { const b = newBuild(); store.builds.push(b); store.current = b.id; }
   if (!store.builds.some((b) => b.id === store.current)) store.current = store.builds[0].id;
 }
 function save() { try { localStorage.setItem(STORE, JSON.stringify(store)); } catch { /* storage unavailable */ } }
 const cur = () => store.builds.find((b) => b.id === store.current);
 const boardOf = (b) => boards.find((x) => x.id === b.gb.id) ?? null;
+// Another board clears what was picked for the last one; the build takes its name unless it has its own.
+function setBoard(b, id) {
+  const board = boards.find((x) => x.id === id);
+  const wasDefault = !b.name || b.name === 'New build' || (b.gb.name && b.name === `${b.gb.name} build`);
+  b.gb = { id, name: board?.name ?? '', pick: {}, manual: {} };
+  b.keys = null; b.twoU = null;
+  if (board && wasDefault) b.name = `${board.name} build`;
+}
 
 // The build's board size, key count and 2u stabiliser count (typed values win).
 function needs(b) {
@@ -534,15 +553,7 @@ function wire() {
     const data = btoa(unescape(encodeURIComponent(JSON.stringify(cur())))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     copy(`${location.origin}${location.pathname}#b=${data}`, 'Link copied');
   });
-  $('gb').addEventListener('change', (e) => {
-    const b = cur();
-    const board = boards.find((x) => x.id === e.target.value);
-    const wasDefault = !b.name || b.name === 'New build' || (b.gb.name && b.name === `${b.gb.name} build`);
-    b.gb = { id: e.target.value, name: board?.name ?? '', pick: {}, manual: {} };
-    b.keys = null; b.twoU = null;
-    if (board && wasDefault) b.name = `${board.name} build`;
-    renderAll();
-  });
+  $('gb').addEventListener('change', (e) => { setBoard(cur(), e.target.value); renderAll(); });
   $('switch').addEventListener('change', (e) => { const b = cur(); b.sw.id = e.target.value; renderSwitch(b); update(); });
   $('keys').addEventListener('input', (e) => { cur().keys = num(e.target.value); update(); });
   $('spares').addEventListener('input', (e) => { cur().spares = Math.max(0, num(e.target.value) ?? 0); update(); });

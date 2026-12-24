@@ -7,40 +7,42 @@
   <meta name="claude:search" content="A daily-updated list of open and upcoming group buys for GMK (CYL and MTNU) and DCS keycaps and TKL and 60% keyboards, from Geekhack, Communikeys, Alexotos, KeyAtlas and vendor stores, with estimated closing times in Sydney, kit prices converted to Australian dollars, where to buy, and a calendar of opening and closing days you can subscribe to on your phone. Pre-orders and finished buys are left out. Follow the sets you're interested in.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
-  <link rel="stylesheet" href="src/groupbuys.css">
   <link rel="stylesheet" href="src/skin.css">
   <link rel="stylesheet" href="src/nav.css">
+  <link rel="stylesheet" href="src/page.css">
+  <link rel="stylesheet" href="src/groupbuys.css">
   <script src="src/nav.js"></script>
 </head>
 <body>
   <div class="wrap filling">
-    <div class="top">
-      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Group buys</span></h1>
+    <header class="pg-head">
+      <h1>Group buys</h1>
+      <p class="pg-stats" id="summary"></p>
+      <p class="pg-when"><span id="checked"></span><span class="clock"></span></p>
       <button id="theme" class="theme-toggle" type="button"></button>
-    </div>
-    <p class="pagetitle" aria-hidden="true">Group buys</p>
-    <p class="summary" id="summary">Loading…</p>
-    <div id="controls" hidden>
-      <div class="controls">
-        <div class="seg" id="view" role="group" aria-label="View">
-          <button type="button" data-view="cards">Cards</button>
-          <button type="button" data-view="calendar">Calendar</button>
-        </div>
-        <input id="q" type="search" placeholder="Search set, designer, vendor…" autocomplete="off" spellcheck="false">
+    </header>
+    <div class="pg-bar" id="controls" hidden>
+      <div class="seg" id="view" role="group" aria-label="View">
+        <button type="button" data-view="list">List</button>
+        <button type="button" data-view="calendar">Calendar</button>
+      </div>
+      <input id="q" type="search" placeholder="Search set, designer, shop…" aria-label="Search" autocomplete="off" spellcheck="false">
+      <button type="button" class="pg-chip pg-filter" id="filter" aria-expanded="false" aria-controls="filters">Filter</button>
+      <div class="pg-filters" id="filters">
+        <div class="wbtns" id="kinds" role="group" aria-label="Keycap profiles and keyboard sizes"></div>
         <select id="sort" aria-label="Sort">
           <option value="closing">Closing soonest</option>
           <option value="update">Latest activity</option>
           <option value="new">Newest</option>
-          <option value="price">Base kit price</option>
+          <option value="price">Lowest price</option>
         </select>
-        <button type="button" class="follow-filter" id="following" aria-pressed="false">★ Following <span class="n" id="following-n">0</span></button>
       </div>
-      <div class="weightbar">
-        <span class="lab">Show</span>
-        <div class="wbtns" id="kinds" role="group" aria-label="Keycap profiles and keyboard sizes"></div>
-      </div>
+      <button type="button" class="pg-chip line" id="following" aria-pressed="false" aria-label="Following">★<span class="pg-wide">Following</span><span class="n" id="following-n">0</span></button>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="pg-split" id="list">
+      <div id="grid"></div>
+      <aside id="side" aria-label="The group buy picked in the list"></aside>
+    </div>
 
     <section id="cal" hidden>
       <div class="cal-sub">
@@ -53,31 +55,29 @@
           <p class="cal-note">Your phone's calendar gets the opening day and estimated closing time of every group buy listed here, and picks up changes by itself (the list is updated each morning). The reminders come at 9 am: the day before a buy closes and the day it opens.</p>
           <p class="cal-note"><b>Closing times</b> are estimates in Sydney time. Shops give a closing date and hardly ever a time, so each date is taken to end at midnight where the shop is. A buy sold by several shops goes in at the Oceania shop's closing time if there is one, otherwise at that of the shop its card links to. Once that shop has closed, it moves to the last one still open. Each entry's notes list every shop's time.</p>
           <p class="cal-note"><b>iPhone or Mac:</b> tap Subscribe, and leave <i>Remove Alarms</i> off to keep the reminders. <b>Google Calendar:</b> open the link on a computer and choose Add, then set reminders in that calendar's settings, for both events and all-day events; it then shows on your phone too. <b>Other calendars:</b> subscribe to <span id="cal-link" class="cal-link"></span></p>
-          <p class="cal-note">For just one group buy, open its card and use Add to calendar.</p>
+          <p class="cal-note">For just one group buy, open it and use its Calendar button.</p>
         </details>
       </div>
       <div id="cal-months"></div>
       <div id="cal-undated"></div>
     </section>
 
-    <dialog id="gb-dialog" aria-label="Group buy">
-      <div class="dialog-bar"><button type="button" class="btn" id="gb-dialog-close">Close</button></div>
-      <div id="gb-dialog-card"></div>
-    </dialog>
-
-    <footer>
-      Lists group buys for GMK keycaps (CYL and MTNU), DCS keycaps, and TKL (including 80%) and 60% keyboards that are open or about to open, and interest checks.
-      Pre-orders, and buys that have closed or are in production or shipping, are left out.
-      Read once a day by <a href="https://github.com/jamesacocking-cyber/mkplanner/actions/workflows/groupbuys.yml">a GitHub Action</a> from
-      Geekhack's <a href="https://geekhack.org/index.php?board=70.0">Group Buys and Preorders</a> board,
-      <a href="https://communikeys.xyz/group-buys">Communikeys</a>,
-      <a href="https://alexotos.com/group-buy-tracker">Alexotos' group buy tracker</a>,
-      <a href="https://keyatlas.io/projects?status=GROUP_BUY">KeyAtlas</a>, <a href="https://www.gmk.net/shop/en/group-buys/">GMK</a> and the vendors' own stores.
-      <span id="sources"></span>
-      Closing times are estimates in Sydney time: each shop's closing date is taken to end at midnight where the shop is (New York's midnight for the US and Canada). Shops can close earlier.
-      Dates, kits, prices and vendors come from each thread, tracker or shop listing, so check before you buy.
-      Follows are saved in this browser only.
-      <span id="fx"></span>
+    <footer class="pg-about">
+      <details>
+        <summary>About this list</summary>
+        <p>Lists group buys for GMK keycaps (CYL and MTNU), DCS keycaps, and TKL (including 80%) and 60% keyboards that are open or about to open, and interest checks.
+        Pre-orders, and buys that have closed or are in production or shipping, are left out.</p>
+        <p>Read once a day by <a href="https://github.com/jamesacocking-cyber/mkplanner/actions/workflows/groupbuys.yml">a GitHub Action</a> from
+        Geekhack's <a href="https://geekhack.org/index.php?board=70.0">Group Buys and Preorders</a> board,
+        <a href="https://communikeys.xyz/group-buys">Communikeys</a>,
+        <a href="https://alexotos.com/group-buy-tracker">Alexotos' group buy tracker</a>,
+        <a href="https://keyatlas.io/projects?status=GROUP_BUY">KeyAtlas</a>, <a href="https://www.gmk.net/shop/en/group-buys/">GMK</a> and the vendors' own stores.
+        <span id="sources"></span></p>
+        <p>Closing times are estimates in Sydney time: each shop's closing date is taken to end at midnight where the shop is (New York's midnight for the US and Canada). Shops can close earlier.
+        Dates, kits, prices and vendors come from each thread, tracker or shop listing, so check before you buy.
+        Follows are saved in this browser only.</p>
+        <p id="fx"></p>
+      </details>
     </footer>
   </div>
   <script src="src/theme.js"></script>

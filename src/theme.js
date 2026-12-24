@@ -10,14 +10,15 @@ button.addEventListener('click', () => {
 });
 label();
 
-// Sydney time beside the page name, in the header's mono style.
+// Sydney time: beside the page name in the header's mono style, or at the end of the slim title row.
 const h1 = document.querySelector('.top h1');
-if (h1) {
-  const clock = document.createElement('span');
+const slot = document.querySelector('.pg-head .clock');
+if (h1 || slot) {
+  const clock = slot ?? document.createElement('span');
   clock.className = 'clock';
-  const fmt = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  const fmt = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit', timeZoneName: slot ? undefined : 'short' });
   const tick = () => { clock.textContent = `Sydney, ${fmt.format(new Date()).toUpperCase()}`; };
   tick();
   setInterval(tick, 30_000);
-  (h1.querySelector('.crumb') ?? h1.lastElementChild ?? h1).after(clock);
+  if (h1) (h1.querySelector('.crumb') ?? h1.lastElementChild ?? h1).after(clock);
 }

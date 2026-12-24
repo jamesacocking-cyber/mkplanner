@@ -39,7 +39,7 @@
 /* What nav.js takes out of the page headers is left out from the first paint, and the Sydney
    clock's line is held for it, so nothing moves when the bar and the clock arrive. */
 html.has-sitenav .top h1 { font-size: 0; min-height: 12px; }
-html.has-sitenav .top h1 > :not(.clock), html.has-sitenav .top .theme-toggle,
+html.has-sitenav .top h1 > :not(.clock), html.has-sitenav :is(.top, .pg-head) .theme-toggle,
 html.has-sitenav aside > header { display: none; }
 
 /* Desktop: fixed sidebar down the left; the page sits to its right. */

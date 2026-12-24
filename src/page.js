@@ -1,0 +1,96 @@
+// What the list and builder pages share (their look is in src/page.css): elements, the details
+// that sit beside a list or open in a sheet over it, and the Filter button phones get.
+
+/** An element with attributes (null and false are left out) and children: text, nodes or arrays of them. */
+export function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v);
+  e.append(...kids.flat(Infinity).filter((k) => k != null && k !== false && k !== ''));
+  return e;
+}
+
+/** Whether the details have a column beside the list (the same width as in page.css). */
+export const beside = matchMedia('(min-width: 1280px)');
+
+/** The counts beside a page's title: [[5, 'open now'], …]. */
+export const stats = (list) => list.map(([n, what]) => el('span', {}, el('b', {}, String(n)), ` ${what}`));
+
+/**
+ * One set of details, shown in `side` where there's room beside the list and otherwise in a sheet
+ * that open() brings up. `content` is the element to fill; it moves between the two by itself.
+ */
+export function panel(side, label) {
+  const content = el('div', { class: 'pg-panel' });
+  const shut = el('button', { type: 'button', class: 'pg-shut', 'aria-label': 'Close' }, el('span', { 'aria-hidden': 'true' }, '×'));
+  const sheet = el('dialog', { class: 'pg-sheet', 'aria-label': label }, shut);
+  document.body.append(sheet);
+  const settle = () => { if (!sheet.open) (beside.matches && side ? side : sheet).append(content); };
+  shut.addEventListener('click', () => sheet.close());
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); }); // the backdrop
+  sheet.addEventListener('close', () => { sheet.style.transform = ''; settle(); });
+  beside.addEventListener('change', () => { if (sheet.open) sheet.close(); else settle(); });
+  pullDown(sheet);
+  settle();
+  return {
+    content, sheet,
+    open() { sheet.append(content); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; },
+    close() { sheet.close(); },
+  };
+}
+
+/** Pulling a sheet down with a finger closes it, once it's scrolled to its top. */
+function pullDown(sheet) {
+  let from = null, by = 0;
+  sheet.addEventListener('touchstart', (e) => {
+    from = matchMedia('(max-width: 899px)').matches && e.touches.length === 1 && sheet.scrollTop <= 0 ? e.touches[0].clientY : null;
+    by = 0;
+  }, { passive: true });
+  sheet.addEventListener('touchmove', (e) => {
+    if (from === null) return;
+    by = e.touches[0].clientY - from;
+    if (by < 0 || sheet.scrollTop > 0) { from = null; by = 0; }
+    sheet.style.transform = by > 0 ? `translateY(${by}px)` : '';
+  }, { passive: true });
+  for (const end of ['touchend', 'touchcancel']) sheet.addEventListener(end, () => { from = null; if (by > 90) sheet.close(); else sheet.style.transform = ''; });
+}
+
+/** The up and down arrows move through a list's rows, taking the details along where they're beside it. */
+export function arrowKeys(list) {
+  list.addEventListener('keydown', (e) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    const names = [...list.querySelectorAll('.pg-open')];
+    const at = names.indexOf(document.activeElement);
+    const next = step && at >= 0 && names[at + step];
+    if (!next) return;
+    e.preventDefault();
+    next.focus();
+    if (beside.matches) next.click();
+  });
+}
+
+/** Phones keep the filters behind a button, which says how many are on. */
+export function filterButton(button, filters) {
+  const search = button.parentElement.querySelector('input[type=search]');
+  if (search && matchMedia('(max-width: 899px)').matches) search.placeholder = 'Search';
+  button.addEventListener('click', () => { button.setAttribute('aria-expanded', String(filters.classList.toggle('open'))); });
+  return (n) => { button.replaceChildren('Filter', ...(n ? [el('span', { class: 'n' }, String(n))] : [])); };
+}
+
+/**
+ * A shop's or site's picture. `width` asks Shopify for a copy that size; if that's refused the
+ * original is tried, and if nothing loads `text` stands in for it.
+ */
+export function picture(src, cls, { alt = '', width = 0, text = '' } = {}) {
+  const blank = () => el('span', { class: cls, 'aria-hidden': text ? null : 'true' }, text);
+  if (!src) return blank();
+  const full = src.replace(/^https?:\/\/imgur\.com\//, 'https://i.imgur.com/'); // imgur's page links aren't images
+  let first = full;
+  if (width && /cdn\.shopify\.com|\/cdn\/shop\//.test(full)) {
+    const u = new URL(full);
+    u.searchParams.set('width', width);
+    first = u.href;
+  }
+  const img = el('img', { class: cls, alt, loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer', src: first });
+  img.addEventListener('error', () => { if (img.src !== full && first !== full) { first = full; img.src = full; } else img.replaceWith(blank()); });
+  return img;
+}
