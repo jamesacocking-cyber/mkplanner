@@ -594,7 +594,7 @@ async function main() {
   load();
   const rate = swFx?.rates?.USD ?? (gbFx?.perAUD?.USD ? 1 / gbFx.perAUD.USD : null);
   $('fxNote').textContent = rate
-    ? `All prices are in AUD. US dollar prices are converted at 1 USD = ${rate.toFixed(4)} AUD (European Central Bank), so a card charge will differ slightly. Shipping and GST are not included unless you add them under Extras.`
+    ? `All prices are in AUD. US dollar prices are converted at 1 USD = ${rate.toFixed(4)} AUD (European Central Bank), so a card charge will differ slightly. Shipping, and any GST an overseas shop adds, aren't included unless you add them under Extras.`
     : 'All prices are in AUD.';
   wire();
   renderAll();

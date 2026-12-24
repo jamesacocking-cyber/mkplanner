@@ -278,8 +278,10 @@ function shopStatus() {
     ? `${s.name} couldn't be read on the last check (${s.error ?? 'unknown error'}), so its listings are from ${s.checkedAt ? fmtWhen(s.checkedAt) : 'an earlier check'}.`
     : null).filter(Boolean);
   const rates = data.fx?.rates;
+  const names = { USD: 'US dollars', SGD: 'Singapore dollars' };
+  const foreign = Object.values(data.shops ?? {}).filter((s) => s.currency !== 'AUD').map((s) => `${s.name} (${names[s.currency] ?? s.currency})`);
   const fxText = rates
-    ? `Prices are in Australian dollars: Keebz N Cables, Cafege and SwitchKeys charge in AUD; UniKeys and Milktooth (US dollars)${rates.SGD ? ' and Ktechs (Singapore dollars)' : ''} are converted at 1 USD = ${rates.USD.toFixed(4)} AUD${rates.SGD ? ` and 1 SGD = ${rates.SGD.toFixed(4)} AUD` : ''} (${data.fx.source}, ${fmtDate(data.fx.date)}), so a card charge will differ slightly. Hover a price to see the shop's own.`
+    ? `Prices are in Australian dollars, as the shops charge Australians. ${foreign.length ? `${new Intl.ListFormat('en-AU').format(foreign)} ${foreign.length > 1 ? 'are' : 'is'} converted at 1 USD = ${rates.USD.toFixed(4)} AUD${rates.SGD ? ` and 1 SGD = ${rates.SGD.toFixed(4)} AUD` : ''} (${data.fx.source}, ${fmtDate(data.fx.date)}), so a card charge will differ slightly. Hover a price to see the shop's own.` : ''}`
     : 'Foreign prices are shown in their own currency until the first exchange rate is fetched.';
   $('fx').textContent = [fxText, ...parts].join(' ');
 }

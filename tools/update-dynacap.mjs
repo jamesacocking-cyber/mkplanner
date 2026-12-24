@@ -7,7 +7,7 @@
 //     straight to the right file. Read from app.js with regular expressions (never run).
 //   - DynaCap parts, DynaCap plates and EC PCBs, with prices and stock, from the shops DynaCap
 //     lists as retailers (dynacap.io/retailers) plus shops that sell Cipulot's EC PCBs. All are
-//     Shopify, so /products.json gives every product with each variant's price and stock flag.
+//     Shopify, so /products.json gives every product with each variant's price in Australia and stock flag.
 //   - AUD exchange rates (European Central Bank, via frankfurter.dev).
 //
 // Runs on GitHub's runners (.github/workflows/dynacap.yml): the shops are blocked in Claude's
@@ -16,14 +16,15 @@
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { classify } from '../src/dynacap-lib.js';
+import { inAustralia, feedCurrency } from './shopify.mjs';
 
 const OUT = new URL('../data/dynacap/dynacap.json', import.meta.url);
-const UA = 'mkplanner-dynacap/1.0 (personal build planner; github.com/jamesacocking-cyber/mkplanner)';
+const UA = 'ec-parts-tracker (personal, every few hours)';
 const PLATE_MAKER = 'https://raw.githubusercontent.com/Cipulot/cipulot_ec-plate-maker/main';
 export const DXF_BASE = 'https://raw.githubusercontent.com/Cipulot';
 
-// region: where it ships from. dynacapOnly: the whole feed is DynaCap, so a part without the
-// brand in its title still counts.
+// country: where it ships from. currency: the shop's own; some charge Australians in Australian dollars, so each
+// listing is saved with the currency the shop gave.
 export const SHOPS = [
   { id: 'keebzncables', name: 'Keebz N Cables', url: 'https://www.keebzncables.com', country: 'AU', currency: 'AUD' },
   { id: 'dailyclack', name: 'Daily Clack', url: 'https://dailyclack.com', country: 'AU', currency: 'AUD' },
@@ -57,7 +58,7 @@ async function get(url, accept = 'application/json') {
 async function shopifyAll(shop) {
   const products = [];
   for (let page = 1; page <= 60; page++) {
-    const { products: batch } = JSON.parse(await get(`${shop.url}/products.json?limit=250&page=${page}`));
+    const { products: batch } = JSON.parse(await get(inAustralia(`${shop.url}/products.json?limit=250&page=${page}`)));
     if (!batch?.length) break;
     products.push(...batch);
     if (batch.length < 250) break;
@@ -171,15 +172,16 @@ async function main() {
     if (offline) { items.push(...prevItems); shops.push({ ...info, ...(previous?.shops?.find((s) => s.id === shop.id) ?? {}) }); continue; }
     try {
       const products = await shopifyAll(shop);
-      const found = products.flatMap((p) => listingsOf(shop, p));
+      const currency = await feedCurrency(shop, products, get);
+      const found = products.flatMap((p) => listingsOf({ ...shop, currency }, p));
       console.log(`${shop.name}: ${products.length} products, ${found.length} DynaCap/EC listings`);
       items.push(...found);
-      shops.push({ ...info, ok: true, products: products.length, listings: found.length, checkedAt: new Date().toISOString() });
+      shops.push({ ...info, currency, ok: true, products: products.length, listings: found.length, checkedAt: new Date().toISOString() });
     } catch (e) {
       console.warn(`${shop.name}: ${e.message}`);
       items.push(...prevItems.map((i) => ({ ...i, stale: true })));
       const prevShop = previous?.shops?.find((s) => s.id === shop.id);
-      shops.push({ ...info, ok: false, error: e.message.slice(0, 200), checkedAt: prevShop?.checkedAt ?? null });
+      shops.push({ ...info, currency: prevShop?.currency ?? shop.currency, ok: false, error: e.message.slice(0, 200), checkedAt: prevShop?.checkedAt ?? null });
     }
   }
 

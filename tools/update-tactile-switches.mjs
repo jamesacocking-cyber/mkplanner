@@ -22,12 +22,14 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inAustralia, feedCurrency } from './shopify.mjs';
 
 const OUT = fileURLToPath(new URL('../data/switches/tactile.json', import.meta.url));
 const OLD = fileURLToPath(new URL('../data/switches/unikeys-tactile.json', import.meta.url));
-const UA = 'mkplanner-switch-tracker (personal, every few hours)';
+const UA = 'switch-tracker (personal, every few hours)';
 
-// Shopify product prices are in the shop's own currency, whoever asks.
+// currency: the shop's own. The Shopify shops are read as Australia sees them, and some have Australian prices of
+// their own (UniKeys), so each listing is saved with the currency the shop gave.
 export const SHOPS = [
   { id: 'unikeys', name: 'UniKeys', url: 'https://unikeyboards.com', country: 'US', currency: 'USD', kind: 'shopify',
     feeds: ['/collections/tactile-switches', '/collections/keyboard-switches'], blog: '/blogs/unikeys-switch-reviews.atom' },
@@ -57,7 +59,7 @@ async function get(url, accept = 'text/html') {
 async function shopifyFeed(shop, path) {
   const products = [];
   for (let page = 1; page <= 40; page++) {
-    const { products: batch } = JSON.parse(await get(`${shop.url}${path}/products.json?limit=250&page=${page}`, 'application/json'));
+    const { products: batch } = JSON.parse(await get(inAustralia(`${shop.url}${path}/products.json?limit=250&page=${page}`), 'application/json'));
     if (!batch?.length) break;
     products.push(...batch);
     if (batch.length < 250) break;
@@ -472,13 +474,14 @@ async function readShopify(shop, previous, extras) {
     try { products.push(...await shopifyFeed(shop, f)); } catch (e) { lastError = e; console.warn(`  ${shop.name}: ${e.message}`); }
   }
   if (!products.length) throw lastError ?? new Error('empty catalogue');
+  const currency = await feedCurrency(shop, products, get);
   const seen = new Map();
-  for (const p of products) if (isTactileSwitch(p) && !seen.has(p.id)) seen.set(p.id, fromShopify(shop, p));
+  for (const p of products) if (isTactileSwitch(p) && !seen.has(p.id)) seen.set(p.id, fromShopify({ ...shop, currency }, p));
   const listings = [...seen.values()];
   const hadLive = (previous?.items ?? []).some((i) => i.shop === shop.id && !i.gone);
   if (!listings.length && hadLive) throw new Error('no tactile switches found: the shop layout may have changed');
   await readPages(listings, extras);
-  return { items: listings, listed: new Set(products.map((p) => `${shop.id}:${p.id}`)) };
+  return { items: listings, listed: new Set(products.map((p) => `${shop.id}:${p.id}`)), currency };
 }
 
 async function readMilktooth(shop, previous, extras) {
@@ -526,7 +529,7 @@ const stockLevel = (item, stock) => {
   return 'in';
 };
 
-// fresh: { [shopId]: { items, listed } | { error } } — a shop missing from fresh wasn't read.
+// fresh: { [shopId]: { items, listed, currency } | { error } } — a shop missing from fresh wasn't read.
 // extras: { ratings, videos, stock: Map<id, …>, posts, fx, skip }
 export function merge(previous, fresh, now = new Date(), extras = {}) {
   const today = now.toISOString().slice(0, 10);
@@ -547,7 +550,7 @@ export function merge(previous, fresh, now = new Date(), extras = {}) {
     const f = fresh[shop.id];
     const prevShop = prevItems.filter((i) => i.shop === shop.id);
     const was = previous?.shops?.[shop.id];
-    const info = { name: shop.name, url: shop.url, country: shop.country, currency: shop.currency };
+    const info = { name: shop.name, url: shop.url, country: shop.country, currency: f?.currency ?? was?.currency ?? shop.currency };
     if (!f || f.error) {
       // couldn't read the shop: keep what we had
       items.push(...prevShop);
