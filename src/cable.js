@@ -259,7 +259,10 @@ function contactStrip(points, surface) {
   points.forEach((p, i) => {
     const a = points[Math.max(0, i - 1)], b = points[Math.min(points.length - 1, i + 1)];
     const len = Math.hypot(b.x - a.x, b.z - a.z) || 1;
-    const y = surface(p), near = Math.max(0, 1 - (p.y - RADIUS - y) / 9);
+    const y = surface(p);
+    // none across the desk mat's edge, where the strip would stand on end
+    const level = [[-9, 0], [9, 0], [0, -9], [0, 9]].every(([dx, dz]) => surface({ x: p.x + dx, z: p.z + dz }) === y);
+    const near = level ? Math.max(0, 1 - (p.y - RADIUS - y) / 9) : 0;
     across.forEach(([d, s], k) => {
       pos.push(p.x - ((b.z - a.z) / len) * d, y + 0.03, p.z + ((b.x - a.x) / len) * d);
       col.push(0, 0, 0, 0.5 * s * near * near);
