@@ -33,12 +33,12 @@ export const sourceOf = (id) => SOURCES.find((s) => s.id === id);
 // Why a story might matter to James: his boards, what he buys and builds, and the things that
 // affect everyone in the hobby. `points` count in full for the title and half for the summary.
 export const TOPICS = [
-  { id: 'boards', label: 'Your boards', points: 5, re: /\bpangea\b|\bbowl keyboards?\b|\bneo ?65\w*|\bae ?boards?\b|\bconstellation\b/i, cased: /(?<!Super )\bBowl\b(?! of)/ }, // Bowl makes the Pangea
+  { id: 'boards', label: 'Your boards', points: 5, re: /\bpangea\b|\bbowl keyboards?\b|\bneo ?65\w*|\bae ?boards?\b|\bconstellation\b/i, cased: /(^|[^r] )Bowl\b(?! of)/ }, // Bowl makes the Pangea; not the Super Bowl
   { id: 'ec', label: 'EC', points: 4, re: /electro-?\s?capacitive|\btopre\b|\brealforce\b|\bhhkb\b(?! layout)|\bdynacap\b|\bmetapulse\b|\bcipulot\b/i, cased: /\bEC\b/ },
   { id: 'tactile', label: 'Tactile switches', points: 4, re: /\btactiles?\b|best-selling keyboard switches/i },
   { id: 'gmk', label: 'GMK, MTNU and DCS', points: 4, re: /\bGMK\b|\bMTNU\b|\bDCS\b|\bsignature plastics\b|\bpenguin belly/i },
   { id: 'safety', label: 'Security', points: 5, re: /\bmalware\b|\bvulnerabilit|\bsecurity (flaw|hole|issue|warning)|\bsoftware flaw\b|\bhacked\b|\bcompromised\b|\brecall(s|ed)?\b/i },
-  { id: 'industry', label: 'Shops and industry', points: 3, re: /\btariffs?\b|\bbankrupt|\binsolven|\bfinancial (trouble|difficult)|\brefunds?\b|\bclos(es|ing) (down|its doors|up shop)\b|\blast day (in|at|of)\b|\bshut(s|ting)? down\b|\bdiscontinued\b|\blead times?\b|\bburnout\b|(?<!dwarf )\bfactory\b|\bout of business\b|\bstill alive\b|\bceas(e[sd]?|ing) (operations|trading|production)\b/i },
+  { id: 'industry', label: 'Shops and industry', points: 3, re: /\btariffs?\b|\bbankrupt|\binsolven|\bfinancial (trouble|difficult)|\brefunds?\b|\bclos(es|ing) (down|its doors|up shop)\b|\blast day (in|at|of)\b|\bshut(s|ting)? down\b|\bdiscontinued\b|\blead times?\b|\bburnout\b|\bfactory\b(?! artisan)|\bout of business\b|\bstill alive\b|\bceas(e[sd]?|ing) (operations|trading|production)\b/i },
   { id: 'switches', label: 'Switches', points: 2, re: /\bswitch(es)?\b/i },
   { id: 'size', label: 'TKL and 60%', points: 2, re: /\bTKL\b|\btenkeyless\b|\b60 ?%|\b80 ?%|\bneo ?(60|80)\w*/i },
   { id: 'makers', label: 'Makers you follow', points: 3, re: /\bqwertykeys\b|\bneo ?\d{2}\w*\b|\bmode (designs|envoy|prologue|sonnet)\b|\bgeon\b|\bswagkeys\b|\bkbdfans\b|\bomnitype\b|\bcannonkeys\b|\bnovelkeys\b|\bmilktooth\b|\bunikeys\b|\bkeebz ?n ?cables\b|\bswitchkeys\b|\boblotzky\b|\bmatt3o\b/i },
