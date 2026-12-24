@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T04:05:32.456Z",
+ "checkedAt": "2026-12-24T07:26:23.929Z",
  "seededOn": "2026-12-16",
  "count": 297,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T04:05:32.456Z",
+   "checkedAt": "2026-12-24T07:26:23.929Z",
    "count": 51
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T04:05:32.456Z",
+   "checkedAt": "2026-12-24T07:26:23.929Z",
    "count": 19
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T04:05:32.456Z",
+   "checkedAt": "2026-12-24T07:26:23.929Z",
    "count": 5
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T04:05:32.456Z",
+   "checkedAt": "2026-12-24T07:26:23.929Z",
    "count": 11
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T04:05:32.456Z",
+   "checkedAt": "2026-12-24T07:26:23.929Z",
    "count": 71
   },
   "milktooth": {
@@ -76,7 +76,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T04:05:32.456Z",
+   "checkedAt": "2026-12-24T07:26:23.929Z",
    "count": 140
   }
  },
@@ -8199,7 +8199,7 @@
    "vendor": "F-ROW",
    "url": "https://www.keebzncables.com/products/f-row-hollow-tips-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSC00989.jpg?v=1790666756",
-   "price": 18.93,
+   "price": 18.94,
    "currency": "AUD",
    "pack": 35,
    "available": true,
@@ -9352,7 +9352,7 @@
    "vendor": "Wingtree",
    "url": "https://www.keebzncables.com/products/wingtree-golden-apple-v2-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/Capture_67e48d67-2f3e-4202-9897-2d87caf14003.jpg?v=1781174794",
-   "price": 4.16,
+   "price": 4.17,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -10794,9 +10794,9 @@
    "vendor": "Gateron",
    "url": "https://www.keebzncables.com/products/gateron-full-pom-smoothie-chocolate-tactile-switches",
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/Gateron_Pom_Chocolate_Smoothie_Product_WEB-1.jpg?v=1768547449",
-   "price": 4.16,
+   "price": 37.5,
    "currency": "AUD",
-   "pack": 10,
+   "pack": 90,
    "available": true,
    "preorder": false,
    "publishedAt": "2025-11-11T19:32:45+08:00",
@@ -10889,7 +10889,7 @@
    "price": 4.2,
    "currency": "USD",
    "pack": 10,
-   "available": true,
+   "available": false,
    "preorder": false,
    "publishedAt": "2025-11-08T00:58:31-05:00",
    "specs": {
@@ -10936,8 +10936,8 @@
    },
    "writeup": null,
    "stock": {
-    "level": "low",
-    "qty": 1
+    "level": "out",
+    "qty": 0
    },
    "stockLog": [
     {
@@ -10949,6 +10949,11 @@
      "at": "2026-12-19T21",
      "level": "low",
      "qty": 1
+    },
+    {
+     "at": "2026-12-24T07",
+     "level": "out",
+     "qty": 0
     }
    ],
    "firstSeen": "2026-12-16"
