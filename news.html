@@ -8,47 +8,50 @@
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
   <link rel="stylesheet" href="src/skin.css">
-  <link rel="stylesheet" href="src/news.css">
   <link rel="stylesheet" href="src/nav.css">
+  <link rel="stylesheet" href="src/page.css">
+  <link rel="stylesheet" href="src/news.css">
   <script src="src/nav.js"></script>
 </head>
 <body>
   <div class="wrap filling">
-    <div class="top">
-      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Keyboard news</span></h1>
+    <header class="pg-head">
+      <h1>Keyboard news</h1>
+      <p class="pg-stats" id="summary"></p>
+      <p class="pg-when"><span id="checked"></span><span class="clock"></span></p>
       <button id="theme" class="theme-toggle" type="button"></button>
-    </div>
-    <p class="pagetitle" aria-hidden="true">Keyboard news</p>
-    <p class="summary" id="summary">Loading…</p>
+    </header>
     <div id="controls" hidden>
-      <div class="controls">
+      <div class="pg-bar">
         <div class="seg" id="view" role="group" aria-label="Which stories">
-          <button type="button" data-view="you">For you</button><button type="button" data-view="all">Everything</button>
+          <button type="button" data-view="you">For you</button>
+          <button type="button" data-view="all">Everything</button>
         </div>
         <input id="q" type="search" placeholder="Search news…" aria-label="Search news" autocomplete="off" spellcheck="false">
       </div>
-      <div class="weightbar">
-        <span class="lab">Topic</span>
-        <div class="wbtns" id="topics" role="group" aria-label="Topics"></div>
-      </div>
+      <div class="nw-topics" id="topics" role="group" aria-label="Topics"></div>
     </div>
-    <section id="first" hidden>
-      <h2 class="section">Read first</h2>
-      <div class="firsts" id="first-list"></div>
-    </section>
-    <section id="latest">
-      <h2 class="section" id="latest-title">Latest for you</h2>
-      <div class="grid" id="grid"></div>
-      <button type="button" class="btn" id="more" hidden>Show more</button>
-    </section>
-    <section id="picks" hidden>
-      <h2 class="section">Longer reads</h2>
-      <div class="grid" id="picks-list"></div>
-    </section>
-    <footer>
-      “For you” favours your boards, tactile switches, EC, GMK, MTNU and DCS keycaps, TKL and 60% boards, the makers on your other pages, and security or shop trouble. It plays down magnetic gaming boards, artisans, low profile and split boards.
-      Group buys, interest checks, pre-orders, raffles and sales are left out; open group buys are on the <a href="groupbuys.html">group buy tracker</a>.
-      Gathered twice a day by <a href="https://github.com/jamesacocking-cyber/mkplanner/actions/workflows/news.yml">a GitHub Action</a> from <span id="sources">keyboard sites.</span>
+    <div class="nw">
+      <main>
+        <section class="nw-top" id="first" aria-label="Read first" hidden></section>
+        <section id="latest">
+          <h2 class="pg-group" id="latest-title"></h2>
+          <div class="nw-list" id="grid"></div>
+          <button type="button" class="pg-chip big" id="more" hidden>Show more</button>
+        </section>
+      </main>
+      <aside class="nw-reads" id="picks" aria-labelledby="picks-title" hidden>
+        <h2 class="pg-group" id="picks-title">Longer reads</h2>
+        <div id="picks-list"></div>
+      </aside>
+    </div>
+    <footer class="pg-about">
+      <details>
+        <summary>About this page</summary>
+        <p>“For you” favours your boards, tactile switches, EC, GMK, MTNU and DCS keycaps, TKL and 60% boards, the makers on your other pages, and security or shop trouble. It plays down magnetic gaming boards, artisans, low profile and split boards.
+        Group buys, interest checks, pre-orders, raffles and sales are left out; open group buys are on the <a href="groupbuys.html">group buy tracker</a>. It keeps the last four months.</p>
+        <p>Gathered twice a day by <a href="https://github.com/jamesacocking-cyber/mkplanner/actions/workflows/news.yml">a GitHub Action</a> from <span id="sources">keyboard sites.</span></p>
+      </details>
     </footer>
   </div>
   <script src="src/theme.js"></script>

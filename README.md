@@ -4,7 +4,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 
 - **3D keycap viewer** (`viewer.html`): preview GMK keycap sets on my own keyboards in 3D.
 - **Wallpaper creator** (`wallpaper.html`): make desktop and phone wallpapers from photos of my boards. See [Wallpaper creator](#wallpaper-creator).
-- **New tactile switches at UniKeys** (`switches.html`): every tactile switch UniKeys sells, newest first, with an overview, specs, price and a link. See [Switch tracker](#switch-tracker).
+- **Tactile switches** (`switches.html`): every tactile switch at six shops, the new ones first, with specs, prices in AUD, stock and sound tests to compare. See [New Tactile Switches](#new-tactile-switches-switch-tracker).
 - **EC builder** (`ec.html`, was `dynacap.html`): pick DynaCap or MetaPulse, then for one of my boards or any board I search for, whether there's a plate file for that system, how many housings it needs, which EC PCB fits and where it's in stock, and the cost of the parts, plate and PCB in AUD. See [EC builder](#ec-builder).
 - **Keyboard news** (`news.html`): news, reviews and commentary outside of group buys, with what's relevant to me first. See [Keyboard news](#keyboard-news).
 - **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with estimated closing times in Sydney, prices in AUD, where to buy, the organiser's latest update and a calendar of opening and closing days you can subscribe to on your phone. See [Group buy tracker](#group-buy-tracker).
@@ -133,11 +133,18 @@ Shopify shops can charge each country its own price, and GitHub's computers are 
 
 For each tactile switch it pulls specs out of the description (forces, travel, stem, housings, spring, pins; weight variants such as "42g / 55g" become the bottom-out force), the pack size (from the title, the options or the description), writes a short overview, then reads the product page for its star rating (JSON-LD, Judge.me or Loox), YouTube reviews and sound tests, and **stock**: an exact count where the page prints one ("Only 4 left", "23 in stock", or `inventory_quantity` in the page's product JSON), otherwise in stock, low, pre-order, backorder or sold out. Each listing keeps a short `stockLog` of changes so the page can show stock going down. Some shops give the pack size only on the product page (Ktechs' "1 Qty = 10 switches"), so it is read there when the feed doesn't say. A listing with no pack size anywhere has no price per switch: the planner says so instead of counting the pack as one switch. Milktooth pages that aren't tactile switches are remembered in `skip.milktooth`, so later runs only re-read the tactiles and new products. A shop that can't be read keeps its previous listings (the page marks it with ⚠). It also matches UniKeys' own switch review blog posts, and gets USD and SGD → AUD rates (ECB via frankfurter.dev, kept until one moves 0.5%).
 
-`src/switch-groups.js` puts the same switch at different shops on one card (by the distinctive words of its name, ignoring makers and collab partners) and is shared by the tracker, the build planner (cheapest shop) and the hub. "New" means the earliest shop published it in the last 45 days (Milktooth gives no date, so the day the tracker first saw it, after its first check).
+`src/switch-groups.js` puts the same switch at different shops on one row (by the distinctive words of its name, ignoring makers and collab partners) and is shared by the tracker, the build planner (cheapest shop) and the hub. "New" means the earliest shop published it in the last 45 days (Milktooth gives no date, so the day the tracker first saw it, after its first check).
 
-The page groups bottom-out forces into Milktooth-style weight tiers (`src/weights.js`) and shows medium, medium-heavy and heavy by default; shop buttons pick which shops to include.
+The page (`src/switches.js`, in the shared [page layout](#page-layout)) is a list with one switch to a row: photo, bottom-out force and travel, the cheapest price per switch, how many shops have it, its rating and a ▶ button for its sound test. The column headings sort it. It's in up to four groups:
 
-**Sound tests** live on the tracker too: every video on a card (from the shop listings, plus hand-picked ones in `data/switches/videos.json`, matched to a card by switch name) has a Compare button that puts it on a bench of up to four YouTube players at the top of the page (`src/sound-bench.js`). One plays at a time, keys 1–4 play a slot and 0 pauses, "Keep the time" starts the next video where the last one was, and the bench is saved in the page link (`?v=`). "Has a sound test" filters the cards. The old `sounds.html` only redirects here.
+- **New**: listed in the last 45 days, whatever the weight. A coloured dot marks my weights.
+- **At your weights**: the rest at the chosen bottom-out weights, in Milktooth's wording (`src/weights.js`): medium, medium-heavy and heavy unless others are picked.
+- **At other weights**: only while searching, so a search always looks through every switch.
+- **Delisted**: only with "Delisted too" on.
+
+The details have the shops with their price, stock and how it moved, the specs, what the listing says and the videos. Shops can be left out under "All 6 shops".
+
+**Sound tests** live on the tracker too: ▶ on a row, or a button in the details, puts a switch's videos (from the shop listings, plus hand-picked ones in `data/switches/videos.json`, matched by switch name) on a bench of up to four YouTube players at the top of the page (`src/sound-bench.js`). One plays at a time, keys 1–4 play a slot and 0 pauses, "Keep the time" starts the next video where the last one was, and the bench is saved in the page link (`?v=`). "Has a sound test" filters the list. The old `sounds.html` only redirects here.
 
 `.github/workflows/tactile-switches.yml` runs it every 3 hours, on every push to the default branch, and on demand (Actions → Tactile switches → Run workflow). It commits the data when something changed and, if GitHub Pages is set to deploy from GitHub Actions, publishes the site.
 
@@ -212,7 +219,8 @@ The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `
 - **Sources** (`SOURCES` in `src/news-lib.js`): the feeds of KBD.news, Alexotos, ThereminGoat, proto[Typist], matt3o, Snacks & Clacks, Tom's Hardware, PC Gamer, TechRadar, Hackaday, Green Keys, Keyboard Treehouse, the Good Keyboard Friends podcast and Keyboard Newswire (a roundup with some Reddit threads in it; Reddit itself has no feeds any more), the KeebTalk and Geekhack forums, Keebpedia's news page, and Hacker News stories with over 40 points. Only the headline, a short extract, the picture's address and the link are saved.
 - **What is left out**: sites that post far more than I'd read (`forYou`) only get in with stories that are "For you". A forum thread has to touch on one of the topics, and a question has to be "For you". The Action's log lists everything it left out, with its points.
 - **For you**: each story gets points for the topics it mentions (`TOPICS`: my boards, EC, tactiles, GMK/MTNU/DCS, security, shops and industry, makers, TKL and 60%…), in full for the title and half for the extract, and loses some for magnetic gaming boards, artisans, low profile and split boards. Three points or more is "For you". **Read first** is the most relevant of the last three weeks, newer ones favoured.
-- **Longer reads**: hand-picked in `data/news/picks.json`, each with why it's relevant.
+- **The page** (in the shared [page layout](#page-layout)): the most relevant story large with two more beside it, then the rest as headline rows, newest first, with the source, day and topic under each. Topics are on one line, which phones swipe through. Searching, picking a topic or **Everything** shows rows only.
+- **Longer reads**, beside the news (under it on phones): hand-picked in `data/news/picks.json`, each with why it's relevant.
 - "New" marks stories gathered since the last visit (saved in this browser).
 
 `.github/workflows/news.yml` runs `tools/update-news.mjs` twice a day and keeps four months of stories. A site that can't be read keeps its earlier stories and is named in the footer. `node tools/test-news.mjs` checks the logic.
@@ -243,6 +251,16 @@ The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `
 - **Colour**: a palette is pulled from the first photo; pick its accent. Grades (vivid, faded film, warm, cool, black and white, duotone), vignette and grain.
 - **Text**: title and second line in Helvetica, the GMK legend font (OpenCherry) or monospace.
 - Drag the preview to move a photo inside its frame; scroll or pinch to zoom. **Download** saves a PNG or JPEG at full size; on a phone *Save to Photos…* opens the share sheet.
+
+## Build planner
+
+`planner.html` (`src/planner.js`, `src/planner.css`) adds up what a build costs in AUD: a board, switches, stabilisers and extras. No keycaps.
+
+- **Boards** are cards for the keyboard group buys that are open or opening (never pre-orders), closing soonest first, with the price of a complete kit. The plates, PCBs and other parts a kit makes you choose are chips under them. Prices come from `data/planner/board-prices.json`, checked by hand; a board that isn't in it yet shows what its shops list, with a warning. Any other board can be added with typed prices.
+- **Switches** are the in-stock tactiles from the switch tracker, heaviest bottom-out first, at the cheapest shop. Whole packs are counted for the keys plus spares. The search looks past the weight filter.
+- **Stabilisers** and their AUD prices are in `data/planner/parts.js`.
+- **The parts list** and its total stay beside the choices from 1,280 px wide. Below that the total is in a bar at the bottom of the window, and its button opens the list in a sheet. Ticking a part off counts it as bought.
+- **Builds** are saved in this browser (`mkplanner-builds`). **Copy link** puts the whole build after the address (`#b=`), and opening one adds it as a copy. `planner.html?board=<id>` opens the build with that board, or starts one: the group buy page uses it.
 
 ## EC builder
 

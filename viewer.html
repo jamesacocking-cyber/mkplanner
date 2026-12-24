@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#e7e7e4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
   <title>mkplanner – keycap set visualiser</title>
-  <meta name="claude:search" content="An interactive 3D keyboard viewer for previewing nine keycap sets on three mechanical keyboards (Bowl Pangea, Qwertykeys Neo65, AEBoards Constellation): GMK CYL Prussian Alert, Analog Dreams R3, Dualshot R2 (katakana, with accents), Tiramisu (with novelties), Striker R2 and Windbreaker, GMK MTNU Classic Beige and WoB (black), and Keykobo Ohm. Pick a keyboard, a set and its kits, case finishes, lighting, a home office desk scene and a pastel desk mat, then rotate the model or render a path-traced photo. Tabs of controls sit beside the 3D view, or under it on a phone, in light or dark mode. Also called a keycap previewer or keyboard configurator.">
+  <meta name="claude:search" content="An interactive 3D keyboard viewer for previewing nine keycap sets on three mechanical keyboards (Bowl Pangea, Qwertykeys Neo65, AEBoards Constellation): GMK CYL Prussian Alert, Analog Dreams R3, Dualshot R2 (katakana, with accents), Tiramisu (with novelties), Striker R2 and Windbreaker, GMK MTNU Classic Beige and WoB (black), and Keykobo Ohm. Pick a keyboard, a set and its kits, case finishes, lighting, a home office desk scene, a pastel desk mat and a USB cable, then rotate the model or render a path-traced photo. Tabs of controls sit beside the 3D view, or under it on a phone, in light or dark mode. Also called a keycap previewer or keyboard configurator.">
   <script>
     // Apply the saved or system theme before the page paints
     (() => {
@@ -74,6 +74,7 @@
       </div>
       <div class="palette-head" id="deskmat-label">Desk mat (900 × 450 mm)</div>
       <div class="mats" id="deskmats" role="group" aria-labelledby="deskmat-label"></div>
+      <label>USB cable <select id="cable"></select></label>
     </section>
     <section class="pane" id="pane-details" role="tabpanel" aria-labelledby="tab-details" hidden>
       <div class="note" id="set-notes"></div>

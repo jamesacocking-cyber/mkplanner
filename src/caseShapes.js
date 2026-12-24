@@ -364,6 +364,9 @@ export function caseDesign(board, finish = {}) {
           { x: 15.25, y: 5.25, w: 3, h: 1, cluster: 'nav' },
           { x: 18.5, y: 1.25, w: 4, h: 5, cluster: 'numpad' },
         ],
+        // The port, measured on Bowl's render of the case from behind and below: a pocket in the
+        // belly's back cove, in the middle of the board
+        usb: { fromBackMm: 17.5, y: -17.95, pocket: { widthMm: 14.2, heightMm: 8.1, radiusMm: 3.6, material: 'bottomCase' } },
         materials: pangeaMaterials(finish),
       };
     case 'neo65':
@@ -408,6 +411,9 @@ export function caseDesign(board, finish = {}) {
           ],
           feetHeightMm: 1.6,
         },
+        // The port, measured on Qwertykeys' photo of the case standing on end: a pocket in the
+        // middle of the belly's back facet
+        usb: { fromBackMm: 9, y: -16.5, pocket: { widthMm: 14, heightMm: 7.8, radiusMm: 2.4, material: 'case' } },
         materials: {
           // Cerakote FX-112 Anthracite over black: a dark, faintly cool metal that goes from near
           // black to silver as it turns to the light, matched to Cerakote's photos of the finish
@@ -425,6 +431,7 @@ export function caseDesign(board, finish = {}) {
           parts: { top: 'pc', bottom: 'pc', accents: 'accent', weight: 'brass', plate: 'plate' },
           internals: { x0: -154.9, x1: 154.9, z0: -50.1, z1: 50.1 }, // plate outline from the CAD
         },
+        usb: { fromBackMm: 0.3, y: -3.3 }, // the opening is in the CAD, through a 7.4 mm wall
         materials: {
           pc: semiFrostedPC(0xf3f6f8),
           brass: metal(BRASS, 0.26),

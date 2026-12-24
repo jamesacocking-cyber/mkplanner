@@ -269,6 +269,24 @@ export function contactShadow(w, d, { spread = 26, strength = 0.5, round = false
   return m;
 }
 
+/** The twisted shielding inside a clear cable: soft grey streaks. One tile is one turn of the twist. */
+export function cableTwist() {
+  const W = 256, H = 128;
+  const [c, g] = canvas2d(W, H);
+  const img = g.createImageData(W, H);
+  const wave = (turns) => Math.sin(turns * 2 * Math.PI);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const u = x / W, v = y / H, p = v - u; // every streak is a whole number of turns, so it tiles
+    const strands = 0.5 * wave(4 * p) + 0.3 * wave(7 * p + 0.12 * wave(2 * u)) + 0.35 * wave(11 * p + 0.2 * wave(u + v));
+    const shade = Math.max(0, strands + 0.1 + 0.25 * wave(2 * u + 0.3)) ** 1.3;
+    const k = 1 - 0.22 * Math.min(1, shade), o = (y * W + x) * 4;
+    img.data[o] = 246 * k; img.data[o + 1] = 244 * k; img.data[o + 2] = 247 * k;
+    img.data[o + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  return finish(c, { repeat: true });
+}
+
 /** Light pool on the studio's seamless floor: brightest at the board, falling to `edge`. */
 export function lightPoolTexture(edge, radiusShare) {
   const S = 1024;

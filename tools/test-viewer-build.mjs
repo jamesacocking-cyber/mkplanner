@@ -4,7 +4,7 @@ import { readBuild, buildQuery } from '../src/viewerBuild.js';
 
 const read = (q, stored = null) => readBuild(new URLSearchParams(q), stored);
 const state = {
-  boardId: 'constellation', setId: 'analog-dreams-r3', scene: 'oak', deskmat: 'mint', lighting: 'daylight', legends: false,
+  boardId: 'constellation', setId: 'analog-dreams-r3', scene: 'oak', deskmat: 'mint', cable: 'none', lighting: 'daylight', legends: false,
   finish: { accent: 'red', plate: 'blue' }, kits: { accent: 'pink' },
 };
 
@@ -13,7 +13,7 @@ const link = buildQuery(state).toString();
 const back = read(link);
 assert.equal(back.board, 'constellation');
 assert.equal(back.set, 'analog-dreams-r3');
-assert.deepEqual([back.scene, back.mat, back.light, back.legends], ['oak', 'mint', 'daylight', false]);
+assert.deepEqual([back.scene, back.mat, back.cable, back.light, back.legends], ['oak', 'mint', 'none', 'daylight', false]);
 assert.deepEqual(back.finish.constellation, { accent: 'red', plate: 'blue' });
 assert.deepEqual(back.kits['analog-dreams-r3'], { accent: 'pink' });
 
