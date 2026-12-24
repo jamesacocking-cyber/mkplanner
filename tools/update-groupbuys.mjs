@@ -382,7 +382,7 @@ export function shopRecords(shop, products, now = new Date()) {
       ...dates, eta: post.eta, image: p.images?.[0]?.src ?? null,
       postedAt: day(p.published_at),
       listing: { shop: shop.name, region: shop.region, url: `${shop.url}/products/${p.handle}`,
-        price, currency: shop.currency, base, end: dates.end, available, read: true },
+        price, currency: shop.currency, base, end: dates.end, available, read: 'feed' },
     });
   }
   return out;
@@ -577,13 +577,16 @@ export function mergeRecords(items, records, readSources, now = new Date()) {
 
 // Trackers give the price Americans or Europeans see, often for a set's cheapest add-on, and sometimes in the wrong
 // currency. So the page a listed buy links to at a shop whose feed hasn't given its price is asked what it charges
-// Australians, and when it closes. A page that can't be read keeps the last price it gave.
+// Australians, and when it closes. A page that can't be read keeps what it last gave. listing.read says where a
+// shop's own price came from: 'feed' or 'page'.
 export async function readShopPages(items, previous, fetchText, pause = 1000) {
-  const last = new Map(previous.flatMap((i) => i.listings ?? []).filter((l) => l.read).map((l) => [l.url, l]));
+  const before = new Map(previous.map((i) => [i.id, i]));
   for (const item of items) {
     const listings = [];
+    const parts = [];
     for (const l of item.listings ?? []) {
-      const [, shop, handle] = (!l.read && l.url?.match(/^(https:\/\/[^/]+)\/(?:.*\/)?products\/([^/?#]+)/)) || [];
+      if (l.source === 'checked') continue; // withChecked() adds these again
+      const [, shop, handle] = (l.read !== 'feed' && l.url?.match(/^(https:\/\/[^/]+)\/(?:.*\/)?products\/([^/?#]+)/)) || [];
       if (!handle) { listings.push(l); continue; }
       try {
         const { product } = JSON.parse(await fetchText(inAustralia(`${shop}/products/${handle}.json`), 'application/json'));
@@ -592,16 +595,19 @@ export async function readShopPages(items, previous, fetchText, pause = 1000) {
         const currency = product.variants[0]?.price_currency;
         if (price && !currency) throw new Error('its price has no currency');
         const post = parseFirstPost(htmlToText(product.body_html), new Date(product.published_at));
-        listings.push({ ...l, ...(price && { price, currency, base }), end: l.end ?? nearEnd(saneDates(post.start, post.end).end, item), read: true });
-        if (price && item.category === 'keyboards') item.parts = [...(item.parts ?? []), ...kitParts(product, { name: l.shop, region: l.region, url: shop, currency }, price).map((x) => ({ ...x, source: 'page' }))];
+        listings.push({ ...l, ...(price && { price, currency, base }), end: l.end ?? nearEnd(saneDates(post.start, post.end).end, item), read: 'page' });
+        if (price && item.category === 'keyboards') parts.push(...kitParts(product, { name: l.shop, region: l.region, url: shop, currency }, price));
       } catch (e) {
         console.warn(`  ${item.name} at ${l.shop}: ${e.message}`);
-        const was = last.get(l.url);
-        listings.push(was ? { ...l, price: was.price, currency: was.currency, base: was.base, read: true } : l);
+        const old = before.get(item.id);
+        const was = old?.listings?.find((x) => x.read && x.url === l.url);
+        listings.push(was ? { ...l, price: was.price, currency: was.currency, base: was.base, end: l.end ?? was.end, read: 'page' } : l);
+        parts.push(...(old?.parts ?? []).filter((x) => x.source === 'page' && x.shop === l.shop));
       }
       await sleep(pause);
     }
     if (item.listings) item.listings = listings;
+    if (parts.length) item.parts = [...(item.parts ?? []), ...parts.map((x) => ({ ...x, source: 'page' }))];
   }
 }
 
@@ -629,7 +635,7 @@ export function withChecked(item, sheet, fx) {
   const prices = listings.map(aud).filter(Boolean).sort((a, b) => a - b);
   const whole = sheet ? aud(sheet.kit) : prices.length >= 3 ? prices[Math.floor(prices.length / 2)] : null;
   listings = listings.map(({ part, ...l }) => {
-    const share = whole && l.price ? aud(l) / whole : 1;
+    const share = whole && l.price && aud(l) ? aud(l) / whole : 1;
     return share < 0.2 ? { ...l, price: null } : share < (sheet ? 0.85 : 0.5) ? { ...l, part: true } : l;
   });
   if (sheet) {
@@ -727,13 +733,12 @@ export function mergeTopic(prev, page, feedInfo, now = new Date()) {
 
 // ---------- main ----------
 
-const FX_CURRENCIES = ['USD', 'EUR', 'GBP', 'CAD', 'SGD', 'HKD', 'THB', 'CNY', 'KRW', 'JPY'];
 async function fetchFx(prev) {
   try {
-    const j = JSON.parse(await get(`https://api.frankfurter.dev/v1/latest?base=AUD&symbols=${FX_CURRENCIES}`, 'application/json'));
+    const j = JSON.parse(await get('https://api.frankfurter.dev/v1/latest?base=AUD', 'application/json'));
     if (j.rates?.USD) {
       // keep yesterday's rates unless the US dollar moved by more than 0.5%, so the file doesn't change every day
-      if (prev && FX_CURRENCIES.every((c) => prev.perAUD[c]) && Math.abs(j.rates.USD / prev.perAUD.USD - 1) < 0.005) return prev;
+      if (prev && Object.keys(j.rates).every((c) => prev.perAUD[c]) && Math.abs(j.rates.USD / prev.perAUD.USD - 1) < 0.005) return prev;
       return { perAUD: j.rates, date: j.date, source: 'European Central Bank via frankfurter.dev' };
     }
   } catch (e) { console.warn(`  fx: ${e.message}`); }

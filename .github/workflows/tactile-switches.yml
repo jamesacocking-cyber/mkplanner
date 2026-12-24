@@ -13,7 +13,7 @@ on:
     paths-ignore: ['data/switches/**']
 
 concurrency:
-  group: tactile-switches
+  group: tactile-switches-${{ github.ref_name }} # each branch waits only for its own runs
   cancel-in-progress: false
 
 jobs:

@@ -306,7 +306,7 @@ assert.deepEqual(productPrice(variants(['Black / WK', 0], ['Black / WKL', 0]), '
 // a shop's own price beats a tracker's copy of it, and its own closing date counts when it's near the buy's
 const rubrehose = { source: 'alexotos', category: 'keycaps', profile: 'GMK', name: 'GMK CYL Rubrehose R2', status: 'live', end: '2027-01-18',
   listings: [{ shop: 'KeebzNCables', region: 'AU', price: 41.67, currency: 'USD' }, { shop: 'KLC', region: 'KR', price: 50, currency: 'USD' }] };
-const own = (id, shop, price, end) => ({ source: `shop:${id}`, category: 'keycaps', profile: 'GMK', name: 'GMK Rubrehose R2', status: 'live', listing: { shop, region: null, price, currency: 'AUD', base: true, end, read: true } });
+const own = (id, shop, price, end) => ({ source: `shop:${id}`, category: 'keycaps', profile: 'GMK', name: 'GMK Rubrehose R2', status: 'live', listing: { shop, region: null, price, currency: 'AUD', base: true, end, read: 'feed' } });
 const [rh] = mergeRecords(new Map(), [rubrehose, own('knc', 'Keebz N Cables', 215, '2027-01-10'), own('klc', 'KLC', 240, '2026-01-10')], new Set(['alexotos', 'shop:knc', 'shop:klc']), today).values();
 assert.deepEqual(rh.listings.map((l) => [l.shop, l.price, l.currency, l.base, l.end ?? null]), [['KeebzNCables', 215, 'AUD', true, '2027-01-10'], ['KLC', 240, 'AUD', true, null]]);
 // the pages of shops whose feed isn't read: what they charge Australians, whatever the tracker says
@@ -316,19 +316,21 @@ const pages = {
 };
 const fetched = [];
 const page2 = async (url) => { fetched.push(url); if (!pages[url]) throw new Error('HTTP 503'); return JSON.stringify({ product: { published_at: '2026-12-10', ...pages[url] } }); };
-const rin = () => ({ name: 'Rin60 R2', category: 'keyboards', end: '2027-01-02', listings: [
+const rin = () => ({ id: 'rin', name: 'Rin60 R2', category: 'keyboards', end: '2027-01-02', listings: [
   { shop: 'UniKeys', region: 'CA', url: 'https://unikeyboards.com/collections/gb/products/rin60?variant=1', price: 265, currency: 'CAD', end: null },
   { shop: 'Coffeekeys', region: 'EU', url: 'https://coffeekeys.eu/products/class60v2-plates', price: 240, currency: 'EUR' },
   { shop: 'Keybay', region: 'CA', url: 'https://keybay.tech/products/rin60', price: 255, currency: 'CAD' },
-  { shop: 'Toro Studio', region: 'AU', url: 'https://torokeeb.store/products/rin60', price: 420, currency: 'AUD', read: true },
+  { shop: 'Toro Studio', region: 'AU', url: 'https://torokeeb.store/products/rin60', price: 420, currency: 'AUD', read: 'feed' },
   { shop: 'GMK', region: 'DE', url: 'https://www.gmk.net/shop/en/rin60/gmk1', price: null },
+  { shop: 'Divinikey', region: 'US', url: 'https://divinikey.com/products/rin60', price: 460, currency: 'AUD', source: 'checked' },
 ] });
 const item1 = rin();
-await readShopPages([item1], [{ listings: [{ shop: 'Keybay', url: 'https://keybay.tech/products/rin60', price: 325, currency: 'AUD', read: true }] }], page2, 0);
-assert.deepEqual(item1.listings.map((l) => [l.shop, l.price, l.currency, l.end ?? null]), [['UniKeys', 415.02, 'AUD', '2026-12-31'], ['Coffeekeys', 240, 'EUR', null], ['Keybay', 325, 'AUD', null], ['Toro Studio', 420, 'AUD', null], ['GMK', null, undefined, null]],
+await readShopPages([item1], [{ id: 'rin', listings: [{ shop: 'Keybay', url: 'https://keybay.tech/products/rin60', price: 325, currency: 'AUD', end: '2026-12-30', read: 'page' }],
+  parts: [{ source: 'page', shop: 'Keybay', type: 'kit', price: 325, currency: 'AUD', available: true }, { source: 'page', shop: 'UniKeys', type: 'kit', price: 400, currency: 'AUD', available: true }] }], page2, 0);
+assert.deepEqual(item1.listings.map((l) => [l.shop, l.price, l.currency, l.end ?? null]), [['UniKeys', 415.02, 'AUD', '2026-12-31'], ['Coffeekeys', 240, 'EUR', null], ['Keybay', 325, 'AUD', '2026-12-30'], ['Toro Studio', 420, 'AUD', null], ['GMK', null, undefined, null]],
   'a page that only sells parts keeps the tracker’s price, and one that can’t be read its last price');
 assert.deepEqual(fetched.map((u) => new URL(u).hostname), ['unikeyboards.com', 'coffeekeys.eu', 'keybay.tech'], 'not the shops whose feed gave a price');
-assert.deepEqual(item1.parts.map((x) => [x.source, x.shop, x.type, x.price, x.currency, x.available]), [['page', 'UniKeys', 'kit', 415.02, 'AUD', true]]);
+assert.deepEqual(item1.parts.map((x) => [x.source, x.shop, x.type, x.price, x.currency, x.available]), [['page', 'UniKeys', 'kit', 415.02, 'AUD', true], ['page', 'Keybay', 'kit', 325, 'AUD', true]]);
 // hand-checked complete prices, and shops charging much less than one
 const rates = { perAUD: { USD: 0.65, EUR: 0.6, GBP: 0.5, SGD: 0.85, CAD: 0.93 } };
 const onibi = { category: 'keyboards', name: 'Ko-Onibi', kits: [], listings: [
@@ -342,6 +344,7 @@ assert.deepEqual(listed(done), ['Swagkeys 92*', 'Keybay 325*', 'Delta Key Co nul
 assert.deepEqual(withChecked(done, sheet, rates), done, 'the same when it’s done again');
 assert.deepEqual(listed(withChecked(done, undefined, rates)), ['Swagkeys 92*', 'Keybay 325', 'Delta Key Co null', 'KBDfans 279', 'Pantheon Keys 357'], 'unchecked: compared with the other shops');
 assert.equal(withChecked(done, undefined, rates).checked, undefined);
+assert.equal(withChecked({ ...onibi, listings: [{ shop: 'KeyPro', price: 900, currency: 'TWD' }] }, sheet, rates).listings[0].price, 900, 'kept when there’s no rate to compare it with');
 // what a card leads with
 const lead = (i, fx = rates) => { const x = priceOf(i, fx); return x && `${x.before}${x.price} ${x.currency}${x.after}`; };
 const partsApart = { kit: { price: 240, currency: 'USD', shop: 'KBDfans' }, choices: [
