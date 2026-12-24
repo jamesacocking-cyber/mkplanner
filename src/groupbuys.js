@@ -1,5 +1,5 @@
 // Renders data/groupbuys/groupbuys.json (written by tools/update-groupbuys.mjs).
-import { STATUSES, statusNow, toAUD, baseKit, isOceania, onTracker, closings, closing, clockTime, sydneyTime, sydneyToday } from './groupbuys-lib.js';
+import { STATUSES, statusNow, toAUD, money, baseKit, isOceania, onTracker, closings, closing, clockTime, sydneyTime, sydneyToday } from './groupbuys-lib.js';
 import { calendarEvents, monthWeeks, calendarMonths, googleLink } from './groupbuys-calendar.js';
 
 const $ = (id) => document.getElementById(id);
@@ -51,8 +51,6 @@ function el(tag, attrs = {}, ...kids) {
 }
 
 let fx = null;
-const SYMBOL = { USD: 'US$', EUR: '€', GBP: '£', CAD: 'C$', SGD: 'S$', CNY: '¥', KRW: '₩', AUD: 'A$' };
-const money = (n, cur) => `${SYMBOL[cur] ?? cur + ' '}${n % 1 ? n.toFixed(2) : n}`;
 const aud = (k) => toAUD(k.price, k.currency, fx);
 const audText = (k) => { const a = aud(k); return a == null ? money(k.price, k.currency) : `A$${Math.round(a)}`; };
 
@@ -314,7 +312,7 @@ async function main() {
     + `Pre-orders, and buys that have closed or are in production or shipping, aren’t listed. Checked ${fmt(data.checkedAt.slice(0, 10))}.`;
   sourcesNote(data);
   $('fx').textContent = fx?.perAUD
-    ? `Prices are converted to Australian dollars at the European Central Bank's rate for ${fmt(fx.date)} (1 AUD = ${fx.perAUD.USD.toFixed(4)} USD = ${fx.perAUD.EUR.toFixed(4)} EUR), before shipping, GST and card fees.`
+    ? `Prices are what shops charge Australians, where they say. Those in other currencies are converted at the European Central Bank's rate for ${fmt(fx.date)} (1 AUD = ${fx.perAUD.USD.toFixed(4)} USD = ${fx.perAUD.EUR.toFixed(4)} EUR), before shipping, card fees and any GST an overseas shop adds.`
     : 'Prices are in the currency the thread gives until the first exchange rate is fetched.';
   kindButtons(data);
   $('controls').hidden = false;

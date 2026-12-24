@@ -21,6 +21,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseTitle, parseDates, parseKits, statusHint, viewerSetFor, layoutOf, inScope, matchKey, cleanName, currencyOf, onTracker } from '../src/groupbuys-lib.js';
 import { toICS, calendarFiles } from '../src/groupbuys-calendar.js';
+import { inAustralia, feedCurrency } from './shopify.mjs';
 
 const OUT = fileURLToPath(new URL('../data/groupbuys/groupbuys.json', import.meta.url));
 const FEED = fileURLToPath(new URL('../data/groupbuys/groupbuys.ics', import.meta.url));
@@ -29,7 +30,7 @@ const SITE = 'https://jamesacocking-cyber.github.io/mkplanner/'; // the publishe
 const GH = 'https://geekhack.org/index.php';
 const BOARD = 70;
 const MAX_TOPICS = 40;
-const UA = 'mkplanner-groupbuy-tracker (personal, once a day)';
+const UA = 'groupbuy-tracker (personal, once a day)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url, accept = 'text/html') {
@@ -206,7 +207,8 @@ export const ckProfile = (tag) => { const t = String(tag ?? ''); return /MTNU/i.
 // one (matchKey), or under a card of its own.
 
 // Shops James named (2026-12-19) that run Shopify, so /products.json lists what they sell.
-// Prices are in the shop's own currency (checked with each shop's /meta.json).
+// currency: the shop's own (from its /meta.json). The feeds are read as Australia sees them, and some shops have
+// Australian prices of their own, so each listing is saved with the currency the shop gave.
 export const SHOPS = [
   { id: 'knc', name: 'Keebz N Cables', url: 'https://keebzncables.com', region: 'AU', currency: 'AUD' },
   { id: 'switchkeys', name: 'SwitchKeys', url: 'https://switchkeys.com.au', region: 'AU', currency: 'AUD' },
@@ -245,11 +247,14 @@ export const UNREADABLE = [
 ];
 
 const GBISH = /group[\s-]?buy|\[gb\]|\(gb\)|\bgb\b|pre-?orders?|preorder/i;
-// "$169 grand base", "€89 base", "From $45", "C$155" → { price, currency }
+// "$169 grand base", "€89 base", "From $45", "C$155", "HK$2,110.00" → { price, currency }
 export function parseMoney(text) {
-  const m = String(text ?? '').match(/((?:US|A|AU|C|CA|S)?\$|€|£|¥)\s*(\d{1,4}(?:[.,]\d{1,2})?)|(\d{1,4}(?:[.,]\d{1,2})?)\s*(€|USD|EUR|AUD|SGD|CAD)/i);
-  if (!m) return null;
-  return { price: Number((m[2] ?? m[3]).replace(',', '.')), currency: currencyOf(m[1] ?? m[4]) ?? 'USD' };
+  const m = String(text ?? '').match(/((?:\b[a-z]{1,3})?\$|[€£¥₩])\s*(\d[\d.,]*)|(\d[\d.,]*)\s*(€|USD|EUR|GBP|AUD|SGD|CAD|HKD)/i);
+  const currency = m && currencyOf(m[1] ?? m[4]);
+  if (!currency) return null;
+  // one or two digits after the last dot or comma are cents; any other separator groups thousands
+  const [, whole, cents = '0'] = (m[2] ?? m[3]).replace(/[.,]+$/, '').match(/^(.*?)(?:[.,](\d{1,2}))?$/);
+  return { price: Number(`${whole.replace(/[.,]/g, '')}.${cents}`), currency };
 }
 const day = (d) => (d ? String(d).replace(/^\$D/, '').slice(0, 10) : null);
 // Some trackers get years wrong ("30 Nov - 20 Dec" saved as ending 2023): drop an end that's
@@ -636,12 +641,13 @@ export function mergeTopic(prev, page, feedInfo, now = new Date()) {
 
 // ---------- main ----------
 
+const FX_CURRENCIES = ['USD', 'EUR', 'GBP', 'CAD', 'SGD', 'HKD', 'THB', 'CNY', 'KRW', 'JPY'];
 async function fetchFx(prev) {
   try {
-    const j = JSON.parse(await get('https://api.frankfurter.dev/v1/latest?base=AUD&symbols=USD,EUR,GBP,CAD,SGD,CNY,KRW,JPY', 'application/json'));
+    const j = JSON.parse(await get(`https://api.frankfurter.dev/v1/latest?base=AUD&symbols=${FX_CURRENCIES}`, 'application/json'));
     if (j.rates?.USD) {
       // keep yesterday's rates unless the US dollar moved by more than 0.5%, so the file doesn't change every day
-      if (prev?.perAUD?.USD && Math.abs(j.rates.USD / prev.perAUD.USD - 1) < 0.005) return prev;
+      if (prev && FX_CURRENCIES.every((c) => prev.perAUD[c]) && Math.abs(j.rates.USD / prev.perAUD.USD - 1) < 0.005) return prev;
       return { perAUD: j.rates, date: j.date, source: 'European Central Bank via frankfurter.dev' };
     }
   } catch (e) { console.warn(`  fx: ${e.message}`); }
@@ -759,10 +765,13 @@ async function main() {
       try {
         const products = new Map();
         for (const path of shop.feeds ?? ['/products.json?limit=250']) {
-          for (const p of JSON.parse(await get(`${shop.url}${path}`, 'application/json')).products ?? []) products.set(p.id, p);
+          for (const p of JSON.parse(await get(inAustralia(`${shop.url}${path}`), 'application/json')).products ?? []) products.set(p.id, p);
           await sleep(800);
         }
-        take(`shop:${shop.id}`, shopRecords(shop, [...products.values()], now));
+        const list = [...products.values()];
+        const currency = await feedCurrency(shop, list, get);
+        await sleep(800);
+        take(`shop:${shop.id}`, shopRecords({ ...shop, currency }, list, now));
       } catch (e) { console.warn(`  ${shop.name}: ${e.message}`); }
     }
     try {

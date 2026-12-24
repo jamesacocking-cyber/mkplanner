@@ -49,6 +49,7 @@ jobs:
 
   deploy:
     needs: update
+    if: github.ref_name == 'claude/project-thread-2xk1gy' # a trial run on another branch doesn't publish
     runs-on: ubuntu-latest
     permissions:
       contents: read

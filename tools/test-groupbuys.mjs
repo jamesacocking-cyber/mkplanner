@@ -28,6 +28,7 @@ assert.deepEqual(parseDates('Pre-Order is live between November 4th and December
 // kits and prices
 assert.deepEqual(parseKits('Base Kit - $140\nNovelties: $60\nInternational - 49€\nMOQ: 250 kits\nUS GB Pricing $465\n100% 65'),
   [{ name: 'Base', price: 140, currency: 'USD' }, { name: 'Novelties', price: 60, currency: 'USD' }, { name: 'International', price: 49, currency: 'EUR' }]);
+assert.deepEqual(parseKits('Base Kit - US$140\nNovelties: CA$60').map((k) => k.currency), ['USD', 'CAD']);
 const fx = { perAUD: { USD: 0.64404, EUR: 0.60129 } };
 assert.equal(Math.round(toAUD(160, 'USD', fx)), 248);
 assert.equal(Math.round(toAUD(149, 'EUR', fx)), 248);
@@ -141,6 +142,9 @@ assert.deepEqual(parseMoney('$169 grand base'), { price: 169, currency: 'USD' })
 assert.deepEqual(parseMoney('C$399.00'), { price: 399, currency: 'CAD' });
 assert.deepEqual(parseMoney('€89 base'), { price: 89, currency: 'EUR' });
 assert.equal(parseMoney('TBA'), null);
+assert.deepEqual(['US$240', 'CA$255', 'SG$357', 'AU$405', 'HK$2,110.00', 'From $45', '₩350,000', '1.230,00 €', '89,50€', '$1,599'].map((x) => { const m = parseMoney(x); return `${m.price} ${m.currency}`; }),
+  ['240 USD', '255 CAD', '357 SGD', '405 AUD', '2110 HKD', '45 USD', '350000 KRW', '1230 EUR', '89.5 EUR', '1599 USD'], 'signs with letters before them, and thousands');
+assert.equal(parseMoney('NT$8,900'), null, 'not US dollars');
 
 // sources (saved 19 Dec 2026)
 const json = async (f) => JSON.parse(await readFile(new URL(f, dir), 'utf8'));
