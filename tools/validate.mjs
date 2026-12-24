@@ -3,9 +3,13 @@
 // - every key sits inside the board's declared size
 // - every key's row maps to a sculpt row in every profile
 // - key ids are unique per configuration
+// Then every keycap set, with every choice of its options, on every board: each key gets colours,
+// a kit the set says it shows, and only drawings that exist.
 // With --preview, prints an ASCII picture of each board's default layout.
 import { boards } from '../data/boards/index.js';
 import { profiles } from '../data/profiles/index.js';
+import { keycapSets } from '../data/sets/index.js';
+import { ART } from '../src/legendArt.js';
 import { resolveKeys, allOptionCombos, defaultOptions, capSpec } from '../data/lib/layout.js';
 
 const EPS = 1e-6;
@@ -74,8 +78,30 @@ for (const board of boards) {
   }
 }
 
+const HEX = /^#[0-9a-f]{6}$/i;
+for (const set of keycapSets) {
+  console.log(set.name);
+  if (!profiles.some((p) => p.id === set.profile)) fail(`no profile ${set.profile}`);
+  const kits = new Set(set.kits.filter((k) => k.shown).map((k) => k.name));
+  const combos = set.options.reduce(
+    (list, { id, choices }) => list.flatMap((c) => choices.map(([value]) => ({ ...c, [id]: value }))), [{}],
+  );
+  for (const board of boards) {
+    for (const key of resolveKeys(board, defaultOptions(board)).filter((k) => !k.blocked)) {
+      for (const combo of combos) {
+        const { cap, legend, sub, faint, kit, print } = set.capFor(key, combo);
+        const at = `${board.id} ${JSON.stringify(combo)} ${key.id}`;
+        for (const colour of [cap, legend, sub ?? legend, faint ?? legend]) if (!HEX.test(colour)) fail(`${at}: colour ${colour}`);
+        if (!kits.has(kit)) fail(`${at}: kit ${kit}`);
+        if (print?.kind === 'art' && !ART[print.art]) fail(`${at}: drawing ${print.art}`);
+      }
+    }
+  }
+  console.log(`  ${combos.length} option combinations checked on ${boards.length} boards`);
+}
+
 if (errors) {
   console.error(`\n${errors} problem(s) found`);
   process.exit(1);
 }
-console.log('\nAll layouts valid.');
+console.log('\nAll layouts and keycap sets valid.');

@@ -1,0 +1,73 @@
+/* Typing shooter (typing-shooter.html). Colours, .controls, .seg and .btn come from hub.css and skin.css. */
+[hidden] { display: none !important; }
+.ts-setup { margin-bottom: 14px; gap: 10px 16px; }
+.ts-setup .seg button { padding: 8px 12px; }
+.ts-setup select { min-width: 0; }
+.ts-check { cursor: pointer; }
+
+.ts-stage {
+  position: relative; overflow: hidden; border-radius: var(--radius); background: #0b0b0d; color: #fbf7ee;
+  height: min(68vh, 660px); min-height: 380px; scroll-margin: 76px 0 16px;
+}
+.ts-stage:fullscreen { width: 100vw; height: 100vh; border-radius: 0; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+/* the box that takes the typing lies unseen over the picture, so a tap on it opens a phone's keyboard */
+#typed { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: default; font-size: 16px; }
+.ts-pause {
+  position: absolute; right: 10px; top: 10px; padding: 7px 11px; border: 0; border-radius: 6px; cursor: pointer;
+  font: 600 12px/1 var(--mono); color: #fbf7ee; background: rgb(11 11 13 / .7);
+}
+.ts-panel {
+  position: absolute; inset: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 12px;
+  padding: 18px; text-align: center; background: rgb(8 6 8 / .62);
+}
+/* the title keeps clear of the middle, where the creatures are */
+.ts-panel.title { justify-content: space-between; padding: clamp(20px, 5vh, 48px) 18px clamp(18px, 3.5vh, 32px); background: linear-gradient(rgb(8 6 8 / .88), rgb(8 6 8 / .5) 34%, rgb(8 6 8 / .05) 50% 66%, rgb(8 6 8 / .8)); }
+.ts-panel.title > div { display: grid; justify-items: center; gap: 12px; }
+.ts-panel.title .btn { padding: 13px 26px; font-size: 16px; }
+.ts-panel h2 { margin: 0; font: 400 clamp(38px, 9vw, 92px)/.95 var(--pixel); text-transform: uppercase; color: var(--accent); text-shadow: 0 4px 0 #0b0b0d, 0 0 40px rgb(242 107 29 / .4); }
+.ts-panel h2.small { font-size: clamp(30px, 6vw, 56px); }
+.ts-panel p { margin: 0; max-width: 46ch; font-size: 16px; text-wrap: balance; }
+.ts-panel .quiet { color: #cfc6b8; font-size: 14px; }
+.ts-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
+.ts-panel .btn { padding: 11px 18px; font-size: 14px; color: #fbf7ee; background: #35322f; }
+.ts-panel .btn:hover { background: #4a4541; }
+.ts-panel .btn.primary { color: var(--accent-ink); background: var(--accent); }
+.ts-panel .btn.primary:hover { background: #ff8a3d; }
+.ts-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; margin: 2px 0; }
+.ts-facts dt { font: 600 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #cfc6b8; }
+.ts-facts dd { margin: 0; font: 400 34px/1.1 var(--pixel); }
+.ts-facts .big dd { color: var(--accent); }
+.ts-panel kbd { color: #fbf7ee; background: #35322f; }
+
+.ts-how ul { margin: 12px 0 0; padding-left: 20px; max-width: 78ch; }
+.ts-how li { margin: 6px 0; }
+.ts-how li::marker { color: var(--accent); }
+kbd { font-size: 12px; padding: 1px 6px; border-radius: 4px; background: var(--chip); }
+.ts-empty { color: var(--muted); }
+.ts-table { overflow-x: auto; margin-top: 12px; }
+.ts-table table { border-collapse: collapse; width: 100%; max-width: 860px; font-variant-numeric: tabular-nums; }
+.ts-table th, .ts-table td { padding: 8px 16px 8px 0; text-align: left; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); white-space: nowrap; }
+.ts-table thead th { border-top: 0; font: 600 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ts-table tbody th { font-weight: 600; }
+
+/* a phone gives the game everything above its keyboard while you play */
+@media (pointer: coarse) {
+  .ts-playing .ts-stage { position: fixed; z-index: 60; left: 0; right: 0; top: var(--vt, 0px); height: var(--vh, 100dvh); min-height: 0; border-radius: 0; }
+  .ts-playing { overflow: hidden; }
+}
+@media (max-width: 560px) {
+  /* the game first, its settings under it */
+  .wrap { display: flex; flex-direction: column; }
+  .top, .pagetitle { order: -2; }
+  .ts-stage { order: -1; height: 440px; margin-bottom: 16px; }
+  .ts-setup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+  .ts-setup .seg, .ts-setup .ts-list { grid-column: 1 / -1; }
+  .ts-setup .seg button { flex: 1; padding: 8px 10px; }
+  .ts-setup label:not(.ts-check) { flex-wrap: wrap; }
+  .ts-setup select { width: 100%; }
+  .ts-setup .ts-list { flex-wrap: nowrap !important; }
+  .ts-facts { gap: 8px 20px; }
+  .ts-facts dd { font-size: 26px; }
+  .ts-table .extra { display: none; }
+}

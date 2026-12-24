@@ -25,7 +25,7 @@
     {
       id: 'shooter', href: 'typing-shooter.html', name: 'Shooter',
       blurb: 'Type the word on each enemy before it reaches you.',
-      ready: false,
+      ready: true,
     },
     {
       id: 'rpg', href: 'typing-rpg.html', name: 'RPG',
