@@ -1,10 +1,15 @@
 // What the list and builder pages share (their look is in src/page.css): elements, the details
 // that sit beside a list or open in a sheet over it, and the Filter button phones get.
 
-/** An element with attributes (null and false are left out) and children: text, nodes or arrays of them. */
+/** An element with attributes (null and false are left out; onclick and the like take a function) and children: text, nodes or arrays of them. */
 export function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else if (k === 'value' || k === 'checked' || k === 'selected') e[k] = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
   e.append(...kids.flat(Infinity).filter((k) => k != null && k !== false && k !== ''));
   return e;
 }

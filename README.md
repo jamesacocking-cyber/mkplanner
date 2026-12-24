@@ -252,6 +252,16 @@ The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `
 - **Text**: title and second line in Helvetica, the GMK legend font (OpenCherry) or monospace.
 - Drag the preview to move a photo inside its frame; scroll or pinch to zoom. **Download** saves a PNG or JPEG at full size; on a phone *Save to Photos…* opens the share sheet.
 
+## Build planner
+
+`planner.html` (`src/planner.js`, `src/planner.css`) adds up what a build costs in AUD: a board, switches, stabilisers and extras. No keycaps.
+
+- **Boards** are cards for the keyboard group buys that are open or opening (never pre-orders), closing soonest first, with the price of a complete kit. The plates, PCBs and other parts a kit makes you choose are chips under them. Prices come from `data/planner/board-prices.json`, checked by hand; a board that isn't in it yet shows what its shops list, with a warning. Any other board can be added with typed prices.
+- **Switches** are the in-stock tactiles from the switch tracker, heaviest bottom-out first, at the cheapest shop. Whole packs are counted for the keys plus spares. The search looks past the weight filter.
+- **Stabilisers** and their AUD prices are in `data/planner/parts.js`.
+- **The parts list** and its total stay beside the choices from 1,280 px wide. Below that the total is in a bar at the bottom of the window, and its button opens the list in a sheet. Ticking a part off counts it as bought.
+- **Builds** are saved in this browser (`mkplanner-builds`). **Copy link** puts the whole build after the address (`#b=`), and opening one adds it as a copy. `planner.html?board=<id>` opens the build with that board, or starts one: the group buy page uses it.
+
 ## EC builder
 
 `ec.html` plans an electro-capacitive conversion with DynaCap or MetaPulse parts (`dynacap.html` redirects here). DynaCap housings clip into 1.5 mm plates with DynaCap-style cutouts; MetaPulse housings are OEM-style (Topre-type) and need 1.2 mm plates, so MetaPulse uses Cipulot's General OEM-style plate files and MetaKeebs' own GH60, Snake60 and Toro60 plates. Pick one of my boards or search any board (Cipulot's plate-maker boards, DynaCap kits, boards on the group buy tracker, or a name you type).
