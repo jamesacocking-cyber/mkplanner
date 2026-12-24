@@ -161,7 +161,9 @@ function finishMaterial(choice, roughness) {
 
 // ---------------------------------------------------------------- Neo65 chroma weight
 // Mirror PVD with a purple -> indigo -> teal shift, gold engraved border, orbit logo,
-// "neo" and "LXV" marks. Drawn as it reads from below with the back edge at the top.
+// "neo" and "LXV" marks. Drawn as it reads from below with the back edge at the top. The
+// engraving is measured from Qwertykeys' straight-on bottom view of the brass weight, which has
+// the same artwork.
 function chromaWeightTextures(wMm, hMm) {
   const ppm = 8;
   const W = Math.round(wMm * ppm), H = Math.round(hMm * ppm);
@@ -191,53 +193,76 @@ function chromaWeightTextures(wMm, hMm) {
   r.fillStyle = '#0c0c0c';
   r.fillRect(0, 0, W, H);
 
-  const gold = '#d9b871';
-  const art = (ctx, stroke) => {
+  // The engraving, in mm from the panel's top left corner
+  const engrave = (ctx, stroke) => {
     ctx.save();
-    ctx.strokeStyle = stroke;
-    ctx.fillStyle = stroke;
-    ctx.lineWidth = 0.45 * ppm;
-    ctx.lineCap = 'round';
-    // border with concave corners around the corner screws/feet
-    const m = 3.6 * ppm, cr = 4.2 * ppm;
-    ctx.beginPath();
-    ctx.moveTo(m + cr, m);
-    ctx.lineTo(W - m - cr, m);
-    ctx.arc(W - m, m, cr, Math.PI, Math.PI / 2, true);
-    ctx.lineTo(W - m, H - m);
-    ctx.lineTo(m, H - m);
-    ctx.lineTo(m, m + cr);
-    ctx.arc(m, m, cr, Math.PI / 2, 0, true);
-    ctx.closePath();
-    ctx.stroke();
-    // orbit logo: circle, solid on the upper-left half, dotted on the lower-right, with a slash
-    const cx = W / 2, cy = H / 2, R = 7.2 * ppm;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, (3 * Math.PI) / 4, (7 * Math.PI) / 4);
-    ctx.stroke();
-    for (let a = -Math.PI / 4 + 0.12; a < (3 * Math.PI) / 4 - 0.05; a += 0.22) {
+    ctx.scale(ppm, ppm);
+    ctx.strokeStyle = ctx.fillStyle = stroke;
+    ctx.lineCap = ctx.lineJoin = 'round';
+    const line = (width, path) => {
+      ctx.lineWidth = width;
       ctx.beginPath();
-      ctx.arc(cx + R * Math.cos(a), cy + R * Math.sin(a), 0.32 * ppm, 0, Math.PI * 2);
+      path();
+      ctx.stroke();
+    };
+    // border, stepping round the feet in the two back corners
+    const side = 4.2, top = 4.5, foot = { x: 5.4, y: 5.3, r: 6.3 };
+    const down = Math.acos((foot.x - side) / foot.r); // where the arc meets the side line
+    const across = Math.asin((foot.y - top) / foot.r); // and the top line
+    line(0.6, () => {
+      ctx.arc(foot.x, foot.y, foot.r, Math.PI - down, -across, true);
+      ctx.arc(wMm - foot.x, foot.y, foot.r, Math.PI + across, down, true);
+      ctx.lineTo(wMm - side, hMm - side);
+      ctx.lineTo(side, hMm - side);
+      ctx.closePath();
+    });
+    // orbit logo: a slash, a solid arc on its upper left and 13 dots on its lower right
+    const cx = wMm / 2, cy = hMm / 2, R = 12.7, reach = 17.7 * Math.SQRT1_2;
+    const rad = THREE.MathUtils.degToRad;
+    line(1.1, () => ctx.arc(cx, cy, R, rad(146), rad(306)));
+    line(1.1, () => {
+      ctx.moveTo(cx - reach, cy + reach);
+      ctx.lineTo(cx + reach, cy - reach);
+    });
+    for (let i = 0; i < 13; i++) {
+      const t = rad(-30.5 + 12.67 * i);
+      ctx.beginPath();
+      ctx.arc(cx + R * Math.cos(t), cy + R * Math.sin(t), 0.5, 0, Math.PI * 2);
       ctx.fill();
     }
-    const L = R * 1.32;
-    ctx.beginPath();
-    ctx.moveTo(cx - L * 0.7071, cy + L * 0.7071);
-    ctx.lineTo(cx + L * 0.7071, cy - L * 0.7071);
-    ctx.stroke();
-    ctx.font = `${4.6 * ppm}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillText('neo', m + 1.2 * ppm, H - m - 1.2 * ppm);
+    // the marks, drawn as strokes because their lettering is Qwertykeys' own
+    const base = hMm - 6.6, x = 6.9, r = 1.65;
+    line(0.8, () => { // n
+      ctx.moveTo(x, base);
+      ctx.lineTo(x, base - 3.8);
+      ctx.moveTo(x, base - 3.8 + r);
+      ctx.arc(x + r, base - 3.8 + r, r, Math.PI, 0);
+      ctx.lineTo(x + 2 * r, base);
+    });
+    line(0.8, () => { // e
+      const ex = x + 4.85 + r;
+      ctx.moveTo(ex - r, base - 1.9);
+      ctx.lineTo(ex + r, base - 1.9);
+      ctx.ellipse(ex, base - 1.9, r, 1.9, 0, 0, rad(-310), true);
+    });
+    line(0.8, () => ctx.ellipse(x + 9.7 + r, base - 1.9, r, 1.9, 0, 0, Math.PI * 2)); // o
+    const end = wMm - 6.8;
+    line(0.7, () => { // L with a curved foot, X, V
+      ctx.moveTo(end - 11.4, base - 4);
+      ctx.lineTo(end - 11.4, base - 1.2);
+      ctx.quadraticCurveTo(end - 11.4, base, end - 10.1, base);
+      ctx.moveTo(end - 8.1, base - 4);
+      ctx.lineTo(end - 4.7, base);
+      ctx.moveTo(end - 4.7, base - 4);
+      ctx.lineTo(end - 8.1, base);
+      ctx.moveTo(end - 3.4, base - 4);
+      ctx.lineTo(end - 1.7, base);
+      ctx.lineTo(end, base - 4);
+    });
     ctx.restore();
   };
-  art(g, gold);
-  art(r, '#9a9a9a');
-  g.save();
-  g.font = `300 ${3.6 * ppm}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
-  g.fillStyle = 'rgba(120,190,230,0.75)';
-  g.textAlign = 'right';
-  g.fillText('LXV', W - 3.6 * ppm - 1.4 * ppm, H - 3.6 * ppm - 1.3 * ppm);
-  g.restore();
+  engrave(g, '#d9b871');
+  engrave(r, '#9a9a9a');
 
   const map = new THREE.CanvasTexture(colour);
   map.colorSpace = THREE.SRGBColorSpace;
@@ -496,7 +521,7 @@ export function caseDesign(board, finish = {}) {
         fillerGapMm: -0.2,
         // Underside, measured from Qwertykeys' bottom view (mm from the outer edges)
         underside: {
-          weight: { kind: 'chroma', fromSideMm: 10.3, fromBackMm: 11, depthMm: 58, thicknessMm: 2.5 },
+          weight: { kind: 'chroma', fromSideMm: 10.3, fromBackMm: 11, depthMm: 58, radiusMm: 1.4 },
           feet: [
             { fromSideMm: 16.2, fromFrontMm: 13.8, radiusMm: 4 },
             { fromSideMm: 15.7, fromBackMm: 16.3, radiusMm: 4 },
