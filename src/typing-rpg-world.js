@@ -9,21 +9,21 @@
 export const SOLID = new Set([...'T^O~WIHhGgS$123456789']);
 
 export const FOES = {
-  bunny: { name: 'Dust Bunny', hp: 0.8, atk: 0.85, slack: 1.75, words: [1, 4, 5] },
-  crumb: { name: 'Crumb Goblin', hp: 1, atk: 1, slack: 1.7, words: [1, 4, 6] },
-  rattlebug: { name: 'Rattlebug', hp: 0.9, atk: 1.15, slack: 1.65, words: [1, 5, 7] },
+  bunny: { name: 'Dust Bunny', hp: 0.8, atk: 0.85, slack: 1.7, words: [1, 4, 5] },
+  crumb: { name: 'Crumb Goblin', hp: 1, atk: 1, slack: 1.65, words: [1, 4, 6] },
+  rattlebug: { name: 'Rattlebug', hp: 0.9, atk: 1.15, slack: 1.6, words: [1, 5, 7] },
   bat: { name: 'Chatter Bat', hp: 0.8, atk: 1, slack: 1.5, words: [1, 5, 7] },
-  sprite: { name: 'Ping Sprite', hp: 0.95, atk: 1.05, slack: 1.5, words: [1, 6, 8] },
-  ram: { name: 'Wobble Ram', hp: 1.25, atk: 1.1, slack: 1.6, words: [2, 4, 6] },
-  squelch: { name: 'Squelch', hp: 1.2, atk: 0.9, slack: 1.5, words: [1, 5, 8] },
-  toad: { name: 'Rust Toad', hp: 1, atk: 1.1, slack: 1.45, words: [2, 4, 6] },
-  spill: { name: 'Coffee Spill', hp: 1, atk: 1.15, slack: 1.4, words: [2, 4, 7] },
-  phantom: { name: 'Phantom Press', hp: 0.9, atk: 1.05, slack: 1.4, words: [2, 4, 7] },
-  armour: { name: 'Empty Case', hp: 1.3, atk: 1, def: 3, slack: 1.4, words: [2, 5, 8] },
-  wraith: { name: 'Rollover Wraith', hp: 1.05, atk: 1.15, slack: 1.35, words: [3, 4, 7] },
+  sprite: { name: 'Ping Sprite', hp: 0.95, atk: 1.05, slack: 1.45, words: [1, 6, 8] },
+  ram: { name: 'Wobble Ram', hp: 1.25, atk: 1.1, slack: 1.5, words: [2, 4, 6] },
+  squelch: { name: 'Squelch', hp: 1.2, atk: 0.9, slack: 1.4, words: [1, 5, 8] },
+  toad: { name: 'Rust Toad', hp: 1, atk: 1.1, slack: 1.4, words: [2, 4, 6] },
+  spill: { name: 'Coffee Spill', hp: 1, atk: 1.15, slack: 1.35, words: [2, 4, 7] },
+  phantom: { name: 'Phantom Press', hp: 0.9, atk: 1.05, slack: 1.35, words: [2, 4, 7] },
+  armour: { name: 'Empty Case', hp: 1.3, atk: 1, def: 3, slack: 1.35, words: [2, 5, 8] },
+  wraith: { name: 'Rollover Wraith', hp: 1.05, atk: 1.15, slack: 1.3, words: [3, 4, 7] },
 
   rattler: {
-    name: 'The Rattler', boss: true, hp: 3.6, atk: 1.25, slack: 1.6, row: 'home',
+    name: 'The Rattler', boss: true, hp: 3.6, atk: 1.25, slack: 1.45, row: 'home',
     intro: ['Hsss. A loose wire is a happy wire.', 'The middle row is mine, little cap. Come and hear it rattle.'],
     lines: [
       'all your keys shall rattle', 'hear the space bar clatter', 'no clips and no grease for you', 'a loose wire is a happy wire',
@@ -32,7 +32,7 @@ export const FOES = {
     beaten: ['The snake falls quiet, and nine stolen legends roll out of its coils.'],
   },
   pingwyrm: {
-    name: 'Pingwyrm', boss: true, hp: 3.9, atk: 1.05, slack: 1.5, row: 'top', special: 'double',
+    name: 'Pingwyrm', boss: true, hp: 3.9, atk: 1.05, slack: 1.35, row: 'top', special: 'double',
     tip: 'It springs back: every third turn it strikes twice.',
     intro: ['Piiing. Did you hear that? It never, ever stops.', 'Your top row makes a lovely nest.'],
     lines: [
@@ -42,7 +42,7 @@ export const FOES = {
     beaten: ['The great spring winds down with one last ping. Ten more legends fall from the peak.'],
   },
   mushmaw: {
-    name: 'Mushmaw', boss: true, hp: 3.2, atk: 1.25, slack: 1.45, row: 'bottom', special: 'mush',
+    name: 'Mushmaw', boss: true, hp: 3.2, atk: 1.25, slack: 1.3, row: 'bottom', special: 'mush',
     tip: 'Its mush soaks up sloppy hits: only clean typing does full damage.',
     intro: ['Blorp. No click. No clack. Only mush.', 'Press harder, tiny cap. Bottom out. Sink in.'],
     lines: [
@@ -52,7 +52,7 @@ export const FOES = {
     beaten: ['The bog belches, bubbles and goes still. The last seven legends float to the top.'],
   },
   ghosting: {
-    name: 'Lord Ghosting', boss: true, hp: 5, atk: 1.3, slack: 1.45, row: null, special: 'vanish',
+    name: 'Lord Ghosting', boss: true, hp: 5, atk: 1.3, slack: 1.25, row: null, special: 'vanish',
     tip: 'Below half health he makes letters vanish. Read the line before they fade.',
     intro: ['So. Three rows undone, and by a single keycap.', 'I am every press that never arrived. Type, then. See what reaches the page.'],
     lines: [

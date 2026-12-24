@@ -148,8 +148,8 @@ const objective = () => {
   return `Go ${MAP_ORDER.indexOf(at) > MAP_ORDER.indexOf(G.map) ? 'east' : 'west'}, to ${MAPS[at].name}.`;
 };
 function drawMapPanel() {
-  show(el('div', 'rpg-who', MAPS[G.map].name), el('p', '', objective()),
-    el('p', 'rpg-quiet', touch.matches ? 'Tap where you want to go, or tap someone to talk.' : 'Arrow keys or WASD to walk, or click. Walk into people, chests and shrines to use them.'));
+  const hint = touch.matches ? 'Tap where you want to go, or tap someone to talk.' : 'Arrow keys or WASD to walk, or click. Walk into people, chests and shrines to use them.';
+  show(el('div', 'rpg-map', el('div', 'rpg-goal', el('div', 'rpg-who', MAPS[G.map].name), el('p', '', objective()), el('p', 'rpg-quiet', hint)), el('div', 'rpg-status', ...status())));
 }
 
 function bar(label, value, most, colour) {
@@ -159,16 +159,20 @@ function bar(label, value, most, colour) {
   row.style.setProperty('--c', colour);
   return row;
 }
+/** How the hero is doing: over the picture in a fight, in the window under it on the map. */
+function status() {
+  const { hero } = G, s = heroStats(hero);
+  return [
+    el('div', 'row', el('b', '', `Level ${hero.level}`), hero.clean > 1 ? el('span', 'long', `${hero.clean} clean`) : null),
+    bar('HP', hero.hp, s.maxHp, hero.hp < s.maxHp * 0.3 ? 'var(--bad)' : 'var(--hp)'), bar('MP', hero.mp, s.maxMp, 'var(--mp)'),
+    el('div', 'extra', el('i', '', `${hero.caps}`), ' caps  ', el('i', '', `${hero.coffee}`), ' coffee', el('span', 'long', '  ', el('i', '', `${xpFor(hero.level) - hero.xp}`), ' XP to go')),
+  ];
+}
 function drawPlates() {
-  $('heroPlate').hidden = !G || mode === 'title';
-  if (G) {
-    const { hero } = G, s = heroStats(hero);
-    const caps = el('div', 'extra', el('i', '', `${hero.caps}`), ' caps  ', el('i', '', `${hero.coffee}`), ' coffee  ', el('span', 'long', el('i', '', `${xpFor(hero.level) - hero.xp}`), ' XP to go'));
-    $('heroPlate').replaceChildren(el('div', 'row', el('b', '', `Level ${hero.level}`), hero.clean > 1 ? el('span', '', `${hero.clean} clean`) : null),
-      bar('HP', hero.hp, s.maxHp, hero.hp < s.maxHp * 0.3 ? 'var(--bad)' : 'var(--hp)'), bar('MP', hero.mp, s.maxMp, 'var(--mp)'), caps);
-  }
-  $('foePlate').hidden = !fight;
-  if (fight) $('foePlate').replaceChildren(el('div', 'row', el('b', '', fight.foe.name), el('span', '', `Lv ${fight.foe.level}`)), bar('HP', fight.foe.hp, fight.foe.maxHp, fight.foe.boss ? 'var(--go)' : 'var(--hp)'));
+  $('heroPlate').hidden = $('foePlate').hidden = !fight;
+  if (!fight) return;
+  $('heroPlate').replaceChildren(...status());
+  $('foePlate').replaceChildren(el('div', 'row', el('b', '', fight.foe.name), el('span', '', `Lv ${fight.foe.level}`)), bar('HP', fight.foe.hp, fight.foe.maxHp, fight.foe.boss ? 'var(--go)' : 'var(--hp)'));
 }
 
 function pop(text, side, cls = '') {
@@ -209,7 +213,8 @@ function focusGame(asked = false) {
 }
 let started = false; // nothing grabs the keyboard until the player has done something
 
-const waitingForKeys = () => mode === 'fight' && !advance && document.activeElement !== typed;
+/** A fight waits while the keys go somewhere else: another part of the page, another tab or another window. */
+const waitingForKeys = () => mode === 'fight' && !advance && !(document.activeElement === typed && document.hasFocus());
 function drawResume() {
   $('resume').hidden = !waitingForKeys();
   $('resume').textContent = touch.matches ? 'Tap to fight' : 'Click to carry on';
@@ -257,7 +262,7 @@ addEventListener('keydown', (e) => {
   if (on !== typed && on !== document.body) return; // a button or link has the keys
   const wanted = e.key.length === 1 || e.key === 'Enter' || (mode !== 'title' && DIRS[e.code]);
   if (on !== typed) {
-    if (!wanted) return;
+    if (!wanted || (e.key === ' ' && !started)) return; // until then Space still scrolls the page
     started = true;
     typed.focus({ preventScroll: mode !== 'title' });
   }
@@ -642,7 +647,7 @@ async function shop() {
       const tier = hero.gear[id], price = gearPrice(tier);
       return { id, name: g.name, word: g.word, about: price ? `${g.about}. ${price} caps` : 'As good as it gets', off: !price || price > hero.caps };
     });
-    options.push({ id: 'mug', name: 'Coffee', word: 'mug', about: hero.coffee >= COFFEE_MOST ? 'Your hands are full' : `Heals you in a fight. ${COFFEE_PRICE} caps`, off: hero.coffee >= COFFEE_MOST || hero.caps < COFFEE_PRICE });
+    options.push({ id: 'mug', name: 'Coffee', word: 'mug', about: hero.coffee >= COFFEE_MOST ? 'Your hands are full' : `Heals you in a fight, you have ${hero.coffee}. ${COFFEE_PRICE} caps`, off: hero.coffee >= COFFEE_MOST || hero.caps < COFFEE_PRICE });
     options.push({ id: 'done', name: 'Leave', word: 'done', about: '' });
     const id = await choose([el('div', 'rpg-who', `Molly’s bench, ${hero.caps} caps to spend`)], options);
     if (id === 'done') return;
@@ -695,7 +700,10 @@ async function meet(foe) {
       await fade(false);
       const row = BOSSES.find(([b]) => b === foe.kind)[1];
       sounds.level();
-      await talk('The Great Board', [`Back in Homerow, the ${row === 'home' ? 'middle' : row} row lights up, key by key. ${[...ROWS[row]].join(' ').toUpperCase()}.`]);
+      await talk('The Great Board', [
+        `Back in Homerow, the ${row === 'home' ? 'middle' : row} row lights up, key by key. ${[...ROWS[row]].join(' ').toUpperCase()}.`,
+        `Linnea’s cart, by the road east, can take you straight on to ${MAPS[MAP_ORDER[G.beaten.length + 1]].name.replace('The ', 'the ')}.`,
+      ]);
     }
   }
   backToMap();
@@ -774,12 +782,18 @@ view.addEventListener('pointerdown', (e) => {
 // ---------------------------------------------------------------- drawing
 
 const screen = { w: 320, h: 160 };
-/** Fit the drawing to the page: fewer, bigger pixels in fights and on a phone. */
+/**
+ * Fit the drawing to the page: fewer, bigger pixels in fights and on a phone. Each one is a whole
+ * number of the screen's own pixels, so they all come out the same size; how much of the map shows
+ * gives way a little instead.
+ */
 function size() {
-  Object.assign(screen, fight ? (narrow.matches ? { w: 124, h: 56 } : { w: 160, h: 80 }) : narrow.matches ? { w: 176, h: world ? 160 : 112 } : { w: 320, h: 160 });
-  const k = Math.max(1, Math.ceil((view.clientWidth * devicePixelRatio) / screen.w));
-  view.width = screen.w * k;
-  view.height = screen.h * k;
+  const across = Math.round(view.clientWidth * devicePixelRatio), down = Math.round(view.clientHeight * devicePixelRatio);
+  if (!across || !down) return;
+  const k = Math.max(1, Math.round(across / (fight ? (narrow.matches ? 124 : 160) : narrow.matches ? 176 : 320)));
+  Object.assign(screen, { w: Math.ceil(across / k), h: Math.ceil(down / k) });
+  view.width = across;
+  view.height = down;
   ctx.setTransform(k, 0, 0, k, 0, 0);
   ctx.imageSmoothingEnabled = false;
 }
@@ -939,8 +953,8 @@ async function title() {
   await fade(true);
   $('title').hidden = true;
   game.classList.remove('intro');
-  enter(G.map, fresh || !open2(G) ? '@' : [G.x, G.y]);
   me.dir = G.dir;
+  enter(G.map, fresh || !canStand(G) ? '@' : [G.x, G.y]);
   size();
   await fade(false);
   if (fresh) {
@@ -950,7 +964,7 @@ async function title() {
   game.scrollIntoView({ block: 'nearest' });
 }
 /** Whether the saved spot can still be stood on. */
-const open2 = (g) => { const c = tileAt(MAPS[g.map], g.x, g.y); return Boolean(MAPS[g.map].tiles[g.y]?.[g.x]) && !SOLID.has(c) && c !== 'B'; };
+const canStand = (g) => { const c = tileAt(MAPS[g.map], g.x, g.y); return Boolean(MAPS[g.map].tiles[g.y]?.[g.x]) && !SOLID.has(c) && c !== 'B'; };
 
 let soundOn = load(STORE.sound, true) !== false;
 function drawSound() { setSound(soundOn); $('sound').textContent = soundOn ? 'Sound: on' : 'Sound: off'; $('sound').setAttribute('aria-pressed', String(soundOn)); }

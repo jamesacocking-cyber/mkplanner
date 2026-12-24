@@ -112,20 +112,25 @@ for (const text of [...Object.values(FOES).flatMap((f) => f.lines ?? []), ...Obj
 }
 
 // ---- fights
-/** Someone typing at `wpm`, each key wrong with chance `miss`. */
+/**
+ * Someone typing at `wpm`, each key wrong with chance `miss`. They take a moment to read what comes
+ * up, are quicker in the middle of a word than at its start, slower on capitals and punctuation, and
+ * better on some phrases than others.
+ */
 function typeOut(typer, text, { wpm, miss }, random, limit = Infinity) {
-  const gap = 12000 / wpm;
-  let now = 1000 + gap * 2; // a moment to read it
+  const gap = (12000 / wpm) * (0.8 + random() * 0.45);
+  let now = 1000 + 450 + gap * 3;
   for (const c of text) {
-    if (random() < miss) { typeChar(typer, c === 'x' ? 'y' : 'x', now); now += gap * 2; }
+    if (random() < miss) { typeChar(typer, c === 'x' ? 'y' : 'x', now); now += gap * 2.5; }
     if (now - 1000 > limit) return;
     typeChar(typer, c, now);
-    now += gap * (0.7 + random() * 0.6);
+    now += gap * (c === ' ' ? 1.5 : /[a-z]/.test(c) ? 0.9 : 1.9) * (0.75 + random() * 0.5);
   }
 }
 const wordsFor = (kind, row, random) => (kind.lines ? kind.lines[Math.floor(random() * kind.lines.length)]
   : someWords(rowWords(WIDE, row, { min: kind.words[1], max: kind.words[2] }), kind.words[0], { random }).join(' '));
 
+const late = { lines: 0, missed: 0 }; // bosses' lines, and those not typed in time
 function fight(hero, kind, level, row, who, random) {
   const foe = makeFoe(kind, level);
   let turns = 0;
@@ -147,6 +152,7 @@ function fight(hero, kind, level, row, who, random) {
       const line = wordsFor(kind, row, random);
       const block = makeTyper([{ id: 'block', text: line }]);
       typeOut(block, line, who, random, blockTime(hero, foe, line) * 1000);
+      if (foe.boss) { late.lines++; if (!block.done) late.missed++; }
       hero.hp -= blockResult(hero, foe, block, random);
       if (hero.hp <= 0) return { won: false, turns, foe };
     }
@@ -189,10 +195,11 @@ function campaign(who, weapon, seed) {
 const typists = { steady: { wpm: 55, miss: 0.03 }, slow: { wpm: 25, miss: 0.04 }, fast: { wpm: 110, miss: 0.03 }, sloppy: { wpm: 60, miss: 0.1 } };
 const report = process.argv.includes('--fights');
 for (const [name, who] of Object.entries(typists)) for (const weapon of Object.keys(WEAPONS)) {
+  Object.assign(late, { lines: 0, missed: 0 });
   const runs = Array.from({ length: 30 }, (_, i) => campaign(who, weapon, i + 1));
   const mean = (f) => runs.reduce((n, r) => n + f(r), 0) / runs.length;
   const bosses = BOSSES.map(([b], i) => ({ b, level: mean((r) => r.bosses[i].level), tries: mean((r) => r.bosses[i].tries), turns: mean((r) => r.bosses[i].turns), left: mean((r) => r.bosses[i].left) }));
-  if (report) console.log(name.padEnd(7), weapon.padEnd(14), 'lost', mean((r) => r.deaths).toFixed(1), 'turns', mean((r) => r.turns.reduce((a, b) => a + b, 0) / r.turns.length).toFixed(1), bosses.map((b) => `${b.b} L${b.level.toFixed(1)} x${b.tries.toFixed(1)} ${b.turns.toFixed(0)}t ${(100 * b.left).toFixed(0)}%`).join('  '));
+  if (report) console.log(name.padEnd(7), weapon.padEnd(14), 'lost', mean((r) => r.deaths).toFixed(1), 'late', `${((100 * late.missed) / late.lines).toFixed(0)}%`, 'turns', mean((r) => r.turns.reduce((a, b) => a + b, 0) / r.turns.length).toFixed(1), bosses.map((b) => `${b.b} L${b.level.toFixed(1)} x${b.tries.toFixed(1)} ${b.turns.toFixed(0)}t ${(100 * b.left).toFixed(0)}%`).join('  '));
   for (const b of bosses) assert.ok(b.tries < (name === 'sloppy' ? 8 : 3), `${name} with the ${weapon} can beat ${b.b} (${b.tries} tries)`);
 }
 assert.ok(xpFor(5) > xpFor(4) && gearPrice(9) === null && Object.keys(GEAR).length === 3);

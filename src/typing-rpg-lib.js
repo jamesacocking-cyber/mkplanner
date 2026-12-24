@@ -70,8 +70,11 @@ export function letGo(typer) {
 /** Words per minute over a finished phrase; the clock starts on its first key, so that one isn't counted. */
 export const typerWpm = (typer) => (typer.ms > 0 ? ((typer.locked.text.length - 1) / 5) / (typer.ms / 60000) : 0);
 
-/** The player's usual speed, moved a little towards the latest phrase. */
-export const nextPace = (pace, wpm, length) => (wpm > 0 && length > 3 ? clamp(pace + (clamp(wpm, 8, 220) - pace) * 0.12, 12, 200) : pace);
+/**
+ * The player's usual speed, moved a little towards the latest phrase. Long phrases count for more:
+ * anyone can rattle off one short word, and the time to block a whole line is worked out from this.
+ */
+export const nextPace = (pace, wpm, length) => (wpm > 0 && length > 3 ? clamp(pace + (clamp(wpm, 8, 220) - pace) * clamp(length / 130, 0.03, 0.25), 12, 200) : pace);
 
 // ---------------------------------------------------------------- words
 
@@ -208,9 +211,10 @@ export function moveResult(hero, moveId, typer, foe, random = Math.random) {
   };
 }
 
-/** Seconds to type a foe's attack before it lands, from the player's own pace. */
+/** Seconds to type a foe's attack before it lands, from the player's own pace. Capitals and punctuation take longer. */
 export function blockTime(hero, foe, text) {
-  const atPace = (text.length * 12) / hero.pace;
+  const awkward = text.replace(/[a-z ]/g, '').length;
+  const atPace = ((text.length + awkward * 1.5) * 12) / hero.pace;
   return (1.1 + atPace * foe.slack) * heroStats(hero).block;
 }
 
