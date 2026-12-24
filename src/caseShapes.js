@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { palettes } from '../data/finishes/cerakote.js';
 import { flakeCoat } from './flake.js';
+import { chromaWeight } from './chromaWeight.js';
 
 // How each board's case is built and finished.
 //
@@ -14,7 +15,7 @@ import { flakeCoat } from './flake.js';
 //   the typing angle, ultra-slim side bezels, and a faceted wedge belly that grows from nothing
 //   at the front edge to its full depth at the back. Unibody aluminium, coated in the
 //   owner's Cerakote FX Anthracite (see flake.js). Underneath: the Mirror
-//   Chroma PVD weight (Qwertykeys' bottom-view render, measured at 290 x 58 mm, 11 mm in
+//   Chroma PVD weight (see chromaWeight.js; Qwertykeys' bottom-view render, measured at 290 x 58 mm, 11 mm in
 //   from the back and 10 mm from the sides) and four rubber feet.
 // Constellation: AEBoards' own CAD (render STEP files) converted to models/constellation.json.
 //   Semi-frosted polycarbonate case: the plate, brass weight and accents show through it.
@@ -159,119 +160,6 @@ function finishMaterial(choice, roughness) {
   return anodised(anodisedColours[choice] ?? anodisedColours.black, roughness);
 }
 
-// ---------------------------------------------------------------- Neo65 chroma weight
-// Mirror PVD with a purple -> indigo -> teal shift, gold engraved border, orbit logo,
-// "neo" and "LXV" marks. Drawn as it reads from below with the back edge at the top. The
-// engraving is measured from Qwertykeys' straight-on bottom view of the brass weight, which has
-// the same artwork.
-function chromaWeightTextures(wMm, hMm) {
-  const ppm = 8;
-  const W = Math.round(wMm * ppm), H = Math.round(hMm * ppm);
-  const colour = document.createElement('canvas');
-  colour.width = W; colour.height = H;
-  const g = colour.getContext('2d');
-  const grad = g.createLinearGradient(0, 0, W, 0);
-  grad.addColorStop(0, '#8d5ca6');
-  grad.addColorStop(0.28, '#6236a6');
-  grad.addColorStop(0.5, '#4831b2');
-  grad.addColorStop(0.72, '#2f52b2');
-  grad.addColorStop(1, '#1f8f9e');
-  g.fillStyle = grad;
-  g.fillRect(0, 0, W, H);
-  // a faint vertical sheen so the mirror does not look flat-printed
-  const sheen = g.createLinearGradient(0, 0, 0, H);
-  sheen.addColorStop(0, 'rgba(255,255,255,0.06)');
-  sheen.addColorStop(0.5, 'rgba(255,255,255,0)');
-  sheen.addColorStop(1, 'rgba(0,0,0,0.08)');
-  g.fillStyle = sheen;
-  g.fillRect(0, 0, W, H);
-
-  // Roughness: mirror (dark) with satin engraving (light), same artwork
-  const rough = document.createElement('canvas');
-  rough.width = W; rough.height = H;
-  const r = rough.getContext('2d');
-  r.fillStyle = '#0c0c0c';
-  r.fillRect(0, 0, W, H);
-
-  // The engraving, in mm from the panel's top left corner
-  const engrave = (ctx, stroke) => {
-    ctx.save();
-    ctx.scale(ppm, ppm);
-    ctx.strokeStyle = ctx.fillStyle = stroke;
-    ctx.lineCap = ctx.lineJoin = 'round';
-    const line = (width, path) => {
-      ctx.lineWidth = width;
-      ctx.beginPath();
-      path();
-      ctx.stroke();
-    };
-    // border, stepping round the feet in the two back corners
-    const side = 4.2, top = 4.5, foot = { x: 5.4, y: 5.3, r: 6.3 };
-    const down = Math.acos((foot.x - side) / foot.r); // where the arc meets the side line
-    const across = Math.asin((foot.y - top) / foot.r); // and the top line
-    line(0.6, () => {
-      ctx.arc(foot.x, foot.y, foot.r, Math.PI - down, -across, true);
-      ctx.arc(wMm - foot.x, foot.y, foot.r, Math.PI + across, down, true);
-      ctx.lineTo(wMm - side, hMm - side);
-      ctx.lineTo(side, hMm - side);
-      ctx.closePath();
-    });
-    // orbit logo: a slash, a solid arc on its upper left and 13 dots on its lower right
-    const cx = wMm / 2, cy = hMm / 2, R = 12.7, reach = 17.7 * Math.SQRT1_2;
-    const rad = THREE.MathUtils.degToRad;
-    line(1.1, () => ctx.arc(cx, cy, R, rad(146), rad(306)));
-    line(1.1, () => {
-      ctx.moveTo(cx - reach, cy + reach);
-      ctx.lineTo(cx + reach, cy - reach);
-    });
-    for (let i = 0; i < 13; i++) {
-      const t = rad(-30.5 + 12.67 * i);
-      ctx.beginPath();
-      ctx.arc(cx + R * Math.cos(t), cy + R * Math.sin(t), 0.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    // the marks, drawn as strokes because their lettering is Qwertykeys' own
-    const base = hMm - 6.6, x = 6.9, r = 1.65;
-    line(0.8, () => { // n
-      ctx.moveTo(x, base);
-      ctx.lineTo(x, base - 3.8);
-      ctx.moveTo(x, base - 3.8 + r);
-      ctx.arc(x + r, base - 3.8 + r, r, Math.PI, 0);
-      ctx.lineTo(x + 2 * r, base);
-    });
-    line(0.8, () => { // e
-      const ex = x + 4.85 + r;
-      ctx.moveTo(ex - r, base - 1.9);
-      ctx.lineTo(ex + r, base - 1.9);
-      ctx.ellipse(ex, base - 1.9, r, 1.9, 0, 0, rad(-310), true);
-    });
-    line(0.8, () => ctx.ellipse(x + 9.7 + r, base - 1.9, r, 1.9, 0, 0, Math.PI * 2)); // o
-    const end = wMm - 6.8;
-    line(0.7, () => { // L with a curved foot, X, V
-      ctx.moveTo(end - 11.4, base - 4);
-      ctx.lineTo(end - 11.4, base - 1.2);
-      ctx.quadraticCurveTo(end - 11.4, base, end - 10.1, base);
-      ctx.moveTo(end - 8.1, base - 4);
-      ctx.lineTo(end - 4.7, base);
-      ctx.moveTo(end - 4.7, base - 4);
-      ctx.lineTo(end - 8.1, base);
-      ctx.moveTo(end - 3.4, base - 4);
-      ctx.lineTo(end - 1.7, base);
-      ctx.lineTo(end, base - 4);
-    });
-    ctx.restore();
-  };
-  engrave(g, '#d9b871');
-  engrave(r, '#9a9a9a');
-
-  const map = new THREE.CanvasTexture(colour);
-  map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = 8;
-  const roughnessMap = new THREE.CanvasTexture(rough);
-  roughnessMap.anisotropy = 8;
-  return { map, roughnessMap };
-}
-
 // ---------------------------------------------------------------- Pangea weight
 // The Glacier's through-weight seen from below: stainless steel left with its machine path,
 // diagonal passes 17.4 mm apart whose cutter marks cross in a band where they meet, and the
@@ -389,14 +277,6 @@ function pangeaMaterials(finish) {
     rubber: rubber(),
     weightFace: pangeaWeight({ widthMm: 374.5, depthMm: 52 }),
     weightEdge: metal(0xc9cacb, 0.3),
-  };
-}
-
-function chromaWeight(spec) {
-  const { map, roughnessMap } = chromaWeightTextures(spec.widthMm, spec.depthMm);
-  return {
-    face: new THREE.MeshPhysicalMaterial({ color: 0xffffff, map, roughnessMap, roughness: 1, metalness: 1 }),
-    edge: metal(0x5a3fa6, 0.08),
   };
 }
 
@@ -540,7 +420,7 @@ export function caseDesign(board, finish = {}) {
           case: flakeCoat({ hex: '#74757b', roughness: 0.34 }),
           plate: anodised(anodisedColours.black, 0.5),
           rubber: rubber(),
-          ...(() => { const m = chromaWeight({ widthMm: 289.75, depthMm: 58 }); return { weightFace: m.face, weightEdge: m.edge }; })(),
+          weightFace: chromaWeight({ widthMm: 289.75, depthMm: 58 }),
         },
       };
     case 'constellation':

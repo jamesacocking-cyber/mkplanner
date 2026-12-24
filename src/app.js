@@ -618,8 +618,28 @@ function onCameraChange() {
     syncPhotoCamera();
     photo.tracer.updateCamera();
     photoLoop();
+    clearTimeout(repaintTimer);
+    repaintTimer = setTimeout(repaintForPhoto, REST_MS);
   }
   render();
+}
+
+// Colours that depend on where the board is seen from (the Neo65's chroma weight): the live view
+// does them in the shader, Photo mode needs them painted for its camera once the view rests.
+let repaintTimer = 0;
+function paintForCamera() {
+  let painted = false;
+  boardGroup?.traverse((o) => {
+    if (!o.material?.userData?.paintFor) return;
+    o.material.userData.paintFor(o, camera);
+    painted = true;
+  });
+  return painted;
+}
+function repaintForPhoto() {
+  if (!photo.active || !photo.tracer || photo.needsScene || !paintForCamera()) return;
+  photo.tracer.updateMaterials();
+  photoLoop();
 }
 
 // ---------------------------------------------------------------- Photo mode (path tracing)
@@ -678,6 +698,7 @@ function preparePhotoScene() {
   applyEnvironment(); // whole room, no sun
   ground.visible = !sceneGroup && camera.position.y > 0;
   syncPhotoCamera();
+  paintForCamera();
   photo.tracer.setScene(scene, photo.camera);
   photo.needsScene = false;
 }
