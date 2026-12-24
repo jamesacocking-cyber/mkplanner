@@ -54,7 +54,7 @@ async function filmBoard(board) {
   const page = await browser.newPage({ viewport: SIZE });
   await page.goto(`${base}/viewer.html?${board.q}&light=${LIGHT}`);
   await page.waitForFunction(() => window.__mk && window.__mkBuilt, null, { timeout: 180000 });
-  await page.addStyleTag({ content: 'aside,.sitenav{display:none!important}body{padding:0!important;display:block!important}main{position:fixed!important;inset:0!important;height:100vh!important}canvas{width:100vw!important;height:100vh!important}' });
+  await page.addStyleTag({ content: 'aside,.sitenav,main>:not(canvas){display:none!important}body{padding:0!important;display:block!important}main{position:fixed!important;inset:0!important;height:100vh!important}canvas{width:100vw!important;height:100vh!important}' });
   await page.evaluate(() => {
     const m = window.__mkFilm(), cam = m.camera, gtao = m.composer.passes[1];
     m.scene.background = null;

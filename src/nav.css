@@ -67,7 +67,6 @@ html.has-sitenav aside > header { display: none; }
   .sitenav .sitenav-sub a { padding-block: 11px; font-size: 15px; }
   .sitenav-foot { padding: 12px 2px 2px; margin-top: 8px; }
   /* things that stick to the top of a page sit under the bar instead */
-  html.has-sitenav body > main { top: var(--nav-h); }
   html.has-sitenav .stage { top: calc(var(--nav-h) + 12px); }
   html.has-sitenav .summary-card { top: calc(var(--nav-h) + 16px); }
 }

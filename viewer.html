@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#e7e7e4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
   <title>mkplanner – keycap set visualiser</title>
-  <meta name="claude:search" content="An interactive 3D keyboard viewer for previewing nine keycap sets on three mechanical keyboards (Bowl Pangea, Qwertykeys Neo65, AEBoards Constellation): GMK CYL Prussian Alert, Analog Dreams R3, Dualshot R2 (katakana, with accents), Tiramisu (with novelties), Striker R2 and Windbreaker, GMK MTNU Classic Beige and WoB (black), and Keykobo Ohm. Pick a keyboard, a set and its kits, case finishes, lighting, a home office desk scene and a pastel desk mat, then rotate the model or render a path-traced photo. A sidebar of controls sits beside the 3D view, in light or dark mode. Also called a keycap previewer or keyboard configurator.">
+  <meta name="claude:search" content="An interactive 3D keyboard viewer for previewing nine keycap sets on three mechanical keyboards (Bowl Pangea, Qwertykeys Neo65, AEBoards Constellation): GMK CYL Prussian Alert, Analog Dreams R3, Dualshot R2 (katakana, with accents), Tiramisu (with novelties), Striker R2 and Windbreaker, GMK MTNU Classic Beige and WoB (black), and Keykobo Ohm. Pick a keyboard, a set and its kits, case finishes, lighting, a home office desk scene and a pastel desk mat, then rotate the model or render a path-traced photo. Tabs of controls sit beside the 3D view, or under it on a phone, in light or dark mode. Also called a keycap previewer or keyboard configurator.">
   <script>
     // Apply the saved or system theme before the page paints
     (() => {
@@ -33,41 +33,59 @@
   </script>
 </head>
 <body>
-  <aside class="filling">
-    <header>
-      <h1><a class="home" href="index.html" title="All keyboard tools">mkplanner</a></h1>
-      <button id="theme" class="theme-toggle" type="button"></button>
-    </header>
-    <label>Keyboard <select id="board"></select></label>
-    <p class="note" id="board-notes"></p>
-    <div id="options"></div>
-    <div id="finishes"></div>
-    <h2>Keycap set</h2>
-    <label>Set <select id="set"></select></label>
-    <div class="note" id="set-notes"></div>
-    <p class="note" id="profile-notes"></p>
-    <div id="set-options"></div>
-    <label class="check"><input type="checkbox" id="legends"> Legends</label>
-    <div class="kits" id="kit-notes"></div>
-    <label>Scene <select id="scene"></select></label>
-    <label>Desk mat (900 × 450 mm) <select id="deskmat"></select></label>
-    <label>Lighting <select id="lighting"></select></label>
-    <div class="views">
+  <main>
+    <canvas id="view"></canvas>
+    <div class="caption"><h1 id="caption-set"></h1><p id="caption-board"></p></div>
+    <div class="stage-actions">
+      <button type="button" id="photo" aria-pressed="false" title="Render the scene with realistic light, reflections and shadows">Photo</button>
+      <button type="button" id="save" title="Save this view as an image">Save</button>
+    </div>
+    <p id="photo-status" hidden></p>
+    <div class="views" role="group" aria-label="View">
       <button type="button" data-view="angled">Angled</button>
       <button type="button" data-view="top">Top</button>
       <button type="button" data-view="front">Front</button>
       <button type="button" data-view="side">Side</button>
       <button type="button" data-view="bottom">Bottom</button>
     </div>
-    <div class="photo-row">
-      <button type="button" id="photo">Photo mode</button>
-      <button type="button" id="save">Save image</button>
+  </main>
+  <aside class="filling" aria-label="Build">
+    <div class="tabs" role="tablist" aria-label="Build">
+      <button type="button" role="tab" id="tab-keycaps" aria-controls="pane-keycaps" aria-selected="true">Keycaps</button>
+      <button type="button" role="tab" id="tab-keyboard" aria-controls="pane-keyboard" aria-selected="false" tabindex="-1">Keyboard</button>
+      <button type="button" role="tab" id="tab-scene" aria-controls="pane-scene" aria-selected="false" tabindex="-1">Scene</button>
+      <button type="button" role="tab" id="tab-details" aria-controls="pane-details" aria-selected="false" tabindex="-1">Details</button>
     </div>
-    <p class="note" id="photo-status">Photo mode path-traces the scene for realistic light, reflections and shadows.</p>
-    <h2>Caps this board needs</h2>
-    <div id="caps"></div>
+    <section class="pane" id="pane-keycaps" role="tabpanel" aria-labelledby="tab-keycaps">
+      <div class="sets" id="sets" role="group" aria-label="Keycap set"></div>
+      <div class="pair" id="set-options"></div>
+      <div class="buy" id="buy"></div>
+      <label class="check"><input type="checkbox" id="legends"> Legends</label>
+    </section>
+    <section class="pane" id="pane-keyboard" role="tabpanel" aria-labelledby="tab-keyboard" hidden>
+      <div class="boards" id="boards" role="group" aria-label="Keyboard"></div>
+      <div id="options"></div>
+      <div id="finishes"></div>
+    </section>
+    <section class="pane" id="pane-scene" role="tabpanel" aria-labelledby="tab-scene" hidden>
+      <div class="pair">
+        <label>Scene <select id="scene"></select></label>
+        <label>Lighting <select id="lighting"></select></label>
+      </div>
+      <div class="palette-head" id="deskmat-label">Desk mat (900 × 450 mm)</div>
+      <div class="mats" id="deskmats" role="group" aria-labelledby="deskmat-label"></div>
+    </section>
+    <section class="pane" id="pane-details" role="tabpanel" aria-labelledby="tab-details" hidden>
+      <div class="note" id="set-notes"></div>
+      <p class="note" id="profile-notes"></p>
+      <p class="note" id="board-notes"></p>
+      <h2>Kits</h2>
+      <div class="kits" id="kit-notes"></div>
+      <h2>Caps this board needs</h2>
+      <div id="caps"></div>
+      <button id="theme" class="theme-toggle" type="button"></button>
+    </section>
   </aside>
-  <main><canvas id="view"></canvas></main>
   <script type="module" src="src/app.js"></script>
 </body>
 </html>

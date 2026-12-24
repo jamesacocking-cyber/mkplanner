@@ -18,26 +18,32 @@ import { lightingPresets, DEFAULT_LIGHTING, fitToRoom, buildEnvironment, keyLigh
 import { scenes, DEFAULT_SCENE, deskmats, buildScene, buildDeskmat, DESKMAT, fixtures } from './scenes.js';
 import { contactShadow, lightPoolTexture } from './sceneTextures.js';
 import { palettes } from '../data/finishes/cerakote.js';
+import { loadBuild, saveBuild } from './viewerBuild.js';
 
 const deg = (d) => (d * Math.PI) / 180;
 const PHOTO_MAX_SAMPLES = 1000;
 const PHOTO_MAX_PIXELS = 2.6e6; // path-traced pixels per frame; keeps retina screens responsive
 
 // ---------------------------------------------------------------- state
+// The build comes from the page link, then from what this browser remembers (src/viewerBuild.js)
 const params = new URLSearchParams(location.search);
+const saved = loadBuild(params);
+const known = (list, id) => (list.some((x) => x.id === id) ? id : list[0].id);
 const state = {
-  boardId: params.get('board') ?? boards[0].id,
-  legends: params.get('legends') !== '0',
-  setId: keycapSets.some((s) => s.id === params.get('set')) ? params.get('set') : keycapSets[0].id,
-  // the set's kit choices (set.options), e.g. { alphas: 'cyrillic' }; from the URL by option id
+  boardId: known(boards, saved.board),
+  legends: saved.legends,
+  setId: known(keycapSets, saved.set),
+  // the set's kit choices (set.options), e.g. { alphas: 'cyrillic' }
   kits: {},
-  lighting: lightingPresets[params.get('light')] ? params.get('light') : DEFAULT_LIGHTING,
-  scene: scenes[params.get('scene')] ? params.get('scene') : DEFAULT_SCENE,
-  deskmat: deskmats[params.get('mat')] ? params.get('mat') : 'none',
+  lighting: lightingPresets[saved.light] ? saved.light : DEFAULT_LIGHTING,
+  scene: scenes[saved.scene] ? saved.scene : DEFAULT_SCENE,
+  deskmat: deskmats[saved.mat] ? saved.mat : 'none',
   options: {},
   finish: {},
   flipped: false, // the Bottom view turns the board over
 };
+// After a change: remember the build, and keep it in the page link
+const remember = () => saveBuild(state, saved, { store: true });
 
 // ---------------------------------------------------------------- renderer
 const canvas = document.getElementById('view');
@@ -106,7 +112,7 @@ const mirror = new PlanarMirror(); // reflections in a polished frame
 // from code always gets the full picture.
 const REST_MS = 160;
 let handMoving = false, restTimer = 0;
-controls.addEventListener('start', () => { handMoving = true; });
+controls.addEventListener('start', () => { handMoving = true; markView(null); });
 controls.addEventListener('end', () => { handMoving = false; });
 function lightenWhileMoving() {
   gtao.enabled = false;
@@ -544,9 +550,16 @@ const views = {
   front: { dir: [0, 0.17, 1], target: [0, 15, 0] },
   bottom: { dir: [0, 1, 0.001], target: [0, 0, 0], flipped: true },
 };
+let currentView = null; // the preset on screen, until the view is dragged or zoomed
+function markView(name) {
+  currentView = name;
+  for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === name));
+}
 function setView(name) {
   const board = currentBoard();
-  const v = views[name] ?? views.angled;
+  if (!views[name]) name = 'angled';
+  const v = views[name];
+  markView(name);
   const flip = Boolean(v.flipped);
   if (flip !== state.flipped) {
     state.flipped = flip;
@@ -585,16 +598,20 @@ function onCameraChange() {
 // converge to soft shadows, glossy reflections and light through the polycarbonate.
 const photo = { active: false, module: null, tracer: null, needsScene: true, looping: false, error: null };
 const $ = (id) => document.getElementById(id);
-const setPhotoStatus = (text) => { $('photo-status').textContent = text; };
+// A line over the 3D view; empty hides it
+const setPhotoStatus = (text) => { $('photo-status').textContent = text; $('photo-status').hidden = !text; };
+function markPhoto(on) {
+  $('photo').setAttribute('aria-pressed', String(on));
+  $('photo').textContent = on ? 'Live 3D' : 'Photo';
+}
 
 async function setPhoto(on) {
   if (on === photo.active) return;
   photo.active = on;
-  $('photo').classList.toggle('active', on);
-  $('photo').textContent = on ? 'Live view' : 'Photo mode';
+  markPhoto(on);
   if (!on) {
     applyEnvironment();
-    setPhotoStatus('Photo mode path-traces the scene for realistic light, reflections and shadows.');
+    setPhotoStatus('');
     render();
     return;
   }
@@ -604,8 +621,7 @@ async function setPhoto(on) {
   } catch (e) {
     console.error(e);
     photo.active = false;
-    $('photo').classList.remove('active');
-    $('photo').textContent = 'Photo mode';
+    markPhoto(false);
     setPhotoStatus('Photo mode could not load in this browser.');
     return;
   }
@@ -681,10 +697,10 @@ function photoLoop() {
     t.renderScale = photoRenderScale();
     if (t.samples < PHOTO_MAX_SAMPLES) {
       t.renderSample();
-      setPhotoStatus(t.isCompiling ? 'Compiling the path tracer (first time only)…' : `Rendering: ${Math.floor(t.samples)} of ${PHOTO_MAX_SAMPLES} samples. Move the view to re-render.`);
+      setPhotoStatus(t.isCompiling ? 'Compiling the path tracer (first time only)…' : `Rendering: ${Math.floor(t.samples)} of ${PHOTO_MAX_SAMPLES} samples`);
       requestAnimationFrame(step);
     } else {
-      setPhotoStatus(`Done: ${PHOTO_MAX_SAMPLES} samples. Save image to keep it.`);
+      setPhotoStatus(`Done: ${PHOTO_MAX_SAMPLES} samples`);
       photo.looping = false;
     }
   };
@@ -695,8 +711,6 @@ function photoLoop() {
 // platform's `downloads` capability, which asks the viewer to confirm. Opened anywhere else
 // (a local server, plain hosting) there is no window.claude and a normal download link works.
 const downloadsReady = window.claude?.use ? window.claude.use('downloads').catch(() => null) : null;
-// The claude.ai copy is the viewer on its own, with no tools hub to go back to
-if (window.claude) document.querySelector('h1 a.home')?.replaceWith('mkplanner');
 downloadsReady?.then((dl) => { if (!dl) $('save').hidden = true; });
 const SAVE_UNAVAILABLE = new Set(['unavailable', 'host_unavailable', 'not_granted', 'capability_disabled', 'capability_removed']);
 
@@ -709,7 +723,7 @@ async function saveImage() {
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) return;
   const btn = $('save');
-  const flash = (text) => { btn.textContent = text; setTimeout(() => { btn.textContent = 'Save image'; }, 2500); };
+  const flash = (text) => { btn.textContent = text; setTimeout(() => { btn.textContent = 'Save'; }, 2500); };
   if (downloadsReady) {
     const dl = await downloadsReady;
     if (!dl) { btn.hidden = true; return; }
@@ -739,24 +753,6 @@ async function saveImage() {
 }
 
 // ---------------------------------------------------------------- UI
-// Move a filled select's options under <optgroup> headings (those without a group stay on top)
-function groupOptions(sel, groupOf) {
-  const groups = new Map();
-  const chosen = sel.value;
-  for (const opt of [...sel.options]) {
-    const name = groupOf(opt.value);
-    if (!name) continue;
-    if (!groups.has(name)) {
-      const g = document.createElement('optgroup');
-      g.label = name;
-      groups.set(name, g);
-      sel.append(g);
-    }
-    groups.get(name).append(opt);
-  }
-  sel.value = chosen;
-}
-
 function fillSelect(sel, items, value) {
   sel.innerHTML = '';
   for (const [v, label] of items) {
@@ -866,12 +862,74 @@ function buildBoardUI() {
   state.options = { ...defaultOptions(board) };
   state.finish = {};
   for (const [group, f] of Object.entries(board.finishes ?? {})) {
-    const fromUrl = params.get(group);
-    state.finish[group] = fromUrl && finishChoices(f)[fromUrl] ? fromUrl : f.default;
+    const was = saved.finish[board.id]?.[group];
+    state.finish[group] = was && finishChoices(f)[was] ? was : f.default;
   }
-  choiceUI($('options'), board.options, state.options, build);
-  choiceUI($('finishes'), board.finishes, state.finish, build);
-  $('board-notes').textContent = `${board.colourway} · ${board.case.typingAngleDeg}° typing angle`;
+  const changed = () => { build(); remember(); };
+  choiceUI($('options'), board.options, state.options, changed);
+  choiceUI($('finishes'), board.finishes, state.finish, changed);
+  $('board-notes').textContent = `${board.name}: ${board.colourway} · ${board.case.typingAngleDeg}° typing angle`;
+  markPicked($('boards'), board.id);
+  updateCaption();
+}
+
+// ---- cards and swatches: buttons with data-id, of which one is pressed
+function pickers(box, items, onPick) {
+  box.replaceChildren(...items.map(({ id, className = '', label, html = '', colour }) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = className;
+    b.dataset.id = id;
+    if (label) { b.title = label; b.setAttribute('aria-label', label); }
+    if (colour) b.style.background = colour;
+    b.innerHTML = html;
+    b.addEventListener('click', () => { markPicked(box, id); onPick(id); });
+    return b;
+  }));
+}
+function markPicked(box, id) {
+  for (const b of box.children) b.setAttribute('aria-pressed', String(b.dataset.id === id));
+}
+// "GMK CYL Tiramisu" is Tiramisu, by GMK CYL
+function splitName(name, makers) {
+  const maker = makers.find((m) => name.startsWith(`${m} `));
+  return maker ? [name.slice(maker.length + 1), maker] : [name, ''];
+}
+const setCard = (s) => {
+  const [name, maker] = splitName(s.name, ['GMK CYL', 'GMK MTNU', 'Keykobo']);
+  const colours = s.swatches.map((c) => `<span style="background:${c.cap}"></span>`).join('');
+  return { id: s.id, className: 'card set-card', html: `<i aria-hidden="true">${colours}</i><span><b>${escapeHtml(name)}</b><small>${escapeHtml(maker)}</small></span>` };
+};
+const boardCard = (b) => {
+  const [name, maker] = splitName(b.name.replace(/ \(.*\)$/, ''), ['Bowl Keyboards', 'Qwertykeys', 'AEBoards']);
+  return { id: b.id, className: 'card', html: `<b>${escapeHtml(name)}</b><small>${escapeHtml(maker)}</small>` };
+};
+function updateCaption() {
+  $('caption-set').textContent = currentSet().name;
+  $('caption-board').textContent = currentBoard().name.replace(/ \(.*\)$/, '');
+}
+
+// The panel's tabs: click, or arrow keys along them
+function initTabs() {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const show = (tab, focus) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      show(tabs[(to + tabs.length) % tabs.length], true);
+    });
+  });
 }
 
 // The set's colours, kits and which of them this board uses
@@ -884,12 +942,12 @@ function updateSetNotes() {
     `<div>${escapeHtml(s.colourNote)}</div>` +
     (links ? `<div class="set-links">${links}</div>` : '');
 }
-// The set's kit pickers; choices come from the URL (by option id) or default to the first
+// The set's kit pickers, on the remembered choices or each option's first
 function setKitUI() {
   const s = currentSet();
   state.kits = {};
   for (const o of s.options) {
-    const q = params.get(o.id);
+    const q = saved.kits[s.id]?.[o.id];
     state.kits[o.id] = o.choices.some(([id]) => id === q) ? q : o.choices[0][0];
   }
   $('set-options').innerHTML = '';
@@ -898,11 +956,13 @@ function setKitUI() {
     label.textContent = `${o.label} `;
     const sel = document.createElement('select');
     fillSelect(sel, o.choices, state.kits[o.id]);
-    sel.addEventListener('change', () => { state.kits[o.id] = sel.value; build(); });
+    sel.addEventListener('change', () => { state.kits[o.id] = sel.value; build(); remember(); });
     label.append(sel);
     $('set-options').append(label);
   }
   updateSetNotes();
+  markPicked($('sets'), s.id);
+  updateCaption();
 }
 function updateKitNotes(caps) {
   const used = new Map();
@@ -914,6 +974,8 @@ function updateKitNotes(caps) {
     return `<div><span>${escapeHtml(k.name)} ${k.price != null ? `<small>${set.currency}${k.price}</small>` : ''}</span><b>${escapeHtml(status)}</b></div>`;
   });
   $('kit-notes').innerHTML = kits.join('');
+  $('buy').innerHTML = '<b>To buy for this board</b>' + set.kits.filter((k) => used.has(k.name)).map((k) =>
+    `<span>${escapeHtml(k.name)}${k.price != null ? ` ${set.currency}${k.price}` : ''}, ${used.get(k.name)} caps</span>`).join('');
 }
 const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -954,6 +1016,7 @@ function setTheme(theme) {
   try { localStorage.setItem('mkplanner-theme-v2', theme); } catch { /* storage unavailable */ }
   if (root.dataset.theme !== theme) root.dataset.theme = theme; // the observer syncs the rest
   else syncTheme();
+  remember(); // the studio backdrop may have changed with it
 }
 function watchTheme() {
   new MutationObserver(() => {
@@ -968,21 +1031,20 @@ function watchTheme() {
 }
 
 function initUI() {
-  fillSelect($('board'), boards.map((b) => [b.id, b.name]), state.boardId);
+  initTabs();
+  pickers($('boards'), boards.map(boardCard), (id) => { state.boardId = id; buildBoardUI(); build(); setView('angled'); remember(); });
+  pickers($('sets'), keycapSets.map(setCard), (id) => { state.setId = id; setKitUI(); build(); remember(); });
+  pickers($('deskmats'), Object.entries(deskmats).map(([id, m]) => ({ id, label: m.name, colour: m.colour, className: `swatch${m.colour ? '' : ' none'}` })),
+    (id) => { state.deskmat = id; applyDeskmat(); remember(); });
+  markPicked($('deskmats'), state.deskmat);
   fillSelect($('lighting'), Object.entries(lightingPresets).map(([id, p]) => [id, p.name]), state.lighting);
   fillSelect($('scene'), Object.entries(scenes).map(([id, sc]) => [id, sc.name]), state.scene);
-  fillSelect($('deskmat'), Object.entries(deskmats).map(([id, m]) => [id, m.name]), state.deskmat);
-  groupOptions($('deskmat'), (id) => deskmats[id].group);
-  fillSelect($('set'), keycapSets.map((s) => [s.id, s.name]), state.setId);
   setKitUI();
   $('legends').checked = state.legends;
 
-  $('board').addEventListener('change', (e) => { state.boardId = e.target.value; buildBoardUI(); build(); setView('angled'); });
-  $('set').addEventListener('change', (e) => { state.setId = e.target.value; setKitUI(); build(); });
-  $('legends').addEventListener('change', (e) => { state.legends = e.target.checked; build(); });
-  $('lighting').addEventListener('change', (e) => { state.lighting = e.target.value; applyLighting(); });
-  $('scene').addEventListener('change', (e) => { state.scene = e.target.value; applyScene(); });
-  $('deskmat').addEventListener('change', (e) => { state.deskmat = e.target.value; applyDeskmat(); });
+  $('legends').addEventListener('change', (e) => { state.legends = e.target.checked; build(); remember(); });
+  $('lighting').addEventListener('change', (e) => { state.lighting = e.target.value; applyLighting(); remember(); });
+  $('scene').addEventListener('change', (e) => { state.scene = e.target.value; applyScene(); remember(); });
   for (const btn of document.querySelectorAll('[data-view]')) btn.addEventListener('click', () => setView(btn.dataset.view));
   $('photo').addEventListener('click', () => setPhoto(!photo.active));
   $('save').addEventListener('click', saveImage);
@@ -992,6 +1054,9 @@ function initUI() {
   else syncTheme();
   watchTheme();
   buildBoardUI();
+  // on phones the sets are a row: bring the chosen one into it
+  const row = $('sets'), card = row.querySelector('[aria-pressed="true"]');
+  row.scrollLeft = card.offsetLeft - (row.clientWidth - card.offsetWidth) / 2;
 }
 
 // ---------------------------------------------------------------- rendering (on demand)
@@ -1047,11 +1112,15 @@ function render() {
     renderNow();
   });
 }
-window.addEventListener('resize', () => { render(); if (photo.active) photoLoop(); });
+window.addEventListener('resize', () => {
+  if (currentView) setView(currentView); // fit the board to the new shape, such as a phone turned sideways
+  render();
+  if (photo.active) photoLoop();
+});
 
 initUI();
 document.querySelector('aside').classList.remove('filling');
-applyScene({ suggestLighting: !params.get('light') });
+applyScene({ suggestLighting: !saved.light });
 applyDeskmat();
 build();
 setView(params.get('view') ?? 'angled');
@@ -1060,7 +1129,9 @@ if (params.get('cam')) {
   camera.position.set(c[0], c[1], c[2]);
   controls.target.set(c[3] ?? 0, c[4] ?? 0, c[5] ?? 0);
   controls.update();
+  markView(null);
 }
+saveBuild(state, saved, { keep: ['theme', 'view', 'cam', 'photo'] }); // the link has the whole build from the start
 if (params.get('photo') === '1') setPhoto(true);
 
 // For automated checks
