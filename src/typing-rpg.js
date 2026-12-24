@@ -89,6 +89,7 @@ function choose(intro, options) {
     const finish = (id) => { current = null; clearBox(); sounds.coin(); done(id); };
     const rows = options.map((o) => makeRow(o, () => finish(o.id)));
     show(...intro, el('div', 'rpg-rows', ...rows.map((r) => r.node)));
+    if (started) panel.scrollIntoView({ block: 'nearest' }); // a long list can run past the bottom of a small window
     current = { typer, rows, since: performance.now(), onDone: () => finish(typer.locked.id) };
     drawRows();
     announce(`${intro.map((n) => n.textContent).join(' ')} Type one of: ${on.map((o) => o.word).join(', ')}.`);
@@ -139,13 +140,15 @@ function goOn(quick = false) {
 }
 panel.addEventListener('click', () => { if (advance) goOn(true); else if (mode === 'fight') focusGame(true); });
 
+/** A map's name as it reads in the middle of a sentence. */
+const placeName = (id) => MAPS[id].name.replace(/^The /, 'the ');
 const objective = () => {
   const next = BOSSES.find(([b]) => !G.beaten.includes(b));
   if (!next) return 'Thockmoor is safe. Wander as you please.';
   const at = MAP_ORDER.find((id) => MAPS[id].boss === next[0]);
   if (!G.beaten.length && G.map === 'village') return 'Talk to Elder Escher by the Great Board, then take the road east.';
   if (at === G.map) return `Find ${FOES[next[0]].name}. ${next[1] ? `It took the ${next[1] === 'home' ? 'middle' : next[1]} row’s letters.` : 'End this.'}`;
-  return `Go ${MAP_ORDER.indexOf(at) > MAP_ORDER.indexOf(G.map) ? 'east' : 'west'}, to ${MAPS[at].name}.`;
+  return `Go ${MAP_ORDER.indexOf(at) > MAP_ORDER.indexOf(G.map) ? 'east' : 'west'}, to ${placeName(at)}.`;
 };
 function drawMapPanel() {
   const hint = touch.matches ? 'Tap where you want to go, or tap someone to talk.' : 'Arrow keys or WASD to walk, or click. Walk into people, chests and shrines to use them.';
@@ -190,7 +193,7 @@ function drawDeeds() {
   if (!t?.words) return;
   $('tiles').replaceChildren(...[
     ['Speed in fights', `${Math.round(t.chars / 5 / (t.ms / 60000) || 0)} wpm`], ['Accuracy', `${((100 * t.right) / (t.right + t.slips)).toFixed(1)}%`],
-    ['Longest clean run', `${t.best} ${t.best === 1 ? 'phrase' : 'phrases'}`], ['Words typed', t.words.toLocaleString('en-AU')], ['Foes beaten', String(t.foes)], ['Time played', duration(t.seconds)],
+    ['Clean phrases in a row', String(t.best)], ['Words typed', t.words.toLocaleString('en-AU')], ['Foes beaten', String(t.foes)], ['Time played', duration(t.seconds)],
   ].map(([k, v]) => el('div', '', el('dt', '', k), el('dd', '', v))));
 }
 
@@ -647,9 +650,9 @@ async function shop() {
       const tier = hero.gear[id], price = gearPrice(tier);
       return { id, name: g.name, word: g.word, about: price ? `${g.about}. ${price} caps` : 'As good as it gets', off: !price || price > hero.caps };
     });
-    options.push({ id: 'mug', name: 'Coffee', word: 'mug', about: hero.coffee >= COFFEE_MOST ? 'Your hands are full' : `Heals you in a fight, you have ${hero.coffee}. ${COFFEE_PRICE} caps`, off: hero.coffee >= COFFEE_MOST || hero.caps < COFFEE_PRICE });
+    options.push({ id: 'mug', name: 'Coffee', word: 'mug', about: hero.coffee >= COFFEE_MOST ? 'Your hands are full' : `Heals you in a fight. ${COFFEE_PRICE} caps`, off: hero.coffee >= COFFEE_MOST || hero.caps < COFFEE_PRICE });
     options.push({ id: 'done', name: 'Leave', word: 'done', about: '' });
-    const id = await choose([el('div', 'rpg-who', `Molly’s bench, ${hero.caps} caps to spend`)], options);
+    const id = await choose([el('div', 'rpg-who', `Molly’s bench: ${hero.caps} caps, ${hero.coffee} coffee`)], options);
     if (id === 'done') return;
     if (id === 'mug') { hero.caps -= COFFEE_PRICE; hero.coffee++; } else { hero.caps -= gearPrice(hero.gear[id]); hero.gear[id] = Math.min(GEAR_TIERS, hero.gear[id] + 1); }
     drawPlates();
@@ -669,7 +672,7 @@ async function travel() {
   const words = { vale: 'vale', reaches: 'reaches', mire: 'mire', keep: 'keep' };
   const reach = MAP_ORDER.slice(1, G.beaten.length + 2);
   const id = await choose([el('div', 'rpg-who', 'Where to?')], [
-    ...reach.map((m) => ({ id: m, name: MAPS[m].name.replace('The Ghost’s ', ''), word: words[m], about: G.beaten.includes(MAPS[m].boss) ? 'Cleared' : `Level ${MAPS[m].level} and up` })),
+    ...reach.map((m) => ({ id: m, name: MAPS[m].name.replace(/^The (Ghost’s )?/, ''), word: words[m], about: G.beaten.includes(MAPS[m].boss) ? 'Cleared' : `Level ${MAPS[m].level} and up` })),
     { id: 'stay', name: 'Nowhere', word: 'stay', about: '' }]);
   if (id === 'stay') return false;
   await go(id, '@');
@@ -702,7 +705,7 @@ async function meet(foe) {
       sounds.level();
       await talk('The Great Board', [
         `Back in Homerow, the ${row === 'home' ? 'middle' : row} row lights up, key by key. ${[...ROWS[row]].join(' ').toUpperCase()}.`,
-        `Linnea’s cart, by the road east, can take you straight on to ${MAPS[MAP_ORDER[G.beaten.length + 1]].name.replace('The ', 'the ')}.`,
+        `Linnea’s cart, by the road east, can take you straight on to ${placeName(MAP_ORDER[G.beaten.length + 1])}.`,
       ]);
     }
   }
@@ -933,7 +936,7 @@ async function title() {
   mode = 'title';
   let saved = loadGame();
   while (true) {
-    const id = saved ? await choose([el('p', '', `Level ${saved.hero.level}, in ${MAPS[saved.map].name}${saved.won ? ', with every letter home' : ''}.`)], [
+    const id = saved ? await choose([el('p', '', `Level ${saved.hero.level}, in ${placeName(saved.map)}${saved.won ? ', with every letter home' : ''}.`)], [
       { id: 'continue', name: 'Carry on', word: 'continue', about: 'From where you left off' }, { id: 'new', name: 'Start again', word: 'new', about: 'From the very beginning' },
     ]) : await choose([el('p', '', 'The letters have been stolen from every keycap in the land. You are a very small Escape key, and you are going to get them back.')], [
       { id: 'begin', name: 'Play', word: 'begin', about: touch.matches ? 'Tap, or type it' : 'Type it, or click' },

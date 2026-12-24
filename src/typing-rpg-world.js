@@ -133,7 +133,7 @@ export const MAPS = {
     people: { 1: { name: 'Sign', look: 'sign', talk: () => ['Something rattles ahead. Rest at the shrine first: it heals you as often as you like.'] } },
   },
   reaches: {
-    name: 'Upper Reaches', theme: 'snow', level: 4, row: 'top', west: 'vale', east: 'mire', foes: { a: 'bat', b: 'sprite', c: 'ram' }, boss: 'pingwyrm', bossLevel: 7,
+    name: 'The Upper Reaches', theme: 'snow', level: 4, row: 'top', west: 'vale', east: 'mire', foes: { a: 'bat', b: 'sprite', c: 'ram' }, boss: 'pingwyrm', bossLevel: 7,
     tiles: [
       '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^',
       '^^^^^^.......^^^^......$^^^^^^^^',
@@ -155,7 +155,7 @@ export const MAPS = {
     people: { 1: { name: 'Sign', look: 'sign', talk: () => ['Quiet please. The wyrm springs back: every third turn it strikes twice.'] } },
   },
   mire: {
-    name: 'Bottom Mire', theme: 'swamp', level: 7, row: 'bottom', west: 'reaches', east: 'keep', foes: { a: 'squelch', b: 'toad', c: 'spill' }, boss: 'mushmaw', bossLevel: 10,
+    name: 'The Bottom Mire', theme: 'swamp', level: 7, row: 'bottom', west: 'reaches', east: 'keep', foes: { a: 'squelch', b: 'toad', c: 'spill' }, boss: 'mushmaw', bossLevel: 10,
     tiles: [
       'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
       'TTT..$..TT~~~~TT.......TTTT..TTT',

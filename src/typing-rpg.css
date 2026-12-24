@@ -17,7 +17,7 @@
   font: 500 12px/1.3 var(--mono); pointer-events: none; }
 .rpg-plate.hero { left: 10px; }
 .rpg-plate.foe { right: 10px; }
-.rpg-map { display: grid; grid-template-columns: minmax(0, 1fr) 218px; gap: 32px; align-items: center; }
+.rpg-map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(234px, max-content); gap: 32px; align-items: center; }
 .rpg-goal { display: grid; gap: 10px; }
 .rpg-status { font: 500 12px/1.3 var(--mono); }
 :is(.rpg-plate, .rpg-status) b { font: 400 17px/1.1 var(--pixel); text-transform: uppercase; }
@@ -34,14 +34,14 @@
 .rpg-pop.crit { color: var(--gold); font-size: 54px; }
 .rpg-pop.bad { color: var(--bad); }
 .rpg-pop.good { color: #8bf09a; }
-.rpg-pop.small { font-size: 24px; }
+.rpg-pop.small { font-size: 24px; text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink); }
 @keyframes rpg-pop { 0% { margin-top: 14px; opacity: 0; } 15% { margin-top: 0; opacity: 1; } 70% { margin-top: -16px; opacity: 1; } 100% { margin-top: -30px; opacity: 0; } }
 
 .rpg-resume { position: absolute; inset: 0; width: 100%; border: 0; background: rgb(26 20 35 / .55); color: #fff; cursor: pointer; font: 400 26px/1.2 var(--pixel); text-transform: uppercase; }
 .rpg-resume:focus-visible { outline-offset: -4px; }
 
 /* the window under the picture */
-.rpg-panel { min-height: 216px; background: var(--ink); border-radius: 0 0 var(--radius) var(--radius); padding: 16px 22px; box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 6px var(--paper);
+.rpg-panel { min-height: 216px; scroll-margin: 12px; background: var(--ink); border-radius: 0 0 var(--radius) var(--radius); padding: 16px 22px; box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 6px var(--paper);
   display: flex; flex-direction: column; justify-content: center; gap: 10px; }
 .rpg-panel p { margin: 0; font-size: 17px; line-height: 1.45; }
 .rpg-who { font: 400 18px/1.1 var(--pixel); text-transform: uppercase; color: var(--gold); }
@@ -116,7 +116,7 @@
   .rpg.fight .rpg-row { padding: 4px 5px; }
   .rpg.fight .rpg-rows .about .long { display: none; }
   .rpg.fight .rpg-text { font-size: 15px; }
-  .rpg.fight .rpg-defend .rpg-text { font-size: 23px; }
+  .rpg.fight .rpg-defend .rpg-text { font-size: 21px; }
   .rpg-plate .extra, .rpg-plate.hero .row, .rpg-plate.foe .row span { display: none; }
   .rpg-fighting .sitenav { position: static; }
   .rpg-fighting .rpg { scroll-margin: 0; }
