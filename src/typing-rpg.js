@@ -193,7 +193,7 @@ function drawDeeds() {
   if (!t?.words) return;
   $('tiles').replaceChildren(...[
     ['Speed in fights', `${Math.round(t.chars / 5 / (t.ms / 60000) || 0)} wpm`], ['Accuracy', `${((100 * t.right) / (t.right + t.slips)).toFixed(1)}%`],
-    ['Clean phrases in a row', String(t.best)], ['Words typed', t.words.toLocaleString('en-AU')], ['Foes beaten', String(t.foes)], ['Time played', duration(t.seconds)],
+    ['Best clean streak', String(t.best)], ['Words typed', t.words.toLocaleString('en-AU')], ['Foes beaten', String(t.foes)], ['Time played', duration(t.seconds)],
   ].map(([k, v]) => el('div', '', el('dt', '', k), el('dd', '', v))));
 }
 
