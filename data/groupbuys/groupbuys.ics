@@ -12,7 +12,7 @@ DTSTAMP:20261219T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Class60 V2 opens
-DESCRIPTION:Group buy 8 Dec 2026 to 8 Jan 2027\nFrom A$370 (US$240)\nWhere 
+DESCRIPTION:Group buy 8 Dec 2026 to 8 Jan 2027\nFrom A$369 (US$240)\nWhere 
  to buy: Toro Studio (AU)\, KBDfans (CN)\, Prototypist (UK)\, Keybay (CA)\,
   Swagkeys (KR)\, Aiglatson Studio (TH) and more\nhttps://kbdfans.com/produ
  cts/class60-v2\nOn the tracker: https://jamesacocking-cyber.github.io/mkpl
@@ -87,11 +87,11 @@ DTSTAMP:20261221T000000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Vortex x Hololive Hakos Baelz TKL opens
-DESCRIPTION:Group buy 21 Dec 2026 to 11 Jan 2027\nFrom A$496 (£251.67)\nWh
- ere to buy: Prototypist (UK)\nhttps://prototypist.net/products/vortex-x-ho
- lolive-hakos-baelz-tkl-keyboard-group-buy\nOn the tracker: https://jamesac
- ocking-cyber.github.io/mkplanner/groupbuys.html?q=Vortex%20x%20Hololive%20
- Hakos%20Baelz%20TKL
+DESCRIPTION:Group buy 21 Dec 2026 to 11 Jan 2027\nFrom A$494 (£251.67)\nWh
+ ere to buy: KeebzNCables (AU)\, Prototypist (UK)\nhttps://prototypist.net/
+ products/vortex-x-hololive-hakos-baelz-tkl-keyboard-group-buy\nOn the trac
+ ker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=Vort
+ ex%20x%20Hololive%20Hakos%20Baelz%20TKL
 URL:https://prototypist.net/products/vortex-x-hololive-hakos-baelz-tkl-keyb
  oard-group-buy
 TRANSP:TRANSPARENT
@@ -163,7 +163,7 @@ DTSTAMP:20261219T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Class60 V2 closes
-DESCRIPTION:Group buy 8 Dec 2026 to 8 Jan 2027\nFrom A$370 (US$240)\nEstima
+DESCRIPTION:Group buy 8 Dec 2026 to 8 Jan 2027\nFrom A$369 (US$240)\nEstima
  ted closing times in Sydney:\nToro Studio (AU): end of Fri 8 Jan\nSwagkeys
   (KR): 2 am Sat 9 Jan\nBasekeys (JP): 2 am Sat 9 Jan\nKBDfans (CN): 3 am S
  at 9 Jan\nKtechs (SG): 3 am Sat 9 Jan\nAiglatson Studio (TH): 4 am Sat 9 J
@@ -183,20 +183,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:x-kb-vortex-x-hololive-hako-baelz-1-closes@mkplanner
 DTSTAMP:20261221T000000Z
-DTSTART:20270112T000000Z
-SUMMARY:Vortex x Hololive Hakos Baelz TKL closes (est.)
-DESCRIPTION:Group buy 21 Dec 2026 to 11 Jan 2027\nFrom A$496 (£251.67)\nEs
- timated closing times in Sydney:\nPrototypist (UK): 11 am Tue 12 Jan\nhttp
- s://prototypist.net/products/vortex-x-hololive-hakos-baelz-tkl-keyboard-gr
- oup-buy\nOn the tracker: https://jamesacocking-cyber.github.io/mkplanner/g
- roupbuys.html?q=Vortex%20x%20Hololive%20Hakos%20Baelz%20TKL
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Vortex x Hololive Hakos Baelz TKL closes
+DESCRIPTION:Group buy 21 Dec 2026 to 11 Jan 2027\nFrom A$494 (£251.67)\nEs
+ timated closing times in Sydney:\nKeebzNCables (AU): end of Mon 11 Jan\nPr
+ ototypist (UK): 11 am Tue 12 Jan\nhttps://prototypist.net/products/vortex-
+ x-hololive-hakos-baelz-tkl-keyboard-group-buy\nOn the tracker: https://jam
+ esacocking-cyber.github.io/mkplanner/groupbuys.html?q=Vortex%20x%20Hololiv
+ e%20Hakos%20Baelz%20TKL
 URL:https://prototypist.net/products/vortex-x-hololive-hakos-baelz-tkl-keyb
  oard-group-buy
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Vortex x Hololive Hakos Baelz TKL closes tomorrow\, about 11 am
-TRIGGER:-PT26H
+DESCRIPTION:Vortex x Hololive Hakos Baelz TKL closes tomorrow
+TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
