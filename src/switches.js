@@ -2,7 +2,7 @@
 // tools/update-tactile-switches.mjs) as one card per switch, with each shop's price and stock,
 // and a bench to compare the switches' sound tests side by side (src/sound-bench.js).
 import { TIERS, PREFERRED, tiersFor, forces } from './weights.js';
-import { DATA_URL, NEW_DAYS, groupSwitches, groupKey, isNewGroup, perSwitchAud, toAud } from './switch-groups.js';
+import { DATA_URL, NEW_DAYS, byOffer, groupSwitches, groupKey, isNewGroup, perSwitchAud, toAud } from './switch-groups.js';
 import { createBench } from './sound-bench.js';
 
 const $ = (id) => document.getElementById(id);
@@ -63,8 +63,7 @@ const weightIds = (g) => { const t = tiers(g); return t.length ? t.map((x) => x.
 
 // The listings a card shows: the chosen shops, delisted ones only when asked for.
 const offersOf = (g) => g.offers.filter((o) => state.shops.has(o.shop) && (state.gone || !o.gone));
-const bestOffer = (g) => offersOf(g).filter((o) => !o.gone && o.price != null)
-  .sort((a, b) => Number(b.available) - Number(a.available) || perSwitchAud(a, fx()) - perSwitchAud(b, fx()))[0] ?? null;
+const bestOffer = (g) => offersOf(g).filter((o) => !o.gone && o.price != null).sort(byOffer(fx()))[0] ?? null;
 const stockQty = (g) => offersOf(g).filter((o) => o.available).reduce((s, o) => s + (o.stock?.qty ?? 0), 0);
 
 // "4 left", "In stock", "Sold out" … and how it moved since the last change.
@@ -98,7 +97,7 @@ function stockTable(g) {
     const price = o.price != null
       ? el('span', { title: o.currency !== 'AUD' ? `${native(o)} at the shop` : null },
         `${aud(toAud(o.price, o.currency, fx())) ?? native(o)}${o.pack ? ` / ${o.pack}` : ''}`,
-        each != null && o.pack ? el('small', {}, ` (${aud(each)} ea)`) : null)
+        each != null ? el('small', {}, ` (${aud(each)} ea)`) : null)
       : el('span', { class: 'muted' }, 'No price');
     return el('tr', { class: o.gone ? 'gone' : null },
       el('th', { scope: 'row' }, el('a', { href: o.url, target: '_blank', rel: 'noopener', title: o.title }, shopName(o.shop))),

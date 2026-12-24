@@ -236,11 +236,12 @@ function lines(b) {
   } else {
     const s = switches.find((x) => x.id === b.sw.id);
     if (s) {
-      const packs = Math.ceil(need / s.pack);
+      const packs = s.pack ? Math.ceil(need / s.pack) : null;
       out.push({
         key: 'switches', part: 'Switches', name: s.name, url: s.url,
-        detail: `${packs} × ${s.pack}-pack at ${aud(s.packAud)} from ${s.shop} ${forKeys}`,
-        aud: s.packAud * packs,
+        detail: packs != null ? `${packs} × ${s.pack}-pack at ${aud(s.packAud)} from ${s.shop} ${forKeys}`
+          : `${aud(s.packAud)} a pack at ${s.shop}, which doesn't say how many switches that is`,
+        aud: packs != null ? s.packAud * packs : null, missing: packs == null,
       });
     } else {
       out.push({ key: 'switches', part: 'Switches', name: b.sw.id ? 'That switch is out of stock everywhere' : 'No switch chosen', detail: 'pick an in-stock switch', aud: null, missing: true });
@@ -390,7 +391,7 @@ function renderSwitch(b) {
     const t = s.tier?.label ?? 'Bottom-out force unknown';
     if (t !== tier) { tier = t; group = el('optgroup', { label: t }); opts.push(group); }
     group.append(el('option', { value: s.id, selected: s.id === b.sw.id },
-      `${s.force ? `${s.force} g · ` : ''}${s.name} · ${aud(s.packAud / s.pack)} each at ${s.shop}`));
+      `${s.force ? `${s.force} g · ` : ''}${s.name} · ${s.pack ? `${aud(s.packAud / s.pack)} each` : `${aud(s.packAud)} a pack`} at ${s.shop}`));
   }
   opts.push(el('option', { value: 'custom', selected: b.sw.id === 'custom' }, 'Other switch (enter name and price)'));
   sel.replaceChildren(...opts);
@@ -574,7 +575,7 @@ async function main() {
         return {
           id: g.id, name: g.name, specs: g.specs, rating: g.rating, url: g.cheapest.url, force,
           tier: force ? tiersFor({ bottomOutForce: `${force}g` })[0] : null,
-          pack: g.cheapest.pack || 1, packAud: toAud(g.cheapest.price, g.cheapest.currency, swData.fx),
+          pack: g.cheapest.pack, packAud: toAud(g.cheapest.price, g.cheapest.currency, swData.fx),
           shop: shopNames[g.cheapest.shop] ?? g.cheapest.shop,
         };
       })

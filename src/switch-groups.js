@@ -47,10 +47,15 @@ export function toAud(amount, currency, fx) {
   return rate ? amount * rate : null;
 }
 
+// What one switch costs, or null when the shop doesn't say how many a pack holds.
 export const perSwitchAud = (offer, fx) => {
   const a = toAud(offer.price, offer.currency, fx);
-  return a == null ? null : a / (offer.pack || 1);
+  return a == null || !offer.pack ? null : a / offer.pack;
 };
+
+// Best offer first: in stock, then cheapest per switch, with unknown pack sizes last.
+export const byOffer = (fx) => (a, b) => Number(b.available) - Number(a.available)
+  || (perSwitchAud(a, fx) ?? 1e6) - (perSwitchAud(b, fx) ?? 1e6);
 
 // When a listing counts as new: the shop's own publish date, or (for shops that don't give one)
 // the day this tracker first saw it, unless that was the shop's very first check.
@@ -98,9 +103,7 @@ export function groupSwitches(data) {
     const count = rated.reduce((s, o) => s + o.rating.count, 0);
     const rating = count ? { value: rated.reduce((s, o) => s + o.rating.value * o.rating.count, 0) / count, count, shops: rated.length } : null;
     const dates = offers.map((o) => listedAt(o, data.shops)).filter(Boolean).sort();
-    const priced = live.filter((o) => o.available && perSwitchAud(o, fx) != null)
-      .concat(live.filter((o) => !o.available && perSwitchAud(o, fx) != null));
-    const cheapest = priced.sort((a, b) => Number(b.available) - Number(a.available) || perSwitchAud(a, fx) - perSwitchAud(b, fx))[0] ?? null;
+    const cheapest = live.filter((o) => toAud(o.price, o.currency, fx) != null).sort(byOffer(fx))[0] ?? null;
     return {
       key,
       id: key,
