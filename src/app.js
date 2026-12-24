@@ -16,6 +16,8 @@ import { PlanarMirror } from './mirror.js';
 import { loadLegendFont, buildLegendAtlas } from './legends.js';
 import { lightingPresets, DEFAULT_LIGHTING, fitToRoom, buildEnvironment, keyLight, keyIndex, luminance } from './lighting.js';
 import { scenes, DEFAULT_SCENE, deskmats, buildScene, buildDeskmat, DESKMAT, fixtures } from './scenes.js';
+import { cables, DEFAULT_CABLE, buildCable } from './cable.js';
+import { addUsbPort } from './usbPort.js';
 import { contactShadow, lightPoolTexture } from './sceneTextures.js';
 import { palettes } from '../data/finishes/cerakote.js';
 import { loadBuild, saveBuild } from './viewerBuild.js';
@@ -38,6 +40,7 @@ const state = {
   lighting: lightingPresets[saved.light] ? saved.light : DEFAULT_LIGHTING,
   scene: scenes[saved.scene] ? saved.scene : DEFAULT_SCENE,
   deskmat: deskmats[saved.mat] ? saved.mat : 'none',
+  cable: cables[saved.cable] ? saved.cable : DEFAULT_CABLE,
   options: {},
   finish: {},
   flipped: false, // the Bottom view turns the board over
@@ -127,6 +130,8 @@ function atRest() {
 let boardGroup = null;
 let sceneGroup = null; // office scene (desk, wall, objects); null for the studio backdrop
 let deskmatGroup = null;
+let usbSeat = null; // where a cable plugs into the board (see usbPort.js)
+let cableGroup = null;
 let boardContact = null; // soft contact shadow under the board
 
 // ---------------------------------------------------------------- lookups
@@ -358,6 +363,7 @@ async function build() {
   group.add(deckGroup);
 
   let caseObj;
+  let caseBackZ; // the case's back edge, in deck mm
   let deskLevel = null; // desk height in the board group's frame, when the case defines it
   if (design.kind === 'loft') {
     const a = toDeck(ux0, uy0), b = toDeck(ux1, uy1);
@@ -402,11 +408,15 @@ async function build() {
     caseObj = buildLoftCase(design.shape, outline, layout, design.materials, deck);
     deckGroup.add(caseObj);
     deskLevel = -Y0;
+    caseBackZ = outline.z0;
   } else {
     caseObj = await buildModelCase(design.model, design.materials);
     if (seq !== buildSeq) return; // a newer build started while the model loaded
+    caseBackZ = new THREE.Box3().setFromObject(caseObj).min.z;
     deckGroup.add(caseObj);
   }
+
+  const seat = addUsbPort(caseObj, design.usb, caseBackZ, design.materials);
 
   // Underside details (Neo65: chroma weight and feet), placed on the case's plan outline
   if (design.underside) {
@@ -467,6 +477,7 @@ async function build() {
     disposeGroup(boardGroup);
   }
   boardGroup = group;
+  usbSeat = seat;
   scene.add(boardGroup);
   let polished = null;
   boardGroup.traverse((o) => { if (o.userData.mirrorY !== undefined) polished = o; });
@@ -505,10 +516,29 @@ function placeBoard() {
   boardContact.position.y += onMat;
   boardContact.visible = !photo.active;
   scene.add(boardContact);
+  placeCable();
   fitShadows();
 }
 
-// Shadow map coverage: just the board (plus the shadow it throws) in the studio, the whole
+// The cable follows the board's port. It is left out of the Bottom view, which shows the port
+// itself on the turned-over board.
+function placeCable() {
+  if (cableGroup) {
+    scene.remove(cableGroup);
+    disposeGroup(cableGroup);
+  }
+  cableGroup = state.flipped ? null : buildCable(state.cable, usbSeat.matrixWorld, { office: Boolean(sceneGroup), onMat: Boolean(deskmatGroup) });
+  if (!cableGroup) return;
+  cableGroup.traverse((o) => { if (o.userData.liveOnly) o.visible = !photo.active; });
+  scene.add(cableGroup);
+}
+function applyCable() {
+  placeCable();
+  fitShadows();
+  if (photo.active) { photo.needsScene = true; photoLoop(); }
+}
+
+// Shadow map coverage: just the board and its cable (plus the shadow it throws) in the studio, the whole
 // desk in an office. A tighter fit means smaller texels, so smooth shadows on the caps;
 // the normal offset is a few texels, enough to stop self-shadowing on steep walls.
 // The depth range is fitted too: three's VSM keeps depth in half floats (about 11 bits),
@@ -522,7 +552,9 @@ function fitShadows() {
     if (light.preset?.sunlit) back = 1500; // reach back to the window, whose frame cuts the sun
   } else if (boardGroup) {
     const box = new THREE.Box3().setFromObject(boardGroup, true);
+    if (cableGroup) box.expandByObject(cableGroup);
     const size = box.getSize(new THREE.Vector3());
+    box.getCenter(sun.target.position).setY(0);
     r = Math.min(340, Math.hypot(size.x, size.y, size.z) / 2 + 20);
   }
   sun.position.copy(sun.target.position).addScaledVector(light.dir, r + back + 60);
@@ -1036,12 +1068,14 @@ function initUI() {
   markPicked($('deskmats'), state.deskmat);
   fillSelect($('lighting'), Object.entries(lightingPresets).map(([id, p]) => [id, p.name]), state.lighting);
   fillSelect($('scene'), Object.entries(scenes).map(([id, sc]) => [id, sc.name]), state.scene);
+  fillSelect($('cable'), Object.entries(cables).map(([id, c]) => [id, c.name]), state.cable);
   setKitUI();
   $('legends').checked = state.legends;
 
   $('legends').addEventListener('change', (e) => { state.legends = e.target.checked; build(); remember(); });
   $('lighting').addEventListener('change', (e) => { state.lighting = e.target.value; applyLighting(); remember(); });
   $('scene').addEventListener('change', (e) => { state.scene = e.target.value; applyScene(); remember(); });
+  $('cable').addEventListener('change', (e) => { state.cable = e.target.value; applyCable(); remember(); });
   for (const btn of document.querySelectorAll('[data-view]')) btn.addEventListener('click', () => setView(btn.dataset.view));
   $('photo').addEventListener('click', () => setPhoto(!photo.active));
   $('save').addEventListener('click', saveImage);
