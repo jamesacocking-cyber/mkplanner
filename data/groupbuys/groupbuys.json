@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T22:19:04.939Z",
+ "checkedAt": "2026-12-24T23:07:48.833Z",
  "fx": {
   "perAUD": {
    "BRL": 3.6717,
@@ -1365,7 +1365,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
-     "price": 414.62,
+     "price": 414.33,
      "currency": "AUD",
      "end": "2027-01-02",
      "source": "alexotos",
@@ -1407,7 +1407,7 @@
     {
      "type": "kit",
      "name": "Russ.Works Rin60 R2 Keyboard Kit – Group Buy",
-     "price": 414.62,
+     "price": 414.33,
      "available": true,
      "shop": "Unikeys",
      "region": "CA",
@@ -1734,7 +1734,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "price": 666,
+     "price": 665,
      "currency": "AUD",
      "end": "2026-12-20",
      "source": "alexotos",
@@ -1762,7 +1762,7 @@
     {
      "type": "kit",
      "name": "BEACON 80% - WK F13 Mechanical Keyboard Kit Pre-Order",
-     "price": 666,
+     "price": 665,
      "available": true,
      "shop": "Thocc Exchange",
      "region": "UK",
@@ -1889,7 +1889,7 @@
      "shop": "Basekeys",
      "region": "JP",
      "url": "https://basekeys.jp/products/class60v2",
-     "price": 457,
+     "price": 456,
      "currency": "AUD",
      "end": null,
      "source": "alexotos",
@@ -1950,7 +1950,7 @@
     {
      "type": "kit",
      "name": "Class60 v2 Keyboard Kit",
-     "price": 457,
+     "price": 456,
      "available": true,
      "shop": "Basekeys",
      "region": "JP",
@@ -3695,7 +3695,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/gmk-cyl-salamander-group-buy",
-     "price": 206,
+     "price": 205,
      "currency": "AUD",
      "end": "2026-11-09",
      "source": "alexotos",
