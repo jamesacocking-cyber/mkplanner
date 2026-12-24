@@ -1,6 +1,6 @@
 // Makes the copy of the site that gets published: node tools/pack-site.mjs [outdir]
-// Everything is copied as it is, except that the 3D viewer's 40-odd modules (three.js and the
-// viewer's own code) are packed into three small files, so a first visit doesn't fetch them one
+// Everything is copied as it is, except that the 3D viewer's modules (three.js and the viewer's
+// own code) are packed into three small files, so a first visit doesn't fetch them one
 // after another. The repository keeps the unpacked viewer: it runs from source with its import
 // map, which local previews, tools/shot.mjs, tools/film-hero.mjs and the claude.ai copy rely on.
 // If packing fails, the viewer is published unpacked rather than not at all.

@@ -12,8 +12,19 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **Typing racer** (`typing-racer.html`): a retro arcade racing game driven by typing, with a pace car and a ghost of the best run on each of my keyboards. See [Typing racer](#typing-racer).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
-**Profiles:** GMK (Cherry), MTNU, PBS (Penguin Belly Slide), Signature Plastics DCS.
-**Sets:** GMK CYL Prussian Alert (GTour, 2026): Base, Cyrillic Alphas and Alertless kits, in its RAL colours; GMK CYL Analog Dreams R3 (PWade3): Latin Base kit with mint, yellow or pink Esc and Enter (data/sets/). The 528-set GMK library (data/sets/gmk.js) is now only used by the build planner.
+**Profiles:** GMK (Cherry), MTNU, Keykobo (Cherry), PBS (Penguin Belly Slide), Signature Plastics DCS.
+**Sets** (`data/sets/`, one file each):
+
+- GMK CYL Prussian Alert (GTour, 2026): Base, Cyrillic Alphas and Alertless kits, in its RAL colours.
+- GMK CYL Analog Dreams R3 (PWade3): Latin Base kit with mint, yellow or pink Esc and Enter.
+- GMK CYL Dualshot R2 (GarrettSucks, 2021): Katakana Base kit, with the Accent kit as an add-on.
+- GMK CYL Tiramisu (JohnYYZ, 2021): Base kit, with the Novelties kit as an add-on (its pictures redrawn).
+- GMK MTNU Classic Beige and MTNU WoB (black): Grand Base kits.
+- GMK CYL Striker R2 (Zambumon, 2021): Core kit, with hiragana.
+- GMK CYL Windbreaker (pwade3): Base and Numpad kits.
+- Keykobo Ohm (Jr.Mars): Circuit Base and Numbers kits, with green or dark accent keys, or the Ω Esc and waveform Enter.
+
+The 528-set GMK library (`data/sets/gmk.js`) is now only used by the build planner.
 
 ## Plan
 
@@ -25,7 +36,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 ## Using the viewer
 
 - **Keyboard** and, for the Constellation, **accent and plate colours** (brass, red, navy blue, green, lilac, matched to the shop's photos; plates default to black anodised on every board).
-- **Keycap set**: GMK CYL Prussian Alert or Analog Dreams R3, each with its own kit pickers. There is no profile picker: each set is drawn in its own profile (both are GMK CYL, Cherry profile), set by `profile` in its file under `data/sets/`. For Prussian Alert, pick the alphas (Base kit or Cyrillic Alphas kit) and the number row (the Base kit's blue alert keys or the Alertless kit). The kit list shows how many caps of each kit the board uses.
+- **Keycap set**: one of the nine sets above, each with its own kit pickers. There is no profile picker: each set is drawn in its own profile, set by `profile` in its file under `data/sets/`. For Prussian Alert, pick the alphas (Base kit or Cyrillic Alphas kit) and the number row (the Base kit's blue alert keys or the Alertless kit). The kit list shows how many caps of each kit the board uses.
 - **Scene**: a seamless studio backdrop, or one of four minimalist home offices (light oak, walnut and plaster, white, evening dark oak) with a timber or painted desk, a window, a monitor that is switched on, a working desk lamp, a mouse and a few objects. Each office picks a matching lighting preset, which you can change.
 - **Desk mat**: 900 × 450 mm, matte cloth with a stitched edge, in six pastels and nine muted corporate tones (greys, greige, taupe, steel blue, navy, deep green, charcoal, black).
 - **Lighting**: studio softboxes (light or dark backdrop), daylight window, warm desk lamp, soft overcast, night with RGB accents, golden hour.
@@ -34,17 +45,18 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **Dark mode / Light mode** switches the page theme (remembered); with a studio scene the backdrop follows it.
 - On a phone the 3D view stays pinned at the top and the controls scroll underneath.
 
-URL parameters: `board` (`pangea-fullsize`, `neo65`, `constellation`), `set` (`prussian-alert`, `analog-dreams-r3`), the set's kit picks (`alphas`, `alerts`, `accent`), `scene` (`studio`, `oak`, `walnut`, `white`, `evening`), `mat` (`none`, `pink`, `peach`, `butter`, `mint`, `blue`, `lavender`), `light` (a preset id), `accent` / `plate` (Constellation), `legends=0`, `view` (`angled`, `top`, `front`, `side`, `bottom`), `theme` (`light`, `dark`), `photo=1`.
+URL parameters: `board` (`pangea-fullsize`, `neo65`, `constellation`), `set` (`prussian-alert`, `analog-dreams-r3`, `dualshot-r2`, `tiramisu`, `mtnu-classic-beige`, `mtnu-wob`, `striker-r2`, `windbreaker`, `ohm`), the set's kit picks (Prussian Alert `alphas` and `alerts`, Analog Dreams `accent`, Dualshot `addon`, Tiramisu `novelties`, Ohm `ohmkeys`), `scene` (`studio`, `oak`, `walnut`, `white`, `evening`), `mat` (`none`, `pink`, `peach`, `butter`, `mint`, `blue`, `lavender`), `light` (a preset id), `accent` / `plate` (Constellation), `legends=0`, `view` (`angled`, `top`, `front`, `side`, `bottom`), `theme` (`light`, `dark`), `photo=1`.
 
 ## Data
 
 - `data/boards/*.js` – one file per keyboard: every key's position and size in units (1u = 19.05 mm), its row, case angle, height and materials, finish choices, and the sources used. Each board is modelled in the owner's configuration only (Pangea: WK, numpad on the left, 2u Backspace, stepped Caps Lock, ANSI Enter, 2.75u right Shift, 2u numpad +, Enter and 0).
-- `data/profiles/*.js` – keycap profile shapes: row heights, top tilt, top size, dish and edge roll.
+- `data/profiles/*.js` – keycap profile shapes: row heights, top tilt, top size and outline, dish and edge roll.
+- `data/sets/*.js` – one file per set in the viewer: its colours, kits and options, and what each key gets (`capFor`: cap and legend colours, kit, legend). `data/sets/index.js` lists the fields. `words.js` has the wording GMK's sets share, `kana.js` the JIS kana of every key.
 - `data/sets/gmk.js` – generated by `tools/import-gmk-sets.mjs` from the set pages' colour tables (GMK, RAL and Pantone codes) and, where a set has no codes, colours sampled from its base kit picture by `tools/sample-kit-colours.py`.
 - `src/caseShapes.js` – how each case is built: a CAD model, or a procedural "loft" through rings that describe its side profile, plus frame windows, finishes and the Neo65's underside. The Pangea's bottom case, with its coved belly, stainless wedge weight and feet, is built by `src/scoopedBase.js` from the measurements given there. Top frames are cut from sheet by `src/flatParts.js`; the Pangea has two, a polished steel ring and the anodised aluminium inside it. Its semi-frosted walls show the switches, stabilisers, plate and PCB that `src/internals.js` puts under the keycaps.
 - `data/lib/layout.js` – helpers to resolve a board's keys and describe the cap each key needs (e.g. `1.75u R4 stepped`).
 
-Run `npm test` to check every layout (no overlaps, keys inside the board, rows mapped in every profile). `npm run preview` also prints an ASCII picture of each board and the caps it needs.
+Run `npm test` to check every layout (no overlaps, keys inside the board, rows mapped in every profile) and every keycap set, with each of its options, on every board. `npm run preview` also prints an ASCII picture of each board and the caps it needs.
 
 ### Confidence
 
@@ -59,18 +71,23 @@ Run `npm test` to check every layout (no overlaps, keys inside the board, rows m
 | Neo65 case and chroma weight | Official size (310.35 × 107.8 mm, 17 mm front height, 8°); slab, belly facets and bezels measured from Qwertykeys' side, top and bottom renders | Medium-high |
 | GMK Cherry profile | KeyV2 model based on a GMK set | Good |
 | DCS profile | KeyV2 model from SP's specifications | Good |
-| MTNU profile | Designer's comparison render, footprint estimated | Estimate |
+| MTNU profile | Row heights and tilts from the designer's comparison render; the top's outline measured on a straight-down photo of a real WoB set; footprint and dish depth estimated | Medium |
+| Keykobo profile | Assumed to be GMK's Cherry shape | Assumed |
 | PBS profile | Height from CannonKeys' comparison image; top and dish estimated | Estimate |
 | Stepped Caps Lock step height | Estimated from photos (45% of the cap height) | Estimate |
 | Prussian Alert colours and kitting | RAL codes; Base and Cyrillic kit renders. Alertless kit estimated (render not seen) | Good / approximate |
+| Dualshot R2, MTNU Classic Beige and WoB colours | GMK's published colour codes; MTNU's black and white sampled from the kit images | Good |
+| Tiramisu colours | Cream from its RAL code; brown and caramel estimated from the kit renders | Good / approximate |
+| Striker R2, Windbreaker and Ohm colours | Estimated from the kit images and photos (no published codes) | Approximate |
+| Kitting and legends of those seven sets | Official kit images; Tiramisu's novelties are redrawn, vendor logo keys left out | High |
 
 ## Rendering
 
-- Static page that runs from source with no build step. When the site is published, `tools/pack-site.mjs` (`npm run pack`, through `.github/actions/pack`) makes the copy that goes live in `_site`, with the 3D viewer's 40 modules packed into three files; if that fails, the viewer goes live unpacked.
+- Static page that runs from source with no build step. When the site is published, `tools/pack-site.mjs` (`npm run pack`, through `.github/actions/pack`) makes the copy that goes live in `_site`, with the 3D viewer's modules packed into three files; if that fails, the viewer goes live unpacked.
 - While the view is dragged or zoomed by hand, the ambient occlusion pass is left out (it is most of a frame's cost) and drawn again when the view rests.
 - Pages keep `class="filling"` on their contents until their script has filled them, so they appear in place instead of moving about. A new page needs its script to take the class off.
 - Vendored: three.js r187 (`vendor/three`), three-mesh-bvh 0.9.18 and three-gpu-pathtracer 0.0.28 (the last WebGL release; later ones need WebGPU), loaded only when Photo mode is first used.
-- Legends use OpenCherry (`fonts/`, MIT), an open recreation of the Cherry doubleshot font GMK uses, laid out like GMK's standard sets: sizes, positions and symbol shapes are measured from the official Prussian Alert and Analog Dreams R3 kit renders (mm values at the top of `src/legends.js`). Bold Helvetica-style words (a set's `face: 'bold'`) and Cyrillic use Arimo (`fonts/`, OFL). All cap colours and legends are drawn into one atlas texture, so every cap shares one material.
+- Legends use OpenCherry (`fonts/`, MIT), an open recreation of the Cherry doubleshot font GMK uses, laid out like GMK's standard sets: sizes, positions and symbol shapes are measured from the official Prussian Alert and Analog Dreams R3 kit renders (mm values at the top of `src/legends.js`). Bold Helvetica-style words (a set's `face: 'bold'`) and Cyrillic use Arimo (`fonts/`, OFL). Kana use Noto Sans JP (`fonts/`, OFL, only the kana), sized per set. MTNU's own lettering (`src/mtnuLegends.js`) isn't public: it is National Park (`fonts/`, OFL), the closest open font, with the letters and symbols that differ drawn from a photo of a real set. Ohm's maths symbols (`src/mathSymbols.js`) and the novelties (`src/legendArt.js`, own drawings of the kits' subjects) are strokes. A set's `legendStyle` picks its lettering, and only the fonts it needs load. All cap colours and legends are drawn into one atlas texture, so every cap shares one material.
 - Scene surfaces (`src/sceneTextures.js`) are generated in the browser: timber cut from simulated growth rings, plaster, cloth weave, the wallpaper on the monitor. Relief uses normal maps because Photo mode does not read bump maps. In a home office, Photo mode focuses on the board with a small lens aperture.
 - Lighting presets (`src/lighting.js`) are baked into HDR environments. The live view adds a shadow-casting light for part of the key light and ambient occlusion; Photo mode uses the whole environment. In a home office `fitToRoom` adapts the preset: the lamp or monitor on the desk can take over the key light (`fixture`), low sun comes through the window and is cut by its frame (`sunlit`), and the screen, bulb and window view keep a brightness relative to white paper. Part of the light's colour cast is balanced out, like a camera (`wb`). Exposure is automatic, so a white card facing up renders white.
 - The Pangea's polished frame gets live reflections of the keycaps: `src/mirror.js` draws the board once more, as seen in the frame, at half size. Its frosted walls blur what is behind them by a size in millimetres (`blurMm` in `src/caseShapes.js`), measured on the owner's side photo. Photo mode traces both for real. In both, the light has soft lighter and darker strips for the polished steel to reflect, because in an even white studio a mirror looks like white plastic.
