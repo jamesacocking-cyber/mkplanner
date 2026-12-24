@@ -39,17 +39,20 @@ The 528-set GMK library (`data/sets/gmk.js`) is now only used by the build plann
 
 ## Using the viewer
 
+The controls are in four tabs: **Keycaps**, **Keyboard**, **Scene** and **Details** (the set's notes and links, every kit, and the caps the board needs). The views, Photo and Save sit on the 3D view.
+
 - **Keyboard** and, for the Constellation, **accent and plate colours** (brass, red, navy blue, green, lilac, matched to the shop's photos; plates default to black anodised on every board).
-- **Keycap set**: one of the nine sets above, each with its own kit pickers. There is no profile picker: each set is drawn in its own profile, set by `profile` in its file under `data/sets/`. For Prussian Alert, pick the alphas (Base kit or Cyrillic Alphas kit) and the number row (the Base kit's blue alert keys or the Alertless kit). The kit list shows how many caps of each kit the board uses.
+- **Keycap set**: one of the nine sets above, each with its own kit pickers. There is no profile picker: each set is drawn in its own profile, set by `profile` in its file under `data/sets/`. For Prussian Alert, pick the alphas (Base kit or Cyrillic Alphas kit) and the number row (the Base kit's blue alert keys or the Alertless kit). **To buy for this board** lists the kits the build uses, with prices; Details has every kit.
 - **Scene**: a seamless studio backdrop, or one of four minimalist home offices (light oak, walnut and plaster, white, evening dark oak) with a timber or painted desk, a window, a monitor that is switched on, a working desk lamp, a mouse and a few objects. Each office picks a matching lighting preset, which you can change.
 - **Desk mat**: 900 × 450 mm, matte cloth with a stitched edge, in six pastels and nine muted corporate tones (greys, greige, taupe, steel blue, navy, deep green, charcoal, black).
 - **Lighting**: studio softboxes (light or dark backdrop), daylight window, warm desk lamp, soft overcast, night with RGB accents, golden hour.
 - **Views**: Angled, Top, Front, Side, and Bottom (turns the board over, like a product shot of the underside, to show e.g. the Neo65's chroma weight).
-- **Photo mode** path-traces the scene for real soft shadows, reflections and light through the polycarbonate. It refines for up to 1000 samples; moving the view starts again. **Save image** downloads a PNG of the current view.
+- **Photo** path-traces the scene for real soft shadows, reflections and light through the polycarbonate. It refines for up to 1000 samples; moving the view starts again. **Save** downloads a PNG of the current view.
 - **Dark mode / Light mode** switches the page theme (remembered); with a studio scene the backdrop follows it.
-- On a phone the 3D view stays pinned at the top and the controls scroll underneath.
+- On a phone the tabs run along the bottom and only the open tab scrolls, so the 3D view stays in sight. Held sideways, the view and the controls sit side by side.
+- **The build is remembered** in the browser (`mkplanner-viewer-build`), with finishes kept for each board and kits for each set, and the page link always holds the whole build, so it can be bookmarked or sent (`src/viewerBuild.js`). Opening a link doesn't replace the remembered build until something is changed.
 
-URL parameters: `board` (`pangea-fullsize`, `neo65`, `constellation`), `set` (`prussian-alert`, `analog-dreams-r3`, `dualshot-r2`, `tiramisu`, `mtnu-classic-beige`, `mtnu-wob`, `striker-r2`, `windbreaker`, `ohm`), the set's kit picks (Prussian Alert `alphas` and `alerts`, Analog Dreams `accent`, Dualshot `addon`, Tiramisu `novelties`, Ohm `numrow` and `ohmkeys`), `scene` (`studio`, `oak`, `walnut`, `white`, `evening`), `mat` (`none`, `pink`, `peach`, `butter`, `mint`, `blue`, `lavender`), `light` (a preset id), `accent` / `plate` (Constellation), `legends=0`, `view` (`angled`, `top`, `front`, `side`, `bottom`), `theme` (`light`, `dark`), `photo=1`.
+URL parameters: `board` (`pangea-fullsize`, `neo65`, `constellation`), `set` (`prussian-alert`, `analog-dreams-r3`, `dualshot-r2`, `tiramisu`, `mtnu-classic-beige`, `mtnu-wob`, `striker-r2`, `windbreaker`, `ohm`), the set's kit picks (Prussian Alert `alphas` and `alerts`, Analog Dreams `accent`, Dualshot `addon`, Tiramisu `novelties`, Ohm `numrow` and `ohmkeys`), `scene` (`studio`, `oak`, `walnut`, `white`, `evening`), `mat` (`none`, `pink`, `peach`, `butter`, `mint`, `blue`, `lavender`), `light` (a preset id), `base` (Pangea, `stock` or a Cerakote code), `accent` / `plate` (Constellation; a kit pick with the same name as a finish is written `kit-accent`), `legends=0`, `view` (`angled`, `top`, `front`, `side`, `bottom`), `theme` (`light`, `dark`), `photo=1`.
 
 ## Data
 
