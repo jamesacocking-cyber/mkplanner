@@ -611,14 +611,18 @@ export async function readShopPages(items, previous, fetchText, pause = 1000) {
   }
 }
 
-// The least a hand-checked board can cost: its kit, plus the cheapest of each part it needs but leaves out.
-function checkedPrice({ kit, choices = [], prebuilt }, fx) {
-  const out = { price: kit.price, currency: kit.currency, shop: kit.shop, url: kit.url };
-  if (prebuilt) return { ...out, built: true };
-  const apart = choices.filter((c) => c.required && !c.included);
-  if (!apart.length) return out;
-  const parts = apart.map((c) => (/^[A-Z]+$/.test(c.label) ? c.label : c.label.toLowerCase()));
+// The least a hand-checked board can cost: the cheapest shop's complete kit, or the kit plus the cheapest of each part
+// it needs but leaves out.
+function checkedPrice({ kit, alsoAt = [], choices = [], prebuilt }, fx) {
   const aud = (price, currency = kit.currency) => (price == null ? null : toAUD(price, currency, fx)) ?? Infinity;
+  const at = ({ price, currency, shop, url }) => ({ price, currency, shop, url });
+  const apart = choices.filter((c) => c.required && !c.included);
+  if (prebuilt || !apart.length) {
+    const best = alsoAt.reduce((a, b) => (aud(b.price, b.currency) < aud(a.price, a.currency) ? b : a), kit);
+    return { ...at(best), ...(prebuilt && { built: true }) };
+  }
+  const out = at(kit);
+  const parts = apart.map((c) => (/^[A-Z]+$/.test(c.label) ? c.label : c.label.toLowerCase()));
   const total = apart.reduce((sum, c) => sum + Math.min(...c.options.map((o) => aud(o.price, o.currency))), aud(kit.price));
   const cents = (n) => Math.round(n * 100) / 100;
   return Number.isFinite(total) ? { ...out, price: cents(total), currency: 'AUD', kit: cents(aud(kit.price)), parts } : { ...out, parts };

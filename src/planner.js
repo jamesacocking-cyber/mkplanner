@@ -154,12 +154,15 @@ function lines(b) {
   const sheet = board ? checkedPrices[board.id] : null;
   if (board && sheet) {
     const k = sheet.kit;
+    const kitAud = gbToAud(k.price, k.currency, gbFx);
+    // another shop can be cheaper: its page doesn't price every choice, its kit still needs parts, or exchange rates moved
+    const beaten = (sheet.alsoAt ?? []).map((a) => gbToAud(a.price, a.currency, gbFx)).some((x) => x != null && x < kitAud);
     out.push({
       key: 'gb:kit', part: 'Kit', name: `${board.name}${sheet.prebuilt ? ' (built keyboard)' : ' kit'}`, url: k.url,
-      detail: [`cheapest ${(sheet.choices ?? []).some((c) => c.required && !c.included) ? 'kit' : 'complete kit'}, from ${k.shop}`, k.currency === 'AUD' ? null : `${k.currency} ${k.price}`,
+      detail: [`${beaten ? '' : 'cheapest '}${(sheet.choices ?? []).some((c) => c.required && !c.included) ? 'kit' : 'complete kit'}, from ${k.shop}`, k.currency === 'AUD' ? null : `${k.currency} ${k.price}`,
         `includes ${k.includes.join(', ')}`,
         ...(sheet.choices ?? []).filter((c) => c.included).map((c) => `${c.label}: ${(c.options[b.gb.pick[c.type] ?? 0] ?? c.options[0]).name}`), `price checked ${fmtDay(sheet.checked)}`].filter(Boolean).join('; '),
-      aud: gbToAud(k.price, k.currency, gbFx),
+      aud: kitAud,
     });
     for (const c of sheet.choices ?? []) {
       const pick = c.options[b.gb.pick[c.type] ?? 0] ?? c.options[0];

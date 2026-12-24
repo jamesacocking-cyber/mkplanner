@@ -349,7 +349,9 @@ assert.equal(withChecked({ ...onibi, listings: [{ shop: 'KeyPro', price: 900, cu
 const lead = (i, fx = rates) => { const x = priceOf(i, fx); return x && `${x.before}${x.price} ${x.currency}${x.after}`; };
 const partsApart = { kit: { price: 240, currency: 'USD', shop: 'KBDfans' }, choices: [
   { label: 'Plate', required: true, options: [{ price: 30 }, { price: 19.5 }] }, { label: 'PCB', required: true, options: [{ price: 26 }, { price: null }] }, { label: 'Foam', options: [{ price: 9 }] }] };
-assert.equal(lead(done), 'From 431 AUD for a complete kit at Thocc Exchange');
+assert.equal(lead(done), 'From 279 USD for a complete kit at KBDfans', 'the cheapest of the shops checked: A$429');
+assert.equal(lead(withChecked(onibi, sheet, { perAUD: { USD: 0.6 } })), 'From 431 AUD for a complete kit at Thocc Exchange');
+assert.equal(lead(withChecked(onibi, sheet, { perAUD: {} })), 'From 431 AUD for a complete kit at Thocc Exchange', 'no rate to compare the other shop with');
 assert.equal(lead(withChecked(onibi, partsApart, rates)), 'From 439.23 AUD with plate and PCB at KBDfans (A$369 without)');
 assert.equal(lead(withChecked(onibi, { ...partsApart, choices: [{ label: 'PCB', required: true, options: [{ price: null }] }] }, rates)), 'From 240 USD at KBDfans, without PCB');
 assert.equal(lead(withChecked(onibi, { kit: { price: 251.67, currency: 'GBP', shop: 'Prototypist' }, prebuilt: true, choices: [] }, rates)), '251.67 GBP built keyboard at Prototypist');
