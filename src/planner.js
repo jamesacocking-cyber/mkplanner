@@ -14,6 +14,7 @@ const isGroupBuy = (i) => (gbLib.onTracker ? gbLib.onTracker(i) : true) && !/pre
 const $ = (id) => document.getElementById(id);
 const STORE = 'mkplanner-builds';
 const GB_URL = 'data/groupbuys/groupbuys.json';
+const PRICES_URL = 'data/planner/board-prices.json';
 
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
@@ -34,6 +35,7 @@ let gbFx = null; // group buy tracker rates: { perAUD: { USD, EUR, ... } }
 let switches = []; // in-stock tactiles, heaviest bottom-out first
 let boards = []; // keyboards in a live or upcoming group buy (never pre-orders)
 let gbLoaded = false;
+let checkedPrices = {}; // data/planner/board-prices.json: hand-checked complete kit prices
 
 const stabById = Object.fromEntries(stabs.map((s) => [s.id, s]));
 const usdAud = (amt) => toAud(amt, 'USD', swFx) ?? gbToAud(amt, 'USD', gbFx);
@@ -50,12 +52,18 @@ function partsOf(gb) {
   const rows = gb.parts?.length ? gb.parts : (gb.kits ?? []).map((k) => ({
     ...k, type: /plate/i.test(k.name) ? 'plate' : /\bpcb\b/i.test(k.name) ? 'pcb' : 'kit',
   }));
-  return rows.map((r, i) => ({ ...r, i })).filter((r) => r.price != null).map((r) => ({
+  const out = rows.map((r, i) => ({ ...r, i })).filter((r) => r.price != null).map((r) => ({
     i: r.i, type: PART_TYPES.some(([t]) => t === r.type) ? r.type : 'other',
     name: r.name === 'From' ? 'Kit (lowest price on the group buy post)' : r.name.replace(/\u00a0/g, ' '),
     price: r.price, currency: r.currency ?? 'USD', aud: gbToAud(r.price, r.currency ?? 'USD', gbFx),
     shop: r.shop ?? null, region: r.region ?? null, url: r.url ?? null, inKit: !!r.inKit, soldOut: r.available === false,
   }));
+  // A kit listed at under half what other shops charge for the same board is almost always a
+  // part of it (Swagkeys sells the Ko-Onibi's top case alone at US$92), so leave it out.
+  const others = [...out.filter((p) => p.type === 'kit').map((p) => p.aud),
+    ...(gb.listings ?? []).map((l) => gbToAud(l.price, l.currency, gbFx))].filter((a) => a != null).sort((a, b) => a - b);
+  const median = others.length >= 3 ? others[Math.floor(others.length / 2)] : null;
+  return out.filter((p) => !(p.type === 'kit' && median && p.aud != null && p.aud < median * 0.5));
 }
 // Default choice: the first in-stock shop listing (Oceania shops come first), else the GB post's price.
 const defaultPart = (opts) => opts.find((o) => o.shop && !o.soldOut) ?? opts.find((o) => !o.soldOut) ?? opts[0];
@@ -142,7 +150,28 @@ function lines(b) {
   const board = boardOf(b);
   const n = needs(b);
 
-  if (board) {
+  const sheet = board ? checkedPrices[board.id] : null;
+  if (board && sheet) {
+    const k = sheet.kit;
+    out.push({
+      key: 'gb:kit', part: 'Kit', name: `${board.name}${sheet.prebuilt ? ' (built keyboard)' : ' kit'}`, url: k.url,
+      detail: [`cheapest ${(sheet.choices ?? []).some((c) => c.required && !c.included) ? 'kit' : 'complete kit'}, from ${k.shop}`, k.currency === 'AUD' ? null : `${k.currency} ${k.price}`,
+        `includes ${k.includes.join(', ')}`,
+        ...(sheet.choices ?? []).filter((c) => c.included).map((c) => `${c.label}: ${(c.options[b.gb.pick[c.type] ?? 0] ?? c.options[0]).name}`), `price checked ${fmtDay(sheet.checked)}`].filter(Boolean).join('; '),
+      aud: gbToAud(k.price, k.currency, gbFx),
+    });
+    for (const c of sheet.choices ?? []) {
+      const pick = c.options[b.gb.pick[c.type] ?? 0] ?? c.options[0];
+      if (c.included) continue; // chosen at checkout, no extra cost known: shown on the board card
+      const typed = b.gb.manual[c.type];
+      const price = pick.price != null ? gbToAud(pick.price, pick.currency ?? k.currency, gbFx) : typed ?? null;
+      out.push({
+        key: `gb:${c.type}`, part: c.label, name: `${board.name} ${c.label}: ${pick.name}`, url: k.url,
+        detail: [c.required ? 'required, not in the kit' : 'optional', price == null ? "the shop doesn't publish this price yet" : pick.price == null ? 'price typed in' : null].filter(Boolean).join('; '),
+        aud: price, missing: price == null,
+      });
+    }
+  } else if (board) {
     const parts = partsOf(board);
     for (const [type, label] of PART_TYPES) {
       const opts = parts.filter((p) => p.type === type);
@@ -157,7 +186,7 @@ function lines(b) {
           detail: [p.inKit ? 'option inside the kit, extra over its cheapest choice' : null, `from ${whereOf(p)}`,
             p.currency === 'AUD' ? null : `${p.currency} ${p.price}`, p.soldOut ? 'sold out' : null,
             board.upcoming ? (board.start ? `group buy opens ${fmtDay(board.start)}` : 'group buy upcoming') : board.closes ? `group buy ends ${fmtDay(board.closes)}` : null].filter(Boolean).join(', '),
-          aud: p.aud, missing: p.soldOut,
+          aud: p.aud, missing: p.soldOut, unchecked: type === 'kit',
         });
       } else {
         const m = b.gb.manual[type];
@@ -181,6 +210,10 @@ function lines(b) {
     });
   }
 
+  if (sheet?.prebuilt) {
+    for (const x of b.extras) out.push({ key: `extra:${x.key}`, part: 'Extra', name: x.name || 'Extra', detail: x.amt != null ? '' : 'price not set', aud: x.amt });
+    return out;
+  }
   const keys = n.keys ?? 0;
   const need = keys + Math.max(0, b.spares | 0);
   const forKeys = n.keys ? `for ${keys} keys + ${need - keys} spares` : 'enter the key count';
@@ -278,6 +311,38 @@ function renderBoard(b) {
     })));
   }
   if (!board && b.gb.id !== 'custom') return;
+  const sheet = board ? checkedPrices[board.id] : null;
+  if (sheet) {
+    const k = sheet.kit;
+    box.append(el('div', { class: 'checked' },
+      el('div', {}, el('strong', {}, `${(sheet.choices ?? []).some((c) => c.required && !c.included) ? 'Kit, without the parts below' : 'Complete kit'}: ${aud(gbToAud(k.price, k.currency, gbFx))}`), ` from `,
+        el('a', { href: k.url, target: '_blank', rel: 'noopener' }, k.shop),
+        k.currency === 'AUD' ? '' : ` (${k.currency} ${k.price})`, `, checked ${fmtDay(sheet.checked)}.`),
+      el('div', { class: 'bmeta' }, `Includes: ${k.includes.join(', ')}.`),
+      ...(sheet.alsoAt ?? []).map((a) => el('div', { class: 'bmeta' }, `Also at `, el('a', { href: a.url, target: '_blank', rel: 'noopener' }, `${a.shop}${a.region ? ` (${a.region})` : ''}`), ` for ${aud(gbToAud(a.price, a.currency, gbFx))}.`)),
+      sheet.prebuilt ? el('div', { class: 'bmeta' }, 'A built keyboard: switches and stabilisers are left out of the checklist.') : null,
+      sheet.notes ? el('div', { class: 'bmeta' }, sheet.notes) : null));
+    for (const c of sheet.choices ?? []) {
+      const group = el('fieldset', { class: 'opt' }, el('legend', {}, `${c.label}${c.required ? (c.included ? ' (choose one, in the kit price)' : ' (required, bought separately)') : ' (optional)'}`));
+      const pick = b.gb.pick[c.type] ?? 0;
+      c.options.forEach((o, i) => {
+        const price = o.price == null ? null : gbToAud(o.price, o.currency ?? k.currency, gbFx);
+        group.append(el('label', { class: 'check' },
+          el('input', { type: 'radio', name: `pick-${c.type}`, checked: pick === i, onchange: () => { b.gb.pick[c.type] = i; update(); } }),
+          el('span', { class: 'oname' }, o.name),
+          el('span', { class: 'price' }, c.included ? (price ? `+${aud(price)}` : 'included') : price != null ? aud(price) : 'price not published')));
+      });
+      if (!c.included && c.options.some((o) => o.price == null)) {
+        group.append(el('div', { class: 'row' }, audField(b.gb.manual, c.type, update, `${c.label} price`),
+          el('span', { class: 'bmeta' }, `Type the ${c.label.toLowerCase()} price from the shop if you have it.`)));
+      }
+      box.append(group);
+    }
+    return;
+  }
+  if (board) {
+    box.append(el('p', { class: 'unchecked' }, 'Price not checked yet: a shop\'s listed price can leave out a weight, plate or PCB you have to buy. Check the group buy page before trusting the total.'));
+  }
   const parts = board ? partsOf(board) : [];
   for (const [type, label] of PART_TYPES) {
     const opts = parts.filter((p) => p.type === type);
@@ -399,11 +464,13 @@ function renderSummary(b) {
   const total = ls.reduce((s, l) => s + (l.aud ?? 0), 0);
   const bought = ls.filter((l) => b.got[l.key]).reduce((s, l) => s + (l.aud ?? 0), 0);
   const unpriced = ls.filter((l) => l.aud == null).length;
+  const unchecked = ls.some((l) => l.unchecked);
   $('totals').replaceChildren(
     el('dt', {}, 'Total'), el('dd', { class: 'big' }, aud(total)),
     el('dt', {}, 'Bought so far'), el('dd', {}, aud(bought)),
     el('dt', {}, 'Left to buy'), el('dd', {}, aud(total - bought)),
-    ...(unpriced ? [el('dd', { class: 'warn' }, `${unpriced} item${unpriced > 1 ? 's have' : ' has'} no price yet.`)] : []));
+    ...(unpriced ? [el('dd', { class: 'warn' }, `${unpriced} item${unpriced > 1 ? 's have' : ' has'} no price yet, so the total is too low.`)] : []),
+    ...(unchecked ? [el('dd', { class: 'warn' }, "This board's kit price hasn't been checked, and may leave out required parts.")] : []));
 }
 
 function update() {
@@ -487,7 +554,8 @@ async function getJson(url) {
 }
 
 async function main() {
-  const [swData, gbData] = await Promise.all([getJson(DATA_URL), getJson(GB_URL)]);
+  const [swData, gbData, prices] = await Promise.all([getJson(DATA_URL), getJson(GB_URL), getJson(PRICES_URL)]);
+  checkedPrices = prices ?? {};
   if (swData) {
     swFx = swData.fx;
     const shopNames = Object.fromEntries(Object.entries(swData.shops ?? {}).map(([k, v]) => [k, v.name]));
