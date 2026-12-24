@@ -31,7 +31,7 @@
     {
       id: 'rpg', href: 'typing-rpg.html', name: 'RPG',
       blurb: 'Words are your attacks, and accuracy lands critical hits.',
-      ready: false,
+      ready: true,
     },
   ];
   window.TYPING_GAMES = GAMES.filter((g) => g.ready);
