@@ -1,32 +1,35 @@
-// Stabiliser prices for the build planner (planner.html). Shops charge in US dollars; the page
-// shows everything in AUD, converted with the rate the switch tracker fetches. Checked 19 Dec 2026.
+// Stabiliser prices for the build planner (planner.html), in what each shop charges Australians
+// (Shopify pages read with ?country=AU). `cur` is the shop's currency; the page shows AUD.
+// Checked 24 Dec 2026. `stock` notes where a set is sold out.
 //
 // PCB screw-in stabilisers.
 //   set:     a bundle with `twoU` 2u stabs plus spacebar wires (covers one spacebar)
 //   extra2u: an add-on pack of `twoU` 2u stabs for boards needing more than the set has
-//   each:    sold one stabiliser at a time, any size
+//   each:    sold one stabiliser at a time; `amt` per 2u, `spacebar` for the 6.25u or 7u
 // With a set but no add-on, extra 2u stabs are covered by buying another set.
 export const stabs = [
   {
     // James's preferred stabilisers (2026-12-19).
-    id: 'swagkeys-knight-v4', name: 'Swagkeys Knight V4 screw-in', cur: 'USD',
-    set: { amt: 15, twoU: 4, label: 'set (4 × 2u, 6.25u and 7u wires)' },
-    url: 'https://divinikey.com/products/swagkeys-knight-stabilizers',
+    id: 'swagkeys-knight-v4', name: 'Swagkeys Knight V4 screw-in', cur: 'AUD', shop: 'RNDKBD (Canada)',
+    set: { amt: 28.34, twoU: 4, label: 'set (4 × 2u, 6.25u and 7u wires)' },
+    url: 'https://rndkbd.com/products/swagkeys-knight-stabilizers-v4',
+    stock: 'Sold out at Divinikey (A$29), UniKeys, CannonKeys, Omnitype and Prototypist; in stock at RNDKBD, and at OZO Keyboards (UK) for A$32.',
   },
   {
-    id: 'tx-ap-screw', name: 'TX AP screw-in (Rev 4)', cur: 'USD',
-    set: { amt: 11, twoU: 4, label: 'base set (4 × 2u, 6.25u and 7u wires)' },
-    extra2u: { amt: 11, twoU: 3, label: '2u set (3 × 2u)' },
+    id: 'tx-ap-screw', name: 'TX AP screw-in (Rev 4)', cur: 'AUD', shop: 'Divinikey',
+    set: { amt: 35, twoU: 4, label: 'base set (4 × 2u, 6.25u and 7u wires)' },
+    extra2u: { amt: 21, twoU: 3, label: '2u set (3 × 2u)' },
     url: 'https://divinikey.com/products/tx-ap-screw-in-stabilizers',
   },
   {
-    id: 'durock-v3-screw', name: 'Durock V3 screw-in', cur: 'USD',
-    set: { amt: 13.99, twoU: 4, label: 'standard set (4 × 2u, 6.25u, 7u wire)' },
+    id: 'durock-v3-screw', name: 'Durock V3 screw-in', cur: 'AUD', shop: 'Divinikey',
+    set: { amt: 27, twoU: 4, label: 'standard set (4 × 2u, 6.25u, 7u wire)' },
     url: 'https://divinikey.com/products/durock-v3-stabilizers-screw-in',
+    soldOut: true, stock: 'Sold out at Divinikey when checked.',
   },
   {
-    id: 'durock-v2-screw', name: 'Durock V2 screw-in', cur: 'USD',
-    each: { amt: 3.5, label: 'per stabiliser, any size' },
+    id: 'durock-v2-screw', name: 'Durock V2 screw-in', cur: 'AUD', shop: 'Divinikey',
+    each: { amt: 6.95, spacebar: 5.95, label: 'per 2u, A$5.95 for a 6.25u or 7u (clearance)' },
     url: 'https://divinikey.com/products/durock-v2-stabilizers-screw-in',
   },
 ];
