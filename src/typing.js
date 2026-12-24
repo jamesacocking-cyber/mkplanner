@@ -5,6 +5,7 @@ import { QUOTES, QUOTE_SIZES } from '../data/typing/quotes.js';
 import { boards } from '../data/boards/index.js';
 import { resolveKeys } from '../data/lib/layout.js';
 import { lineChart } from './line-chart.js';
+import { choice, menu, redraw, stats as counts, tabs } from './page.js';
 import {
   LETTER_ORDER, START_LETTERS, byKey, compare, duration, lesson, letterModel, perSecond, practiceWords, recordKeys,
   records, rolling, score, takeWords, testKey, testName, toCsv, whyNotKept, wordStream,
@@ -17,7 +18,7 @@ const el = (tag, cls, text) => {
   if (text != null) node.textContent = text;
   return node;
 };
-const button = (text, onClick, cls = 'btn') => {
+const button = (text, onClick, cls = 'pg-chip') => {
   const b = el('button', cls, text);
   b.type = 'button';
   b.addEventListener('click', onClick);
@@ -47,15 +48,16 @@ const BOARDS = [
   ['other', 'Another keyboard'],
 ];
 const boardName = (id) => BOARDS.find(([b]) => b === id)?.[1] ?? 'Not set';
+const TABS = ['progress', 'keys', 'keyboards', 'recent'];
 
-const settings = { mode: 'time', time: 30, words: 25, quote: 'medium', list: 'common', punct: false, nums: false, board: '', target: 40, unlocked: START_LETTERS, measure: 'wpm' };
+const settings = { mode: 'time', time: 30, words: 25, quote: 'medium', list: 'common', punct: false, nums: false, board: '', target: 40, unlocked: START_LETTERS, measure: 'wpm', tab: 'progress' };
 {
   const saved = load(STORE.settings, {});
   const ok = {
     mode: (v) => ['time', 'words', 'quote', 'practice', 'flawless'].includes(v), time: (v) => SIZES.time.includes(v),
     words: (v) => SIZES.words.includes(v), quote: (v) => SIZES.quote.includes(v), list: (v) => v in LISTS,
     punct: (v) => typeof v === 'boolean', nums: (v) => typeof v === 'boolean', board: (v) => v === '' || BOARDS.some(([b]) => b === v),
-    target: (v) => TARGETS.includes(v), unlocked: Number.isInteger, measure: (v) => v === 'wpm' || v === 'acc',
+    target: (v) => TARGETS.includes(v), unlocked: Number.isInteger, measure: (v) => v === 'wpm' || v === 'acc', tab: (v) => TABS.includes(v),
   };
   for (const [k, fits] of Object.entries(ok)) if (fits(saved[k])) settings[k] = saved[k];
 }
@@ -78,13 +80,20 @@ let byPointer = false;
 document.addEventListener('pointerdown', () => { byPointer = true; }, true);
 document.addEventListener('keydown', () => { byPointer = false; }, true);
 
+/** Once a control has been clicked, typing can carry straight on. */
+function backToWords() {
+  if (byPointer && !touch.matches && !test.over) focusWords();
+}
+
 function choose(change) {
   Object.assign(settings, change);
   saveSettings();
-  drawSetup();
+  redraw(drawSetup);
   newTest();
-  if (byPointer && !touch.matches) focusWords();
 }
+
+// what the words button calls each list; a phone has room for the first part
+const LIST_LABELS = { common: ['Common', ' words'], everyday: ['Everyday', ' words'], wide: ['Harder', ' words'], keyboard: ['Keyboard', ' talk'] };
 
 function drawSetup() {
   const { mode } = settings;
@@ -92,32 +101,44 @@ function drawSetup() {
   const sizes = SIZES[mode] ?? [];
   $('sizes').hidden = !sizes.length;
   $('sizes').replaceChildren(...sizes.map((size) => {
-    const b = button(mode === 'time' ? `${size} s` : mode === 'quote' ? QUOTE_SIZES[size][0] : String(size), () => choose({ [mode]: size }), '');
-    b.setAttribute('aria-pressed', String(settings[mode] === size));
+    const b = choice(`size-${size}`, settings[mode] === size, '', () => { choose({ [mode]: size }); backToWords(); }, mode === 'quote' ? QUOTE_SIZES[size][0] : String(size));
+    if (mode === 'time') {
+      b.append(el('span', 'pg-wide', ' s'));
+      b.setAttribute('aria-label', `${size} seconds`);
+    }
     return b;
   }));
-  $('wordOptions').hidden = mode === 'quote' || mode === 'practice';
-  $('targetLabel').hidden = mode !== 'practice';
-  $('list').value = settings.list;
-  $('punct').checked = settings.punct;
-  $('nums').checked = settings.nums;
-  $('board').value = settings.board;
+
+  $('wordMenu').hidden = mode === 'quote' || mode === 'practice';
+  const [short, rest] = LIST_LABELS[settings.list];
+  const added = [settings.punct && 'punctuation', settings.nums && 'numbers'].filter(Boolean);
+  $('wordButton').replaceChildren(short, el('span', 'pg-wide', [rest, ...added].join(' + ')), el('span', 'pg-phone', added.length ? ` +${added.length}` : ''));
+  $('wordButton').setAttribute('aria-label', `Words: ${[short + rest, ...added].join(', ')}`);
+  $('wordChoices').replaceChildren(
+    el('span', 'pg-lab', 'Words'),
+    ...Object.entries(LISTS).map(([id, [name]]) => choice(`list-${id}`, settings.list === id, 'pg-chip', () => {
+      choose({ list: id });
+      openWords(false);
+      if (byPointer) backToWords(); else $('wordButton').focus();
+    }, name)),
+    el('span', 'pg-lab', 'Add'),
+    ...[['punct', 'Punctuation'], ['nums', 'Numbers']].map(([key, name]) => choice(key, settings[key], 'pg-chip', () => choose({ [key]: !settings[key] }), name)),
+  );
+  $('target').hidden = mode !== 'practice';
   $('target').value = settings.target;
+  $('board').value = settings.board;
 }
 
-$('list').append(...Object.entries(LISTS).map(([id, [name]]) => new Option(name, id)));
-$('target').append(...TARGETS.map((n) => new Option(`${n} wpm`, n)));
-$('board').append(new Option('Not set', ''), ...BOARDS.map(([id, name]) => new Option(name, id)));
-for (const b of $('modes').children) b.addEventListener('click', () => choose({ mode: b.dataset.mode }));
-$('list').addEventListener('change', (e) => choose({ list: e.target.value }));
-$('target').addEventListener('change', (e) => choose({ target: Number(e.target.value) }));
-$('punct').addEventListener('change', (e) => choose({ punct: e.target.checked }));
-$('nums').addEventListener('change', (e) => choose({ nums: e.target.checked }));
+const openWords = menu($('wordMenu'));
+$('target').append(...TARGETS.map((n) => new Option(`Target ${n} wpm`, n)));
+$('board').append(new Option('Keyboard not set', ''), ...BOARDS.map(([id, name]) => new Option(name, id)));
+for (const b of $('modes').children) b.addEventListener('click', () => { choose({ mode: b.dataset.mode }); backToWords(); });
+$('target').addEventListener('change', (e) => { choose({ target: Number(e.target.value) }); backToWords(); });
 $('board').addEventListener('change', (e) => {
   settings.board = e.target.value; // only a label on the scores, so the words can stay
   saveSettings();
   drawKeys();
-  if (byPointer && !touch.matches && !test.over) focusWords();
+  backToWords();
 });
 
 // ---------------------------------------------------------------- a run
@@ -394,12 +415,17 @@ typed.addEventListener('focus', () => {
 typed.addEventListener('blur', drawHint);
 function focusWords() { typed.focus({ preventScroll: true }); }
 
+/** Scroll back to the test when it's out of sight. */
+function showCard() {
+  const { top } = $('card').getBoundingClientRect();
+  if (top < 0 || top > innerHeight * 0.6) $('card').scrollIntoView({ block: 'center' });
+}
+
 /** Start over from a key or button, ready to type. */
 function restart(options) {
   newTest(options);
   focusWords();
-  const top = $('card').getBoundingClientRect().top;
-  if (top < 0 || top > innerHeight * 0.6) $('card').scrollIntoView({ block: 'center' });
+  showCard();
 }
 $('restart').addEventListener('click', () => restart());
 
@@ -411,12 +437,14 @@ document.addEventListener('keydown', (e) => {
   if (test.over && performance.now() - finishedAt < 1200 && (e.key.length === 1 || e.key === 'Enter' || e.key === 'Backspace')) {
     e.preventDefault(); // still typing when the time ran out
   } else if (e.key === 'Escape' && !field) {
+    if (on.closest?.('.pg-menu.open')) return; // that closes the menu
     e.preventDefault();
     restart();
   } else if (test.over) {
     if (e.key === 'Enter' && (on === document.body || on === $('result'))) { e.preventDefault(); restart(); }
   } else if (e.key.length === 1 && on !== typed && !field && !(e.key === ' ' && on !== document.body)) {
     focusWords(); // and the key lands in the box
+    showCard();
   }
 }, true);
 
@@ -514,12 +542,12 @@ function drawResult({ result, chars, words, ms, notKept, compared, joined }) {
   const big = (value, unit, badge) => {
     const n = el('div', 'ty-big');
     n.append(el('b', '', value), el('span', '', unit));
-    if (badge) n.append(el('em', 'badge new', badge));
+    if (badge) n.lastChild.append(el('em', 'badge new', badge));
     return n;
   };
-  const head = el('div', 'ty-bigs');
-  if (flawless) head.append(big(whole(result.streak), result.streak === 1 ? 'key without a mistake' : 'keys without a mistake', !notKept && compared.longest && 'New best'), big(whole(result.wpm), 'wpm'));
-  else head.append(big(whole(result.wpm), 'wpm', !notKept && compared.fastest && 'Fastest yet'), big(percent(result.acc), 'accuracy', !notKept && compared.cleanest && 'Cleanest yet'));
+  const bigs = el('div', 'ty-bigs');
+  if (flawless) bigs.append(big(whole(result.streak), result.streak === 1 ? 'key without a mistake' : 'keys without a mistake', !notKept && compared.longest && 'New best'), big(whole(result.wpm), 'wpm'));
+  else bigs.append(big(whole(result.wpm), 'wpm', !notKept && compared.fastest && 'Fastest yet'), big(percent(result.acc), 'accuracy', !notKept && compared.cleanest && 'Cleanest yet'));
 
   const said = verdict({ result, notKept, compared, joined });
   const facts = el('dl', 'ty-facts');
@@ -534,9 +562,11 @@ function drawResult({ result, chars, words, ms, notKept, compared, joined }) {
   if (result.board) fact('Keyboard', boardName(result.board));
   if (source) fact('From', source);
 
-  const parts = [head];
-  if (said.length) parts.push(el('p', 'ty-verdict', said.join(' ')));
-  parts.push(facts);
+  const top = el('div', 'ty-top');
+  top.append(bigs);
+  if (said.length) top.append(el('p', 'ty-verdict', said.join(' ')));
+  const more = el('div', 'ty-more');
+  more.append(facts);
 
   const wrong = wrongKeys(strokes);
   if (wrong.length) {
@@ -550,10 +580,11 @@ function drawResult({ result, chars, words, ms, notKept, compared, joined }) {
       if (wrong.length > 4) p.append(` and ${wrong.length - 4} more`);
       p.append('.');
     }
-    parts.push(p);
+    more.append(p);
   }
 
   const seconds = perSecond(presses, ms);
+  const pace = el('div', 'ty-pace');
   let plot = null;
   if (!flawless && seconds.length >= 5) {
     const raw = seconds.map((_, i) => {
@@ -561,12 +592,11 @@ function drawResult({ result, chars, words, ms, notKept, compared, joined }) {
       return near.reduce((n, s) => n + s.raw, 0) / near.length;
     });
     const sofar = seconds.map((_, i) => (i === seconds.length - 1 ? result.wpm : timeline[i] ?? result.wpm));
-    plot = el('div', 'ty-plot');
-    parts.push(plot);
-    const table = el('details', 'ty-details');
+    plot = el('div');
+    const table = el('details', 'pg-more ty-details');
     table.append(el('summary', '', 'Second by second'), makeTable(['Second', 'Speed so far', 'Speed right then', 'Wrong keys'],
       seconds.map((s, i) => [String(i + 1), `${whole(sofar[i])} wpm`, `${whole(raw[i])} wpm`, s.slips ? String(s.slips) : ''])));
-    parts.push(table);
+    pace.append(plot, table);
     plot.draw = () => lineChart(plot, {
       title: 'Your pace, in words per minute', label: `Speed through the test, ending at ${whole(result.wpm)} words per minute. The table below has every second.`,
       points: seconds.map((_, i) => ({ name: `Second ${i + 1}`, short: String(i + 1) })),
@@ -577,20 +607,19 @@ function drawResult({ result, chars, words, ms, notKept, compared, joined }) {
 
   const missed = [...new Set(words.filter((w) => w.slips || (w.done && w.got !== w.want)).map((w) => w.want))];
   const all = test.words.map((w) => w.want);
-  const buttons = el('div', 'ty-foot');
-  buttons.append(button('Next test', () => restart(), 'btn primary'));
-  if (!flawless) buttons.append(button('Same words again', () => restart({ words: all, source })));
+  const buttons = el('div', 'ty-acts');
+  buttons.append(button('Next test', () => restart(), 'pg-chip big dark'));
+  buttons.lastChild.append(el('kbd', 'pg-wide', 'Enter'));
+  if (!flawless) buttons.append(button('Same words again', () => restart({ words: all, source }), 'pg-chip big'));
   if (missed.length && !flawless) {
-    buttons.append(button(`Practise ${missed.length === 1 ? 'the word' : `the ${missed.length} words`} you missed`, () => {
+    buttons.append(button(missed.length === 1 ? 'Practise the missed word' : `Practise ${missed.length} missed words`, () => {
       // each word three times over, never twice running unless it's the only one
       restart({ words: [0, 1, 2].flatMap((i) => [...missed.slice(i % missed.length), ...missed.slice(0, i % missed.length)]) });
-    }));
+    }, 'pg-chip big'));
   }
-  buttons.append(el('span', 'ty-keys'));
-  buttons.lastChild.append(el('kbd', '', 'Enter'), ' next test');
-  parts.push(buttons);
 
-  box.replaceChildren(...parts);
+  box.replaceChildren(top, buttons, more, ...(plot ? [pace] : []));
+  box.classList.toggle('two', Boolean(plot));
   $('run').hidden = true;
   box.hidden = false;
   plot?.draw();
@@ -628,8 +657,36 @@ function makeTable(heads, rows, caption) {
 }
 
 const when = (at) => new Date(at).toLocaleString('en-AU', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+const day = (at) => new Date(at).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
 const average = (list, k) => list.reduce((n, r) => n + r[k], 0) / list.length;
 let shown = 10; // rows of history
+
+// ---- the four tabs
+
+const showTab = tabs($('tabs'), openTab);
+
+function openTab(id) {
+  settings.tab = id;
+  saveSettings();
+  showTab(id);
+  drawTools();
+  backToWords();
+}
+
+/** What sits beside the tabs: which scores to show, or how to colour the keys. */
+function drawTools() {
+  $('filters').hidden = settings.tab === 'keys' || !results.length;
+  $('keyTools').hidden = settings.tab !== 'keys' || $('keyBody').hidden;
+}
+
+/** A link such as typing.html#keys opens that tab. */
+function followLink() {
+  const id = location.hash.slice(1);
+  if (!TABS.includes(id)) return;
+  openTab(id);
+  $('scores').scrollIntoView({ block: 'start' });
+}
+addEventListener('hashchange', followLink);
 
 function fillFilter(select, first, options) {
   const was = select.value;
@@ -637,10 +694,35 @@ function fillFilter(select, first, options) {
   select.value = options.some(([v]) => v === was) ? was : 'all';
 }
 
+const nothing = (text) => el('p', 'ty-empty', text);
+const NO_MATCH = 'No scores match. Try a longer time or another test.';
+
+function tile(name, value, unit, ...notes) {
+  const t = el('div', 'ty-tile');
+  const v = el('div', 'ty-value', value);
+  if (unit) v.append(el('span', '', unit));
+  t.append(el('div', 'ty-name', name), v, ...notes.map((note) => el('div', 'ty-note', note)));
+  return t;
+}
+
 function drawScores() {
-  $('noScores').hidden = results.length > 0;
-  $('scoreBody').hidden = !results.length;
-  if (!results.length) return;
+  drawTools();
+  const all = records(results);
+  const lately = results.filter((r) => r.mode !== 'flawless').slice(-10);
+  $('summary').replaceChildren(...counts([
+    results.length && [results.length.toLocaleString('en-AU'), results.length === 1 ? 'test' : 'tests'],
+    all.fastest && [whole(all.fastest.wpm), 'wpm best'],
+    lately.length > 1 && [whole(average(lately, 'wpm')), `wpm last ${lately.length}`],
+  ].filter(Boolean)));
+  $('keep').hidden = !results.length;
+  if (!results.length) {
+    $('tiles').replaceChildren(nothing('Finish a test and your speed, accuracy and personal bests show up here.'));
+    $('trends').hidden = true;
+    $('bests').replaceChildren();
+    $('keyboards').replaceChildren(nothing('Pick the keyboard you’re typing on, above the test, and its scores show up here to compare with your others.'));
+    $('history').replaceChildren(nothing('Every test you finish is listed here.'));
+    return;
+  }
 
   const kinds = new Map();
   for (const r of results) {
@@ -652,7 +734,7 @@ function drawScores() {
   fillFilter($('fTest'), 'All tests', [...kinds].sort((a, b) => b[1].n - a[1].n).map(([key, k]) => [key, k.name]));
   const used = [...new Set(results.map((r) => r.board))];
   fillFilter($('fBoard'), 'All keyboards', used.map((id) => [id || 'none', boardName(id)]));
-  $('fBoard').parentElement.hidden = used.length < 2;
+  $('fBoard').hidden = used.length < 2;
 
   const days = Number($('fSince').value);
   const list = results.filter((r) => ($('fTest').value === 'all' || testKey(r) === $('fTest').value)
@@ -662,25 +744,22 @@ function drawScores() {
   const best = records(list);
   const runs = list.filter((r) => r.mode !== 'flawless');
   const tiles = [];
-  const tile = (name, value, unit, note) => {
-    const t = el('div', 'ty-tile');
-    const v = el('div', 'ty-value', value);
-    if (unit) v.append(el('span', '', unit));
-    t.append(el('div', 'ty-name', name), v, el('div', 'ty-note', note));
-    tiles.push(t);
-  };
   if (runs.length) {
-    tile('Fastest', whole(best.fastest.wpm), 'wpm', `${testName(best.fastest)}, ${when(best.fastest.at)}`);
-    tile('Most accurate', percent(best.cleanest.acc), '', `at ${whole(best.cleanest.wpm)} wpm, ${testName(best.cleanest)}`);
     const last = runs.slice(-10);
-    tile(last.length === 1 ? 'Last test' : `Last ${last.length} tests`, whole(average(last, 'wpm')), 'wpm', `${percent(average(last, 'acc'))} accuracy on average`);
+    tiles.push(
+      tile('Fastest', whole(best.fastest.wpm), 'wpm', `${testName(best.fastest)}, ${day(best.fastest.at)}`),
+      tile('Most accurate', percent(best.cleanest.acc), '', `at ${whole(best.cleanest.wpm)} wpm, ${testName(best.cleanest)}`),
+      tile(last.length === 1 ? 'Last test' : `Last ${last.length} tests`, whole(average(last, 'wpm')), 'wpm', `${percent(average(last, 'acc'))} accuracy on average`),
+    );
   }
-  if (best.longest) tile('Longest without a mistake', whole(best.longest.streak), best.longest.streak === 1 ? 'key' : 'keys', `at ${whole(best.longest.wpm)} wpm, ${when(best.longest.at)}`);
-  if (list.length) tile('Tests', list.length.toLocaleString('en-AU'), '', `${duration(list.reduce((n, r) => n + r.ms, 0))} of typing`);
-  $('tiles').replaceChildren(...(tiles.length ? tiles : [el('p', 'ty-empty', 'No scores match. Try a longer time or another test.')]));
+  if (best.longest) tiles.push(tile('Longest without a mistake', whole(best.longest.streak), best.longest.streak === 1 ? 'key' : 'keys', `at ${whole(best.longest.wpm)} wpm, ${day(best.longest.at)}`));
+  if (list.length) tiles.push(tile('Tests', list.length.toLocaleString('en-AU'), '', `${duration(list.reduce((n, r) => n + r.ms, 0))} of typing`));
+  $('tiles').replaceChildren(...(tiles.length ? tiles : [nothing(NO_MATCH)]));
 
   drawTrends(list, runs);
-  drawTables(list, kinds);
+  drawBests(list, kinds);
+  drawBoards(runs);
+  drawRecent(list);
 }
 
 function drawTrends(list, runs) {
@@ -712,48 +791,47 @@ function drawTrends(list, runs) {
   }
 }
 
-function drawTables(list, kinds) {
-  const out = [];
-  const group = (key) => Map.groupBy ? Map.groupBy(list, key) : list.reduce((m, r) => m.set(key(r), [...(m.get(key(r)) ?? []), r]), new Map());
-
-  const byTest = [...group(testKey)].sort((a, b) => b[1].length - a[1].length);
-  if (byTest.length > 1) {
-    out.push(makeTable(['Test', 'Fastest', 'Most accurate', 'Average*', 'Done'], byTest.map(([key, rs]) => {
-      const flawless = rs[0].mode === 'flawless';
-      const r = records(rs);
-      return [kinds.get(key).name, ...(flawless ? [`${whole(r.longest.wpm)} wpm`, plural(r.longest.streak, 'key'), `${whole(average(rs, 'streak'))} keys`]
-        : [`${whole(r.fastest.wpm)} wpm`, percent(r.cleanest.acc), `${whole(average(rs, 'wpm'))} wpm, ${percent(average(rs, 'acc'))}`]), String(rs.length)];
-    }), 'Personal bests'));
-  }
-
-  const runs = list.filter((r) => r.mode !== 'flawless' && r.board);
-  const boardsUsed = [...new Set(runs.map((r) => r.board))];
-  if (boardsUsed.length > 1) {
-    out.push(makeTable(['Keyboard', 'Average speed', 'Accuracy', 'Fastest*', 'Tests'], boardsUsed
-      .map((id) => ({ id, rs: runs.filter((r) => r.board === id) }))
-      .sort((a, b) => average(b.rs, 'wpm') - average(a.rs, 'wpm'))
-      .map(({ id, rs }) => [boardName(id), `${whole(average(rs, 'wpm'))} wpm`, percent(average(rs, 'acc')), `${whole(Math.max(...rs.map((r) => r.wpm)))} wpm`, String(rs.length)]), 'Your keyboards'));
-  }
-
-  const recent = list.slice(-shown).reverse();
-  if (recent.length) {
-    const table = makeTable(['When', 'Test', 'Speed', 'Accuracy', 'Consistency*', 'Keyboard*', ''], recent.map((r) => {
-      const drop = button('×', () => {
-        results = load(STORE.results, results).filter((x) => x.at !== r.at);
-        save(STORE.results, results);
-        drawScores();
-      }, 'x');
-      drop.setAttribute('aria-label', `Delete the score from ${when(r.at)}`);
-      drop.title = 'Delete this score';
-      return [when(r.at), testName(r), `${whole(r.wpm)} wpm`, r.mode === 'flawless' ? plural(r.streak, 'key') : percent(r.acc), r.mode === 'flawless' ? '' : whole(r.cons), r.board ? boardName(r.board) : '', drop];
-    }), 'Recent tests');
-    if (list.length > shown) table.append(button(`Show ${Math.min(20, list.length - shown)} more`, () => { shown += 20; drawScores(); }));
-    out.push(table);
-  }
-  $('tables').replaceChildren(...out);
+/** Each kind of test's records, once there's more than one kind. */
+function drawBests(list, kinds) {
+  const byTest = new Map();
+  for (const r of list) byTest.set(testKey(r), [...(byTest.get(testKey(r)) ?? []), r]);
+  $('bests').replaceChildren(...(byTest.size < 2 ? [] : [makeTable(['Test', 'Fastest', 'Most accurate', 'Average*', 'Done'], [...byTest].sort((a, b) => b[1].length - a[1].length).map(([key, rs]) => {
+    const r = records(rs);
+    return [kinds.get(key).name, ...(rs[0].mode === 'flawless' ? [`${whole(r.longest.wpm)} wpm`, plural(r.longest.streak, 'key'), `${whole(average(rs, 'streak'))} keys`]
+      : [`${whole(r.fastest.wpm)} wpm`, percent(r.cleanest.acc), `${whole(average(rs, 'wpm'))} wpm, ${percent(average(rs, 'acc'))}`]), String(rs.length)];
+  }), 'Personal bests')]));
 }
 
-for (const id of ['fTest', 'fBoard', 'fSince']) $(id).addEventListener('change', () => { shown = 10; drawScores(); });
+/** My keyboards side by side, the fastest on average first. */
+function drawBoards(runs) {
+  const mine = [...new Set(runs.filter((r) => r.board).map((r) => r.board))]
+    .map((id) => ({ id, rs: runs.filter((r) => r.board === id) }))
+    .sort((a, b) => average(b.rs, 'wpm') - average(a.rs, 'wpm'));
+  const tiles = el('div', 'ty-tiles');
+  tiles.append(...mine.map(({ id, rs }) => tile(boardName(id), whole(average(rs, 'wpm')), 'wpm',
+    `${rs.length > 1 ? `Average of ${rs.length} tests` : 'One test'}, ${percent(average(rs, 'acc'))} accuracy`, `Fastest ${whole(Math.max(...rs.map((r) => r.wpm)))} wpm`)));
+  $('keyboards').replaceChildren(...(mine.length ? [tiles] : []), ...(mine.length > 1 ? [] : [nothing(
+    !runs.length ? NO_MATCH : mine.length ? 'Pick another keyboard above the test, and its scores show up here beside these.' : 'Pick the keyboard you’re typing on, above the test, and its scores show up here to compare with your others.',
+  )]));
+}
+
+function drawRecent(list) {
+  $('history').replaceChildren(!list.length ? nothing(NO_MATCH) : makeTable(['When', 'Test', 'Speed', 'Accuracy', 'Consistency*', 'Keyboard*', ''], list.slice(-shown).reverse().map((r) => {
+    const drop = button('×', () => {
+      results = load(STORE.results, results).filter((x) => x.at !== r.at);
+      save(STORE.results, results);
+      drawScores();
+    }, 'x');
+    drop.setAttribute('aria-label', `Delete the score from ${when(r.at)}`);
+    drop.title = 'Delete this score';
+    return [when(r.at), testName(r), `${whole(r.wpm)} wpm`, r.mode === 'flawless' ? plural(r.streak, 'key') : percent(r.acc), r.mode === 'flawless' ? '' : whole(r.cons), r.board ? boardName(r.board) : '', drop];
+  })));
+  $('more').hidden = list.length <= shown;
+  $('more').textContent = `Show ${Math.min(20, list.length - shown)} more`;
+}
+
+$('more').addEventListener('click', () => { shown += 20; drawScores(); });
+for (const id of ['fTest', 'fBoard', 'fSince']) $(id).addEventListener('change', () => { shown = 10; drawScores(); backToWords(); });
 
 $('csv').addEventListener('click', () => {
   const a = el('a');
@@ -790,6 +868,8 @@ const LABELS = { space: 'space', semicolon: ';', quote: "'", comma: ',', period:
 const keyLabel = (id) => LABELS[id] ?? id.toUpperCase();
 const ENOUGH = { wpm: 5, acc: 10 }; // presses before a key gets a colour
 const tip = $('tip');
+const small = matchMedia('(max-width: 1023px)'); // room for just the main block of keys
+small.addEventListener('change', () => drawKeys());
 
 function drawKeys() {
   const stats = byKey(keyStats);
@@ -797,6 +877,7 @@ function drawKeys() {
   const known = [...stats.values()].filter((k) => (measure === 'wpm' ? k.tn : k.n) >= ENOUGH[measure]);
   $('noKeys').hidden = known.length > 0;
   $('keyBody').hidden = !known.length;
+  drawTools();
   if (!known.length) return;
   for (const b of $('measure').children) b.setAttribute('aria-pressed', String(b.dataset.measure === measure));
 
@@ -808,13 +889,12 @@ function drawKeys() {
   const worst = Math.max(0.1, ...known.map((k) => k.er));
   const heat = (k) => (measure === 'wpm' ? (to > from ? Math.min(1, (k.ms - from) / (to - from)) : 0) : k.er / worst);
   const scale = el('span', 'ty-ramp');
-  const slowEnd = `${whole(12000 / to)} wpm${whole(12000 / slow.at(-1)) < whole(12000 / to) ? ' or slower' : ''}`;
+  const slowEnd = `${whole(12000 / to)} ${whole(12000 / slow.at(-1)) < whole(12000 / to) ? 'or slower' : 'wpm'}`;
   $('scale').replaceChildren(measure === 'wpm' ? `${whole(12000 / from)} wpm` : '100%', scale, measure === 'wpm' ? slowEnd : percent(100 - 100 * worst));
 
   const map = $('map');
   const board = boards.find((b) => b.id === settings.board) ?? boards.find((b) => b.id === 'neo65');
-  const narrow = map.clientWidth < 640; // a phone shows just the main block
-  const keys = resolveKeys(board).filter((k) => !narrow || k.cluster === 'main');
+  const keys = resolveKeys(board).filter((k) => !small.matches || k.cluster === 'main');
   const x0 = Math.min(...keys.map((k) => k.x)), y0 = Math.min(...keys.map((k) => k.y));
   const w = Math.max(...keys.map((k) => k.x + k.w)) - x0, h = Math.max(...keys.map((k) => k.y + k.h)) - y0;
   const plate = el('div', 'ty-plate');
@@ -824,6 +904,8 @@ function drawKeys() {
   plate.setAttribute('role', 'img');
   plate.setAttribute('aria-label', `${boardName(board.id)} with each key coloured by ${measure === 'wpm' ? 'speed' : 'accuracy'}. The table below has the figures.`);
   const live = [];
+  let on = null; // the key picked with the arrow keys or a tap, whose figures stay up
+  const pick = (next) => { on?.node.classList.remove('on'); on = next; if (on) { on.node.classList.add('on'); showTip(on.node, on.s); } else hideTip(); };
   for (const k of keys) {
     const node = el('div', 'ty-key', k.id === 'space' ? '' : k.label);
     Object.assign(node.style, { left: `${(100 * (k.x - x0)) / w}%`, top: `${(100 * (k.y - y0)) / h}%`, width: `${(100 * k.w) / w}%`, height: `${(100 * k.h) / h}%` });
@@ -833,14 +915,14 @@ function drawKeys() {
       node.style.setProperty('--t', t.toFixed(3));
       node.classList.add('known');
       if (t > 0.7) node.classList.add('hot');
-      live.push({ node, s, cx: k.x + k.w / 2, cy: k.y });
+      const key = { node, s, cx: k.x + k.w / 2, cy: k.y };
+      live.push(key);
       node.addEventListener('pointerenter', () => showTip(node, s));
-      node.addEventListener('pointerleave', hideTip);
+      node.addEventListener('pointerleave', () => { if (on) showTip(on.node, on.s); else hideTip(); });
+      node.addEventListener('click', () => pick(key));
     } else if (k.label.length > 1 || k.cluster !== 'main') node.classList.add('dull');
     plate.append(node);
   }
-  let on = null;
-  const pick = (next) => { on?.node.classList.remove('on'); on = next; if (on) { on.node.classList.add('on'); showTip(on.node, on.s); } else hideTip(); };
   plate.addEventListener('blur', () => pick(null));
   plate.addEventListener('keydown', (e) => { // arrow keys walk over the keys
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
@@ -852,14 +934,25 @@ function drawKeys() {
   });
   map.replaceChildren(plate);
 
-  const some = (list, text) => list.map(text).join(', ');
+  /** The four keys that most need work: each one's figure, and what gets hit instead. */
+  const toFix = (title, list, figure) => {
+    const box = el('div');
+    const rows = el('ul');
+    for (const k of list) {
+      const row = el('li');
+      row.append(el('kbd', '', keyLabel(k.id)), el('b', '', figure(k)));
+      rows.append(row);
+    }
+    box.append(el('h3', 'pg-lab', title), rows);
+    return box;
+  };
   const slowest = [...stats.values()].filter((k) => k.tn >= ENOUGH.wpm).sort((a, b) => a.wpm - b.wpm).slice(0, 4);
   const missed = [...stats.values()].filter((k) => k.n >= ENOUGH.acc && k.er >= 0.02).sort((a, b) => b.er - a.er).slice(0, 4);
-  $('weak').textContent = [
-    slowest.length > 3 && `Slowest: ${some(slowest, (k) => `${keyLabel(k.id)} (${whole(k.wpm)} wpm)`)}.`,
-    missed.length && `Most missed: ${some(missed, (k) => `${keyLabel(k.id)} (${percent(100 * k.er)}${k.instead ? `, often ${keyLabel(k.instead)}` : ''})`)}.`,
-    `Shown on ${settings.board === board.id ? 'your' : 'a'} ${boardName(board.id)}.`,
-  ].filter(Boolean).join(' ');
+  $('weak').replaceChildren(...[
+    slowest.length > 3 && toFix('Slowest', slowest, (k) => `${whole(k.wpm)} wpm`),
+    missed.length && toFix('Most missed', missed, (k) => `${percent(100 * k.er)}${k.instead ? `, often ${keyLabel(k.instead)}` : ''}`),
+  ].filter(Boolean));
+  $('drawn').textContent = settings.board === board.id ? `Shown on your ${boardName(board.id)}.` : `Shown on a ${boardName(board.id)}. Pick your keyboard above the test to see it on that.`;
 
   $('keyTable').replaceChildren(makeTable(['Key', 'Speed', 'Accuracy', 'Presses', 'Often hit instead'], [...stats.values()].sort((a, b) => b.n - a.n)
     .map((k) => [keyLabel(k.id), k.tn ? `${whole(k.wpm)} wpm` : '', percent(k.acc), k.n.toLocaleString('en-AU'), k.instead ? keyLabel(k.instead) : ''])));
@@ -876,18 +969,13 @@ function showTip(node, s) {
 function hideTip() { tip.hidden = true; }
 addEventListener('scroll', hideTip, { passive: true });
 
-for (const b of $('measure').children) b.addEventListener('click', () => { settings.measure = b.dataset.measure; saveSettings(); drawKeys(); });
+for (const b of $('measure').children) b.addEventListener('click', () => { settings.measure = b.dataset.measure; saveSettings(); drawKeys(); backToWords(); });
 $('drill').addEventListener('click', () => {
   settings.mode = 'practice';
   saveSettings();
   drawSetup();
   restart();
 });
-let wasNarrow = null;
-new ResizeObserver(() => {
-  const narrow = $('map').clientWidth < 640;
-  if ($('map').clientWidth && narrow !== wasNarrow) { wasNarrow = narrow; drawKeys(); }
-}).observe($('map'));
 
 // scores added in another tab
 addEventListener('storage', (e) => {
@@ -900,6 +988,8 @@ addEventListener('storage', (e) => {
 document.querySelector('.filling')?.classList.remove('filling'); // before focusWords: hidden things can't take focus
 drawSetup();
 newTest();
+showTab(settings.tab);
 drawScores();
 drawKeys();
+followLink();
 if (!touch.matches) focusWords();

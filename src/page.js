@@ -133,7 +133,10 @@ export function tabs(box, onpick) {
   };
 }
 
-/** A button (`box`'s first child) whose choices drop down under it. Phones show them in the filter panel instead. */
+/**
+ * A button (`box`'s first child) whose choices drop down under it. Phones show the ones among a list's
+ * filters in the filter panel instead. The function that comes back opens it (true) or shuts it.
+ */
 export function menu(box) {
   const button = box.firstElementChild;
   const set = (on) => { box.classList.toggle('open', on); button.setAttribute('aria-expanded', String(on)); };
@@ -141,6 +144,7 @@ export function menu(box) {
   document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) set(false); });
   box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
   box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('open')) { set(false); button.focus(); } });
+  return set;
 }
 
 /** Phones keep the filters behind a button, which says how many are on. */
