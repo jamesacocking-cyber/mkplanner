@@ -15,7 +15,8 @@ const COLOURS = {
   white: '#f7f2ea', // WS1
 };
 
-// The Everything Alert kit: a whole number row in one colour, with its Esc. The 3D view's light
+// The Everything Alert kit: a whole number row in one colour. Its Esc is used where Esc is in that
+// row (the 65% boards); above it, on the Pangea, Esc keeps the base colour. The 3D view's light
 // washes colours out a little, so these are deeper than in the picture, to look the same as in it.
 const ALERT_KIT = 'Everything Alert (not out yet)';
 const ALERTS = {
@@ -48,7 +49,7 @@ function mtnuPrint(key) {
 
 /** The alert row's cap for a key, or null. choice = { alert: 'none' or a colour of ALERTS } */
 function alertCap(key, { alert = 'none' } = {}) {
-  if (!ALERTS[alert] || (key.row !== 'N' && key.id !== 'esc')) return null;
+  if (!ALERTS[alert] || key.row !== 'N') return null;
   const { cap, legend = COLOURS.white } = ALERTS[alert];
   return { cap, legend, kit: ALERT_KIT, print: mtnuPrint(key) };
 }
