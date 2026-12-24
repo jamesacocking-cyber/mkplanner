@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wildcaps – mkplanner</title>
+  <meta name="claude:search" content="Wildcaps, a retro monster-catching game played by typing. Walk seven pixel-art maps, catch 25 monsters of six elements (fire, water, leaf, spark, stone and frost) in blank keycaps, train a team of four, and battle six keepers and a champion in turn-based fights where words are the moves.">
+  <script src="src/theme-init.js"></script>
+  <link rel="stylesheet" href="src/hub.css">
+  <link rel="stylesheet" href="src/skin.css">
+  <link rel="stylesheet" href="src/typing-rpg.css">
+  <link rel="stylesheet" href="src/typing-monsters.css">
+  <link rel="stylesheet" href="src/nav.css">
+  <script src="src/nav.js"></script>
+</head>
+<body>
+  <div class="wrap filling">
+    <div class="top">
+      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Typing monsters</span></h1>
+      <button id="theme" class="theme-toggle" type="button"></button>
+    </div>
+    <p class="pagetitle" aria-hidden="true">Typing monsters</p>
+
+    <section class="rpg intro" id="game" aria-label="Wildcaps, a typing game">
+      <div class="rpg-stage" id="stage">
+        <canvas id="view" aria-hidden="true"></canvas>
+        <div class="rpg-title" id="title">Wildcaps</div>
+        <div class="rpg-plate hero" id="heroPlate" hidden></div>
+        <div class="rpg-plate foe" id="foePlate" hidden></div>
+        <div class="wc-order" id="order" aria-hidden="true" hidden></div>
+        <div class="rpg-pops" id="pops" aria-hidden="true"></div>
+        <div class="rpg-fade" id="fade"></div>
+        <button class="rpg-resume" id="resume" type="button" hidden></button>
+      </div>
+      <div class="rpg-panel" id="panel"></div>
+      <input id="typed" type="text" aria-label="Type here to play" aria-describedby="say" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-gramm="false" data-1p-ignore data-lpignore="true">
+      <p class="sr" id="say" role="status"></p>
+    </section>
+    <div class="rpg-foot">
+      <button class="btn" id="sound" type="button"></button>
+      <a class="btn" href="games.html">Back to the typing games</a>
+      <span id="saved"></span>
+    </div>
+
+    <section id="deeds" hidden>
+      <h2 class="section">Your journey</h2>
+      <dl class="rpg-tiles" id="tiles"></dl>
+    </section>
+
+    <section>
+      <h2 class="section">How to play</h2>
+      <ul class="rpg-rules">
+        <li><b>Walk</b> with the arrow keys or WASD, or click or tap where you want to go. Wild monsters hide in the tall grass. Anyone with a yellow mark over their head wants a battle.</li>
+        <li><b>Attack</b> by typing the words beside a move. There’s no clock on your turn, but clean, quick typing hits harder, measured against your own usual speed.</li>
+        <li><b>Charges</b> are the yellow pips. The first move earns one; the others spend them.</li>
+        <li><b>Brace</b> by typing the other monster’s words before the bar runs out. A clean brace takes 40% off the hit and stops it burning, soaking or slowing you.</li>
+        <li><b>Turns</b> go by speed, so a quicker monster sometimes gets two running. The arrows at the top show who’s next.</li>
+        <li><b>Catch</b> a wild monster by typing three words in time while the cap clicks. The more worn out it is, the longer you get. Slips cost time.</li>
+        <li><b>Train</b> a team of four. Monsters level up, learn more moves and grow into bigger ones. The shrines heal everybody, swap your team and take you to places you’ve been.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section">Elements</h2>
+      <p>Each one beats two others and loses to two, so none is best. A strong hit does 40% more, a weak one about 30% less.</p>
+      <ul class="wc-elements" id="elements"></ul>
+    </section>
+
+    <section>
+      <h2 class="section">Your collection</h2>
+      <p id="dexCount"></p>
+      <ul class="wc-dex" id="dex"></ul>
+    </section>
+
+    <footer>
+      The game is saved in this browser only, each time you finish a battle or change maps. The keys you press in battles count towards “Your keys” on the typing test page, but not towards your scores there.
+    </footer>
+  </div>
+  <script src="src/theme.js"></script>
+  <script type="module" src="src/typing-monsters.js"></script>
+</body>
+</html>

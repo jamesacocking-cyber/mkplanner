@@ -12,7 +12,7 @@ function ready() {
   } catch { return null; }
 }
 
-function note(freq, at, length, { type = 'square', volume = 0.05, to = freq } = {}) {
+export function note(freq, at, length, { type = 'square', volume = 0.05, to = freq } = {}) {
   const c = ready();
   if (!c) return;
   const osc = c.createOscillator(), gain = c.createGain(), t = c.currentTime + at;
@@ -45,7 +45,7 @@ function burst(length, cutoff, volume) {
   src.start(t);
   src.stop(t + length);
 }
-const tune = (notes, gap, options) => notes.forEach((f, i) => f && note(f, i * gap, gap * 1.7, options));
+export const tune = (notes, gap, options) => notes.forEach((f, i) => f && note(f, i * gap, gap * 1.7, options));
 
 export const sounds = {
   /** A soft thock under each right key. */
