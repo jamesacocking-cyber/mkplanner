@@ -39,6 +39,7 @@ let checkedPrices = {}; // data/planner/board-prices.json: hand-checked complete
 
 const stabById = Object.fromEntries(stabs.map((s) => [s.id, s]));
 const usdAud = (amt) => toAud(amt, 'USD', swFx) ?? gbToAud(amt, 'USD', gbFx);
+const stabAud = (st, amt) => (st.cur === 'AUD' ? amt : toAud(amt, st.cur, swFx) ?? gbToAud(amt, st.cur, gbFx));
 const aud = (n) => (n == null ? '–' : `A$${n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
 const num = (v) => (v === '' || v == null ? null : Number(v));
 const fmtDay = (d) => new Date(`${d}T00:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
@@ -252,8 +253,7 @@ function lines(b) {
   if (st) {
     let usd, buy;
     if (st.each) {
-      const count = n.twoU + 1;
-      usd = count * st.each.amt; buy = `${count} stabilisers`;
+      usd = n.twoU * st.each.amt + (st.each.spacebar ?? st.each.amt); buy = `${n.twoU + 1} stabilisers`;
     } else if (st.extra2u) {
       const extra = Math.max(0, Math.ceil((n.twoU - st.set.twoU) / st.extra2u.twoU));
       usd = st.set.amt + extra * st.extra2u.amt;
@@ -262,7 +262,7 @@ function lines(b) {
       const sets = Math.max(1, Math.ceil(n.twoU / st.set.twoU));
       usd = sets * st.set.amt; buy = `${sets} × ${st.set.label.split(' (')[0]}`;
     }
-    out.push({ key: 'stabs', part: 'Stabilisers', name: st.name, url: st.url, detail: `${buy} for ${sizesText}`, aud: usdAud(usd) });
+    out.push({ key: 'stabs', part: 'Stabilisers', name: st.name, url: st.url, detail: [`${buy} for ${sizesText}`, st.shop ? `from ${st.shop}` : null, st.soldOut ? 'sold out when checked' : null].filter(Boolean).join('; '), aud: Math.round(stabAud(st, usd) * 100) / 100 });
   } else {
     out.push({ key: 'stabs', part: 'Stabilisers', name: b.stab.name || 'Stabilisers', detail: `for ${sizesText}`, aud: b.stab.amt, missing: b.stab.amt == null });
   }
@@ -437,7 +437,7 @@ function renderStab(b) {
   }
   const st = stabById[b.stab.id];
   $('stabHint').replaceChildren(...(st ? [el('a', { href: st.url, target: '_blank', rel: 'noopener' }, `${st.name}: ${
-    st.each ? `${aud(usdAud(st.each.amt))} ${st.each.label}` : `${aud(usdAud(st.set.amt))} a ${st.set.label}${st.extra2u ? `, ${aud(usdAud(st.extra2u.amt))} a ${st.extra2u.label}` : ''}`}`), '.'] : []));
+    st.each ? `${aud(stabAud(st, st.each.amt))} ${st.each.label}` : `${aud(stabAud(st, st.set.amt))} a ${st.set.label}${st.extra2u ? `, ${aud(stabAud(st, st.extra2u.amt))} a ${st.extra2u.label}` : ''}`}`), st.shop ? ` at ${st.shop}.` : '.', ...(st.stock ? [' ', st.stock] : [])] : []));
 }
 
 function renderExtras(b) {
