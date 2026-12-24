@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T14:47:20.543Z",
+ "checkedAt": "2026-12-24T14:55:39.889Z",
  "fx": {
   "perAUD": {
    "BRL": 3.6717,
@@ -1171,10 +1171,10 @@
    ],
    "viewerSet": null,
    "checked": {
-    "price": 431,
-    "currency": "AUD",
-    "shop": "Thocc Exchange",
-    "url": "https://thoccexchange.com/products/kbd-dealer-10465516978315"
+    "price": 357,
+    "currency": "SGD",
+    "shop": "Pantheon Keys",
+    "url": "https://pantheonkeys.com/products/ko-onibi"
    },
    "ics": "calendar/x-kb-kbdfan-ko-onibi60-1.ics"
   },
