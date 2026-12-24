@@ -1,14 +1,16 @@
 {
- "updatedAt": "2026-12-24T09:36:35.317Z",
+ "updatedAt": "2026-12-24T20:42:54.834Z",
  "sources": {
   "kbdnews": {
-   "ok": true
+   "ok": false,
+   "error": "HTTP 415"
   },
   "keebpedia": {
    "ok": true
   },
   "alexotos": {
-   "ok": true
+   "ok": false,
+   "error": "HTTP 202"
   },
   "theremingoat": {
    "ok": true
@@ -57,6 +59,17 @@
   }
  },
  "items": [
+  {
+   "added": "2026-12-24T20:42:54.811Z",
+   "url": "https://www.keebtalk.com/t/smilepcb-turns-a-kle-layout-into-a-routed-two-layer-kicad-board-and-qmk-firmware/24901",
+   "title": "SmilePCB turns a KLE layout into a routed two-layer KiCad board and QMK firmware",
+   "source": "keebtalk",
+   "at": "2026-12-24T16:11:30.000Z",
+   "summary": "I built SmilePCB to see how close I could get an autorouter to the way people route keyboards by hand. One detail I love on hand-routed boards is how a whole bundle of traces turns together without…",
+   "image": "https://www.keebtalk.com/uploads/db8059/optimized/3X/2/6/2601bcb0f3ce288d44a8e4c4fd2d15d254696d61_2_640x500.jpeg",
+   "author": "joxerx",
+   "section": "Keyboard-related Github repositories"
+  },
   {
    "added": "2026-12-24T08:57:22.899Z",
    "url": "https://keebpedia.com/news/hhkb-30th-wooden-keycaps",
