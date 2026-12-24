@@ -1239,8 +1239,8 @@ function bindControls() {
 
   for (const input of document.querySelectorAll('[data-add]')) input.onchange = () => { addFiles(input.files); input.value = ''; };
   $('samples').onclick = async () => {
-    for (const [f, n] of [['constellation-lilac.jpg', 'Constellation, lilac'], ['pangea-glacier.jpg', 'Pangea, Glacier'], ['neo65-black.jpg', 'Neo65, black']]) {
-      try { const b = await (await fetch(`src/img/wallpaper-samples/${f}`)).blob(); const p = await addPhoto(b, n); dbPut(p); } catch { /* sample missing */ }
+    for (const [f, n] of [['pangea-glacier.jpg', 'Pangea, Glacier'], ['constellation-lilac.jpg', 'Constellation, lilac'], ['neo65-black.jpg', 'Neo65, black']]) {
+      try { const b = await (await fetch(`src/img/wallpaper-samples/${f}`)).blob(); const p = await addPhoto(b, n, { on: !photos.length }); dbPut(p); } catch { /* sample missing */ } // the first in use, the others there to tap
     }
     refreshPhotos(); openTab();
   };
