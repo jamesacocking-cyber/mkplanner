@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T03:51:41.058Z",
+ "checkedAt": "2026-12-24T09:19:18.265Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93425,
@@ -61,6 +61,104 @@
   }
  ],
  "items": [
+  {
+   "id": "x-kb-qk60-he-60-hall-effect-gaming-fully-assembled-1",
+   "source": "shop:qwertyqop",
+   "url": "https://qwertyqop.com/products/qk60-he-hall-effect-gaming-keyboard-fully-assembled",
+   "title": "[Preorder] QK60 HE 60% Hall Effect Gaming Keyboard Fully Assembled",
+   "name": "QK60 HE 60% Hall Effect Gaming Keyboard Fully Assembled",
+   "category": "keyboards",
+   "profile": null,
+   "layout": "60%",
+   "kind": "Pre-order",
+   "status": "live",
+   "start": null,
+   "end": null,
+   "kits": [],
+   "vendors": [],
+   "eta": null,
+   "designer": null,
+   "image": "https://cdn.shopify.com/s/files/1/0557/7673/9497/files/1_5631526b-f019-429c-a2aa-6b92a6560780.jpg?v=1797969517",
+   "postedAt": "2026-12-24",
+   "firstSeen": "2026-12-24",
+   "sources": [
+    "shop:qwertyqop"
+   ],
+   "parts": [
+    {
+     "type": "kit",
+     "name": "QK60 HE 60% Hall Effect Gaming Keyboard Fully Assembled",
+     "price": 210,
+     "available": true,
+     "shop": "qwertyqop",
+     "region": "SG",
+     "url": "https://qwertyqop.com/products/qk60-he-hall-effect-gaming-keyboard-fully-assembled",
+     "currency": "SGD",
+     "source": "shop:qwertyqop"
+    }
+   ],
+   "listings": [
+    {
+     "shop": "qwertyqop",
+     "region": "SG",
+     "url": "https://qwertyqop.com/products/qk60-he-hall-effect-gaming-keyboard-fully-assembled",
+     "price": 210,
+     "currency": "SGD",
+     "available": true,
+     "source": "shop:qwertyqop"
+    }
+   ],
+   "viewerSet": null
+  },
+  {
+   "id": "x-kb-qk60-case-1",
+   "source": "shop:qwertyqop",
+   "url": "https://qwertyqop.com/products/qk60-he-case-kit",
+   "title": "[Preorder] QK60 Case Kit",
+   "name": "QK60 Case",
+   "category": "keyboards",
+   "profile": null,
+   "layout": "60%",
+   "kind": "Pre-order",
+   "status": "live",
+   "start": null,
+   "end": null,
+   "kits": [],
+   "vendors": [],
+   "eta": null,
+   "designer": null,
+   "image": "https://cdn.shopify.com/s/files/1/0557/7673/9497/files/Case_Kit_Meteorite_Grey.jpg?v=1797969832",
+   "postedAt": "2026-12-24",
+   "firstSeen": "2026-12-24",
+   "sources": [
+    "shop:qwertyqop"
+   ],
+   "parts": [
+    {
+     "type": "kit",
+     "name": "QK60 Case Kit",
+     "price": 115,
+     "available": true,
+     "shop": "qwertyqop",
+     "region": "SG",
+     "url": "https://qwertyqop.com/products/qk60-he-case-kit",
+     "currency": "SGD",
+     "source": "shop:qwertyqop"
+    }
+   ],
+   "listings": [
+    {
+     "shop": "qwertyqop",
+     "region": "SG",
+     "url": "https://qwertyqop.com/products/qk60-he-case-kit",
+     "price": 115,
+     "currency": "SGD",
+     "available": true,
+     "source": "shop:qwertyqop"
+    }
+   ],
+   "viewerSet": null
+  },
   {
    "id": "gh-127331",
    "source": "geekhack",
@@ -1313,7 +1411,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "price": 476.51,
+     "price": 475.94,
      "currency": "GBP",
      "end": "2026-12-20",
      "source": "alexotos",
@@ -1340,7 +1438,7 @@
     {
      "type": "kit",
      "name": "BEACON 80% - WK F13 Mechanical Keyboard Kit Pre-Order",
-     "price": 476.51,
+     "price": 475.94,
      "available": true,
      "shop": "Thocc Exchange",
      "region": "UK",
@@ -2494,7 +2592,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/dcs-soju-blue",
-     "price": 28.77,
+     "price": 28.78,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -2924,7 +3022,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/gmk-cyl-salamander-group-buy",
-     "price": 27.46,
+     "price": 27.43,
      "currency": "GBP",
      "end": "2026-11-09",
      "source": "alexotos",
@@ -4199,7 +4297,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-ghostship",
-     "price": 45.43,
+     "price": 45.44,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -5660,7 +5758,7 @@
    "profile": null,
    "layout": "TKL",
    "kind": "Pre-order",
-   "status": "closed",
+   "status": "live",
    "start": "2026-11-26",
    "end": "2027-01-11",
    "kits": [],
@@ -5675,9 +5773,9 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/vortex-x-hololive-hakos-baelz-tkl-numpad-keyboard",
-     "price": 378.61,
+     "price": 378.66,
      "currency": "AUD",
-     "available": false,
+     "available": true,
      "source": "shop:knc"
     }
    ],
@@ -5685,8 +5783,8 @@
     {
      "type": "kit",
      "name": "Vortex x Hololive - Hakos Baelz TKL + Numpad Keyboard",
-     "price": 378.61,
-     "available": false,
+     "price": 378.66,
+     "available": true,
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/vortex-x-hololive-hakos-baelz-tkl-numpad-keyboard",
@@ -5925,7 +6023,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-burgundy-keycaps",
-     "price": 62.85,
+     "price": 62.86,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -6252,7 +6350,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-mtnu-dasher",
-     "price": 74.21,
+     "price": 74.22,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7193,7 +7291,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/nexus60",
-     "price": 151.45,
+     "price": 151.46,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7203,7 +7301,7 @@
     {
      "type": "kit",
      "name": "Nexus60 Custom Keyboard Kit",
-     "price": 151.45,
+     "price": 151.46,
      "available": true,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -8317,9 +8415,6 @@
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/F1-8xV2Zoom.jpg?v=1783338217",
    "postedAt": "2026-07-06",
    "firstSeen": "2026-12-24",
-   "sources": [
-    "shop:knc"
-   ],
    "listings": [
     {
      "shop": "Keebz N Cables",
@@ -8330,6 +8425,9 @@
      "available": true,
      "source": "shop:knc"
     }
+   ],
+   "sources": [
+    "shop:knc"
    ],
    "viewerSet": null
   },
@@ -8389,19 +8487,19 @@
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/Selene_Renders_Ecliptica.jpg?v=1778674438",
    "postedAt": "2026-06-28",
    "firstSeen": "2026-12-24",
-   "sources": [
-    "shop:knc"
-   ],
    "listings": [
     {
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-selene",
-     "price": 45.43,
+     "price": 45.44,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
     }
+   ],
+   "sources": [
+    "shop:knc"
    ],
    "viewerSet": null
   },
@@ -8582,6 +8680,42 @@
    ],
    "sources": [
     "shop:kbdfans"
+   ],
+   "viewerSet": null
+  },
+  {
+   "id": "x-gmk-tofu-x-gurokawa-1",
+   "source": "shop:kbdfans",
+   "url": "https://kbdfans.com/products/tofu-tkl-x-gmk-gurokawa",
+   "title": "Tofu TKL x GMK Gurokawa",
+   "name": "Tofu TKL x GMK Gurokawa",
+   "category": "keycaps",
+   "profile": "GMK",
+   "layout": null,
+   "kind": "GB",
+   "status": "closed",
+   "start": "2026-12-29",
+   "end": "2027-01-29",
+   "kits": [],
+   "vendors": [],
+   "eta": "Q2 2027",
+   "designer": null,
+   "image": "https://cdn.shopify.com/s/files/1/1473/3902/files/Blue1.png?v=1776056518",
+   "postedAt": "2026-04-13",
+   "firstSeen": "2026-12-24",
+   "sources": [
+    "shop:kbdfans"
+   ],
+   "listings": [
+    {
+     "shop": "KBDfans",
+     "region": "CN",
+     "url": "https://kbdfans.com/products/tofu-tkl-x-gmk-gurokawa",
+     "price": 349,
+     "currency": "USD",
+     "available": false,
+     "source": "shop:kbdfans"
+    }
    ],
    "viewerSet": null
   },
