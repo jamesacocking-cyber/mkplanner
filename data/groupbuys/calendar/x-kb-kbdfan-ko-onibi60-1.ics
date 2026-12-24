@@ -9,12 +9,10 @@ DTSTAMP:20261219T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:KBDfans Ko-Onibi 60% opens
-DESCRIPTION:Group buy 15 Dec 2026 to 15 Jan 2027\nFrom A$431 for a complete
-  kit at Thocc Exchange\nWhere to buy: KBDfans (CN)\, Swagkeys (KR)\, Panth
- eon Keys (SG)\, Keybay (CA)\, Delta Key Co (EU)\, Thocc Exchange (UK) and 
- more\nhttps://kbdfans.com/products/ko-onibi\nOn the tracker: https://james
- acocking-cyber.github.io/mkplanner/groupbuys.html?q=KBDfans%20Ko-Onibi%206
- 0%25
+DESCRIPTION:Group buy 15 Dec 2026 to 15 Jan 2027\nWhere to buy: KBDfans (CN
+ )\, Swagkeys (KR)\, Pantheon Keys (SG)\, Keybay (CA)\, Delta Key Co (EU)\n
+ https://kbdfans.com/products/ko-onibi\nOn the tracker: https://jamesacocki
+ ng-cyber.github.io/mkplanner/groupbuys.html?q=KBDfans%20Ko-Onibi%2060%25
 URL:https://kbdfans.com/products/ko-onibi
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -28,14 +26,12 @@ UID:x-kb-kbdfan-ko-onibi60-1-closes@mkplanner
 DTSTAMP:20261219T000000Z
 DTSTART:20270115T160000Z
 SUMMARY:KBDfans Ko-Onibi 60% closes (est.)
-DESCRIPTION:Group buy 15 Dec 2026 to 15 Jan 2027\nFrom A$431 for a complete
-  kit at Thocc Exchange\nEstimated closing times in Sydney:\nKBDfans (CN): 
- 3 am Sat 16 Jan\nDelta Key Co (EU): 10 am Sat 16 Jan\nThocc Exchange (UK):
-  11 am Sat 16 Jan\nKeybay (CA): 4 pm Sat 16 Jan\nDivinikey (US): 4 pm Sat 
- 16 Jan\nPantheon Keys (SG): 3 am Sun 17 Jan\nSwagkeys (KR): 2 am Mon 18 Ja
- n\nhttps://kbdfans.com/products/ko-onibi\nOn the tracker: https://jamesaco
- cking-cyber.github.io/mkplanner/groupbuys.html?q=KBDfans%20Ko-Onibi%2060%2
- 5
+DESCRIPTION:Group buy 15 Dec 2026 to 15 Jan 2027\nEstimated closing times i
+ n Sydney:\nKBDfans (CN): 3 am Sat 16 Jan\nDelta Key Co (EU): 10 am Sat 16 
+ Jan\nKeybay (CA): 4 pm Sat 16 Jan\nPantheon Keys (SG): 3 am Sun 17 Jan\nSw
+ agkeys (KR): 2 am Mon 18 Jan\nhttps://kbdfans.com/products/ko-onibi\nOn th
+ e tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?
+ q=KBDfans%20Ko-Onibi%2060%25
 URL:https://kbdfans.com/products/ko-onibi
 TRANSP:TRANSPARENT
 BEGIN:VALARM

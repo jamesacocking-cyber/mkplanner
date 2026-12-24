@@ -9,11 +9,10 @@ DTSTAMP:20261219T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Russ.Works Rin60 R2 opens
-DESCRIPTION:Group buy 12 Dec 2026 to 2 Jan 2027\nFrom A$415 for a complete 
- kit at UniKeys\nWhere to buy: Unikeys (CA)\, Kibou (CN)\nhttps://unikeyboa
- rds.com/products/russ-work-rin60-r2-keyboard-kit\nOn the tracker: https://
- jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=Russ.Works%20Rin6
- 0%20R2
+DESCRIPTION:Group buy 12 Dec 2026 to 2 Jan 2027\nFrom A$284 (C$265)\nWhere 
+ to buy: Unikeys (CA)\, Kibou (CN)\nhttps://unikeyboards.com/products/russ-
+ work-rin60-r2-keyboard-kit\nOn the tracker: https://jamesacocking-cyber.gi
+ thub.io/mkplanner/groupbuys.html?q=Russ.Works%20Rin60%20R2
 URL:https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -27,11 +26,11 @@ UID:x-kb-russ-work-rin60-2-closes@mkplanner
 DTSTAMP:20261219T000000Z
 DTSTART:20270103T050000Z
 SUMMARY:Russ.Works Rin60 R2 closes (est.)
-DESCRIPTION:Group buy 12 Dec 2026 to 2 Jan 2027\nFrom A$415 for a complete 
- kit at UniKeys\nEstimated closing times in Sydney:\nKibou (CN): 3 am Sun 3
-  Jan\nUnikeys (CA): 4 pm Sun 3 Jan\nhttps://unikeyboards.com/products/russ
- -work-rin60-r2-keyboard-kit\nOn the tracker: https://jamesacocking-cyber.g
- ithub.io/mkplanner/groupbuys.html?q=Russ.Works%20Rin60%20R2
+DESCRIPTION:Group buy 12 Dec 2026 to 2 Jan 2027\nFrom A$284 (C$265)\nEstima
+ ted closing times in Sydney:\nKibou (CN): 3 am Sun 3 Jan\nUnikeys (CA): 4 
+ pm Sun 3 Jan\nhttps://unikeyboards.com/products/russ-work-rin60-r2-keyboar
+ d-kit\nOn the tracker: https://jamesacocking-cyber.github.io/mkplanner/gro
+ upbuys.html?q=Russ.Works%20Rin60%20R2
 URL:https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit
 TRANSP:TRANSPARENT
 BEGIN:VALARM
