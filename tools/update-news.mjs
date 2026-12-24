@@ -1,12 +1,13 @@
 // Keeps data/news/news.json up to date with keyboard news, reviews, commentary and discussion
-// from the sites in src/news-lib.js (their feeds, and Keebpedia's news page). Only the headline,
+// from the sites in src/news-lib.js (mostly their feeds). Only the headline,
 // a one or two sentence extract, the picture's address and the link are kept.
 //
 //   node tools/update-news.mjs
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SOURCES, parseSource, mergeNews, wanted } from '../src/news-lib.js';
+import { SOURCES, parseSource, mergeNews, wanted, relevance } from '../src/news-lib.js';
+import { decodeBody } from './update-groupbuys.mjs';
 
 const OUT = fileURLToPath(new URL('../data/news/news.json', import.meta.url));
 const UA = 'mkplanner-news/1.0 (personal feed reader)';
@@ -20,7 +21,7 @@ async function read(url) {
         signal: AbortSignal.timeout(30_000),
       });
       // only a plain 200 is the page itself; a site checking for robots can answer 202 with something else
-      if (res.status === 200) return await res.text();
+      if (res.status === 200) return decodeBody(new Uint8Array(await res.arrayBuffer()), res.headers.get('content-type'));
       throw Object.assign(new Error(`HTTP ${res.status}`), { final: res.status < 500 && res.status !== 429 });
     } catch (e) {
       if (e.final || attempt === 3) throw e;
@@ -40,7 +41,7 @@ async function gather(s) {
     if (!found.length) throw new Error('nothing readable on the page');
     fresh.push(...found);
     sources[s.id] = { ok: true };
-    const skipped = found.filter((i) => !wanted(i)).map((i) => i.title);
+    const skipped = found.filter((i) => !wanted(i)).map((i) => `${relevance(i).points}  ${i.title}${i.from ? ` (${i.from})` : ''}`);
     console.log(`${s.name}: ${found.length} read, ${skipped.length} left out${skipped.length ? `:\n  ${skipped.join('\n  ')}` : ''}`);
   } catch (e) {
     // its earlier stories stay; the page says it couldn't be read

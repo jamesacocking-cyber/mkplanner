@@ -1,6 +1,7 @@
 import { row } from '../lib/layout.js';
 
-// Qwertykeys Neo65, black anodised.
+// Qwertykeys Neo65, coated in Cerakote FX Anthracite (the owner's board; Qwertykeys doesn't
+// sell this finish).
 // Layout measured from Qwertykeys' "Wired Hot Swap layouts" diagram (2634 × 1564 px,
 // 122 px per unit) hosted by Divinikey (Dec 2026).
 //
@@ -51,7 +52,7 @@ const keys = [
 export default {
   id: 'neo65',
   name: 'Qwertykeys Neo65',
-  colourway: 'Black',
+  colourway: 'Cerakote FX Anthracite',
   size: { widthU: 16, heightU: 5 },
   keys,
   case: {
@@ -65,10 +66,11 @@ export default {
     estimated: { bezelSideMm: 2.775, bezelTopMm: 7.2, bezelBottomMm: 5.35 },
     weightKgBuilt: 1.32,
     materials: {
-      case: { material: 'aluminium', finish: 'black anodised', colour: '#1b1c1e' },
+      case: { material: 'aluminium', finish: 'Cerakote FX-112 Anthracite over black', colour: '#74757b' },
     },
   },
   sources: [
+    'https://www.cerakote.com/shop/cerakote-coating/FX-112/cerakote-fx-anthracite',
     'https://divinikey.com/products/qwertykeys-neo65-case-and-weight',
     'https://divinikey.com/products/qwertykeys-neo65-pcb',
     'https://cdn.shopify.com/s/files/1/0275/3649/0561/files/Wired_Hot_Swap_layouts_Neo65.webp',
