@@ -189,7 +189,7 @@ function classifyMetaPulse(title, vt, all) {
   const v = vt || title;
   const both = `${title} ${vt ?? ''}`;
   const stem = /\bmx\b/i.test(v) ? 'mx' : /\boem\b/i.test(v) ? 'oem' : /\bmx\b/i.test(title) ? 'mx' : /\boem\b/i.test(title) ? 'oem' : null;
-  const n = (d) => { const m = v.match(/(\d{1,3})\s?(?:pcs|pieces|st\u00fcck)/i); return m ? Number(m[1]) : d; };
+  const n = (d) => { const m = v.match(/(\d{1,3})\s?(?:pcs|pieces|st\u00fcck|domes)/i); return m ? Number(m[1]) : d; };
   if (/sample/i.test(all)) return null;
   if (/custom/i.test(title)) return null; // MetaKeebs' custom plate service: listed under plate help instead
   if (/bundle|ready-to-build|kit\b/i.test(title)) {

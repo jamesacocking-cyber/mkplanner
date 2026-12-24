@@ -127,18 +127,29 @@ Sources:
 - [KeyAtlas](https://keyatlas.io/projects?status=GROUP_BUY): the first three pages of its group buy list (its `/api/` is off limits in robots.txt, so the page is read, 10 s apart as it asks).
 - [GMK's shop](https://www.gmk.net/shop/en/group-buys/): it has no product feed, so the group buy category pages are read for names, prices and links, then the pages of the ten newest sets (by GMK number) for the "Group buy: … " dates, the "Available from" ETA and whether they can still be ordered. 1.5 s between pages.
 - Vendor stores' product feeds (group buy and pre-order products only): Keebz N Cables, SwitchKeys, SoupKeys, Toro Studio, Bowl Keyboards, Omnitype, NovelKeys, Sneakbox, Mode Designs, Merisi Works, jjw, Oblotzky Industries, KBDfans, Qwertykeys, Swagkeys, Geon, KLC, Machina, Nuxros, Thocc Exchange, zFrontier (its group buy and pre-order collections, as its full feed is 3.8 MB), iLumkb and qwertyqop.
+- The pages of the other shops that a listed buy links to, for their price and closing date (about 15 a day, a second apart; `readShopPages()`).
 - Not readable: Keyspensory (it sells pre-orders and in-stock boards rather than group buys, and its catalogue is only at an `/api/` address its robots.txt asks bots to stay out of), Show Labs (turns away automated requests), KeycapLendar (an app whose data needs a sign-in), Reddit (refuses GitHub's servers). Their group buys still appear when one of the other sources lists them.
 
 A shop listing is a pre-order when its title says so (or only its tags do and nothing says group buy); in-stock listings are skipped. For a set several sources list, the stage and kind come from the first source in this order: Alexotos, KeyAtlas, the shops, GMK.
 
-Each TKL and 60% board also gets a `parts` list for the build planner: `{ type: 'kit' | 'plate' | 'pcb' | 'other', name, price, currency, source, shop, region, url, available, inKit }`, from the kits in its group buy post or tracker (`source: 'kits'`), the plate and PCB choices on a shop's kit page (`inKit: true`, priced as the extra over the kit's cheapest price) and the plates, PCBs and spares a shop sells on their own. `layout` is `'TKL'` or `'60%'`; use `statusNow()` from `src/groupbuys-lib.js` for the current stage and `toAUD()` with the file's `fx` for prices in AUD.
+Each TKL and 60% board also gets a `parts` list for the build planner: `{ type: 'kit' | 'plate' | 'pcb' | 'other', name, price, currency, source, shop, region, url, available, inKit }`, from the kits in its group buy post or tracker (`source: 'kits'`), the plate and PCB choices on a shop's kit page (`inKit: true`, priced as the extra over the kit's cheapest price; `source: 'page'` when the page of a shop with no feed gave them) and the plates, PCBs and spares a shop sells on their own. `layout` is `'TKL'` or `'60%'`; use `statusNow()` from `src/groupbuys-lib.js` for the current stage and `toAUD()` with the file's `fx` for prices in AUD.
 
 The same set from several sources becomes one card (matched on profile, name and round), and each shop's listing goes in its **Where to buy** list with its price in AUD, Oceania shops first. A shop that can't be read on a day keeps its previous listing.
+
+### Prices
+
+A tracker copies the price it saw, often in US dollars for a set's cheapest add-on, so a shop's own price for Australians replaces it wherever the shop's feed or page can be read.
+
+- **Keycaps**: a shop's price is its base kit's (`base: true` on the listing), as the add-on kits cost less.
+- **Boards**: a shop's price is its cheapest version of the board, leaving out what it sells on the same page that isn't a board (a mouse pad, screws, a "case only"). That can still be part of a board: Swagkeys sells the Ko-Onibi's top case alone, and the Class60 V2 kit has no plate or PCB. So the build planner's hand-checked prices (`data/planner/board-prices.json`) are copied onto their cards as `item.checked`, with the cheapest of each part the kit leaves out added.
+- A shop charging much less than the hand-checked kit (under 85%), or on an unchecked board less than half the middle one of at least three shops' prices, is marked `part: true`: "**\***" in **Where to buy**, after the shops selling whole boards. A stand-in price (under 20%) is dropped.
+- `priceOf(item, fx)` in `src/groupbuys-lib.js` is the price a card, the price sort and the calendar show: the hand-checked one, otherwise a shop's base kit or whole board (an Oceania shop's if one sells it, otherwise the cheapest), otherwise the group buy post's or tracker's own kit list.
 
 ### Closing times
 
 Sources give a closing date and hardly ever a time, so `src/groupbuys-lib.js` estimates when that is in Sydney: each shop's closing date is taken to end at midnight where the shop is. `REGION_ZONES` gives the time zones for a shop's region. For a region with several (the US, Canada, Australia, South East Asia) the time shown is where the day ends first, so it isn't later than the real one.
 
+- A shop's own closing date is used when its feed or page gives one within 45 days of the buy's (a date further off is for another round).
 - `closing(item)` is the time a card shows, with its shop: an Oceania shop's if one sells it, otherwise that of the shop the card links to, otherwise the first to close. Once that shop has closed it's the last one still open. `closings(item)` has every shop's, for **Where to buy**.
 - `closesOn(item)` is the day that falls on in Sydney, which the home page and the build planner use too.
 - `statusNow(item)` counts a buy as closed once its closing date has ended at every shop, counting the zone where it ends last. A shop whose region isn't known counts as being on the US west coast.
@@ -146,8 +157,8 @@ Sources give a closing date and hardly ever a time, so `src/groupbuys-lib.js` es
 
 ### The page
 
-- Buttons for GMK CYL, GMK MTNU, DCS, TKL and 60%; sort by closing time, latest activity, newest or base kit price.
-- Each card has the stage (Upcoming, Live with a countdown, Interest check), the dates as the shops give them, the estimated closing time in Sydney, the base kit price in AUD with the original price, the Oceania vendors, the ETA, the organiser's newest post, every kit, where to buy, and **Preview in 3D** when the 3D viewer has that GMK colourway.
+- Buttons for GMK CYL, GMK MTNU, DCS, TKL and 60%; sort by closing time, latest activity, newest or price.
+- Each card has the stage (Upcoming, Live with a countdown, Interest check), the dates as the shops give them, the estimated closing time in Sydney, the price in AUD with the original price (see [Prices](#prices)), the Oceania vendors, the ETA, the organiser's newest post, every kit, where to buy, and **Preview in 3D** when the 3D viewer has that GMK colourway.
 - **☆ Follow** a set and use **★ Following** to see only those. Follows are saved in the browser.
 - **Calendar** (next to Cards) shows the opening day and estimated closing time of every listed buy month by month, with the same search, kind and following filters; on phones it's a list of those days. Tap a buy to open its card. Buys with no dates yet are listed underneath.
 - **Add to calendar** on a card adds that buy's opening day and closing time to a phone or computer calendar (an `.ics` file with reminders, or Google Calendar). **Subscribe** in the calendar view adds the whole list to a phone's calendar as a feed that keeps itself up to date.

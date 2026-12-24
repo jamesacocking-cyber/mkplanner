@@ -253,9 +253,10 @@ export function parseKits(text) {
   }
   return kits;
 }
+export const isBaseKit = (name) => /base|value|core|mono ?kit|all[- ]in[- ]one|^100%|grand/i.test(name ?? '');
 export function baseKit(kits) {
   if (!kits?.length) return null;
-  return kits.find((k) => k.price != null && /base|value|core|mono ?kit|^100%|grand/i.test(k.name)) ?? kits.find((k) => k.price != null) ?? null;
+  return kits.find((k) => k.price != null && isBaseKit(k.name)) ?? kits.find((k) => k.price != null) ?? null;
 }
 
 // fx.perAUD: { USD: 0.644, EUR: 0.601, ... } (how much of each currency one Australian dollar buys)
@@ -264,6 +265,33 @@ export function toAUD(price, currency, fx) {
   if (!currency || currency === 'AUD') return price;
   const rate = fx?.perAUD?.[currency];
   return rate ? price / rate : null;
+}
+// "A$248", or the price as it's given when there's no rate for its currency
+export function audText(p, fx) {
+  const a = toAUD(p.price, p.currency, fx);
+  return a == null ? money(p.price, p.currency) : `A$${Math.round(a)}`;
+}
+// "Base" → "Base kit", "Base (40s)" → "Base kit (40s)", "MX Base" → "MX Base kit"
+const kitLabel = (n) => (/kit\b/i.test(n) ? n : n.replace(/^([^(]*?)(\s*\(.*)?$/, (_, a, b) => `${a} kit${b ?? ''}`));
+
+// The price a card leads with: a board's hand-checked one (item.checked, from the build planner's prices), else what a
+// shop charges for the base kit or the whole board (an Oceania shop's if one sells it, otherwise the cheapest), else
+// the thread's or tracker's. { price, currency, before, after }: "From" A$431 "for a complete kit at Thocc Exchange".
+export function priceOf(item, fx) {
+  const c = item.checked;
+  if (c) {
+    const parts = c.parts && new Intl.ListFormat('en-AU').format(c.parts);
+    return { price: c.price, currency: c.currency, before: c.built ? '' : 'From ',
+      after: c.built ? ` built keyboard at ${c.shop}` : !parts ? ` for a complete kit at ${c.shop}`
+        : c.kit ? ` with ${parts} at ${c.shop} (${audText({ ...c, price: c.kit }, fx)} without)` : ` at ${c.shop}, without ${parts}` };
+  }
+  const keycaps = item.category === 'keycaps';
+  const shops = shopsOf(item).filter((s) => s.price && s.available !== false && (keycaps ? s.base : !s.part));
+  const near = shops.filter(isOceania);
+  const best = (near.length ? near : shops).sort((a, b) => (toAUD(a.price, a.currency, fx) ?? Infinity) - (toAUD(b.price, b.currency, fx) ?? Infinity))[0];
+  if (best) return { ...best, before: keycaps ? '' : 'From ', after: keycaps ? ` base kit at ${best.name}` : ` at ${best.name}, may leave out parts` };
+  const kit = baseKit(item.kits);
+  return kit && { ...kit, before: kit.name === 'From' ? 'From ' : '', after: kit.name === 'From' ? '' : ` ${kitLabel(kit.name)}` };
 }
 
 // ---------- Closing times in Sydney (James, 2026-12-22) ----------
@@ -328,7 +356,7 @@ export function shopsOf(item) {
   for (const l of item.listings ?? []) {
     const had = rows.get(key(l.shop));
     if (had && (had.price || !l.price)) { had.end ??= l.end; continue; }
-    rows.set(key(l.shop), { name: l.shop, region: l.region, url: l.url, price: l.price, currency: l.currency, available: l.available, end: l.end ?? had?.end });
+    rows.set(key(l.shop), { name: l.shop, region: l.region, url: l.url, price: l.price, currency: l.currency, base: l.base, part: l.part, available: l.available, end: l.end ?? had?.end });
   }
   for (const v of item.vendors ?? []) if (!rows.has(key(v.name))) rows.set(key(v.name), { name: v.name, region: v.region, url: v.url });
   return [...rows.values()];
