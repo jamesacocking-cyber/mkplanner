@@ -194,7 +194,7 @@ function chromaWeightTextures(wMm, hMm) {
   r.fillRect(0, 0, W, H);
 
   // The engraving, in mm from the panel's top left corner
-  const engrave = (ctx, stroke, lxvStroke) => {
+  const engrave = (ctx, stroke) => {
     ctx.save();
     ctx.scale(ppm, ppm);
     ctx.strokeStyle = ctx.fillStyle = stroke;
@@ -246,7 +246,6 @@ function chromaWeightTextures(wMm, hMm) {
       ctx.ellipse(ex, base - 1.9, r, 1.9, 0, 0, rad(-310), true);
     });
     line(0.8, () => ctx.ellipse(x + 9.7 + r, base - 1.9, r, 1.9, 0, 0, Math.PI * 2)); // o
-    ctx.strokeStyle = lxvStroke;
     const end = wMm - 6.8;
     line(0.7, () => { // L with a curved foot, X, V
       ctx.moveTo(end - 11.4, base - 4);
@@ -262,8 +261,8 @@ function chromaWeightTextures(wMm, hMm) {
     });
     ctx.restore();
   };
-  engrave(g, '#d9b871', '#78bee6');
-  engrave(r, '#9a9a9a', '#9a9a9a');
+  engrave(g, '#d9b871');
+  engrave(r, '#9a9a9a');
 
   const map = new THREE.CanvasTexture(colour);
   map.colorSpace = THREE.SRGBColorSpace;
