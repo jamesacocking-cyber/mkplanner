@@ -2,8 +2,9 @@
 // data/profiles: the caps are drawn in the set's own shape), links, kits (with the
 // viewer's notes), swatches, options (kit pickers), legendStyle (how its legends differ from
 // GMK's usual, see buildLegendAtlas in src/legends.js) and capFor(key, choice), which gives a
-// key's cap colour, legend colour and legend (see src/legends.js), and `seeThrough` for a
-// translucent cap (see ohm.js and src/seeThrough.js).
+// key's cap colour, legend colour and legend (see src/legends.js), `seeThrough` for a
+// translucent cap (see ohm.js and src/seeThrough.js), and `row` for a cap shaped for another
+// row than its key's.
 import { prussianAlert } from './prussian-alert.js';
 import { analogDreamsR3 } from './analog-dreams-r3.js';
 import { dualshotR2 } from './dualshot-r2.js';

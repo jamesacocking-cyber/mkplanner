@@ -21,28 +21,35 @@ const ARROWS = ['up', 'down', 'left', 'right'];
 const DARK = new Set(['esc', 'enter', 'kp_enter', ...ARROWS]);
 
 // The Semi-Transparent kit: dark green plastic (`cap` in the middle, `edge` at the edges) over a
-// layer that is green with dark slots (see src/seeThrough.js). It has a number row for any of the
-// boards, arrows, and a lighter Esc and Enter. Matched to a photo of it beside the Circuit Base.
+// layer that is green with dark slots (see src/seeThrough.js). Matched to a photo of it beside the
+// Circuit Base: about two thirds as bright as the green caps, and the lighter Esc and Enter as bright.
+// It has the number row, the arrows, both a darker and a lighter Esc and Enter, and a 1u backslash,
+// which fits none of the boards.
 const SEE_THROUGH = {
-  dark: { cap: '#182520', opacity: 0.72, edge: '#0e3825', edgeOpacity: 0.9, under: '#164e33', slots: '#171717' },
-  light: { cap: '#162b24', opacity: 0.6, edge: '#0e472e', edgeOpacity: 0.85, under: '#0a5236', slots: '#171717' },
+  dark: { cap: '#0f1c17', opacity: 0.6, edge: '#0b3a26', edgeOpacity: 0.88, under: '#16573a', slots: '#070a09' },
+  light: { cap: '#183029', opacity: 0.6, edge: '#0f4c31', edgeOpacity: 0.85, under: '#0b573a', slots: '#131615' },
 };
-function seeThroughCap(key, numrow, ohmkeys) {
-  if (ohmkeys === 'clear' && (key.id === 'esc' || key.id === 'enter')) return SEE_THROUGH.light;
-  if (ohmkeys === 'clear' && ARROWS.includes(key.id)) return SEE_THROUGH.dark;
+const NAV = ['ins', 'home', 'pgup', 'del']; // the kit's are number-row caps, also where a board has them lower
+function seeThroughCap({ id, row, cluster }, { numrow, ohmkeys }) {
+  const accents = { cleardark: SEE_THROUGH.dark, clear: SEE_THROUGH.light }[ohmkeys];
+  if (accents && (id === 'esc' || id === 'enter')) return accents;
+  if (accents && ARROWS.includes(id)) return SEE_THROUGH.dark;
   // on a 65% the Esc is in the number row, unless an accent takes its place
-  const inRow = key.row === 'N' && key.cluster !== 'numpad' && (key.id !== 'esc' || ohmkeys === 'green');
-  return numrow === 'clear' && inRow ? SEE_THROUGH.dark : null;
+  const inRow = row === 'N' && cluster !== 'numpad' && (id !== 'esc' || ohmkeys === 'green');
+  return numrow === 'clear' && (inRow || NAV.includes(id)) ? SEE_THROUGH.dark : null;
 }
 
 /**
  * Cap colour and legend for one key. choice = { numrow: 'green'|'clear' (semi-transparent),
- * ohmkeys: 'green'|'dark'|'ohm'|'clear' }
+ * ohmkeys: 'green'|'dark'|'ohm'|'cleardark'|'clear' }
  */
 export function ohmCap(key, { numrow = 'green', ohmkeys = 'green' } = {}) {
   const { id } = key;
-  const seeThrough = seeThroughCap(key, numrow, ohmkeys);
-  if (seeThrough) return { cap: seeThrough.cap, legend: COLOURS.mint, kit: 'Semi-Transparent', print: iconPrint(key, 'Super'), seeThrough };
+  const seeThrough = seeThroughCap(key, { numrow, ohmkeys });
+  if (seeThrough) {
+    const row = NAV.includes(id) ? 'N' : key.row;
+    return { cap: seeThrough.cap, legend: COLOURS.mint, kit: 'Semi-Transparent', print: iconPrint(key, 'Super'), seeThrough, row };
+  }
   const dark = (ohmkeys === 'dark' || ohmkeys === 'ohm') && DARK.has(id);
   const c = {
     cap: dark ? COLOURS.dark : COLOURS.green, legend: COLOURS.mint, sub: COLOURS.gold, kit: /^(kp|numlock)/.test(id) ? 'Numbers' : 'Circuit Base',
@@ -76,7 +83,11 @@ export const ohm = {
   colourNote: 'Colours estimated from the kit images and photos; no codes are published.',
   options: [
     { id: 'numrow', label: 'Number row', choices: [['green', 'Green'], ['clear', 'Semi-transparent']] },
-    { id: 'ohmkeys', label: 'Accent keys', choices: [['green', 'None'], ['dark', 'Dark'], ['ohm', 'Dark, with Ω Esc and waveform Enter'], ['clear', 'Semi-transparent']] },
+    {
+      id: 'ohmkeys',
+      label: 'Accent keys',
+      choices: [['green', 'None'], ['dark', 'Dark'], ['ohm', 'Dark, with Ω Esc and waveform Enter'], ['cleardark', 'Semi-transparent'], ['clear', 'Semi-transparent, lighter Esc and Enter']],
+    },
   ],
   capFor: (key, choice) => ohmCap(key, choice),
 };

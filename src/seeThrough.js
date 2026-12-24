@@ -8,7 +8,7 @@ import { line } from './strokes.js';
 // were measured from the kit image and a photo of the real caps, in mm from the cap's middle; wide
 // caps have thinner ones, further apart.
 const ROWS = [[0.08, 0.37], [0.42, 0.58], [0.63, 0.94]]; // from back to front, of the cap's depth
-const SMALL = { gaps: [1.48, 1.85], width: 0.9 }; // the gaps between them, by turns
+const SMALL = { gaps: [1.48, 1.85], width: 0.75 }; // the gaps between them, by turns
 const WIDE = { gaps: [2.3, 1.7], width: 0.55 };
 const SIDE = 2.25; // none closer to the cap's sides
 

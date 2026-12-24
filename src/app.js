@@ -313,12 +313,9 @@ function capMaterial(profile, atlasTexture, seeThrough = false) {
   const pbt = /PBT/.test(profile.material);
   // ABS doubleshot (GMK, SP): smooth satin; PBT: drier, more matte
   const finish = pbt ? { roughness: 0.6, ior: 1.57 } : { roughness: 0.3, ior: 1.53 };
-  // See-through plastic is as solid as the atlas's alpha says. That thins its reflections too,
-  // which a higher ior makes up for.
-  if (seeThrough) Object.assign(finish, { transparent: true, ior: 1.74 });
-  // one material for every cap (see-through ones have their own): colours and legends both come
-  // from the atlas
-  return new THREE.MeshPhysicalMaterial({ ...finish, color: 0xffffff, map: atlasTexture });
+  // one material for every cap (see-through ones have their own, as solid as the atlas's alpha
+  // says): colours and legends both come from the atlas
+  return new THREE.MeshPhysicalMaterial({ ...finish, color: 0xffffff, map: atlasTexture, transparent: seeThrough });
 }
 
 // ---------------------------------------------------------------- build
@@ -429,10 +426,11 @@ async function build() {
       deckGroup.add(blk);
       continue;
     }
-    const sculpt = profile.rowAssignment[k.row];
-    const geo = keycapGeometry(profile, sculpt, k.w, k.h, Boolean(k.stepped));
     const c = set.capFor(k, state.kits);
-    const cap = { key: k, geo, tw: geo.userData.tw, td: geo.userData.td, kit: c.kit, print: c.print, colours: { cap: c.cap, legend: c.legend, sub: c.sub, faint: c.faint } };
+    const row = c.row ?? k.row;
+    const sculpt = profile.rowAssignment[row];
+    const geo = keycapGeometry(profile, sculpt, k.w, k.h, Boolean(k.stepped));
+    const cap = { key: k, row, geo, tw: geo.userData.tw, td: geo.userData.td, kit: c.kit, print: c.print, colours: { cap: c.cap, legend: c.legend, sub: c.sub, faint: c.faint } };
     caps.push(cap);
     if (c.seeThrough) {
       const { under, slots, ...plastic } = c.seeThrough;
@@ -478,7 +476,7 @@ async function build() {
   renderer.transmissionResolutionScale = Object.values(design.materials).some((m) => m.userData.blurMm) ? 0.5 : 1;
   updatePCGlow();
   placeBoard();
-  updateCapsTable(board, profile, keys);
+  updateCapsTable(profile, caps);
   updateKitNotes(caps);
   if (photo.active) { photo.needsScene = true; photoLoop(); }
   render();
@@ -979,11 +977,10 @@ function updateKitNotes(caps) {
 }
 const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function updateCapsTable(board, profile, keys) {
+function updateCapsTable(profile, caps) {
   const counts = new Map();
-  for (const k of keys) {
-    if (k.blocked) continue;
-    const s = capSpec(k, profile);
+  for (const { key, row } of caps) {
+    const s = capSpec({ ...key, row }, profile);
     counts.set(s, (counts.get(s) ?? 0) + 1);
   }
   // order rows the way the profile's sculpt rows run from the top of the board down
@@ -991,7 +988,7 @@ function updateCapsTable(board, profile, keys) {
   const rowOf = (spec) => rowOrder.indexOf(spec.split(' ').find((t) => rowOrder.includes(t)));
   const rows = [...counts.entries()].sort((a, b) => rowOf(a[0]) - rowOf(b[0]) || parseFloat(a[0]) - parseFloat(b[0]) || a[0].localeCompare(b[0]));
   $('caps').innerHTML =
-    `<div class="caps-total">${keys.filter((k) => !k.blocked).length} caps</div>` +
+    `<div class="caps-total">${caps.length} caps</div>` +
     rows.map(([s, n]) => `<div><span>${s.replace(' x', ' × ').replace('x2u', '2u tall')}</span><b>${n}</b></div>`).join('');
   $('profile-notes').textContent = `Profile: ${profile.name} · ${profile.material}.`;
 }
