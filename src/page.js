@@ -100,14 +100,15 @@ export function filterButton(button, filters) {
 }
 
 /**
- * A shop's or site's picture. `width` asks Shopify for a copy that size; if that's refused the
- * original is tried, and if nothing loads `text` stands in for it.
+ * A shop's or site's picture. `width` asks Shopify for a copy that size, and `small` is the address
+ * of another small copy; if that's refused the original is tried, and if nothing loads `text`
+ * stands in for it.
  */
-export function picture(src, cls, { alt = '', width = 0, text = '' } = {}) {
+export function picture(src, cls, { alt = '', width = 0, small = null, text = '' } = {}) {
   const blank = () => el('span', { class: cls, 'aria-hidden': text ? null : 'true' }, text);
   if (!src) return blank();
   const full = src.replace(/^https?:\/\/imgur\.com\//, 'https://i.imgur.com/'); // imgur's page links aren't images
-  let first = full;
+  let first = small ?? full;
   if (width && /cdn\.shopify\.com|\/cdn\/shop\//.test(full)) {
     const u = new URL(full);
     u.searchParams.set('width', width);
