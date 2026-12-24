@@ -1,10 +1,15 @@
 // What the list and builder pages share (their look is in src/page.css): elements, the details
 // that sit beside a list or open in a sheet over it, and the Filter button phones get.
 
-/** An element with attributes (null and false are left out) and children: text, nodes or arrays of them. */
+/** An element with attributes (null and false are left out; onclick and the like take a function) and children: text, nodes or arrays of them. */
 export function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else if (k === 'value' || k === 'checked' || k === 'selected') e[k] = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
   e.append(...kids.flat(Infinity).filter((k) => k != null && k !== false && k !== ''));
   return e;
 }
@@ -31,6 +36,10 @@ export function panel(side, label) {
   beside.addEventListener('change', () => { if (sheet.open) sheet.close(); else settle(); });
   pullDown(sheet);
   settle();
+  // the column reaches from where it starts to the foot of the window, so its buttons are always in view
+  const fit = () => { if (beside.matches && side) side.style.maxHeight = `${Math.max(Math.min(560, innerHeight - 32), innerHeight - Math.max(16, side.getBoundingClientRect().top) - 16)}px`; };
+  for (const e of ['scroll', 'resize']) addEventListener(e, fit, { passive: true });
+  if (side) new ResizeObserver(fit).observe(side.parentElement);
   return {
     content, sheet,
     open() { sheet.append(content); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; },
@@ -68,6 +77,25 @@ export function arrowKeys(list) {
   });
 }
 
+/** Marks the row (by its data-id) whose details are showing. */
+export function mark(list, id) {
+  for (const r of list.querySelectorAll('.pg-row')) {
+    const on = r.dataset.id === String(id);
+    r.classList.toggle('on', on);
+    r.querySelector('.pg-open')?.setAttribute('aria-current', String(on));
+  }
+}
+
+/** A button (`box`'s first child) whose choices drop down under it. Phones show them in the filter panel instead. */
+export function menu(box) {
+  const button = box.firstElementChild;
+  const set = (on) => { box.classList.toggle('open', on); button.setAttribute('aria-expanded', String(on)); };
+  button.addEventListener('click', () => set(!box.classList.contains('open')));
+  document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) set(false); });
+  box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('open')) { set(false); button.focus(); } });
+}
+
 /** Phones keep the filters behind a button, which says how many are on. */
 export function filterButton(button, filters) {
   const search = button.parentElement.querySelector('input[type=search]');
@@ -77,14 +105,15 @@ export function filterButton(button, filters) {
 }
 
 /**
- * A shop's or site's picture. `width` asks Shopify for a copy that size; if that's refused the
- * original is tried, and if nothing loads `text` stands in for it.
+ * A shop's or site's picture. `width` asks Shopify for a copy that size, and `small` is the address
+ * of another small copy; if that's refused the original is tried, and if nothing loads `text`
+ * stands in for it.
  */
-export function picture(src, cls, { alt = '', width = 0, text = '' } = {}) {
+export function picture(src, cls, { alt = '', width = 0, small = null, text = '' } = {}) {
   const blank = () => el('span', { class: cls, 'aria-hidden': text ? null : 'true' }, text);
   if (!src) return blank();
   const full = src.replace(/^https?:\/\/imgur\.com\//, 'https://i.imgur.com/'); // imgur's page links aren't images
-  let first = full;
+  let first = small ?? full;
   if (width && /cdn\.shopify\.com|\/cdn\/shop\//.test(full)) {
     const u = new URL(full);
     u.searchParams.set('width', width);

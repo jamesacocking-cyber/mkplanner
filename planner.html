@@ -7,89 +7,88 @@
   <meta name="claude:search" content="Plan a keyboard build from a keyboard in a live or upcoming group buy: pick its case, plate and PCB, an in-stock tactile switch (heaviest first) and stabilisers, and get a parts checklist with quantities and a total in Australian dollars. Builds are saved on this device and can be shared as a link.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
-  <link rel="stylesheet" href="src/planner.css">
   <link rel="stylesheet" href="src/skin.css">
   <link rel="stylesheet" href="src/nav.css">
+  <link rel="stylesheet" href="src/page.css">
+  <link rel="stylesheet" href="src/planner.css">
   <script src="src/nav.js"></script>
 </head>
 <body>
   <div class="wrap filling">
-    <div class="top">
-      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Build planner</span></h1>
-      <button id="theme" class="theme-toggle" type="button"></button>
-    </div>
-    <p class="pagetitle" aria-hidden="true">Build planner</p>
-
-    <div class="builds">
-      <label class="lab" for="build">Build</label>
-      <select id="build" aria-label="Saved builds"></select>
-      <input id="buildName" type="text" aria-label="Build name" spellcheck="false">
-      <button class="btn" id="newBuild" type="button">New</button>
-      <button class="btn" id="dupBuild" type="button">Duplicate</button>
-      <button class="btn" id="delBuild" type="button">Delete</button>
-      <button class="btn" id="share" type="button">Copy link</button>
-    </div>
-
-    <div class="planner">
-      <div class="parts">
-        <section class="part" id="boardPart">
-          <h2>Board</h2>
-          <div class="row">
-            <select id="gb" aria-label="Keyboard group buy"></select>
+    <header class="pg-head">
+      <h1>Build planner</h1>
+      <div class="pl-builds">
+        <select id="build" aria-label="Saved builds"></select>
+        <button type="button" class="pg-chip" id="newBuild">+ New</button>
+        <button type="button" class="pg-chip pg-wide" data-copy="link">Copy link</button>
+        <div class="pg-menu">
+          <button type="button" class="pg-chip" id="more" aria-label="Rename, duplicate or delete this build" aria-expanded="false" aria-controls="buildMenu">⋯</button>
+          <div class="pg-pop right" id="buildMenu">
+            <label class="pl-name">Name <input id="buildName" type="text" spellcheck="false" autocomplete="off"></label>
+            <button type="button" class="pg-chip" id="dupBuild">Duplicate</button>
+            <button type="button" class="pg-chip" id="delBuild">Delete</button>
           </div>
-          <p class="hint" id="gbNote"></p>
-          <div class="gbcard" id="gbCard"></div>
-          <div class="options" id="gbParts"></div>
-        </section>
-
-        <section class="part">
-          <h2>Switches</h2>
-          <div class="row">
-            <select id="switch" aria-label="Switch"></select>
-          </div>
-          <div class="row" id="switchCustom" hidden></div>
-          <div class="row">
-            <label class="inline">Keys <input id="keys" type="number" min="1" max="200" step="1" inputmode="numeric"></label>
-            <label class="inline">Spares <input id="spares" type="number" min="0" max="50" step="1" inputmode="numeric"></label>
-          </div>
-          <p class="hint" id="switchHint"></p>
-        </section>
-
-        <section class="part">
-          <h2>Stabilisers</h2>
-          <div class="row">
-            <select id="stab" aria-label="Stabilisers"></select>
-          </div>
-          <div class="row" id="stabCustom" hidden></div>
-          <div class="row">
-            <label class="inline">2u stabilisers <input id="twoU" type="number" min="0" max="12" step="1" inputmode="numeric"></label>
-          </div>
-          <p class="hint" id="stabHint"></p>
-        </section>
-
-        <section class="part">
-          <h2>Extras</h2>
-          <div class="extras" id="extras"></div>
-          <div class="row adds" id="extraAdds"></div>
-        </section>
-      </div>
-
-      <aside class="summary-card" aria-label="Parts checklist">
-        <h2>Parts checklist</h2>
-        <ul class="checklist" id="checklist"></ul>
-        <dl class="totals" id="totals"></dl>
-        <div class="row">
-          <button class="btn" id="copyList" type="button">Copy checklist</button>
-          <span class="flash" id="flash" role="status"></span>
         </div>
-        <p class="hint" id="fxNote"></p>
-      </aside>
+      </div>
+      <button id="theme" class="theme-toggle" type="button"></button>
+    </header>
+
+    <div class="pg-split">
+      <main>
+        <section class="pl-sec" aria-labelledby="boardTitle">
+          <h2 class="pg-group" id="boardTitle">Board <small id="gbNote"></small></h2>
+          <div class="pl-cards" id="boards" role="group" aria-labelledby="boardTitle"></div>
+          <div id="gbParts"></div>
+        </section>
+
+        <section class="pl-sec" id="switchPart" aria-labelledby="switchTitle">
+          <h2 class="pg-group" id="switchTitle">Switches <small id="swNote"></small>
+            <span class="end">
+              <label class="pl-num"><input id="keys" type="number" min="1" max="200" step="1" inputmode="numeric"> keys</label>
+              <label class="pl-num"><input id="spares" type="number" min="0" max="50" step="1" inputmode="numeric"> spares</label>
+            </span>
+          </h2>
+          <div class="pg-bar">
+            <input id="q" type="search" placeholder="Search switches in stock…" aria-label="Search switches" autocomplete="off" spellcheck="false">
+            <select id="tier" aria-label="Bottom-out weight"></select>
+          </div>
+          <div class="pl-cards small" id="switches" role="group" aria-labelledby="switchTitle"></div>
+          <div class="pl-line" id="switchCustom" hidden></div>
+          <p class="pg-note" id="switchHint"></p>
+        </section>
+
+        <section class="pl-sec">
+          <div class="pl-line">
+            <label class="pg-lab" for="stab">Stabilisers</label>
+            <select id="stab"></select>
+            <label class="pl-num"><input id="twoU" type="number" min="0" max="12" step="1" inputmode="numeric"> × 2u and a spacebar</label>
+            <b class="end" id="stabCost"></b>
+          </div>
+          <div class="pl-line" id="stabCustom" hidden></div>
+          <details class="pg-more" id="stabHint" hidden></details>
+          <div class="pl-line">
+            <span class="pg-lab">Extras</span>
+            <div class="pl-chips" id="extraAdds"></div>
+          </div>
+          <div id="extras"></div>
+        </section>
+      </main>
+      <aside id="side" aria-label="Parts checklist"></aside>
     </div>
 
-    <footer>
-      Boards are the keyboards in a live or upcoming group buy (never pre-orders) on the <a href="groupbuys.html">group buy tracker</a>, which checks every day: a board appears when its group buy is announced and drops off when it closes. Closing dates are the tracker's estimates for Sydney.
-      Case, plate and PCB prices are read from each group buy page. Switches are the tactiles in stock at a tracked shop on the <a href="switches.html">switch tracker</a>, heaviest bottom-out first, at the cheapest shop.
-      Every price is in Australian dollars and can be overwritten. Builds are saved in this browser, and Copy link carries one to another device.
+    <div class="pg-foot">
+      <div><p class="pl-total" id="footTotal"></p><p class="pg-sub" id="footParts"></p></div>
+      <button type="button" class="pg-chip big dark" id="openList">Checklist ▴</button>
+    </div>
+    <span class="sr" id="flash" role="status"></span>
+
+    <footer class="pg-about">
+      <details>
+        <summary>About the planner</summary>
+        <p>Boards are the keyboards in a live or upcoming group buy (never pre-orders) on the <a href="groupbuys.html">group buy tracker</a>, which checks every day: a board appears when its group buy is announced and drops off when it closes. Closing dates are the tracker's estimates for Sydney.
+        Case, plate and PCB prices are read from each group buy page. Switches are the tactiles in stock at a tracked shop on the <a href="switches.html">switch tracker</a>, heaviest bottom-out first, at the cheapest shop.</p>
+        <p>Every price is in Australian dollars. <span id="fxNote"></span> Builds are saved in this browser, and Copy link carries one to another device.</p>
+      </details>
     </footer>
   </div>
   <script src="src/theme.js"></script>
