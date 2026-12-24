@@ -28,7 +28,6 @@ const params = new URLSearchParams(location.search);
 const state = {
   boardId: params.get('board') ?? boards[0].id,
   legends: params.get('legends') !== '0',
-  // GMK CYL Prussian Alert kits on the board: the alphas (Base or Cyrillic) and the alert keys
   setId: keycapSets.some((s) => s.id === params.get('set')) ? params.get('set') : keycapSets[0].id,
   // the set's kit choices (set.options), e.g. { alphas: 'cyrillic' }; from the URL by option id
   kits: {},
@@ -329,10 +328,11 @@ function disposeGroup(group) {
 let buildSeq = 0;
 async function build() {
   const seq = ++buildSeq;
-  await loadLegendFont();
+  const set = currentSet();
+  await loadLegendFont(set.legendStyle);
+  if (seq !== buildSeq) return; // a newer build started while the fonts loaded
   const board = currentBoard();
   const profile = currentProfile();
-  const set = currentSet();
   const opts = { ...defaultOptions(board), ...state.options };
   const keys = resolveKeys(board, opts);
   const design = caseDesign(board, state.finish);
@@ -424,7 +424,7 @@ async function build() {
     const c = set.capFor(k, state.kits);
     caps.push({ key: k, geo, tw: geo.userData.tw, td: geo.userData.td, kit: c.kit, print: c.print, colours: { cap: c.cap, legend: c.legend, sub: c.sub, faint: c.faint } });
   }
-  const atlas = buildLegendAtlas(caps, { showLegends: state.legends });
+  const atlas = buildLegendAtlas(caps, { showLegends: state.legends, style: set.legendStyle });
   const capMat = capMaterial(profile, atlas.texture);
   for (const cap of caps) {
     const k = cap.key;
@@ -854,7 +854,7 @@ function buildBoardUI() {
   $('board-notes').textContent = `${board.colourway} · ${board.case.typingAngleDeg}° typing angle`;
 }
 
-// GMK CYL Prussian Alert: the set's colours, kits and which of them this board uses
+// The set's colours, kits and which of them this board uses
 function updateSetNotes() {
   const s = currentSet();
   const sw = (c) => `<span style="background:${c.cap};color:${c.legend}" title="${escapeHtml(c.title)}">${c.letter}</span>`;

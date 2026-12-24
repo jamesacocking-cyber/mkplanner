@@ -82,26 +82,33 @@ export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
   // Positive tilt = front edge higher.
   const plane = (z) => H + (z - topCz) * Math.tan(tilt);
 
-  // Dish offset (negative = lower). s = radial position (1 at the top edge, 0 at the centre).
-  const dish = (x, z, s) => {
-    if (spherical) return -dishDepth * (1 - s * s);
-    if (longCap) {
-      const v = Math.max(-1, Math.min(1, (z - topCz) / (td / 2)));
-      return -dishDepth * (1 - v * v);
-    }
+  // Dish offset (negative = lower): u and v run from -1 to 1 across the top's width and depth.
+  // A spherical dish is a bowl that is level along the whole rim, on wide caps too, with no
+  // creases along the diagonals.
+  const dish = (x, z) => {
     const u = Math.max(-1, Math.min(1, x / (tw / 2)));
-    return -dishDepth * (1 - u * u);
+    const v = Math.max(-1, Math.min(1, (z - topCz) / (td / 2)));
+    if (spherical) return -dishDepth * (1 - u * u) * (1 - v * v);
+    return -dishDepth * (longCap ? 1 - v * v : 1 - u * u);
   };
-  const surfaceY = (x, z, s) => plane(z) + dish(x, z, s);
+  const surfaceY = (x, z) => plane(z) + dish(x, z);
 
   const bottomRing = roundedRectRing(bw / 2, bd / 2, profile.cornerRadiusMm.bottom, 0, 0);
-  const edgeRing = roundedRectRing(tw / 2, td / 2, profile.cornerRadiusMm.top, 0, topCz); // sharp top edge
-  const innerRing = roundedRectRing(tw / 2 - f, td / 2 - f, profile.cornerRadiusMm.top - f, 0, topCz); // where the fillet meets the top
+  // The top's outline, `inset` in from its sharp edge. Some profiles bow its edges outwards.
+  const bow = profile.edgeBowMm ?? { sides: 0, ends: 0 };
+  const topRing = (inset) => {
+    const hw = tw / 2 - bow.sides - inset, hd = td / 2 - bow.ends - inset;
+    return roundedRectRing(hw, hd, profile.cornerRadiusMm.top - inset, 0, topCz).map((p) => {
+      const u = p.x / hw, v = (p.z - topCz) / hd;
+      return { x: p.x + bow.sides * u * (1 - v * v), z: p.z + bow.ends * v * (1 - u * u) };
+    });
+  };
+  const edgeRing = topRing(0); // sharp top edge
+  const innerRing = topRing(f); // where the fillet meets the top
   const N = bottomRing.length;
 
-  const E = edgeRing.map((p) => new THREE.Vector3(p.x, surfaceY(p.x, p.z, 1), p.z));
-  const sInner = innerRing.map((p, i) => Math.hypot(p.x, p.z - topCz) / Math.max(1e-6, Math.hypot(edgeRing[i].x, edgeRing[i].z - topCz)));
-  const B = innerRing.map((p, i) => new THREE.Vector3(p.x, surfaceY(p.x, p.z, sInner[i]), p.z));
+  const E = edgeRing.map((p) => new THREE.Vector3(p.x, surfaceY(p.x, p.z), p.z));
+  const B = innerRing.map((p) => new THREE.Vector3(p.x, surfaceY(p.x, p.z), p.z));
   const bottom = bottomRing.map((p) => new THREE.Vector3(p.x, 0, p.z));
   // A: on the wall, a fillet radius below the sharp edge
   const A = E.map((e, i) => {
@@ -166,12 +173,12 @@ export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
     for (let i = 0; i < N; i++) {
       const x = B[i].x * m;
       const z = topCz + (B[i].z - topCz) * m;
-      positions.push(x, surfaceY(x, z, sInner[i] * m), z);
+      positions.push(x, surfaceY(x, z), z);
       uvs.push(...uv(x, z));
     }
   }
   const centreIndex = topStart + TOP_RINGS * N;
-  positions.push(0, surfaceY(0, topCz, 0), topCz);
+  positions.push(0, surfaceY(0, topCz), topCz);
   uvs.push(...uv(0, topCz));
   for (let k = 0; k < TOP_RINGS - 1; k++) {
     const a = topStart + k * N, b = topStart + (k + 1) * N;

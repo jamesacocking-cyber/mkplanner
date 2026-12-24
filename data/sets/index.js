@@ -1,8 +1,17 @@
 // Keycap sets the 3D viewer can show. Each set: id, name, designer, profile (an id from
 // data/profiles: the caps are drawn in the set's own shape), links, kits (with the
-// viewer's notes), swatches, options (kit pickers) and capFor(key, choice), which gives a
+// viewer's notes), swatches, options (kit pickers), legendStyle (how its legends differ from
+// GMK's usual, see buildLegendAtlas in src/legends.js) and capFor(key, choice), which gives a
 // key's cap colour, legend colour and legend (see src/legends.js).
 import { prussianAlert } from './prussian-alert.js';
 import { analogDreamsR3 } from './analog-dreams-r3.js';
+import { dualshotR2 } from './dualshot-r2.js';
+import { tiramisu } from './tiramisu.js';
+import { mtnuClassicBeige, mtnuWob } from './mtnu-classics.js';
+import { strikerR2 } from './striker-r2.js';
+import { windbreaker } from './windbreaker.js';
+import { ohm } from './ohm.js';
 
-export const keycapSets = [prussianAlert, analogDreamsR3];
+export const keycapSets = [
+  prussianAlert, analogDreamsR3, dualshotR2, tiramisu, mtnuClassicBeige, mtnuWob, strikerR2, windbreaker, ohm,
+];
