@@ -13,9 +13,10 @@
     ['ec.html', 'EC builder'],
     ['wallpaper.html', 'Wallpapers'],
     ['typing.html', 'Typing test'],
+    ['games.html', 'Typing games'],
   ];
-  // The typing games. One with ready: true gets a link under Typing test here and a card on
-  // typing.html (src/typing-games.js), which shows its 16:9 picture src/img/games/<id>.png.
+  // The typing games. One with ready: true gets a link under Typing games here and a card on
+  // games.html (src/games.js), which shows its 16:9 picture src/img/games/<id>.png.
   const GAMES = [
     {
       id: 'racer', href: 'typing-racer.html', name: 'Racer',
@@ -76,7 +77,7 @@
       a.append(n, document.createTextNode(name));
       if (href === here) a.setAttribute('aria-current', 'page');
       li.append(a);
-      if (href === 'typing.html' && window.TYPING_GAMES.length) {
+      if (href === 'games.html' && window.TYPING_GAMES.length) {
         const games = document.createElement('ul');
         games.className = 'sitenav-sub';
         for (const game of window.TYPING_GAMES) {
