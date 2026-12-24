@@ -96,3 +96,15 @@ export function bests(runs) {
   }
   return [...top.values()].sort((a, b) => a.mode.localeCompare(b.mode) || a.pace - b.pace);
 }
+
+/**
+ * A run left between floors, read back from storage, or null if it can't be carried on. `floor` is the
+ * one to play next, counting from 0, and `total` the figures added up over the floors before it.
+ */
+export function goodCheckpoint(c, floors) {
+  const count = (n) => Number.isFinite(n) && n >= 0;
+  const ok = c && Number.isInteger(c.floor) && c.floor > 0 && c.floor < floors && PACES.includes(c.pace) && Object.hasOwn(LISTS, c.list)
+    && c.health > 0 && c.health <= 100 && count(c.score) && c.total && ['right', 'wrong', 'fighting', 'kills', 'bestStreak'].every((k) => count(c.total[k]))
+    && c.total.missed && Object.values(c.total.missed).every(count);
+  return ok ? c : null;
+}
