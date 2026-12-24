@@ -105,6 +105,17 @@ ES modules need a web server: from the repo folder run e.g. `python3 -m http.ser
 
 `tools/profiles.html` shows profiles side by side. `node tools/shot.mjs <outdir> <query>...` renders screenshots headlessly (needs Playwright; `SHOT_DEVICE="iPhone 14"` emulates a phone).
 
+## Page layout
+
+The list and builder pages share one layout, in `src/page.css` and `src/page.js` (the 3D viewer has its own of the same kind, and the home page and the games theirs):
+
+- A title row (`.pg-head`) with the counts and when the data was last checked, then search, filters and views on one line (`.pg-bar`). Phones keep the filters behind a **Filter** button that says how many are on.
+- Lists are compact rows (`.pg-row`) whose name is the button, and the whole row is its click area. The arrow keys move through them.
+- From 1,280 px wide the chosen row's details have a column beside the list. Below that `panel()` shows the same details in a `<dialog>`: a sheet from the bottom on phones (up to 899 px, like the menu), which the back button, a tap outside or pulling it down closes.
+- The method and sources are folded at the foot of the page (`.pg-about`).
+
+A page loads `page.css` after `skin.css` and `nav.css`, then its own stylesheet.
+
 ## New Tactile Switches (switch tracker)
 
 `tools/update-tactile-switches.mjs` reads six shops and saves one entry per shop listing in `data/switches/tactile.json`:
@@ -159,34 +170,34 @@ A shop listing is a pre-order when its title says so (or only its tags do and no
 
 Each TKL and 60% board also gets a `parts` list for the build planner: `{ type: 'kit' | 'plate' | 'pcb' | 'other', name, price, currency, source, shop, region, url, available, inKit }`, from the kits in its group buy post or tracker (`source: 'kits'`), the plate and PCB choices on a shop's kit page (`inKit: true`, priced as the extra over the kit's cheapest price; `source: 'page'` when the page of a shop with no feed gave them) and the plates, PCBs and spares a shop sells on their own. `layout` is `'TKL'` or `'60%'`; use `statusNow()` from `src/groupbuys-lib.js` for the current stage and `toAUD()` with the file's `fx` for prices in AUD.
 
-The same set from several sources becomes one card (matched on profile, name and round), and each shop's listing goes in its **Where to buy** list with its price in AUD, Oceania shops first. A shop that can't be read on a day keeps its previous listing.
+The same set from several sources becomes one entry (matched on profile, name and round), and each shop's listing goes in its **Where to buy** list with its price in AUD, Oceania shops first. A shop that can't be read on a day keeps its previous listing.
 
 ### Prices
 
 A tracker copies the price it saw, often in US dollars for a set's cheapest add-on, so a shop's own price for Australians replaces it wherever the shop's feed or page can be read.
 
 - **Keycaps**: a shop's price is its base kit's (`base: true` on the listing), as the add-on kits cost less.
-- **Boards**: a shop's price is its cheapest version of the board, leaving out what it sells on the same page that isn't a board (a mouse pad, screws, a "case only"). That can still be part of a board: Swagkeys sells the Ko-Onibi's top case alone, and the Class60 V2 kit has no plate or PCB. So the build planner's hand-checked prices (`data/planner/board-prices.json`) are copied onto their cards as `item.checked`: the cheapest complete kit of the shops checked, or a kit with the cheapest of each part it leaves out added.
+- **Boards**: a shop's price is its cheapest version of the board, leaving out what it sells on the same page that isn't a board (a mouse pad, screws, a "case only"). That can still be part of a board: Swagkeys sells the Ko-Onibi's top case alone, and the Class60 V2 kit has no plate or PCB. So the build planner's hand-checked prices (`data/planner/board-prices.json`) are copied onto their entries as `item.checked`: the cheapest complete kit of the shops checked, or a kit with the cheapest of each part it leaves out added.
 - A shop charging much less than the hand-checked kit (under 85%), or on an unchecked board less than half the middle one of at least three shops' prices, is marked `part: true`: "**\***" in **Where to buy**, after the shops selling whole boards. A stand-in price (under 20%) is dropped.
-- `priceOf(item, fx)` in `src/groupbuys-lib.js` is the price a card, the price sort and the calendar show: the hand-checked one, otherwise a shop's base kit or whole board (an Oceania shop's if one sells it, otherwise the cheapest), otherwise the group buy post's or tracker's own kit list.
+- `priceOf(item, fx)` in `src/groupbuys-lib.js` is the price a row, the price sort and the calendar show, with the shop it's from: the hand-checked one, otherwise a shop's base kit or whole board (an Oceania shop's if one sells it, otherwise the cheapest), otherwise the group buy post's or tracker's own kit list.
 
 ### Closing times
 
 Sources give a closing date and hardly ever a time, so `src/groupbuys-lib.js` estimates when that is in Sydney: each shop's closing date is taken to end at midnight where the shop is. `REGION_ZONES` gives the time zones for a shop's region. For a region with several (the US, Canada, Australia, South East Asia) the time shown is where the day ends first, so it isn't later than the real one.
 
 - A shop's own closing date is used when its feed or page gives one within 45 days of the buy's (a date further off is for another round).
-- `closing(item)` is the time a card shows, with its shop: an Oceania shop's if one sells it, otherwise that of the shop the card links to, otherwise the first to close. Once that shop has closed it's the last one still open. `closings(item)` has every shop's, for **Where to buy**.
+- `closing(item)` is the time a row shows, with its shop: an Oceania shop's if one sells it, otherwise that of the shop the buy links to, otherwise the first to close. Once that shop has closed it's the last one still open. `closings(item)` has every shop's, for **Where to buy**.
 - `closesOn(item)` is the day that falls on in Sydney, which the home page and the build planner use too.
 - `statusNow(item)` counts a buy as closed once its closing date has ended at every shop, counting the zone where it ends last. A shop whose region isn't known counts as being on the US west coast.
 - The daily update fills in the region of shops that a source names without one (`fillRegions()`).
 
 ### The page
 
-- Buttons for GMK CYL, GMK MTNU, DCS, TKL and 60%; sort by closing time, latest activity, newest or price.
-- Each card has the stage (Upcoming, Live with a countdown, Interest check), the dates as the shops give them, the estimated closing time in Sydney, the price in AUD with the original price (see [Prices](#prices)), the Oceania vendors, the ETA, the organiser's newest post, every kit, where to buy, and **Preview in 3D** when the 3D viewer has that GMK colourway.
-- **☆ Follow** a set and use **★ Following** to see only those. Follows are saved in the browser.
-- **Calendar** (next to Cards) shows the opening day and estimated closing time of every listed buy month by month, with the same search, kind and following filters; on phones it's a list of those days. Tap a buy to open its card. Buys with no dates yet are listed underneath.
-- **Add to calendar** on a card adds that buy's opening day and closing time to a phone or computer calendar (an `.ics` file with reminders, or Google Calendar). **Subscribe** in the calendar view adds the whole list to a phone's calendar as a feed that keeps itself up to date.
+- A list in four groups: open now, opening soon, interest checks, and buys whose stage isn't clear. Each row has a picture, the time left with a bar for how much of the buy has gone, the price in AUD (see [Prices](#prices)) and the Oceania shop if there is one. Buttons for GMK CYL, GMK MTNU, DCS, TKL and 60%; sort by closing time, latest activity, newest or price.
+- The chosen row's details sit beside the list, or in a sheet from the bottom on phones and narrow windows (see [Page layout](#page-layout)): the stage, the dates as the shops give them, the estimated closing time in Sydney, the price with the original one, where to buy with every shop's price and closing time, every kit, the ETA and the organiser's newest post. Its buttons open the shop, add the buy to a calendar, start a build with that board in the build planner (`planner.html?board=<id>`), or show the set in the 3D viewer when that has it.
+- **☆** follows a set and **★ Following** shows only those. Follows are saved in the browser.
+- **Calendar** (next to List) shows the opening day and estimated closing time of every listed buy month by month, with the same search, kind and following filters; on phones it's a list of those days. Tap a buy to open its details. Buys with no dates yet are listed underneath.
+- **+ Calendar** in the details adds that buy's opening day and closing time to a phone or computer calendar (an `.ics` file with reminders, or Google Calendar). **Subscribe** in the calendar view adds the whole list to a phone's calendar as a feed that keeps itself up to date.
 
 The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `data/groupbuys/groupbuys.ics`, a feed of every listed buy to subscribe to, and one file per buy in `data/groupbuys/calendar/`, named in the buy's `ics` field. Closing entries are at the estimated closing time, with every shop's time in the notes; opening entries, and closings at the end of a Sydney day, are for the whole day. The reminders are at 9 am the day before a buy closes and 9 am the day it opens. A file only changes when its buy does, or when the shop whose closing time it has closes.
 
