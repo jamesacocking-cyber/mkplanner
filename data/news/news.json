@@ -1,16 +1,14 @@
 {
- "updatedAt": "2026-12-24T08:57:23.049Z",
+ "updatedAt": "2026-12-24T09:29:58.311Z",
  "sources": {
   "kbdnews": {
-   "ok": false,
-   "error": "HTTP 415"
+   "ok": true
   },
   "keebpedia": {
    "ok": true
   },
   "alexotos": {
-   "ok": false,
-   "error": "HTTP 202"
+   "ok": true
   },
   "theremingoat": {
    "ok": true
@@ -36,7 +34,25 @@
   "hackaday": {
    "ok": true
   },
+  "greenkeys": {
+   "ok": true
+  },
+  "treehouse": {
+   "ok": true
+  },
+  "gkf": {
+   "ok": true
+  },
+  "newswire": {
+   "ok": true
+  },
+  "hackernews": {
+   "ok": true
+  },
   "keebtalk": {
+   "ok": true
+  },
+  "geekhack": {
    "ok": true
   }
  },
@@ -68,6 +84,55 @@
    "at": "2026-12-23T13:10:00.000Z",
    "summary": "Cassio Zen's Fat Bee features ergonomic characteristics while looking more like a normal keyboard.",
    "image": "https://kbd.news/pic/2026/220/480/2954.jpg"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://www.keebtalk.com/t/switchlab-a-free-repository-modulator-recommender/24890",
+   "title": "SwitchLab - A Free Repository, Modulator & Recommender",
+   "source": "keebtalk",
+   "at": "2026-12-22T16:26:53.000Z",
+   "summary": "LINK TO WEBSITE LINK TO REPOSITORY (GITHUB) I published SwitchLab, a tool to scrape, compare and give deterministic evaluations and recommendations on switches. What does it do? In summary, the site…",
+   "image": "https://www.keebtalk.com/uploads/db8059/optimized/3X/3/e/3e9e88c335ba7359b0679322f6e1fed6da9a5ad0_2_690x412.jpeg",
+   "author": "AlphabetSoup",
+   "section": "Keyboard-related Github repositories"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://novelkeys.com/products/gmk-cyl-motif-keycaps",
+   "title": "NovelKeys delays GMK CYL Motif keycap arrival to Q1 2027",
+   "source": "newswire",
+   "at": "2026-12-22T12:00:00.000Z",
+   "summary": "NovelKeys updated the estimated arrival for GMK CYL Motif keycaps from Q4 2026 to Q1 2027 due to a delay in UV printing production. — ✉ Novelkeys",
+   "from": "✉ Novelkeys"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://green-keys.info/en/archetype-evolv-chronos-r4-orders/",
+   "title": "Archetype Says It Cannot Guarantee Delivery of Evolv and Chronos R4 Amid Funding Shortages; KBDfans to Refund Unshipped Chronos R4 Orders",
+   "source": "greenkeys",
+   "at": "2026-12-21T21:57:23.000Z",
+   "summary": "On December 19, 2026, Archetype Made, citing financial difficulties, could not provide delivery dates for outstanding orders of the 75% mechanical keyboard Evolv and the artisan keycap display case…",
+   "image": "https://green-keys.info/wp-content/uploads/2026/12/chronos-cover.jpg",
+   "author": "河村 亮介"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://green-keys.info/en/ajazz-alux68-plus-driver-alert/",
+   "title": "Vulnerability Reported in AJAZZ ALUX68 PLUS Configuration Software; Macros May Persist After It Is Closed",
+   "source": "greenkeys",
+   "at": "2026-12-21T21:19:43.000Z",
+   "summary": "Opening a malicious webpage while the settings software for AJAZZ’s ALUX68 PLUS keyboard is running could allow key assignments to be changed or macros to be written to the keyboard itself, as…",
+   "image": "https://green-keys.info/wp-content/uploads/2026/12/ajazz-cover.jpg",
+   "author": "GreenkeysOffice"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://www.notebookcheck.net/Popular-keyboard-brand-issues-malware-warning-over-hijacked-official-download-links.1484078.0.html",
+   "title": "Keychron Firmware Compromised",
+   "source": "newswire",
+   "at": "2026-12-21T12:00:00.000Z",
+   "summary": "6 pts · 0 comments · Hacker News",
+   "from": "Hacker News"
   },
   {
    "added": "2026-12-22T08:00:40.721Z",
@@ -130,6 +195,15 @@
    "section": "Project updates"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://malpern.github.io/keyboard-wire/email/1a289a5afc977b1d/",
+   "title": "GMK Analog Dreams and Arcade keycaps restocked at proto[Typist]",
+   "source": "newswire",
+   "at": "2026-12-19T12:00:00.000Z",
+   "summary": "GMK Analog Dreams (R3) and Arcade keycap sets have arrived in stock, with limited spares available after group buy shipments. — ✉ Prototypist",
+   "from": "✉ Prototypist"
+  },
+  {
    "added": "2026-12-22T08:00:40.721Z",
    "url": "https://hackaday.com/2026/12/17/a-versatile-keyboard-firmware-written-in-rust/",
    "title": "A Versatile Keyboard Firmware Written In Rust",
@@ -180,6 +254,15 @@
    "author": "Alexotos"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://modedesigns.com/products/prologue?variant=42736025370706",
+   "title": "Mode Designs releases Prologue Mushroom Forest Edition",
+   "source": "newswire",
+   "at": "2026-12-17T12:00:00.000Z",
+   "summary": "Mode Designs announces the Prologue Mushroom Forest Edition, featuring a Forest Green top, Mushroom bottom, and Mocha anodized aluminum accents, available for pre-order with January shipping. — ✉…",
+   "from": "✉ Modedesigns"
+  },
+  {
    "added": "2026-12-22T08:01:54.784Z",
    "url": "https://kbd.news/Walarc-2952.html",
    "title": "Walarc",
@@ -214,6 +297,15 @@
    "at": "2026-12-16T13:30:00.000Z",
    "summary": "Eh.industries shared some design files of the Phenom series – feature-rich splits with keywell.",
    "image": "https://kbd.news/pic/2026/220/480/2949.jpg"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://reddit.com/r/MechanicalKeyboards/comments/1ylthcl/psa_keychrons_official_launcher_distributed/",
+   "title": "KeyChron launcher distributed malware between December 5 and 9",
+   "source": "newswire",
+   "at": "2026-12-16T12:00:00.000Z",
+   "summary": "Critical security warning that KeyChron's official software launcher was compromised to distribute malware, urging users to scan their systems. — r/MechanicalKeyboards",
+   "from": "r/MechanicalKeyboards"
   },
   {
    "added": "2026-12-22T08:00:40.721Z",
@@ -263,6 +355,16 @@
    "image": "https://kbd.news/pic/2026/220/480/2945.jpg"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://www.keebtalk.com/t/im-building-a-site-to-check-if-your-keyboard-parts-are-compatible-before-you-buy/24816",
+   "title": "I'm building a site to check if your keyboard parts are compatible before you buy",
+   "source": "keebtalk",
+   "at": "2026-12-06T07:37:15.000Z",
+   "summary": "Ever ordered keycaps or switches and found out they don’t fit your board? I’m building Keebcheck to check whether the parts you have and the ones you plan to buy fit together, and to show what’s…",
+   "author": "Tokiaya",
+   "section": "Learning and discussion"
+  },
+  {
    "added": "2026-12-22T08:00:40.721Z",
    "url": "https://www.pcgamer.com/hardware/gaming-keyboards/triggerkey-is-an-odd-yet-original-way-to-make-your-mechanical-keyboard-faster/",
    "title": "TriggerKey is an odd yet original way to make your mechanical keyboard faster",
@@ -282,6 +384,15 @@
    "image": "https://kbd.news/pic/2026/220/480/2944.jpg"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://modedesigns.com/products/prologue?variant=42736024879186",
+   "title": "Mode Designs releases Prologue Black Sesame Edition",
+   "source": "newswire",
+   "at": "2026-12-03T12:00:00.000Z",
+   "summary": "Mode Designs has launched the Prologue Black Sesame Edition, featuring a charcoal top, matte black bottom, and satin black accents, with pre-orders shipping in December. — ✉ Modedesigns",
+   "from": "✉ Modedesigns"
+  },
+  {
    "added": "2026-12-22T08:01:54.784Z",
    "url": "https://kbd.news/XS18-2943.html",
    "title": "XS18",
@@ -299,6 +410,15 @@
    "summary": "As speedy as it gets, but rings a touch hollow.",
    "image": "https://cdn.mos.cms.futurecdn.net/bLcFLkuc6ngZ83WFusiGAM-970-80.jpg",
    "author": "Andy Edser"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://retrocomputing.stackexchange.com/questions/15611",
+   "title": "Why is the keyboard and telephone numbers in a different order? (2020)",
+   "source": "hackernews",
+   "at": "2026-12-01T00:27:51.000Z",
+   "summary": "157 points and 64 comments on Hacker News.",
+   "from": "retrocomputing.stackexchange.com"
   },
   {
    "added": "2026-12-22T08:01:54.784Z",
@@ -361,6 +481,15 @@
    "image": "https://kbd.news/pic/2026/219/480/2942.jpg"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://geekhack.org/index.php?topic=127356.0",
+   "title": "Best Topre keyboard?",
+   "source": "geekhack",
+   "at": "2026-11-24T15:59:47.000Z",
+   "summary": "What is nowadays best Topre experience? Which keyboard is best to use - I'm asking in case anything happened in topre world in last 5 years I may have missed. I'm looking for a base topre board that…",
+   "section": "Keyboards"
+  },
+  {
    "added": "2026-12-22T08:01:54.784Z",
    "url": "https://www.alexotos.com/toronto-mini-keyboard-meetup-november-2026/",
    "title": "Toronto Mini Keyboard Meetup, November 2026",
@@ -379,6 +508,16 @@
    "summary": "A closer look at CtrlFrek's playful 60% keyboard, featuring fun build customization, MX and Hall Effect compatibility, and a familiar mounting system.",
    "image": "https://www.alexotos.com/wp-content/uploads/2026/11/B0011961-768x1024.jpg",
    "author": "Alexotos"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://www.keebtalk.com/t/i-built-maestro-a-switch-database-with-normalized-specs-and-price-stock-tracking/24704",
+   "title": "I built Maestro — a switch database with normalized specs and price/stock tracking",
+   "source": "keebtalk",
+   "at": "2026-11-22T13:15:09.000Z",
+   "summary": "Hi all, I am the maker of Maestro, a database and price-comparison site for mechanical keyboard switches. The problem I kept running into: the same switch has different spec listings on every shop…",
+   "author": "MaestroSwitchDB",
+   "section": "Key switches"
   },
   {
    "added": "2026-12-22T08:01:54.784Z",
@@ -418,6 +557,24 @@
    "author": "Alexotos"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://malpern.github.io/keyboard-wire/email/1a1efde8cad07160/",
+   "title": "Omnitype announces GMK Neon Vice keycap set",
+   "source": "newswire",
+   "at": "2026-11-19T12:00:00.000Z",
+   "summary": "Omnitype has opened preorders for the GMK Neon Vice keycap set, featuring custom PANTONE Nylon Brights colors on a GMK CR base with translucent neon novelties. — ✉ Omnitype",
+   "from": "✉ Omnitype"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://modedesigns.com/products/prologue?variant=42736025174098",
+   "title": "Mode Designs announces Prologue Dark Mushroom Edition",
+   "source": "newswire",
+   "at": "2026-11-19T12:00:00.000Z",
+   "summary": "Mode Designs has released a new Dark Mushroom colorway for the Prologue keyboard, featuring a walnut hardwood accent and Cacao keycaps, with pre-orders shipping in December. — ✉ Modedesigns",
+   "from": "✉ Modedesigns"
+  },
+  {
    "added": "2026-12-22T08:00:40.721Z",
    "url": "https://www.pcgamer.com/hardware/gaming-keyboards/wooting-admits-we-found-an-issue-with-the-large-knob/",
    "title": "Wooting admits 'We found an issue with the Large Knob…'",
@@ -426,6 +583,17 @@
    "summary": "You will have to wait till next year to mess with your Large Knob.",
    "image": "https://cdn.mos.cms.futurecdn.net/PnvE3jpdUAUxvtzYxeaXm5-970-80.jpg",
    "author": "James Bentley"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://www.keebtalk.com/t/heirloom-cherries-prototypes-miscellany/24650",
+   "title": "Heirloom Cherries - Prototypes & Miscellany",
+   "source": "keebtalk",
+   "at": "2026-11-15T14:07:30.000Z",
+   "summary": "Hey all, Have you ever seen prototype Cherry switches and parts before? Well, if you have then it definitely wasn’t some of these… Take a couple of minutes today to scroll through this short and see…",
+   "image": "https://www.keebtalk.com/uploads/db8059/optimized/3X/a/d/ad9bb8e3daa5ee8b27bf208eb8951a9a03a5a2d1_2_690x388.jpeg",
+   "author": "ThereminGoat",
+   "section": "Key switches"
   },
   {
    "added": "2026-12-22T08:01:54.784Z",
@@ -494,6 +662,16 @@
    "author": "Alexotos"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://geekhack.org/index.php?topic=127309.0",
+   "title": "Cherry MX Emerald Reef Switch Review",
+   "source": "geekhack",
+   "at": "2026-11-08T13:11:03.000Z",
+   "summary": "Hey all, In an unprecedented fashion from what I can remember, I'm back with a second silent tactile switch review in a row. However, these just aren't any switch - they're the newest Cherry C-Lab…",
+   "image": "https://geekhack.org/index.php?action=dlattach;topic=127309.0;attach=318685;image",
+   "section": "Reviews"
+  },
+  {
    "added": "2026-12-22T08:00:40.721Z",
    "url": "https://www.theremingoat.com/blog/cherry-mx-emerald-switch-review",
    "title": "Cherry MX Emerald Switch Review",
@@ -524,6 +702,25 @@
    "image": "https://kbd.news/pic/2026/219/480/2934.jpg"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://podcasters.spotify.com/pod/show/goodkeyboardfriends/episodes/GKFP84-Zlobin--Cipulot-Discuss-OTD--Cloning---Homage-Designs-e3rr1rq",
+   "title": "GKFP#84 Zlobin & Cipulot Discuss OTD, Cloning, & Homage Designs",
+   "source": "gkf",
+   "at": "2026-11-05T17:59:00.000Z",
+   "summary": "We had the pleasure of talking with Zlobin for the first time, and Cip came on to hang as well, as the lads talked about OTD and cloning! Zlobin's Link https://geekhack.org/index.php?topic=123118.0…",
+   "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/43629610/43629610-1746718857596-aa8ce71c21b66.jpg",
+   "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://geekhack.org/index.php?topic=127295.0",
+   "title": "Is Mechboards still alive?",
+   "source": "geekhack",
+   "at": "2026-11-05T13:43:16.000Z",
+   "summary": "Mechboards.co.uk hasn't provided any updates on their group buys since April 30th. I am wondering if they are still operating, or if I'll ever get my Hyper7.",
+   "section": "Keyboards"
+  },
+  {
    "added": "2026-12-22T08:01:54.784Z",
    "url": "https://kbd.news/TheKapCo-PLAY1800-x-Hot-Wheels-review-2933.html",
    "title": "TheKapCo PLAY1800 x Hot Wheels review",
@@ -531,6 +728,16 @@
    "at": "2026-10-30T14:30:00.000Z",
    "summary": "The PLAY1800 is the first keyboard from TheKapCo. Paired with their cool Hot Wheels set, the typing feel and sound are surprisingly nice for a plastic case.",
    "image": "https://kbd.news/pic/2026/219/480/2933.jpg"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://podcasters.spotify.com/pod/show/goodkeyboardfriends/episodes/GKFP-83-Uryftw-and-His-Magical-Right-Index-Finger-e3r2ir7",
+   "title": "GKFP #83 Uryftw and His Magical Right Index Finger",
+   "source": "gkf",
+   "at": "2026-10-29T16:59:00.000Z",
+   "summary": "Ury can do WHAT with his index finger? Find out that and more as Hubert sits down with Ury on today's episode! The lads talk about Ury's origin story, his gaming background, and some keyboard-related…",
+   "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/43629610/43629610-1746718857596-aa8ce71c21b66.jpg",
+   "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
   },
   {
    "added": "2026-12-22T08:00:40.721Z",
@@ -583,6 +790,15 @@
    "section": "Tactile switch"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://github.com/notaroomba/keybytes",
+   "title": "A Truly Modular Keyboard",
+   "source": "hackernews",
+   "at": "2026-10-25T03:47:56.000Z",
+   "summary": "320 points and 116 comments on Hacker News.",
+   "from": "github.com"
+  },
+  {
    "added": "2026-12-22T08:01:54.784Z",
    "url": "https://kbd.news/Behind-the-scenes-218-2932.html",
    "title": "Behind the scenes #218",
@@ -619,6 +835,25 @@
    "summary": "Razer's cheapest mechanical keyboard feels far pricier than it is, with a sturdy chassis and a smooth tactile switch, and it's just little things that hold it back from being a true five-star…",
    "image": "https://cdn.mos.cms.futurecdn.net/htARAtsRwVaUXguoG56vd7-970-80.jpg",
    "author": "Reece Bithrey"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://podcasters.spotify.com/pod/show/goodkeyboardfriends/episodes/GKFP-82-Jae-Goes-Deep-Regarding-Pinball--Adventure--and-Life-as-We-Know-It-e3qnio0",
+   "title": "GKFP #82 Jae Goes Deep Regarding Pinball, Adventure, and Life as We Know It",
+   "source": "gkf",
+   "at": "2026-10-22T16:59:00.000Z",
+   "summary": "One of our most favorite people of all time, Jae stopped by the studio due to Hubert asking if he'd like to record an episode about keyboard history. However, the two got to talking, and what…",
+   "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/43629610/43629610-1746718857596-aa8ce71c21b66.jpg",
+   "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://malpern.github.io/keyboard-wire/email/1a161eb50209279f/",
+   "title": "PFU confirms HHKB Professional Elite lottery eligibility for US residents using Japanese forwarding services",
+   "source": "newswire",
+   "at": "2026-10-22T12:00:00.000Z",
+   "summary": "PFU Direct states that US-based customers can enter the HHKB Professional Elite lottery if they use a domestic Japanese forwarding address, and should list that domestic address as their region. — ✉…",
+   "from": "✉ Ml"
   },
   {
    "added": "2026-12-22T08:00:40.721Z",
@@ -678,6 +913,25 @@
    "author": "Jae Flynn"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://podcasters.spotify.com/pod/show/goodkeyboardfriends/episodes/GKFP-81-SacredJoyDima---Ukrainian-Vendor-e3qhd72",
+   "title": "GKFP #81 SacredJoy/Dima - Ukrainian Vendor",
+   "source": "gkf",
+   "at": "2026-10-15T16:59:00.000Z",
+   "summary": "In a very special episode, Hubert sits down with SacredJoy/Dima to talk about how being a vendor (SacredKeebs) in Ukraine is even possible, how he finds time to juggle two businesses during a war…",
+   "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/43629610/43629610-1746718857596-aa8ce71c21b66.jpg",
+   "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://reddit.com/r/MechanicalKeyboards/comments/1x6jrj5/ducky_one_3_tkl_added_support_for_qmkvia_with_rgb/",
+   "title": "Ducky One 3 TKL - Added support for QMK/VIA with RGB and layer support",
+   "source": "newswire",
+   "at": "2026-10-15T12:00:00.000Z",
+   "summary": "User successfully ported QMK/VIA firmware to the Ducky One 3 TKL (Nuvoton NUC1261BSP), enabling full RGB, layers, and macro support. — r/MechanicalKeyboards",
+   "from": "r/MechanicalKeyboards"
+  },
+  {
    "added": "2026-12-22T08:00:40.721Z",
    "url": "https://www.theremingoat.com/blog/geonworks-strike-he-switch-review",
    "title": "Geonworks Strike HE Switch Review",
@@ -686,6 +940,52 @@
    "summary": "It was only a few reviews ago that I had mentioned I wanted to get ahold of the Geonworks Strike HE switches, and these rare, niche filling clicky Hall Effect style switches finally made it here…",
    "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1791718943950-BWZA6WSLSSC1L7X0DAJD/coverbb.JPG?format=750w",
    "author": "Benjamin Rudzinski"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://unsung.aresluna.org/deeper-dive-keyboard-differences-between-windows-and-macs/",
+   "title": "Keyboard differences between Windows and Macs",
+   "source": "hackernews",
+   "at": "2026-10-09T03:08:05.000Z",
+   "summary": "349 points and 295 comments on Hacker News.",
+   "from": "unsung.aresluna.org"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://podcasters.spotify.com/pod/show/goodkeyboardfriends/episodes/SK-2-Designing--Vendoring-With-Patty--Muji---Gondo-e3pfmq7",
+   "title": "SK #2 Designing & Vendoring With Patty, Muji, & Gondo",
+   "source": "gkf",
+   "at": "2026-10-08T16:59:00.000Z",
+   "summary": "Episode 2 of our Strictly Keyboards series, where we focus specifically on keyboard-related topics! Muji from Sneakbox, and Patty (designer) joined Hubert and Simon to discuss designing and…",
+   "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/43629610/43629610-1746718857596-aa8ce71c21b66.jpg",
+   "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://kbd.news/Best-selling-keyboard-switches-of-September-2026-2916.html",
+   "title": "Best-selling keyboard switches of September 2026",
+   "source": "newswire",
+   "at": "2026-10-07T12:00:00.000Z",
+   "summary": "Here are September’s top mechanical switches, the community’s favorites based on vendor sales data. — KBD.news",
+   "from": "KBD.news"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://kbd.news/GMK-TriggerKey-2917.html",
+   "title": "GMK TriggerKey",
+   "source": "newswire",
+   "at": "2026-10-07T12:00:00.000Z",
+   "summary": "A funky snap-on extension for your mechanical switches to make their actuation adjustable: TriggerKey by GMK. — KBD.news",
+   "from": "KBD.news"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://malpern.github.io/keyboard-wire/email/1a1120e9a83d4dd6/",
+   "title": "Mode Designs restocks Sonnet and Encore 2026 colorways",
+   "source": "newswire",
+   "at": "2026-10-07T12:00:00.000Z",
+   "summary": "All 2026 colorways for the Sonnet and Encore keyboards are back in stock, featuring the Lattice Block Mount and new Crown Mounting System respectively. — ✉ Modedesigns",
+   "from": "✉ Modedesigns"
   },
   {
    "added": "2026-12-22T08:00:40.721Z",
@@ -706,6 +1006,34 @@
    "summary": "It must be April in October again, because Google Japan has a new, hilariously impractical reimagining of the keyboard: a conveyor belt. This time it’s on GitHub with firmware, STLs,",
    "image": "https://hackaday.com/wp-content/uploads/2026/10/gboard-conveyer-feat.jpg",
    "author": "Tyler August"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://www.tomshardware.com/peripherals/keyboards/google-japan-shows-off-wild-conveyor-belt-keyboard-with-keys-that-move-to-your-fingers-3d-printable-gboard-features-four-belts-with-29-keys-each-built-to-make-one-hand-typing-easier",
+   "title": "Google Japan shows off conveyor-belt keyboard with keys that move to fingers",
+   "source": "hackernews",
+   "at": "2026-10-04T18:36:33.000Z",
+   "summary": "48 points and 18 comments on Hacker News.",
+   "from": "tomshardware.com"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://malpern.github.io/keyboard-wire/email/1a0feb2913ea2f63/",
+   "title": "CannonKeys announces GMK Rainy Day keycap release",
+   "source": "newswire",
+   "at": "2026-10-03T12:00:00.000Z",
+   "summary": "CannonKeys has made the GMK Rainy Day keycap set available for purchase on their website. — ✉ Cannonkeys",
+   "from": "✉ Cannonkeys"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://podcasters.spotify.com/pod/show/goodkeyboardfriends/episodes/GKFP-80-Oblotzky--Zambumon--and-Gondo-e3p56su",
+   "title": "GKFP #80 Oblotzky, Zambumon, and Gondo!",
+   "source": "gkf",
+   "at": "2026-10-01T16:59:00.000Z",
+   "summary": "Oblo joins the show! Hubert also asked Zamb and Gondo to step in as guest co-hosts, as they have done before, as they talk to the one-man show that is Oblo Industries. Oblotzky's links…",
+   "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/43629610/43629610-1746718857596-aa8ce71c21b66.jpg",
+   "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
   },
   {
    "added": "2026-12-22T08:00:40.721Z",
@@ -779,6 +1107,16 @@
    "author": "Andy Edser"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://podcasters.spotify.com/pod/show/goodkeyboardfriends/episodes/GKFP-79-Pontus-Returns-e3orbam",
+   "title": "GKFP #79 Pontus Returns!",
+   "source": "gkf",
+   "at": "2026-09-24T16:59:00.000Z",
+   "summary": "After more than a year, the most handsome Swede returned to the podcast studio to chat with Hubert! The 21xx is currently fulfilling; Pontus is enjoying the Swedish weather, and Hubert finally gets…",
+   "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/43629610/43629610-1746718857596-aa8ce71c21b66.jpg",
+   "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
+  },
+  {
    "added": "2026-12-22T08:00:40.721Z",
    "url": "https://www.pcgamer.com/hardware/gaming-keyboards/razer-reclusa-x-mini-65-percent-review/",
    "title": "Razer Reclusa X Mini 65% gaming keyboard review",
@@ -787,6 +1125,26 @@
    "summary": "A budget mini keeb that somehow manages to feel high-end.",
    "image": "https://cdn.mos.cms.futurecdn.net/YSG4N9J9jHFHRxpSnGamWe-970-80.jpg",
    "author": "Andy Edser"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://keyboardtreehouse.com/blogs/news/constellation-vs-satellite-which-aeboards-65-is-right-for-you",
+   "title": "Constellation vs Satellite: Which AEBoards 65% is Right for You?",
+   "source": "treehouse",
+   "at": "2026-09-18T08:21:21.000Z",
+   "summary": "Choosing between the AEBoards Constellation and Satellite comes down to your preferred typing experience, customisation options and budget. Both are 65% blockerless custom mechanical keyboards…",
+   "image": "https://cdn.shopify.com/s/files/1/0114/9553/8754/files/Satellite_Keyboard_in_Australia_1024x1024.webp?v=1789719052",
+   "author": "Eric Song"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://podcasters.spotify.com/pod/show/goodkeyboardfriends/episodes/GKFP-78-Aeryxz--the-Return-of-Jono-e3orb4u",
+   "title": "GKFP #78 Aeryxz & the Return of Jono!",
+   "source": "gkf",
+   "at": "2026-09-17T16:59:00.000Z",
+   "summary": "What happens when we have Aussies on? Fantastic conversations about the keyboard hobby, magpies being a danger, and gaming! Aeryxz from AEBoards/Keyboard Treehouse, and Jono joined Hubert on a late…",
+   "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/43629610/43629610-1746718857596-aa8ce71c21b66.jpg",
+   "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
   },
   {
    "added": "2026-12-22T08:01:54.784Z",
@@ -799,6 +1157,15 @@
    "author": "Alexotos"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://geekhack.org/index.php?topic=127110.0",
+   "title": "Topre GX1 Plus keycap fitment",
+   "source": "geekhack",
+   "at": "2026-09-14T15:44:15.000Z",
+   "summary": "Does anyone else have a Topre GX1 Plus that can share their experiences with keycap fitment? I'm trying to put some thicker PBT keycaps on the keyboard but I'm getting issues with the keycaps binding…",
+   "section": "Keyboards"
+  },
+  {
    "added": "2026-12-22T08:00:40.721Z",
    "url": "https://www.pcgamer.com/hardware/gaming-keyboards/framework-cancels-custom-low-profile-keyboard-module-for-its-laptops-we-werent-able-to-bring-costs-to-a-place-where-the-product-economics-worked/",
    "title": "Framework cancels custom low profile keyboard module for its laptops: 'We weren’t able to bring costs to a place where the product economics worked'",
@@ -807,6 +1174,16 @@
    "summary": "When 'custom' comes at too high a cost.",
    "image": "https://cdn.mos.cms.futurecdn.net/6JWvZvtAdJJNKedvuYuNzh-970-80.jpg",
    "author": "Jess Kinghorn"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://podcasters.spotify.com/pod/show/goodkeyboardfriends/episodes/SK-1---Vintage-Topics-wmcmaxmcmc--CoolPenguin1--maxgpdx--and-Gondo-e3ogl92",
+   "title": "SK #1 - Vintage Topics w/mcmaxmcmc, CoolPenguin1, maxgpdx, and Gondo!",
+   "source": "gkf",
+   "at": "2026-09-10T16:59:00.000Z",
+   "summary": "The start of a new series! Strictly Keyboards will be focused on topics relevant to the hobby, and the first episode is all about the vintage scene. Mcmaxmcmc, CoolPenguin1, maxgpdx, and Gondo joined…",
+   "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/43629610/43629610-1746718857596-aa8ce71c21b66.jpg",
+   "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
   },
   {
    "added": "2026-12-22T08:00:40.721Z",
@@ -827,6 +1204,16 @@
    "summary": "It's got an entry-level MSRP, but still feels like an enthusiast-level device.",
    "image": "https://cdn.mos.cms.futurecdn.net/RmXK9Rme4Q6j2VizaufM3A-970-80.jpg",
    "author": "Andy Edser"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://keyboardtreehouse.com/blogs/news/gmk-chocolatier-2-everything-you-need-to-know",
+   "title": "GMK Chocolatier 2 — Everything You Need to Know",
+   "source": "treehouse",
+   "at": "2026-09-06T08:56:58.000Z",
+   "summary": "A good keycap set can completely change the character of a mechanical keyboard. GMK Chocolatier 2 takes that idea in a distinctly sweet direction, combining chocolate-brown tones with yellow accents…",
+   "image": "https://cdn.shopify.com/s/files/1/0114/9553/8754/files/GMK_CYL_Chocolatier_R2_1024x1024.webp?v=1788684716",
+   "author": "Eric Song"
   },
   {
    "added": "2026-12-22T08:01:54.784Z",
@@ -858,6 +1245,16 @@
    "author": "Jae Flynn"
   },
   {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://podcasters.spotify.com/pod/show/goodkeyboardfriends/episodes/2026-Minnesota-Meetup-Recap-With-Bowl--Arfan--and-Simon-e3o7aim",
+   "title": "2026 Minnesota Meetup Recap With Bowl, Arfan, and Simon",
+   "source": "gkf",
+   "at": "2026-09-03T16:59:00.000Z",
+   "summary": "Bowl, Arfan, Simon, and Hubert recap the 2026 Minnesota meetup! Good Keyboard Friends Links hugemeatbox.com",
+   "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/43629610/43629610-1746718857596-aa8ce71c21b66.jpg",
+   "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
+  },
+  {
    "added": "2026-12-22T08:00:40.721Z",
    "url": "https://www.techradar.com/computing/keyboards/mechlands-vibe99-review",
    "title": "MechLands Vibe99 review: a budget keyboard with premium performance",
@@ -877,6 +1274,25 @@
    "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1788056443293-R8MMFPKUV1ZH1FJJH333/occver.JPG?format=750w",
    "author": "Benjamin Rudzinski",
    "section": "Tactile switch"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://malpern.github.io/keyboard-wire/email/1a043b7adcfce713/",
+   "title": "Omnitype Firsty Thursday: GMK Dualshot",
+   "source": "newswire",
+   "at": "2026-08-28T12:00:00.000Z",
+   "summary": "Omnitype announces the GMK Dualshot keycap set as the latest Firsty Thursday release. — ✉ Omnitype",
+   "from": "✉ Omnitype"
+  },
+  {
+   "added": "2026-12-24T09:29:58.278Z",
+   "url": "https://podcasters.spotify.com/pod/show/goodkeyboardfriends/episodes/GKFP-77-JordanDoesKeebs-Explains-the-Importance-of-Creating-Content-e3npoi4",
+   "title": "GKFP #77 JordanDoesKeebs Explains the Importance of Creating Content",
+   "source": "gkf",
+   "at": "2026-08-27T16:59:00.000Z",
+   "summary": "After 9 long months (Hubert's fault), JordanDoesKeebs makes his first of many appearances on the podcast! Jordan, Hubert, and Simon talked about their love of motorcycling, OSRS, music, and a little…",
+   "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/43629610/43629610-1746718857596-aa8ce71c21b66.jpg",
+   "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
   }
  ]
 }
