@@ -1,14 +1,16 @@
 {
- "updatedAt": "2026-12-23T20:42:37.273Z",
+ "updatedAt": "2026-12-24T08:57:23.049Z",
  "sources": {
   "kbdnews": {
-   "ok": true
+   "ok": false,
+   "error": "HTTP 415"
   },
   "keebpedia": {
    "ok": true
   },
   "alexotos": {
-   "ok": true
+   "ok": false,
+   "error": "HTTP 202"
   },
   "theremingoat": {
    "ok": true
@@ -39,6 +41,16 @@
   }
  },
  "items": [
+  {
+   "added": "2026-12-24T08:57:22.899Z",
+   "url": "https://keebpedia.com/news/hhkb-30th-wooden-keycaps",
+   "title": "Five wooden HHKB keycaps cost a third of the price of an HHKB Elite",
+   "source": "keebpedia",
+   "at": "2026-12-23T22:30:00.000Z",
+   "summary": "PFU and Matsuba are taking orders in Japan for three woods. The first window closes January 5, and just 50 tulipwood sets cover four versions of the keyboard.",
+   "image": "https://keebpedia.com/news/hhkb-wood-jis.webp",
+   "section": "Product announcements"
+  },
   {
    "added": "2026-12-23T20:42:37.131Z",
    "url": "https://kbd.news/Behind-the-scenes-220-2955.html",
