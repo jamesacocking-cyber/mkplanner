@@ -28,6 +28,7 @@ assert.deepEqual(parseDates('Pre-Order is live between November 4th and December
 // kits and prices
 assert.deepEqual(parseKits('Base Kit - $140\nNovelties: $60\nInternational - 49€\nMOQ: 250 kits\nUS GB Pricing $465\n100% 65'),
   [{ name: 'Base', price: 140, currency: 'USD' }, { name: 'Novelties', price: 60, currency: 'USD' }, { name: 'International', price: 49, currency: 'EUR' }]);
+assert.deepEqual(parseKits('Base Kit - US$140\nNovelties: CA$60').map((k) => k.currency), ['USD', 'CAD']);
 const fx = { perAUD: { USD: 0.64404, EUR: 0.60129 } };
 assert.equal(Math.round(toAUD(160, 'USD', fx)), 248);
 assert.equal(Math.round(toAUD(149, 'EUR', fx)), 248);
@@ -141,6 +142,9 @@ assert.deepEqual(parseMoney('$169 grand base'), { price: 169, currency: 'USD' })
 assert.deepEqual(parseMoney('C$399.00'), { price: 399, currency: 'CAD' });
 assert.deepEqual(parseMoney('€89 base'), { price: 89, currency: 'EUR' });
 assert.equal(parseMoney('TBA'), null);
+assert.deepEqual(['US$240', 'CA$255', 'SG$357', 'AU$405', 'HK$2,110.00', 'From $45', '₩350,000', '1.230,00 €', '89,50€', '$1,599'].map((x) => { const m = parseMoney(x); return `${m.price} ${m.currency}`; }),
+  ['240 USD', '255 CAD', '357 SGD', '405 AUD', '2110 HKD', '45 USD', '350000 KRW', '1230 EUR', '89.5 EUR', '1599 USD'], 'signs with letters before them, and thousands');
+assert.equal(parseMoney('NT$8,900'), null, 'not US dollars');
 
 // sources (saved 19 Dec 2026)
 const json = async (f) => JSON.parse(await readFile(new URL(f, dir), 'utf8'));
@@ -148,7 +152,7 @@ const today = new Date('2026-12-19T00:00:00Z');
 const nkAll = shopRecords(SHOPS.find((s) => s.id === 'novelkeys'), (await json('shop-novelkeys.json')).products, today);
 const nk = nkAll.filter((r) => !r.attachTo);
 assert.deepEqual(nk.map((r) => r.name), ['GMK MTNU 1976', 'GMK CYL Pilot', 'DCS Mudbeam'], 'wrist rests, components and old boards are skipped');
-assert.deepEqual([nk[0].listing.shop, nk[0].listing.price, nk[0].listing.currency, nk[0].listing.available], ['NovelKeys', 45, 'USD', true]);
+assert.deepEqual([nk[0].listing.shop, nk[0].listing.price, nk[0].listing.currency, nk[0].listing.available, nk[0].listing.base], ['NovelKeys', 155, 'USD', true, true], 'the base kit, not the novelties');
 const kc2 = nkAll.find((r) => r.attachTo);
 assert.equal(kc2.attachTo, matchKey({ category: 'keyboards', name: 'Keycult No. 2/60' }), 'the Components product goes on the No. 2/60');
 assert.deepEqual(kc2.parts.filter((x) => x.type === 'pcb').map((x) => [x.name, x.price]), [['PCB - Hot Swap', 45], ['PCB - Solder', 40]]);
@@ -182,7 +186,7 @@ const all = [...mergedSets.values()].filter(inScope);
 const p = all.filter((i) => /pilot/i.test(i.name));
 assert.equal(p.length, 1, 'Pilot from NovelKeys, Alexotos and KeyAtlas is one item');
 assert.deepEqual([...p[0].sources].sort(), ['alexotos', 'keyatlas', 'shop:novelkeys']);
-assert.ok(p[0].listings.some((l) => l.shop === 'NovelKeys' && l.price === 26));
+assert.ok(p[0].listings.some((l) => l.shop === 'NovelKeys' && l.price === 78 && l.base));
 assert.equal(p[0].end, '2026-12-19');
 assert.ok(!all.some((i) => /bad rabbit|zoltraak|koyo/i.test(i.name)), 'MAG, MW and SWG keycaps are out of scope');
 const again = mergeRecords(mergedSets, [...ax], new Set(['alexotos']), today);
@@ -289,6 +293,76 @@ const closingToday = mergeRecords(new Map(), [{ ...kcBoard, end: '2026-12-19' }]
 assert.equal(mergeRecords(closingToday, [], new Set(['alexotos']), at('2026-12-19T20:37:00Z')).size, 1);
 console.log('Closing times OK.');
 
+// what sets and boards really cost (James, 2026-12-24: the Ko-Onibi's "base price" was its top case alone)
+import { productPrice, readShopPages, withChecked } from './update-groupbuys.mjs';
+import { priceOf } from '../src/groupbuys-lib.js';
+const variants = (...list) => ({ variants: list.map(([title, price]) => ({ title, price: String(price), price_currency: 'AUD' })) });
+assert.deepEqual(productPrice(variants(['International', 41.67], ['All-in-One Base Kit', 125]), 'keycaps'), { price: 125, base: true });
+assert.deepEqual(productPrice(variants(['Default Title', 160]), 'keycaps'), { price: 160, base: true }, 'the only kit');
+assert.deepEqual(productPrice(variants(['Novelties', 45], ['Spacebars', 60]), 'keycaps'), { price: 45 });
+assert.deepEqual(productPrice(variants(['Red Keyboard + Numpad', 251.67], ['Glass Mousepad', 109.17]), 'keyboards'), { price: 251.67 });
+assert.deepEqual(productPrice(variants(['Case only', 200], ['Keyboard kit', 290]), 'keyboards'), { price: 290 });
+assert.deepEqual(productPrice(variants(['Black / WK', 0], ['Black / WKL', 0]), 'keyboards'), { price: null }, 'priced once you choose');
+// a shop's own price beats a tracker's copy of it, and its own closing date counts when it's near the buy's
+const rubrehose = { source: 'alexotos', category: 'keycaps', profile: 'GMK', name: 'GMK CYL Rubrehose R2', status: 'live', end: '2027-01-18',
+  listings: [{ shop: 'KeebzNCables', region: 'AU', price: 41.67, currency: 'USD' }, { shop: 'KLC', region: 'KR', price: 50, currency: 'USD' }] };
+const own = (id, shop, price, end) => ({ source: `shop:${id}`, category: 'keycaps', profile: 'GMK', name: 'GMK Rubrehose R2', status: 'live', listing: { shop, region: null, price, currency: 'AUD', base: true, end, read: 'feed' } });
+const [rh] = mergeRecords(new Map(), [rubrehose, own('knc', 'Keebz N Cables', 215, '2027-01-10'), own('klc', 'KLC', 240, '2026-01-10')], new Set(['alexotos', 'shop:knc', 'shop:klc']), today).values();
+assert.deepEqual(rh.listings.map((l) => [l.shop, l.price, l.currency, l.base, l.end ?? null]), [['KeebzNCables', 215, 'AUD', true, '2027-01-10'], ['KLC', 240, 'AUD', true, null]]);
+// the pages of shops whose feed isn't read: what they charge Australians, whatever the tracker says
+const pages = {
+  'https://unikeyboards.com/products/rin60.json?country=AU': { title: 'Russ.Works Rin60 R2 Keyboard Kit', ...variants(['Navy', 415.02], ['Green', 415.02]), body_html: '<p>Group Buy: Dec 12 - Dec 31, 2026</p>' },
+  'https://coffeekeys.eu/products/class60v2-plates.json?country=AU': { title: 'Class60 V2 Plates', ...variants(['PC', 25]) },
+};
+const fetched = [];
+const page2 = async (url) => { fetched.push(url); if (!pages[url]) throw new Error('HTTP 503'); return JSON.stringify({ product: { published_at: '2026-12-10', ...pages[url] } }); };
+const rin = () => ({ id: 'rin', name: 'Rin60 R2', category: 'keyboards', end: '2027-01-02', listings: [
+  { shop: 'UniKeys', region: 'CA', url: 'https://unikeyboards.com/collections/gb/products/rin60?variant=1', price: 265, currency: 'CAD', end: null },
+  { shop: 'Coffeekeys', region: 'EU', url: 'https://coffeekeys.eu/products/class60v2-plates', price: 240, currency: 'EUR' },
+  { shop: 'Keybay', region: 'CA', url: 'https://keybay.tech/products/rin60', price: 255, currency: 'CAD' },
+  { shop: 'Toro Studio', region: 'AU', url: 'https://torokeeb.store/products/rin60', price: 420, currency: 'AUD', read: 'feed' },
+  { shop: 'GMK', region: 'DE', url: 'https://www.gmk.net/shop/en/rin60/gmk1', price: null },
+  { shop: 'Divinikey', region: 'US', url: 'https://divinikey.com/products/rin60', price: 460, currency: 'AUD', source: 'checked' },
+] });
+const item1 = rin();
+await readShopPages([item1], [{ id: 'rin', listings: [{ shop: 'Keybay', url: 'https://keybay.tech/products/rin60', price: 325, currency: 'AUD', end: '2026-12-30', read: 'page' }],
+  parts: [{ source: 'page', shop: 'Keybay', type: 'kit', price: 325, currency: 'AUD', available: true }, { source: 'page', shop: 'UniKeys', type: 'kit', price: 400, currency: 'AUD', available: true }] }], page2, 0);
+assert.deepEqual(item1.listings.map((l) => [l.shop, l.price, l.currency, l.end ?? null]), [['UniKeys', 415.02, 'AUD', '2026-12-31'], ['Coffeekeys', 240, 'EUR', null], ['Keybay', 325, 'AUD', '2026-12-30'], ['Toro Studio', 420, 'AUD', null], ['GMK', null, undefined, null]],
+  'a page that only sells parts keeps the tracker’s price, and one that can’t be read its last price');
+assert.deepEqual(fetched.map((u) => new URL(u).hostname), ['unikeyboards.com', 'coffeekeys.eu', 'keybay.tech'], 'not the shops whose feed gave a price');
+assert.deepEqual(item1.parts.map((x) => [x.source, x.shop, x.type, x.price, x.currency, x.available]), [['page', 'UniKeys', 'kit', 415.02, 'AUD', true], ['page', 'Keybay', 'kit', 325, 'AUD', true]]);
+// hand-checked complete prices, and shops charging much less than one
+const rates = { perAUD: { USD: 0.65, EUR: 0.6, GBP: 0.5, SGD: 0.85, CAD: 0.93 } };
+const onibi = { category: 'keyboards', name: 'Ko-Onibi', kits: [], listings: [
+  { shop: 'Swagkeys', region: 'KR', price: 92, currency: 'USD' }, { shop: 'Keybay', region: 'CA', price: 325, currency: 'AUD' },
+  { shop: 'Delta Key Co', region: 'EU', price: 18, currency: 'EUR' }, { shop: 'KBDfans', region: 'CN', price: null }, { shop: 'Pantheon Keys', region: 'SG', price: 357, currency: 'SGD' }] };
+const sheet = { kit: { price: 431, currency: 'AUD', shop: 'Thocc Exchange', url: 'https://thoccexchange.com/products/x' }, alsoAt: [{ shop: 'KBDfans', region: 'CN', price: 279, currency: 'USD', url: 'https://kbdfans.com/x' }],
+  choices: [{ label: 'Weight bar', required: true, included: true, options: [{ price: 0 }, { price: 128 }] }] };
+const listed = (i) => i.listings.map((l) => `${l.shop} ${l.price}${l.part ? '*' : ''}`);
+const done = withChecked(onibi, sheet, rates);
+assert.deepEqual(listed(done), ['Swagkeys 92*', 'Keybay 325*', 'Delta Key Co null', 'KBDfans 279', 'Pantheon Keys 357', 'Thocc Exchange 431']);
+assert.deepEqual(withChecked(done, sheet, rates), done, 'the same when it’s done again');
+assert.deepEqual(listed(withChecked(done, undefined, rates)), ['Swagkeys 92*', 'Keybay 325', 'Delta Key Co null', 'KBDfans 279', 'Pantheon Keys 357'], 'unchecked: compared with the other shops');
+assert.equal(withChecked(done, undefined, rates).checked, undefined);
+assert.equal(withChecked({ ...onibi, listings: [{ shop: 'KeyPro', price: 900, currency: 'TWD' }] }, sheet, rates).listings[0].price, 900, 'kept when there’s no rate to compare it with');
+// what a card leads with
+const lead = (i, fx = rates) => { const x = priceOf(i, fx); return x && `${x.before}${x.price} ${x.currency}${x.after}`; };
+const partsApart = { kit: { price: 240, currency: 'USD', shop: 'KBDfans' }, choices: [
+  { label: 'Plate', required: true, options: [{ price: 30 }, { price: 19.5 }] }, { label: 'PCB', required: true, options: [{ price: 26 }, { price: null }] }, { label: 'Foam', options: [{ price: 9 }] }] };
+assert.equal(lead(done), 'From 279 USD for a complete kit at KBDfans', 'the cheapest of the shops checked: A$429');
+assert.equal(lead(withChecked(onibi, sheet, { perAUD: { USD: 0.6 } })), 'From 431 AUD for a complete kit at Thocc Exchange');
+assert.equal(lead(withChecked(onibi, sheet, { perAUD: {} })), 'From 431 AUD for a complete kit at Thocc Exchange', 'no rate to compare the other shop with');
+assert.equal(lead(withChecked(onibi, partsApart, rates)), 'From 439.23 AUD with plate and PCB at KBDfans (A$369 without)');
+assert.equal(lead(withChecked(onibi, { ...partsApart, choices: [{ label: 'PCB', required: true, options: [{ price: null }] }] }, rates)), 'From 240 USD at KBDfans, without PCB');
+assert.equal(lead(withChecked(onibi, { kit: { price: 251.67, currency: 'GBP', shop: 'Prototypist' }, prebuilt: true, choices: [] }, rates)), '251.67 GBP built keyboard at Prototypist');
+assert.equal(lead(withChecked(onibi, undefined, rates)), 'From 325 AUD at Keybay, may leave out parts', 'not the part-only price');
+assert.equal(lead(rh), '215 AUD base kit at KeebzNCables', 'an Oceania shop’s');
+assert.equal(lead({ ...rh, listings: rh.listings.map((l) => ({ ...l, available: l.shop === 'KLC' })) }), '240 AUD base kit at KLC', 'sold out in Oceania');
+assert.equal(lead({ category: 'keycaps', kits: [{ name: 'From', price: 78, currency: 'USD' }], listings: [{ shop: 'NovelKeys', region: 'US', price: 26, currency: 'USD' }] }), 'From 78 USD');
+assert.equal(lead({ category: 'keycaps', kits: [{ name: 'Novelties', price: 60, currency: 'USD' }, { name: 'Grand Base (WK)', price: 149, currency: 'EUR' }] }), '149 EUR Grand Base kit (WK)');
+assert.equal(lead({ category: 'keycaps', kits: [] }), null);
+console.log('Prices OK.');
+
 // what the page lists (James, 2026-12-21): open or upcoming group buys and interest checks only
 import { onTracker } from '../src/groupbuys-lib.js';
 import { shopKind, gmkListing, gmkRecord } from './update-groupbuys.mjs';
@@ -344,8 +418,8 @@ const unfolded = ics.replace(/\r\n /g, '');
 assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\n') && ics.endsWith('END:VCALENDAR\r\n') && !/[^\r]\n/.test(ics));
 assert.ok(unfolded.includes('UID:x-gmk-liminal-1-closes@mkplanner\r\nDTSTAMP:20261219T000000Z\r\nDTSTART;VALUE=DATE:20261222\r\nDTEND;VALUE=DATE:20261223\r\nSUMMARY:GMK CYL Liminal closes\r\n'), 'its Oceania shop closes at the end of a Sydney day');
 const [opensText, closesText] = [...unfolded.matchAll(/\r\nDESCRIPTION:(Group.*)/g)].map((m) => m[1]);
-assert.equal(opensText, 'Group buy 16 Nov 2026 to 22 Dec 2026\\nBase kit A$148 (€89)\\nWhere to buy: Keebz N Cables (AU)\\, Delta Key Co (EU)\\nhttps://deltakeyco.com/products/x\\nOn the tracker: https://example.com/groupbuys.html?q=GMK%20CYL%20Liminal');
-assert.equal(closesText, 'Group buy 16 Nov 2026 to 22 Dec 2026\\nBase kit A$148 (€89)\\nEstimated closing times in Sydney:\\nKeebz N Cables (AU): end of Tue 22 Dec\\nDelta Key Co (EU): 10 am Wed 23 Dec\\nhttps://deltakeyco.com/products/x\\nOn the tracker: https://example.com/groupbuys.html?q=GMK%20CYL%20Liminal');
+assert.equal(opensText, 'Group buy 16 Nov 2026 to 22 Dec 2026\\nA$148 Base kit (€89)\\nWhere to buy: Keebz N Cables (AU)\\, Delta Key Co (EU)\\nhttps://deltakeyco.com/products/x\\nOn the tracker: https://example.com/groupbuys.html?q=GMK%20CYL%20Liminal');
+assert.equal(closesText, 'Group buy 16 Nov 2026 to 22 Dec 2026\\nA$148 Base kit (€89)\\nEstimated closing times in Sydney:\\nKeebz N Cables (AU): end of Tue 22 Dec\\nDelta Key Co (EU): 10 am Wed 23 Dec\\nhttps://deltakeyco.com/products/x\\nOn the tracker: https://example.com/groupbuys.html?q=GMK%20CYL%20Liminal');
 assert.ok(unfolded.includes('TRIGGER:-PT15H') && unfolded.includes('TRIGGER:PT9H'), 'reminders: 9 am the day before it closes, 9 am the day it opens');
 assert.ok(!/X-WR-CALNAME|REFRESH/.test(ics), 'one buy is a file to import, not a feed');
 assert.ok(/X-WR-CALNAME:Group buys\r\nREFRESH-INTERVAL;VALUE=DURATION:PT12H/.test(toICS([liminal], { name: 'Group buys', now: today })));

@@ -39,6 +39,7 @@ let checkedPrices = {}; // data/planner/board-prices.json: hand-checked complete
 
 const stabById = Object.fromEntries(stabs.map((s) => [s.id, s]));
 const usdAud = (amt) => toAud(amt, 'USD', swFx) ?? gbToAud(amt, 'USD', gbFx);
+const stabAud = (st, amt) => (st.cur === 'AUD' ? amt : toAud(amt, st.cur, swFx) ?? gbToAud(amt, st.cur, gbFx));
 const aud = (n) => (n == null ? '–' : `A$${n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
 const num = (v) => (v === '' || v == null ? null : Number(v));
 const fmtDay = (d) => new Date(`${d}T00:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
@@ -153,12 +154,15 @@ function lines(b) {
   const sheet = board ? checkedPrices[board.id] : null;
   if (board && sheet) {
     const k = sheet.kit;
+    const kitAud = gbToAud(k.price, k.currency, gbFx);
+    // another shop can be cheaper: its page doesn't price every choice, its kit still needs parts, or exchange rates moved
+    const beaten = (sheet.alsoAt ?? []).map((a) => gbToAud(a.price, a.currency, gbFx)).some((x) => x != null && x < kitAud);
     out.push({
       key: 'gb:kit', part: 'Kit', name: `${board.name}${sheet.prebuilt ? ' (built keyboard)' : ' kit'}`, url: k.url,
-      detail: [`cheapest ${(sheet.choices ?? []).some((c) => c.required && !c.included) ? 'kit' : 'complete kit'}, from ${k.shop}`, k.currency === 'AUD' ? null : `${k.currency} ${k.price}`,
+      detail: [`${beaten ? '' : 'cheapest '}${(sheet.choices ?? []).some((c) => c.required && !c.included) ? 'kit' : 'complete kit'}, from ${k.shop}`, k.currency === 'AUD' ? null : `${k.currency} ${k.price}`,
         `includes ${k.includes.join(', ')}`,
         ...(sheet.choices ?? []).filter((c) => c.included).map((c) => `${c.label}: ${(c.options[b.gb.pick[c.type] ?? 0] ?? c.options[0]).name}`), `price checked ${fmtDay(sheet.checked)}`].filter(Boolean).join('; '),
-      aud: gbToAud(k.price, k.currency, gbFx),
+      aud: kitAud,
     });
     for (const c of sheet.choices ?? []) {
       const pick = c.options[b.gb.pick[c.type] ?? 0] ?? c.options[0];
@@ -236,11 +240,12 @@ function lines(b) {
   } else {
     const s = switches.find((x) => x.id === b.sw.id);
     if (s) {
-      const packs = Math.ceil(need / s.pack);
+      const packs = s.pack ? Math.ceil(need / s.pack) : null;
       out.push({
         key: 'switches', part: 'Switches', name: s.name, url: s.url,
-        detail: `${packs} × ${s.pack}-pack at ${aud(s.packAud)} from ${s.shop} ${forKeys}`,
-        aud: s.packAud * packs,
+        detail: packs != null ? `${packs} × ${s.pack}-pack at ${aud(s.packAud)} from ${s.shop} ${forKeys}`
+          : `${aud(s.packAud)} a pack at ${s.shop}, which doesn't say how many switches that is`,
+        aud: packs != null ? s.packAud * packs : null, missing: packs == null,
       });
     } else {
       out.push({ key: 'switches', part: 'Switches', name: b.sw.id ? 'That switch is out of stock everywhere' : 'No switch chosen', detail: 'pick an in-stock switch', aud: null, missing: true });
@@ -252,8 +257,7 @@ function lines(b) {
   if (st) {
     let usd, buy;
     if (st.each) {
-      const count = n.twoU + 1;
-      usd = count * st.each.amt; buy = `${count} stabilisers`;
+      usd = n.twoU * st.each.amt + (st.each.spacebar ?? st.each.amt); buy = `${n.twoU + 1} stabilisers`;
     } else if (st.extra2u) {
       const extra = Math.max(0, Math.ceil((n.twoU - st.set.twoU) / st.extra2u.twoU));
       usd = st.set.amt + extra * st.extra2u.amt;
@@ -262,7 +266,7 @@ function lines(b) {
       const sets = Math.max(1, Math.ceil(n.twoU / st.set.twoU));
       usd = sets * st.set.amt; buy = `${sets} × ${st.set.label.split(' (')[0]}`;
     }
-    out.push({ key: 'stabs', part: 'Stabilisers', name: st.name, url: st.url, detail: `${buy} for ${sizesText}`, aud: usdAud(usd) });
+    out.push({ key: 'stabs', part: 'Stabilisers', name: st.name, url: st.url, detail: [`${buy} for ${sizesText}`, st.shop ? `from ${st.shop}` : null, st.soldOut ? 'sold out when checked' : null].filter(Boolean).join('; '), aud: Math.round(stabAud(st, usd) * 100) / 100 });
   } else {
     out.push({ key: 'stabs', part: 'Stabilisers', name: b.stab.name || 'Stabilisers', detail: `for ${sizesText}`, aud: b.stab.amt, missing: b.stab.amt == null });
   }
@@ -390,7 +394,7 @@ function renderSwitch(b) {
     const t = s.tier?.label ?? 'Bottom-out force unknown';
     if (t !== tier) { tier = t; group = el('optgroup', { label: t }); opts.push(group); }
     group.append(el('option', { value: s.id, selected: s.id === b.sw.id },
-      `${s.force ? `${s.force} g · ` : ''}${s.name} · ${aud(s.packAud / s.pack)} each at ${s.shop}`));
+      `${s.force ? `${s.force} g · ` : ''}${s.name} · ${s.pack ? `${aud(s.packAud / s.pack)} each` : `${aud(s.packAud)} a pack`} at ${s.shop}`));
   }
   opts.push(el('option', { value: 'custom', selected: b.sw.id === 'custom' }, 'Other switch (enter name and price)'));
   sel.replaceChildren(...opts);
@@ -437,7 +441,7 @@ function renderStab(b) {
   }
   const st = stabById[b.stab.id];
   $('stabHint').replaceChildren(...(st ? [el('a', { href: st.url, target: '_blank', rel: 'noopener' }, `${st.name}: ${
-    st.each ? `${aud(usdAud(st.each.amt))} ${st.each.label}` : `${aud(usdAud(st.set.amt))} a ${st.set.label}${st.extra2u ? `, ${aud(usdAud(st.extra2u.amt))} a ${st.extra2u.label}` : ''}`}`), '.'] : []));
+    st.each ? `${aud(stabAud(st, st.each.amt))} ${st.each.label}` : `${aud(stabAud(st, st.set.amt))} a ${st.set.label}${st.extra2u ? `, ${aud(stabAud(st, st.extra2u.amt))} a ${st.extra2u.label}` : ''}`}`), st.shop ? ` at ${st.shop}.` : '.', ...(st.stock ? [' ', st.stock] : [])] : []));
 }
 
 function renderExtras(b) {
@@ -574,7 +578,7 @@ async function main() {
         return {
           id: g.id, name: g.name, specs: g.specs, rating: g.rating, url: g.cheapest.url, force,
           tier: force ? tiersFor({ bottomOutForce: `${force}g` })[0] : null,
-          pack: g.cheapest.pack || 1, packAud: toAud(g.cheapest.price, g.cheapest.currency, swData.fx),
+          pack: g.cheapest.pack, packAud: toAud(g.cheapest.price, g.cheapest.currency, swData.fx),
           shop: shopNames[g.cheapest.shop] ?? g.cheapest.shop,
         };
       })
@@ -594,7 +598,7 @@ async function main() {
   load();
   const rate = swFx?.rates?.USD ?? (gbFx?.perAUD?.USD ? 1 / gbFx.perAUD.USD : null);
   $('fxNote').textContent = rate
-    ? `All prices are in AUD. US dollar prices are converted at 1 USD = ${rate.toFixed(4)} AUD (European Central Bank), so a card charge will differ slightly. Shipping and GST are not included unless you add them under Extras.`
+    ? `All prices are in AUD. US dollar prices are converted at 1 USD = ${rate.toFixed(4)} AUD (European Central Bank), so a card charge will differ slightly. Shipping, and any GST an overseas shop adds, aren't included unless you add them under Extras.`
     : 'All prices are in AUD.';
   wire();
   renderAll();

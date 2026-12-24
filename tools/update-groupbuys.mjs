@@ -4,6 +4,8 @@
 //     and the organiser's latest update;
 //   - Communikeys (communikeys.xyz): its group buys once they open;
 //   - Alexotos' tracker data, KeyAtlas' group buy list, GMK's own shop and the vendors' Shopify stores;
+//   - the page each listed buy links to at any other shop, for what that shop charges Australians;
+//   - boards' complete prices checked by hand for the build planner (data/planner/board-prices.json);
 //   - AUD exchange rates (European Central Bank, via frankfurter.dev);
 // and writes the calendar files groupbuys.html links to (src/groupbuys-calendar.js):
 // data/groupbuys/groupbuys.ics, a feed of every listed buy's opening and closing day, and one
@@ -19,17 +21,19 @@
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseTitle, parseDates, parseKits, statusHint, viewerSetFor, layoutOf, inScope, matchKey, cleanName, currencyOf, onTracker } from '../src/groupbuys-lib.js';
+import { parseTitle, parseDates, parseKits, statusHint, viewerSetFor, layoutOf, inScope, matchKey, cleanName, currencyOf, isBaseKit, toAUD, statusNow, onTracker } from '../src/groupbuys-lib.js';
 import { toICS, calendarFiles } from '../src/groupbuys-calendar.js';
+import { inAustralia, feedCurrency } from './shopify.mjs';
 
 const OUT = fileURLToPath(new URL('../data/groupbuys/groupbuys.json', import.meta.url));
 const FEED = fileURLToPath(new URL('../data/groupbuys/groupbuys.ics', import.meta.url));
 const CAL_DIR = fileURLToPath(new URL('../data/groupbuys/calendar/', import.meta.url));
+const CHECKED = fileURLToPath(new URL('../data/planner/board-prices.json', import.meta.url));
 const SITE = 'https://jamesacocking-cyber.github.io/mkplanner/'; // the published site, for links in calendar entries
 const GH = 'https://geekhack.org/index.php';
 const BOARD = 70;
 const MAX_TOPICS = 40;
-const UA = 'mkplanner-groupbuy-tracker (personal, once a day)';
+const UA = 'groupbuy-tracker (personal, once a day)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url, accept = 'text/html') {
@@ -206,7 +210,8 @@ export const ckProfile = (tag) => { const t = String(tag ?? ''); return /MTNU/i.
 // one (matchKey), or under a card of its own.
 
 // Shops James named (2026-12-19) that run Shopify, so /products.json lists what they sell.
-// Prices are in the shop's own currency (checked with each shop's /meta.json).
+// currency: the shop's own (from its /meta.json). The feeds are read as Australia sees them, and some shops have
+// Australian prices of their own, so each listing is saved with the currency the shop gave.
 export const SHOPS = [
   { id: 'knc', name: 'Keebz N Cables', url: 'https://keebzncables.com', region: 'AU', currency: 'AUD' },
   { id: 'switchkeys', name: 'SwitchKeys', url: 'https://switchkeys.com.au', region: 'AU', currency: 'AUD' },
@@ -245,11 +250,14 @@ export const UNREADABLE = [
 ];
 
 const GBISH = /group[\s-]?buy|\[gb\]|\(gb\)|\bgb\b|pre-?orders?|preorder/i;
-// "$169 grand base", "€89 base", "From $45", "C$155" → { price, currency }
+// "$169 grand base", "€89 base", "From $45", "C$155", "HK$2,110.00" → { price, currency }
 export function parseMoney(text) {
-  const m = String(text ?? '').match(/((?:US|A|AU|C|CA|S)?\$|€|£|¥)\s*(\d{1,4}(?:[.,]\d{1,2})?)|(\d{1,4}(?:[.,]\d{1,2})?)\s*(€|USD|EUR|AUD|SGD|CAD)/i);
-  if (!m) return null;
-  return { price: Number((m[2] ?? m[3]).replace(',', '.')), currency: currencyOf(m[1] ?? m[4]) ?? 'USD' };
+  const m = String(text ?? '').match(/((?:\b[a-z]{1,3})?\$|[€£¥₩])\s*(\d[\d.,]*)|(\d[\d.,]*)\s*(€|USD|EUR|GBP|AUD|SGD|CAD|HKD)/i);
+  const currency = m && currencyOf(m[1] ?? m[4]);
+  if (!currency) return null;
+  // one or two digits after the last dot or comma are cents; any other separator groups thousands
+  const [, whole, cents = '0'] = (m[2] ?? m[3]).replace(/[.,]+$/, '').match(/^(.*?)(?:[.,](\d{1,2}))?$/);
+  return { price: Number(`${whole.replace(/[.,]/g, '')}.${cents}`), currency };
 }
 const day = (d) => (d ? String(d).replace(/^\$D/, '').slice(0, 10) : null);
 // Some trackers get years wrong ("30 Nov - 20 Dec" saved as ending 2023): drop an end that's
@@ -295,11 +303,22 @@ export function boardOfParts(title) {
 const PARTS_PRODUCT = /\b(?:parts?|plates?|pcbs?|components)\b/i;
 const tidy = (t) => cleanName(t).replace(/\s*\[[^\]]*\]\s*/g, ' ').replace(/\s+/g, ' ').trim();
 
-// Rows for a keyboard kit product: the kit at its cheapest, plus each plate or PCB choice it offers.
-function kitParts(p, shop, prices) {
-  const base = Math.min(...prices);
+// What a product costs: a keycap set's base kit (base: true), as its add-on kits cost less, or a board's cheapest
+// version. A mouse pad, a $2 pack of screws or a "case only" sold on a board's page isn't the board.
+export function productPrice(p, category) {
+  const priced = (p.variants ?? []).map((v) => ({ title: v.title, price: Number(v.price) })).filter((v) => v.price > 0);
+  const base = category === 'keycaps' && (priced.find((v) => isBaseKit(v.title)) ?? (priced.length === 1 && priced[0]));
+  if (base) return { price: base.price, base: true };
+  const kits = category === 'keyboards' ? priced.filter((v) => partType(v.title) === 'kit') : [];
+  const whole = kits.filter((v) => !/\bonly\b/i.test(v.title));
+  const prices = [whole, kits, priced].find((x) => x.length)?.map((v) => v.price) ?? [];
+  return { price: prices.length ? Math.min(...prices.filter((n) => n >= 0.2 * Math.max(...prices))) : null };
+}
+
+// Rows for a keyboard kit product: the kit at its price, plus each plate or PCB choice it offers.
+function kitParts(p, shop, price) {
   const row = { shop: shop.name, region: shop.region, url: `${shop.url}/products/${p.handle}`, currency: shop.currency };
-  const out = [{ type: 'kit', name: p.title.replace(/\s*[[(][^\])]*(?:pre-?order|group ?buy|gb)[^\])]*[\])]\s*/gi, ' ').trim(), price: base, available: (p.variants ?? []).some((v) => v.available), ...row }];
+  const out = [{ type: 'kit', name: p.title.replace(/\s*[[(][^\])]*(?:pre-?order|group ?buy|gb)[^\])]*[\])]\s*/gi, ' ').trim(), price, available: (p.variants ?? []).some((v) => v.available !== false), ...row }];
   (p.options ?? []).forEach((o, n) => {
     const type = /plate/i.test(o.name) && !/pcb/i.test(o.name) ? 'plate' : /pcb/i.test(o.name) && !/plate/i.test(o.name) ? 'pcb' : null;
     if (!type) return;
@@ -354,18 +373,16 @@ export function shopRecords(shop, products, now = new Date()) {
     const dates = saneDates(post.start, post.end);
     // A sold-out listing only matters while its group buy is recent.
     if (!available && !(dates.end && now - new Date(dates.end) < 30 * 864e5)) continue;
-    let prices = (p.variants ?? []).map((v) => Number(v.price)).filter((n) => n > 0);
-    // a board's $2 variant is an add-on (screws, a sample), not the board
-    if (d.category === 'keyboards') prices = prices.filter((n) => n >= 0.2 * Math.max(...prices));
+    const { price, base } = productPrice(p, d.category);
     out.push({
       source: `shop:${shop.id}`, ...d, title: p.title,
-      ...(d.category === 'keyboards' && prices.length ? { parts: kitParts(p, shop, prices) } : {}),
+      ...(d.category === 'keyboards' && price ? { parts: kitParts(p, shop, price) } : {}),
       kind: shopKind(p.title, tags),
       status: available ? 'live' : 'closed',
       ...dates, eta: post.eta, image: p.images?.[0]?.src ?? null,
       postedAt: day(p.published_at),
       listing: { shop: shop.name, region: shop.region, url: `${shop.url}/products/${p.handle}`,
-        price: prices.length ? Math.min(...prices) : null, currency: shop.currency, available },
+        price, currency: shop.currency, base, end: dates.end, available, read: 'feed' },
     });
   }
   return out;
@@ -464,8 +481,10 @@ export function gmkRecord(product, html, now = new Date()) {
 }
 
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const shopKey = (name) => slug(name).replace(/-?(keyboards?|works|industries|store|studio)$/, '');
+const shopKey = (name) => slug(name).replace(/-/g, '').replace(/(keyboards?|works|industries|store|studio)$/, '');
 const sameShop = (a, b) => shopKey(a) === shopKey(b);
+// A closing date in a shop's description counts when it's near the buy's own: some are for another round or year.
+const nearEnd = (end, item) => (end && item.end && Math.abs(new Date(end) - new Date(item.end)) / 864e5 <= 45 ? end : null);
 
 // Files every record under its card. readSources: the sources that answered this run; a card keeps
 // the listings of a source that didn't, so one bad day doesn't strip its shops.
@@ -525,10 +544,12 @@ export function mergeRecords(items, records, readSources, now = new Date()) {
     if (item.source !== 'geekhack' && r.status && (item.status === 'unknown' || (r.source === 'alexotos' && r.status !== 'closed'))) item.status = r.status;
     item.sources = [...new Set([...(item.sources ?? [item.source]), r.source])];
     const list = fresh.get(item.id) ?? [];
-    for (const l of [...(r.listings ?? []), r.listing].filter(Boolean)) {
+    for (const l of [...(r.listings ?? []), r.listing && { ...r.listing, end: nearEnd(r.listing.end, item) }].filter(Boolean)) {
       const same = list.find((x) => sameShop(x.shop, l.shop));
-      if (!same) list.push({ ...l, source: r.source });
-      else for (const k of ['url', 'price', 'currency', 'region', 'end', 'available']) if (same[k] == null && l[k] != null) same[k] = l[k];
+      if (!same) { list.push({ ...l, source: r.source }); continue; }
+      // what a shop itself charges Australians beats a tracker's copy of its price
+      if (l.read && l.price && !same.read) Object.assign(same, { price: l.price, currency: l.currency, base: l.base });
+      for (const k of ['url', 'price', 'currency', 'region', 'end', 'available', 'read']) if (same[k] == null && l[k] != null) same[k] = l[k];
     }
     fresh.set(item.id, list);
     if (r.parts?.length && item.category === 'keyboards') addParts(item, r.parts, r.source);
@@ -550,6 +571,86 @@ export function mergeRecords(items, records, readSources, now = new Date()) {
     if (merged.length) item.listings = merged; else delete item.listings;
   }
   return items;
+}
+
+// ---------- what boards and sets really cost ----------
+
+// Trackers give the price Americans or Europeans see, often for a set's cheapest add-on, and sometimes in the wrong
+// currency. So the page a listed buy links to at a shop whose feed hasn't given its price is asked what it charges
+// Australians, and when it closes. A page that can't be read keeps what it last gave. listing.read says where a
+// shop's own price came from: 'feed' or 'page'.
+export async function readShopPages(items, previous, fetchText, pause = 1000) {
+  const before = new Map(previous.map((i) => [i.id, i]));
+  for (const item of items) {
+    const listings = [];
+    const parts = [];
+    for (const l of item.listings ?? []) {
+      if (l.source === 'checked') continue; // withChecked() adds these again
+      const [, shop, handle] = (l.read !== 'feed' && l.url?.match(/^(https:\/\/[^/]+)\/(?:.*\/)?products\/([^/?#]+)/)) || [];
+      if (!handle) { listings.push(l); continue; }
+      try {
+        const { product } = JSON.parse(await fetchText(inAustralia(`${shop}/products/${handle}.json`), 'application/json'));
+        if (describe(product.title).category === 'parts') throw new Error(`"${product.title}" is only parts`);
+        const { price, base } = productPrice(product, item.category);
+        const currency = product.variants[0]?.price_currency;
+        if (price && !currency) throw new Error('its price has no currency');
+        const post = parseFirstPost(htmlToText(product.body_html), new Date(product.published_at));
+        listings.push({ ...l, ...(price && { price, currency, base }), end: l.end ?? nearEnd(saneDates(post.start, post.end).end, item), read: 'page' });
+        if (price && item.category === 'keyboards') parts.push(...kitParts(product, { name: l.shop, region: l.region, url: shop, currency }, price));
+      } catch (e) {
+        console.warn(`  ${item.name} at ${l.shop}: ${e.message}`);
+        const old = before.get(item.id);
+        const was = old?.listings?.find((x) => x.read && x.url === l.url);
+        listings.push(was ? { ...l, price: was.price, currency: was.currency, base: was.base, end: l.end ?? was.end, read: 'page' } : l);
+        parts.push(...(old?.parts ?? []).filter((x) => x.source === 'page' && x.shop === l.shop));
+      }
+      await sleep(pause);
+    }
+    if (item.listings) item.listings = listings;
+    if (parts.length) item.parts = [...(item.parts ?? []), ...parts.map((x) => ({ ...x, source: 'page' }))];
+  }
+}
+
+// The least a hand-checked board can cost: the cheapest shop's complete kit, or the kit plus the cheapest of each part
+// it needs but leaves out.
+function checkedPrice({ kit, alsoAt = [], choices = [], prebuilt }, fx) {
+  const aud = (price, currency = kit.currency) => (price == null ? null : toAUD(price, currency, fx)) ?? Infinity;
+  const at = ({ price, currency, shop, url }) => ({ price, currency, shop, url });
+  const apart = choices.filter((c) => c.required && !c.included);
+  if (prebuilt || !apart.length) {
+    const best = alsoAt.reduce((a, b) => (aud(b.price, b.currency) < aud(a.price, a.currency) ? b : a), kit);
+    return { ...at(best), ...(prebuilt && { built: true }) };
+  }
+  const out = at(kit);
+  const parts = apart.map((c) => (/^[A-Z]+$/.test(c.label) ? c.label : c.label.toLowerCase()));
+  const total = apart.reduce((sum, c) => sum + Math.min(...c.options.map((o) => aud(o.price, o.currency))), aud(kit.price));
+  const cents = (n) => Math.round(n * 100) / 100;
+  return Number.isFinite(total) ? { ...out, price: cents(total), currency: 'AUD', kit: cents(aud(kit.price)), parts } : { ...out, parts };
+}
+
+// A board's hand-checked price goes on its card, and the shops checked join its listings. Against that, or against
+// the middle one of at least three shops' prices, a shop charging much less is marked part: true (Swagkeys' US$92
+// Ko-Onibi is its top case alone), and a stand-in price is dropped (Delta Key Co's is €18 until you pick a colour).
+export function withChecked(item, sheet, fx) {
+  if (item.category !== 'keyboards') return item;
+  const { checked, ...out } = item;
+  const aud = (x) => toAUD(x.price, x.currency, fx);
+  let listings = (item.listings ?? []).filter((l) => l.source !== 'checked');
+  const prices = listings.map(aud).filter(Boolean).sort((a, b) => a - b);
+  const whole = sheet ? aud(sheet.kit) : prices.length >= 3 ? prices[Math.floor(prices.length / 2)] : null;
+  listings = listings.map(({ part, ...l }) => {
+    const share = whole && l.price && aud(l) ? aud(l) / whole : 1;
+    return share < 0.2 ? { ...l, price: null } : share < (sheet ? 0.85 : 0.5) ? { ...l, part: true } : l;
+  });
+  if (sheet) {
+    out.checked = checkedPrice(sheet, fx);
+    for (const { shop, region = null, url, price, currency } of [sheet.kit, ...(sheet.alsoAt ?? [])]) {
+      const at = listings.findIndex((l) => sameShop(l.shop, shop));
+      if (at < 0) listings.push({ shop, region, url, price, currency, source: 'checked' });
+      else if (!listings[at].price || listings[at].part) { const { part, ...l } = listings[at]; listings[at] = { ...l, url, price, currency }; }
+    }
+  }
+  return listings.length ? { ...out, listings } : out;
 }
 
 // ---------- merging ----------
@@ -638,10 +739,10 @@ export function mergeTopic(prev, page, feedInfo, now = new Date()) {
 
 async function fetchFx(prev) {
   try {
-    const j = JSON.parse(await get('https://api.frankfurter.dev/v1/latest?base=AUD&symbols=USD,EUR,GBP,CAD,SGD,CNY,KRW,JPY', 'application/json'));
+    const j = JSON.parse(await get('https://api.frankfurter.dev/v1/latest?base=AUD', 'application/json'));
     if (j.rates?.USD) {
       // keep yesterday's rates unless the US dollar moved by more than 0.5%, so the file doesn't change every day
-      if (prev?.perAUD?.USD && Math.abs(j.rates.USD / prev.perAUD.USD - 1) < 0.005) return prev;
+      if (prev && Object.keys(j.rates).every((c) => prev.perAUD[c]) && Math.abs(j.rates.USD / prev.perAUD.USD - 1) < 0.005) return prev;
       return { perAUD: j.rates, date: j.date, source: 'European Central Bank via frankfurter.dev' };
     }
   } catch (e) { console.warn(`  fx: ${e.message}`); }
@@ -678,6 +779,8 @@ async function main() {
   try { previous = JSON.parse(await readFile(OUT, 'utf8')); } catch { /* first run */ }
   let sets = null;
   try { sets = (await import('../data/sets/gmk.js')).gmkSets; } catch { /* viewer data missing */ }
+  let checked = {};
+  try { checked = JSON.parse(await readFile(CHECKED, 'utf8')); } catch (e) { console.warn(`  checked prices: ${e.message}`); }
   const items = new Map((previous?.items ?? []).map((i) => [i.id, i]));
   let fx = previous?.fx ?? null;
   let pendingRecords = null;
@@ -759,10 +862,13 @@ async function main() {
       try {
         const products = new Map();
         for (const path of shop.feeds ?? ['/products.json?limit=250']) {
-          for (const p of JSON.parse(await get(`${shop.url}${path}`, 'application/json')).products ?? []) products.set(p.id, p);
+          for (const p of JSON.parse(await get(inAustralia(`${shop.url}${path}`), 'application/json')).products ?? []) products.set(p.id, p);
           await sleep(800);
         }
-        take(`shop:${shop.id}`, shopRecords(shop, [...products.values()], now));
+        const list = [...products.values()];
+        const currency = await feedCurrency(shop, list, get);
+        await sleep(800);
+        take(`shop:${shop.id}`, shopRecords({ ...shop, currency }, list, now));
       } catch (e) { console.warn(`  ${shop.name}: ${e.message}`); }
     }
     try {
@@ -786,8 +892,11 @@ async function main() {
   }
 
   let all = new Map([...items.values()].map((i) => enrich(i, sets)).map((i) => [i.id, i]));
-  if (pendingRecords) all = mergeRecords(all, pendingRecords, new Set(sourcesRead), now);
-  const list = fillRegions([...all.values()].map((i) => enrich(i, sets)).filter(inScope))
+  if (pendingRecords) {
+    all = mergeRecords(all, pendingRecords, new Set([...sourcesRead, 'page']), now);
+    await readShopPages([...all.values()].filter((i) => onTracker(i, now) && statusNow(i, now) !== 'ic'), previous?.items ?? [], get);
+  }
+  const list = fillRegions([...all.values()].map((i) => withChecked(enrich(i, sets), checked[i.id], fx)).filter(inScope))
     .sort((a, b) => String(b.lastPostAt ?? b.postedAt).localeCompare(String(a.lastPostAt ?? a.postedAt)));
   const cal = await writeCalendar(list, fx, now);
   const data = { checkedAt: now.toISOString(), fx, sourcesRead, unreadable: UNREADABLE.map(([name, why]) => ({ name, why })), items: list };

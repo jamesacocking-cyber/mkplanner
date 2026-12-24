@@ -547,7 +547,7 @@ function renderCost(r) {
   state.copyText = [`${sys().label} EC build: ${r.name}`, ...lines, `Total ${aud(total)} (AUD, before shipping)`].join('\n');
   const fx = data?.fx;
   $('costNote').textContent = data
-    ? `Prices from ${new Date(data.checkedAt).toLocaleString('en-AU', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}. ${state.auFirst ? 'Each part comes from the cheapest Australian shop that has it in stock, else the cheapest shop anywhere. ' : 'Each part comes from the cheapest shop that has it in stock. '}Shipping and GST not included.${fx?.date ? ` Rates of ${fx.date} (${fx.source}).` : ''}`
+    ? `Prices from ${new Date(data.checkedAt).toLocaleString('en-AU', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}. ${state.auFirst ? 'Each part comes from the cheapest Australian shop that has it in stock, else the cheapest shop anywhere. ' : 'Each part comes from the cheapest shop that has it in stock. '}Shipping isn't included, nor any GST an overseas shop adds.${fx?.date ? ` Rates of ${fx.date} (${fx.source}).` : ''}`
     : '';
 }
 

@@ -172,6 +172,7 @@ assert.equal(MP('1U Housings - 10PCS').brand, 'metapulse');
 const mpd = classify(P('MetaPulse Dome'), V('RS-55g-Version B / 70pcs'));
 assert.equal(mpd.weight, 'mp-rs-55b'); assert.equal(mpd.pack, 70);
 assert.equal(classify(P('MetaPulse Dome'), V('BS-40g / 23pcs')).weight, 'mp-bs-40');
+assert.equal(classify(P('MetaPulse Domes Pack Pre-Order'), V('70 Domes / RS / 25g')).pack, 70);
 assert.equal(classify(P('MetaPulse Bundle'), V('60-65% / MX / RS-30g')).kind, '6065');
 assert.equal(classify(P('EM60% / GH60 EC PCB V2', { metakeebs: true }), V('Only Main Board/No DB')).type, 'pcb');
 assert.equal(classify(P('DynaCap™ 1u Housings'), V('Bone')).brand, 'dynacap');

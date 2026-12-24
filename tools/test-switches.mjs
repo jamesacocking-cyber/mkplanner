@@ -1,8 +1,8 @@
 // Checks the tactile switch curation against saved samples of the shops' data.
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { merge, isTactileSwitch, parseVideos, parseRating, parseBlogFeed, matchWriteup, fromShopify, fromMilktooth, parseStock, packOf, cleanName, fromOldFile, SHOPS } from './update-tactile-switches.mjs';
-import { groupSwitches, groupKey, toAud, isNewGroup } from '../src/switch-groups.js';
+import { merge, isTactileSwitch, parseVideos, parseRating, parseBlogFeed, matchWriteup, fromShopify, fromMilktooth, parseStock, packOf, pagePack, cleanName, fromOldFile, SHOPS } from './update-tactile-switches.mjs';
+import { groupSwitches, groupKey, toAud, perSwitchAud, isNewGroup } from '../src/switch-groups.js';
 import { tiersFor, forces } from '../src/weights.js';
 
 const { products } = JSON.parse(await readFile(new URL('./fixtures/unikeys-products.json', import.meta.url), 'utf8'));
@@ -157,6 +157,27 @@ assert.equal(packOf('C³ x TKC Kiwi Switches x10'), 10);
 assert.equal(cleanName('Tecsee Purple Panda Switches (x10)'), 'Tecsee Purple Panda');
 assert.equal(cleanName('Gateron Baby Kangaroo Switches (X10)'), 'Gateron Baby Kangaroo');
 assert.equal(packOf('2024'), null);
+// the wordings that were missed, which made a pack of 10 look like one switch
+assert.equal(packOf('CHERRY MX Falcon Tactile Switch (10PCS） '), 10, 'a full-width bracket');
+assert.equal(cleanName('CHERRY MX Falcon Tactile Switch (10PCS） '), 'CHERRY MX Falcon');
+assert.equal(packOf('Switches are sold in packs of 10.'), 10);
+assert.equal(packOf('These switches come in packs of 35'), 35);
+assert.equal(packOf('Quantity 1 = 10 switches.'), 10);
+assert.equal(packOf('1 = 10 switches'), 10);
+assert.equal(packOf('Orders of 80 switches or more come with a novelty cup'), null);
+const kachang = fromShopify(shop.knc, { id: 15, title: 'Ice Kachang V2 Tactile Switches (Hand Lubed or Unlubed)', vendor: '', handle: 'kachang', body_html: '',
+  options: [{ name: 'Lube' }, { name: 'Number of Switches' }],
+  variants: [{ title: 'Lubed / 10', option1: 'Lubed', option2: '10', price: '5.50', available: true }, { title: 'Unlubed / 10', option1: 'Unlubed', option2: '10', price: '4.50', available: true }] });
+assert.deepEqual([kachang.price, kachang.pack], [4.5, 10], 'a pack size among the options');
+const byWeight = fromShopify(shop.knc, { id: 16, title: 'Some Tactile Switches', vendor: '', handle: 'w', body_html: '', options: [{ name: 'Spring weight' }],
+  variants: [{ title: '62', option1: '62', price: '5.00', available: true }] });
+assert.equal(byWeight.pack, null, "a spring weight isn't a pack size");
+// Ktechs says it only on the product page, beside the quantity box
+assert.equal(pagePack('<div class="qty"><span>1 Qty = </span><b>33</b> switches</div><section>You may also like</section><p>Sold in packs of 10</p>'), 33);
+assert.equal(pagePack('<p>Switches are sold in packs, and the price shown is for the whole pack.</p><h2>Related products</h2><p>Falcon (10PCS)</p>'), null);
+// a sampler that only its description gives away
+assert.equal(isTactileSwitch({ title: 'KnC Exclusives 3rd Edition', product_type: 'Keyboard Switches', tags: ['Tactile'], body_html: '<p>With so many sample packs out there, we do one too.</p>' }), false);
+assert.equal(isTactileSwitch({ title: 'Matcha Tactile Switches', product_type: 'Keyboard Switches', tags: [], body_html: '<p>Try our sample pack first.</p>' }), true);
 assert.equal(cleanName('Gateron Type R Tactile Switches'), 'Gateron Type R');
 assert.equal(cleanName('GATERON G Pro 3.0 Brown Tactile Switch Edition'), 'GATERON G Pro 3.0 Brown');
 assert.equal(cleanName('Durock Medium Tactile Tactile Switch'), 'Durock Medium Tactile');
@@ -181,6 +202,8 @@ const frowStock = s3.data.items[0];
 assert.deepEqual(frowStock.stock, { level: 'low', qty: 8 });
 assert.deepEqual(frowStock.stockLog, [{ at: '2026-12-18T00', level: 'in', qty: 40 }, { at: '2026-12-18T06', level: 'low', qty: 8 }], 'only changes are logged');
 assert.equal(s3.data.shops.knc.seededOn, '2026-12-18');
+const noPack = { ...fromShopify(shop.knc, knc[1]), pack: null };
+assert.equal(merge(s3.data, { knc: { items: [noPack], listed: new Set(['knc:11']) } }, new Date('2026-12-18T09:00:00Z')).data.items[0].pack, 70, "a pack size stays known when a product page can't be read");
 assert.equal(s3.data.shops.knc.currency, 'AUD');
 
 // Milktooth product pages (JSON-LD where there is one, the spec sheet otherwise)
@@ -244,6 +267,15 @@ assert.deepEqual(bell.rating, { value: 4.25, count: 4, shops: 2 });
 assert.equal(bell.cheapest.shop, 'knc', 'in stock beats cheaper but sold out');
 assert.equal(bell.listedAt, '2026-12-10T00:00:00Z');
 assert.ok(isNewGroup(bell, new Date('2026-12-18').getTime()));
+// a listing that doesn't say how many switches it holds has no price per switch, and comes last
+const lotus = [
+  { id: 'ktechs:3', shop: 'ktechs', name: 'Haimu Lotus', vendor: 'Haimu', price: 0.5, currency: 'SGD', pack: null, available: true, specs: {}, videos: [] },
+  { id: 'milktooth:3', shop: 'milktooth', name: 'Haimu Lotus', vendor: 'Haimu', price: 9, currency: 'USD', pack: 10, available: true, specs: {}, videos: [] },
+];
+assert.equal(perSwitchAud(lotus[0], fx), null);
+assert.equal(perSwitchAud(lotus[1], fx), 1.35);
+assert.equal(groupSwitches({ fx, shops, items: lotus })[0].cheapest.shop, 'milktooth');
+assert.equal(groupSwitches({ fx, shops, items: lotus.slice(0, 1) })[0].cheapest.shop, 'ktechs', 'still shown when no other shop has it');
 assert.ok(!isNewGroup(grouped.find((g) => g.key !== 'bluebell'), new Date('2026-12-18').getTime()), "a shop's first check isn't news");
 
 // the old UniKeys-only file carries over

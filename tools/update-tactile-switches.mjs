@@ -22,12 +22,14 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inAustralia, feedCurrency } from './shopify.mjs';
 
 const OUT = fileURLToPath(new URL('../data/switches/tactile.json', import.meta.url));
 const OLD = fileURLToPath(new URL('../data/switches/unikeys-tactile.json', import.meta.url));
-const UA = 'mkplanner-switch-tracker (personal, every few hours)';
+const UA = 'switch-tracker (personal, every few hours)';
 
-// Shopify product prices are in the shop's own currency, whoever asks.
+// currency: the shop's own. The Shopify shops are read as Australia sees them, and some have Australian prices of
+// their own (UniKeys), so each listing is saved with the currency the shop gave.
 export const SHOPS = [
   { id: 'unikeys', name: 'UniKeys', url: 'https://unikeyboards.com', country: 'US', currency: 'USD', kind: 'shopify',
     feeds: ['/collections/tactile-switches', '/collections/keyboard-switches'], blog: '/blogs/unikeys-switch-reviews.atom' },
@@ -57,7 +59,7 @@ async function get(url, accept = 'text/html') {
 async function shopifyFeed(shop, path) {
   const products = [];
   for (let page = 1; page <= 40; page++) {
-    const { products: batch } = JSON.parse(await get(`${shop.url}${path}/products.json?limit=250&page=${page}`, 'application/json'));
+    const { products: batch } = JSON.parse(await get(inAustralia(`${shop.url}${path}/products.json?limit=250&page=${page}`), 'application/json'));
     if (!batch?.length) break;
     products.push(...batch);
     if (batch.length < 250) break;
@@ -96,6 +98,8 @@ export function isTactileSwitch(p) {
   if (/\b(tester|puller|opener|lube|film|spring(s)? only|keycap|sample pack|sampler|bundles?|mystery|slider|stem(s)? only|kit|housings?|deconstructed)\b/i.test(p.title)) return false;
   // magnetic (Hall effect) and low-profile switches don't fit an MX board
   if (notForMx(p.title)) return false;
+  // a sampler whose title doesn't say so ("KnC Exclusives 3rd Edition"), only its description
+  if (!/switch|tactile/i.test(p.title) && /\bsample packs?\b/i.test(p.body_html ?? '')) return false;
   if (/tactile/i.test(p.title)) return true;
   // fall back to the shop's own tags when the title doesn't say
   if (/linear|clicky|silent linear|hall effect|magnetic/i.test(p.title)) return false;
@@ -215,8 +219,11 @@ export function overview(p, specs, rest) {
 }
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+// Full-width punctuation as ordinary characters: "(10PCS）" → "(10PCS)".
+const plainWidth = (s) => s.replace(/[\uff01-\uff5e]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+
 export function cleanName(title) {
-  return title
+  return plainWidth(title)
     .replace(/^\s*\[[^\]]*\]\s*/, '') // "[Pre-order] …"
     .replace(/\s*\((\d+)\s*pcs\)/i, '')
     .replace(/\s*\(?\bx\s?\d{1,3}\)?\s*$/i, '') // SwitchKeys' "(x10)"
@@ -229,18 +236,34 @@ export function cleanName(title) {
     .trim();
 }
 
-// Switches per pack, from the title ("(10PCS)"), a variant ("35", "x10", "70 pcs") or the
-// description ("1 quantity = 10 switches", "10 switches per order", "pack of 10").
-export function packOf(text = '') {
-  const m = text.match(/\((\d+)\s*pcs\)/i)
-    ?? text.match(/\(\s*x\s?(\d{1,3})\s*\)/i)
-    ?? text.match(/\bx(\d{1,3})\s*$/i)
-    ?? text.match(/^\s*(?:x\s*)?(\d{1,3})\s*(?:x|pcs|pieces|switch(?:es)?)?\s*$/i)
-    ?? text.match(/\b(\d{1,3})\s*(?:pcs|pieces|switch(?:es)?)\s*(?:per|\/|a|in (?:a|each|one))\s*(?:pack|order|bag|unit|quantity)/i)
-    ?? text.match(/1\s*(?:quantity|qty|unit|pack)\s*=\s*(\d{1,3})\s*(?:switch|pcs|pieces)/i)
-    ?? text.match(/\b(?:pack|bag|set) of (\d{1,3})\b/i);
-  const n = m ? Number(m[1]) : null;
-  return n && n >= 2 && n <= 200 ? n : null;
+// Switches per pack, as a title or variant has it ("(10PCS)", "(x10)", "35", "70 pcs") …
+const PACK_NAMED = [
+  /\((\d+)\s*pcs\)/i,
+  /\(\s*x\s?(\d{1,3})\s*\)/i,
+  /\bx(\d{1,3})\s*$/i,
+  /^\s*(?:x\s*)?(\d{1,3})\s*(?:x|pcs|pieces|switch(?:es)?)?\s*$/i,
+];
+// … and as a description or product page says it ("10 switches per order", "1 Qty = 10 switches", "1 = 10 switches",
+// "sold in packs of 10").
+const PACK_SAID = [
+  /\b(\d{1,3})\s*(?:pcs|pieces|switch(?:es)?)\s*(?:per|\/|a|in (?:a|each|one))\s*(?:pack|order|bag|unit|quantity)/i,
+  /\b1\s*(?:quantity|qty|unit|pack)?\s*=\s*(\d{1,3})\s*(?:switch|pcs|pieces)/i,
+  /\b(?:packs?|bags?|sets?) of (\d{1,3})\b/i,
+];
+export function packOf(text = '', patterns = [...PACK_NAMED, ...PACK_SAID]) {
+  text = plainWidth(text);
+  for (const re of patterns) {
+    const n = Number(text.match(re)?.[1]);
+    if (n >= 2 && n <= 200) return n;
+  }
+  return null;
+}
+
+// A variant's own pack size: its title ("35"), or one of its options ("Unlubed / 10").
+function variantPack(p, v) {
+  if (v.option1 == null) return packOf(v.title);
+  const options = [v.option1, v.option2, v.option3].filter((o, k) => o && !/weight|force|spring/i.test(p.options?.[k]?.name ?? ''));
+  return options.map((o) => packOf(o)).find(Boolean) ?? null;
 }
 
 const isForce = (s) => /^\s*\d{2,3}(\.\d)?\s*g(f)?\s*$/i.test(s);
@@ -258,7 +281,7 @@ export function fromShopify(shop, p) {
   for (const v of variants) {
     const price = Number(v.price);
     if (!Number.isFinite(price) || price <= 0) continue;
-    const pack = packOf(v.title) ?? bodyPack;
+    const pack = variantPack(p, v) ?? bodyPack;
     const each = price / (pack ?? 1);
     if (!best || (v.available && !best.available) || (v.available === best.available && each < best.each)) best = { price, pack, each, available: v.available };
   }
@@ -336,18 +359,27 @@ export function parseRating(html = '') {
   return null;
 }
 
+// A product page's own text. Header, footer and "you may also like" sections are left out, so
+// another product's stock or pack size isn't picked up.
+function pageText(html) {
+  let main = html.replace(/<(script|style|noscript|svg|header|footer|nav)\b[\s\S]*?<\/\1>/gi, ' ');
+  const cut = main.search(/you may also like|related products|recommended (for you|products)|recently viewed|customers also (bought|viewed)|pairs well with/i);
+  if (cut > 0) main = main.slice(0, cut);
+  return htmlToLines(main).join('\n');
+}
+
+// Switches per pack as a product page gives it: Ktechs puts "1 Qty = 10 switches" beside the
+// quantity box and nowhere in its catalogue.
+export const pagePack = (html = '') => packOf(pageText(html), PACK_SAID);
+
 // How much stock a product page admits to. Shops differ: some print "Only 4 left" or
 // "12 in stock", some put inventory_quantity in the page's product JSON, most only say
-// sold out or not. Header, footer and "you may also like" sections are left out so another
-// product's count isn't picked up.
+// sold out or not.
 export function parseStock(html = '') {
   const out = { qty: null, low: false, backorder: false };
   const inv = [...html.matchAll(/"inventory_quantity"\s*:\s*(-?\d+)/g)].map((m) => +m[1]);
   if (inv.length) out.qty = inv.reduce((s, n) => s + Math.max(0, n), 0);
-  let main = html.replace(/<(script|style|noscript|svg|header|footer|nav)\b[\s\S]*?<\/\1>/gi, ' ');
-  const cut = main.search(/you may also like|related products|recommended (for you|products)|recently viewed|customers also (bought|viewed)|pairs well with/i);
-  if (cut > 0) main = main.slice(0, cut);
-  const text = htmlToLines(main).join('\n');
+  const text = pageText(html);
   const m = text.match(/\b(?:only\s+)?(\d{1,5})\s+(?:items?\s+|units?\s+|pcs\s+|pieces\s+|packs?\s+|bags?\s+)?(?:left|remaining)\b/i)
     ?? text.match(/\b(\d{1,5})\s+(?:items?\s+|units?\s+|pcs\s+|packs?\s+)?(?:in stock|available)\b/i)
     ?? text.match(/\b(?:stock|inventory|quantity available)\s*[:：]\s*(\d{1,5})\b/i);
@@ -460,6 +492,7 @@ async function readPages(listings, extras) {
       extras.ratings.set(item.id, parseRating(html));
       extras.videos.set(item.id, parseVideos(html));
       extras.stock.set(item.id, parseStock(html));
+      item.pack ??= pagePack(html);
     } catch (e) { console.warn(`  page: ${e.message}`); }
     await sleep(300);
   }
@@ -472,13 +505,14 @@ async function readShopify(shop, previous, extras) {
     try { products.push(...await shopifyFeed(shop, f)); } catch (e) { lastError = e; console.warn(`  ${shop.name}: ${e.message}`); }
   }
   if (!products.length) throw lastError ?? new Error('empty catalogue');
+  const currency = await feedCurrency(shop, products, get);
   const seen = new Map();
-  for (const p of products) if (isTactileSwitch(p) && !seen.has(p.id)) seen.set(p.id, fromShopify(shop, p));
+  for (const p of products) if (isTactileSwitch(p) && !seen.has(p.id)) seen.set(p.id, fromShopify({ ...shop, currency }, p));
   const listings = [...seen.values()];
   const hadLive = (previous?.items ?? []).some((i) => i.shop === shop.id && !i.gone);
   if (!listings.length && hadLive) throw new Error('no tactile switches found: the shop layout may have changed');
   await readPages(listings, extras);
-  return { items: listings, listed: new Set(products.map((p) => `${shop.id}:${p.id}`)) };
+  return { items: listings, listed: new Set(products.map((p) => `${shop.id}:${p.id}`)), currency };
 }
 
 async function readMilktooth(shop, previous, extras) {
@@ -526,7 +560,7 @@ const stockLevel = (item, stock) => {
   return 'in';
 };
 
-// fresh: { [shopId]: { items, listed } | { error } } — a shop missing from fresh wasn't read.
+// fresh: { [shopId]: { items, listed, currency } | { error } } — a shop missing from fresh wasn't read.
 // extras: { ratings, videos, stock: Map<id, …>, posts, fx, skip }
 export function merge(previous, fresh, now = new Date(), extras = {}) {
   const today = now.toISOString().slice(0, 10);
@@ -547,7 +581,7 @@ export function merge(previous, fresh, now = new Date(), extras = {}) {
     const f = fresh[shop.id];
     const prevShop = prevItems.filter((i) => i.shop === shop.id);
     const was = previous?.shops?.[shop.id];
-    const info = { name: shop.name, url: shop.url, country: shop.country, currency: shop.currency };
+    const info = { name: shop.name, url: shop.url, country: shop.country, currency: f?.currency ?? was?.currency ?? shop.currency };
     if (!f || f.error) {
       // couldn't read the shop: keep what we had
       items.push(...prevShop);
@@ -572,7 +606,7 @@ export function merge(previous, fresh, now = new Date(), extras = {}) {
       const log = [...(old?.stockLog ?? [])];
       const lastLog = log[log.length - 1];
       if (!lastLog || lastLog.level !== stock.level || lastLog.qty !== stock.qty) log.push({ at: hour, ...stock });
-      items.push({ ...item, videos, pageVideos, rating, writeup, stock, stockLog: log.slice(-30),
+      items.push({ ...item, pack: item.pack ?? old?.pack ?? null, videos, pageVideos, rating, writeup, stock, stockLog: log.slice(-30),
         firstSeen: old?.firstSeen ?? today });
     }
     for (const old of prevShop) {

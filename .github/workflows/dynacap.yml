@@ -10,10 +10,10 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-2xk1gy]
-    paths: ['tools/update-dynacap.mjs', 'src/dynacap-lib.js', '.github/workflows/dynacap.yml']
+    paths: ['tools/update-dynacap.mjs', 'tools/shopify.mjs', 'src/dynacap-lib.js', '.github/workflows/dynacap.yml']
 
 concurrency:
-  group: dynacap
+  group: dynacap-${{ github.ref_name }} # each branch waits only for its own runs
   cancel-in-progress: false
 
 jobs:

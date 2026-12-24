@@ -1,17 +1,38 @@
 {
- "checkedAt": "2026-12-24T14:12:28.529Z",
+ "checkedAt": "2026-12-24T14:55:39.889Z",
  "fx": {
   "perAUD": {
-   "CAD": 0.93425,
-   "CNY": 4.3459,
-   "EUR": 0.60544,
-   "GBP": 0.50701,
-   "JPY": 104.77,
-   "KRW": 864.27,
-   "SGD": 0.84362,
-   "USD": 0.64824
+   "BRL": 3.6717,
+   "CAD": 0.93423,
+   "CHF": 0.56269,
+   "CNY": 4.3545,
+   "CZK": 14.8871,
+   "DKK": 4.548,
+   "EUR": 0.60838,
+   "GBP": 0.50903,
+   "HKD": 5.0913,
+   "HUF": 223.17,
+   "IDR": 11970,
+   "ILS": 2.1494,
+   "INR": 60.315,
+   "ISK": 82.62,
+   "JPY": 105.09,
+   "KRW": 869.66,
+   "MXN": 13.0218,
+   "MYR": 2.7089,
+   "NOK": 6.4641,
+   "NZD": 1.2089,
+   "PHP": 41.73,
+   "PLN": 2.6967,
+   "RON": 3.2542,
+   "SEK": 6.8282,
+   "SGD": 0.84529,
+   "THB": 22.114,
+   "TRY": 33.432,
+   "USD": 0.64963,
+   "ZAR": 11.5546
   },
-  "date": "2026-12-21",
+  "date": "2026-12-23",
   "source": "European Central Bank via frankfurter.dev"
  },
  "sourcesRead": [
@@ -88,7 +109,9 @@
      "url": "https://qwertyqop.com/products/qk60-he-hall-effect-gaming-keyboard-fully-assembled",
      "price": 210,
      "currency": "SGD",
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:qwertyqop"
     }
    ],
@@ -137,7 +160,9 @@
      "url": "https://qwertyqop.com/products/qk60-he-case-kit",
      "price": 115,
      "currency": "SGD",
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:qwertyqop"
     }
    ],
@@ -236,11 +261,13 @@
      "shop": "Omnitype",
      "region": "US",
      "url": "https://omnitype.com/products/gmk-neon-vice-cyl",
-     "price": 45,
+     "price": 169,
      "currency": "USD",
      "end": "2026-12-15",
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "NovelKeys",
@@ -369,7 +396,9 @@
      "url": "https://torokeeb.store/products/gb-gmk-cyl-king-of-the-skies",
      "price": null,
      "currency": "AUD",
+     "end": "2027-02-02",
      "available": false,
+     "read": "feed",
      "source": "shop:toro"
     },
     {
@@ -379,6 +408,7 @@
      "price": null,
      "currency": "EUR",
      "available": false,
+     "end": null,
      "source": "shop:gmk"
     }
    ],
@@ -474,7 +504,7 @@
      "region": "CA",
      "url": "https://unikeyboards.com/products/gmk-cyl-distortion-keycap-set-group-buy",
      "price": 140,
-     "currency": "SGD",
+     "currency": "USD",
      "end": "2026-07-24",
      "source": "alexotos"
     },
@@ -519,28 +549,35 @@
      "shop": "Prototypist",
      "region": "UK",
      "url": "https://prototypist.net/products/gmk-cyl-rubrehose-r2-murdered-out-keycap-set-group-buy",
-     "price": 41.67,
+     "price": 125,
      "currency": "GBP",
      "end": "2027-01-18",
-     "source": "alexotos"
+     "source": "alexotos",
+     "base": true,
+     "read": "page"
     },
     {
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-rubrehose-r2-murdered-out",
-     "price": 41.18,
+     "price": 147.06,
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "KLC",
      "region": "KR",
      "url": "https://klc-playground.com/products/keycap-gmk-rubrehose-r2",
-     "price": 50,
+     "price": 160,
      "currency": "USD",
+     "base": true,
+     "end": "2027-01-18",
      "available": true,
+     "read": "feed",
      "source": "shop:klc"
     },
     {
@@ -550,6 +587,7 @@
      "price": null,
      "currency": "EUR",
      "available": false,
+     "end": null,
      "source": "shop:gmk"
     }
    ],
@@ -596,7 +634,8 @@
      "price": 251.67,
      "currency": "GBP",
      "end": "2027-01-11",
-     "source": "alexotos"
+     "source": "alexotos",
+     "read": "page"
     },
     {
      "shop": "KeebzNCables",
@@ -604,14 +643,14 @@
      "url": "https://www.keebzncables.com/products/vortex-x-hololive-hakos-baelz-tkl-numpad-keyboard",
      "price": 500,
      "currency": "AUD",
-     "end": null,
-     "source": "alexotos"
+     "end": "2027-01-11",
+     "source": "alexotos",
+     "read": "page"
     }
    ],
    "sources": [
     "alexotos"
    ],
-   "viewerSet": null,
    "parts": [
     {
      "type": "kit",
@@ -619,8 +658,38 @@
      "price": 251.67,
      "currency": "GBP",
      "source": "kits"
+    },
+    {
+     "type": "kit",
+     "name": "Vortex x Hololive - Hakos Baelz TKL + Numpad Keyboard",
+     "price": 500,
+     "available": true,
+     "shop": "KeebzNCables",
+     "region": "AU",
+     "url": "https://www.keebzncables.com/products/vortex-x-hololive-hakos-baelz-tkl-numpad-keyboard",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
+     "name": "Vortex x Hololive Hakos Baelz TKL Keyboard",
+     "price": 251.67,
+     "available": true,
+     "shop": "Prototypist",
+     "region": "UK",
+     "url": "https://prototypist.net/products/vortex-x-hololive-hakos-baelz-tkl-keyboard-group-buy",
+     "currency": "GBP",
+     "source": "page"
     }
    ],
+   "viewerSet": null,
+   "checked": {
+    "price": 251.67,
+    "currency": "GBP",
+    "shop": "Prototypist",
+    "url": "https://prototypist.net/products/vortex-x-hololive-hakos-baelz-tkl-keyboard-group-buy",
+    "built": true
+   },
    "ics": "calendar/x-kb-vortex-x-hololive-hako-baelz-1.ics"
   },
   {
@@ -869,21 +938,25 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-blanks",
-     "price": 32.77,
+     "price": 83.19,
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "iLumKB",
      "region": "SG",
      "url": "https://ilumkb.com/products/pre-order-gmk-cyl-blanks",
-     "price": 59,
+     "price": 139,
      "currency": "SGD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "RNDKBD",
@@ -982,7 +1055,8 @@
      "currency": "USD",
      "end": "2027-01-15",
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Swagkeys",
@@ -992,7 +1066,9 @@
      "currency": "USD",
      "end": "2027-01-17",
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed",
+     "part": true
     },
     {
      "shop": "Pantheon Keys",
@@ -1001,28 +1077,81 @@
      "price": 357,
      "currency": "SGD",
      "end": "2027-01-16",
-     "source": "alexotos"
+     "source": "alexotos",
+     "read": "page"
     },
     {
      "shop": "Keybay",
      "region": "CA",
      "url": "https://keybay.tech/products/gb-ko-onibi-60",
-     "price": 255,
-     "currency": "CAD",
+     "price": 325,
+     "currency": "AUD",
      "end": "2027-01-15",
-     "source": "alexotos"
+     "source": "alexotos",
+     "read": "page",
+     "part": true
     },
     {
      "shop": "Delta Key Co",
      "region": "EU",
      "url": "https://deltakeyco.com/products/ko-onibi",
      "price": null,
-     "currency": null,
+     "currency": "AUD",
      "end": "2027-01-15",
-     "source": "alexotos"
+     "source": "alexotos",
+     "read": "page"
+    },
+    {
+     "shop": "Thocc Exchange",
+     "region": "UK",
+     "url": "https://thoccexchange.com/products/kbd-dealer-10465516978315",
+     "price": 431,
+     "currency": "AUD",
+     "source": "checked"
+    },
+    {
+     "shop": "Divinikey",
+     "region": "US",
+     "url": "https://divinikey.com/products/ko-onibi",
+     "price": 530,
+     "currency": "AUD",
+     "source": "checked"
     }
    ],
    "parts": [
+    {
+     "type": "kit",
+     "name": "Ko-Onibi 60% Keyboard Kit (Group-Buy)",
+     "price": 26,
+     "available": true,
+     "shop": "Delta Key Co",
+     "region": "EU",
+     "url": "https://deltakeyco.com/products/ko-onibi",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
+     "name": "KO Onibi 60%",
+     "price": 325,
+     "available": true,
+     "shop": "Keybay",
+     "region": "CA",
+     "url": "https://keybay.tech/products/gb-ko-onibi-60",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
+     "name": "Ko-Onibi 60% Keyboard kit by KBDfans",
+     "price": 357,
+     "available": true,
+     "shop": "Pantheon Keys",
+     "region": "SG",
+     "url": "https://pantheonkeys.com/products/ko-onibi",
+     "currency": "SGD",
+     "source": "page"
+    },
     {
      "type": "kit",
      "name": "[Group-Buy] KBDfans Ko-Onibi 60% Keyboard Kit",
@@ -1041,6 +1170,12 @@
     "shop:swagkeys"
    ],
    "viewerSet": null,
+   "checked": {
+    "price": 357,
+    "currency": "SGD",
+    "shop": "Pantheon Keys",
+    "url": "https://pantheonkeys.com/products/ko-onibi"
+   },
    "ics": "calendar/x-kb-kbdfan-ko-onibi60-1.ics"
   },
   {
@@ -1115,25 +1250,26 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
-     "price": 265,
-     "currency": "CAD",
+     "price": 414.41,
+     "currency": "AUD",
      "end": "2027-01-02",
-     "source": "alexotos"
+     "source": "alexotos",
+     "read": "page"
     },
     {
      "shop": "Kibou",
      "region": "CN",
      "url": "https://kibou.store/products/group-buy-rin-60-r2",
-     "price": null,
-     "currency": null,
+     "price": 2110,
+     "currency": "HKD",
      "end": "2027-01-02",
-     "source": "alexotos"
+     "source": "alexotos",
+     "read": "page"
     }
    ],
    "sources": [
     "alexotos"
    ],
-   "viewerSet": null,
    "parts": [
     {
      "type": "kit",
@@ -1141,8 +1277,70 @@
      "price": 265,
      "currency": "CAD",
      "source": "kits"
+    },
+    {
+     "type": "kit",
+     "name": "Rin 60 R2",
+     "price": 2110,
+     "available": true,
+     "shop": "Kibou",
+     "region": "CN",
+     "url": "https://kibou.store/products/group-buy-rin-60-r2",
+     "currency": "HKD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
+     "name": "Russ.Works Rin60 R2 Keyboard Kit – Group Buy",
+     "price": 414.41,
+     "available": true,
+     "shop": "Unikeys",
+     "region": "CA",
+     "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "Solder PCB",
+     "price": 0,
+     "inKit": true,
+     "shop": "Kibou",
+     "region": "CN",
+     "url": "https://kibou.store/products/group-buy-rin-60-r2",
+     "currency": "HKD",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "Hotswap PCB",
+     "price": 50,
+     "inKit": true,
+     "shop": "Kibou",
+     "region": "CN",
+     "url": "https://kibou.store/products/group-buy-rin-60-r2",
+     "currency": "HKD",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "Fixed Layout Hotswap PCB",
+     "price": 50,
+     "inKit": true,
+     "shop": "Kibou",
+     "region": "CN",
+     "url": "https://kibou.store/products/group-buy-rin-60-r2",
+     "currency": "HKD",
+     "source": "page"
     }
    ],
+   "viewerSet": null,
+   "checked": {
+    "price": 415.02,
+    "currency": "AUD",
+    "shop": "UniKeys",
+    "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit"
+   },
    "ics": "calendar/x-kb-russ-work-rin60-2.ics"
   },
   {
@@ -1180,7 +1378,8 @@
      "currency": "AUD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     }
    ],
    "parts": [
@@ -1194,7 +1393,7 @@
     {
      "type": "kit",
      "name": "Neo80v2 Keyboard Kit",
-     "price": 183,
+     "price": 275,
      "available": true,
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1205,7 +1404,7 @@
     {
      "type": "plate",
      "name": "Aluminium plate",
-     "price": 24,
+     "price": 35,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1216,7 +1415,7 @@
     {
      "type": "plate",
      "name": "PP plate",
-     "price": 24,
+     "price": 35,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1227,7 +1426,7 @@
     {
      "type": "pcb",
      "name": "Wired hot-swap PCB",
-     "price": 64,
+     "price": 95,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1238,7 +1437,7 @@
     {
      "type": "pcb",
      "name": "Tri-mode hot-swap PCB",
-     "price": 64,
+     "price": 95,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1249,7 +1448,7 @@
     {
      "type": "other",
      "name": "Stainless steel battery compartment fillers",
-     "price": 10,
+     "price": 15,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1260,7 +1459,7 @@
     {
      "type": "other",
      "name": "Accessory pack",
-     "price": 20,
+     "price": 30,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1420,11 +1619,12 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "price": 476.93,
-     "currency": "GBP",
+     "price": 665,
+     "currency": "AUD",
      "end": "2026-12-20",
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Unikeys",
@@ -1447,12 +1647,12 @@
     {
      "type": "kit",
      "name": "BEACON 80% - WK F13 Mechanical Keyboard Kit Pre-Order",
-     "price": 476.93,
+     "price": 665,
      "available": true,
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "currency": "GBP",
+     "currency": "AUD",
      "source": "shop:thocc"
     }
    ],
@@ -1495,27 +1695,30 @@
      "url": "https://kbdfans.com/products/class60-v2",
      "price": 240,
      "currency": "USD",
-     "end": null,
+     "end": "2027-01-08",
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Prototypist",
      "region": "UK",
      "url": "https://prototypist.net/products/mm-class60-v2-keyboard-kit-group-buy",
-     "price": null,
-     "currency": null,
+     "price": 186.67,
+     "currency": "GBP",
      "end": null,
-     "source": "alexotos"
+     "source": "alexotos",
+     "read": "page"
     },
     {
      "shop": "Keybay",
      "region": "CA",
      "url": "https://keybay.tech/products/class60-v2-barebone-kit",
-     "price": 349,
-     "currency": "CAD",
-     "end": null,
-     "source": "alexotos"
+     "price": 450,
+     "currency": "AUD",
+     "end": "2026-12-29",
+     "source": "alexotos",
+     "read": "page"
     },
     {
      "shop": "Swagkeys",
@@ -1523,27 +1726,30 @@
      "url": "https://swagkeys.com/products/group-buy-mm-studio-class-60-v2",
      "price": 240,
      "currency": "USD",
-     "end": null,
+     "end": "2027-01-04",
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Aiglatson Studio",
      "region": "TH",
      "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
-     "price": null,
-     "currency": null,
+     "price": 9350,
+     "currency": "THB",
      "end": null,
-     "source": "alexotos"
+     "source": "alexotos",
+     "read": "page"
     },
     {
      "shop": "Divinikey",
      "region": "US",
      "url": "https://divinikey.com/products/mm-studio-class60-v2-keyboard",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
+     "price": 495,
+     "currency": "AUD",
+     "end": "2027-01-08",
+     "source": "alexotos",
+     "read": "page"
     },
     {
      "shop": "Coffeekeys",
@@ -1561,25 +1767,28 @@
      "price": 312,
      "currency": "SGD",
      "end": null,
-     "source": "alexotos"
+     "source": "alexotos",
+     "read": "page"
     },
     {
      "shop": "Basekeys",
      "region": "JP",
      "url": "https://basekeys.jp/products/class60v2",
-     "price": null,
-     "currency": null,
+     "price": 456,
+     "currency": "AUD",
      "end": null,
-     "source": "alexotos"
+     "source": "alexotos",
+     "read": "page"
     },
     {
      "shop": "Delta Key Co",
      "region": "EU",
      "url": "https://deltakeyco.com/products/class60-v2",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
+     "price": 404,
+     "currency": "AUD",
+     "end": "2027-01-08",
+     "source": "alexotos",
+     "read": "page"
     },
     {
      "shop": "Toro Studio",
@@ -1587,7 +1796,9 @@
      "url": "https://torokeeb.store/products/gb-class60-v2",
      "price": 405,
      "currency": "AUD",
+     "end": "2027-01-05",
      "available": true,
+     "read": "feed",
      "source": "shop:toro"
     }
    ],
@@ -1612,6 +1823,50 @@
     },
     {
      "type": "kit",
+     "name": "MM Studio Class60 V2 Keyboard",
+     "price": 9350,
+     "available": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "kit",
+     "name": "Class60 v2 Keyboard Kit",
+     "price": 456,
+     "available": true,
+     "shop": "Basekeys",
+     "region": "JP",
+     "url": "https://basekeys.jp/products/class60v2",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
+     "name": "Class60 V2 Barebone Kit",
+     "price": 404,
+     "available": true,
+     "shop": "Delta Key Co",
+     "region": "EU",
+     "url": "https://deltakeyco.com/products/class60-v2",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
+     "name": "MM Studio Class60 V2 Keyboard",
+     "price": 495,
+     "available": true,
+     "shop": "Divinikey",
+     "region": "US",
+     "url": "https://divinikey.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
      "name": "Class60 V2",
      "price": 240,
      "available": true,
@@ -1623,6 +1878,39 @@
     },
     {
      "type": "kit",
+     "name": "Class60 V2 Barebone kit",
+     "price": 450,
+     "available": true,
+     "shop": "Keybay",
+     "region": "CA",
+     "url": "https://keybay.tech/products/class60-v2-barebone-kit",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
+     "name": "Class60 V2",
+     "price": 312,
+     "available": true,
+     "shop": "Ktechs",
+     "region": "SG",
+     "url": "https://ktechs.store/products/class60-v2",
+     "currency": "SGD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
+     "name": "MM Class60 V2 Keyboard Kit",
+     "price": 186.67,
+     "available": true,
+     "shop": "Prototypist",
+     "region": "UK",
+     "url": "https://prototypist.net/products/mm-class60-v2-keyboard-kit-group-buy",
+     "currency": "GBP",
+     "source": "page"
+    },
+    {
+     "type": "kit",
      "name": "[Group-Buy] MM Studio Class 60 V2",
      "price": 240,
      "available": true,
@@ -1631,6 +1919,237 @@
      "url": "https://swagkeys.com/products/group-buy-mm-studio-class-60-v2",
      "currency": "USD",
      "source": "shop:swagkeys"
+    },
+    {
+     "type": "plate",
+     "name": "None plate",
+     "price": 0,
+     "inKit": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "plate",
+     "name": "OG Dyed PC Full Plate",
+     "price": 700,
+     "inKit": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "plate",
+     "name": "Aluminum Full Plate",
+     "price": 950,
+     "inKit": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "plate",
+     "name": "Aluminum Half Plate",
+     "price": 950,
+     "inKit": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "plate",
+     "name": "Brass Full Plate",
+     "price": 1700,
+     "inKit": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "plate",
+     "name": "Copper Full Plate",
+     "price": 1700,
+     "inKit": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "plate",
+     "name": "OG Color Dyed PC Plate",
+     "price": 0,
+     "inKit": true,
+     "shop": "Basekeys",
+     "region": "JP",
+     "url": "https://basekeys.jp/products/class60v2",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "plate",
+     "name": "Aluminum Full Plate",
+     "price": 11,
+     "inKit": true,
+     "shop": "Basekeys",
+     "region": "JP",
+     "url": "https://basekeys.jp/products/class60v2",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "plate",
+     "name": "Aluminum Half Plate",
+     "price": 11,
+     "inKit": true,
+     "shop": "Basekeys",
+     "region": "JP",
+     "url": "https://basekeys.jp/products/class60v2",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "plate",
+     "name": "Brass Full Plate",
+     "price": 43,
+     "inKit": true,
+     "shop": "Basekeys",
+     "region": "JP",
+     "url": "https://basekeys.jp/products/class60v2",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "plate",
+     "name": "Copper Full Plate",
+     "price": 43,
+     "inKit": true,
+     "shop": "Basekeys",
+     "region": "JP",
+     "url": "https://basekeys.jp/products/class60v2",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "None PCB",
+     "price": 0,
+     "inKit": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "MX Solder PCB",
+     "price": 1050,
+     "inKit": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "MX Hotswap PCB",
+     "price": 1050,
+     "inKit": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "MX 64% (WK Only) + PC Plate",
+     "price": 1250,
+     "inKit": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "MX Hotswap RGB PCB",
+     "price": 1250,
+     "inKit": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "EC + EC Stainless Steel Plate",
+     "price": 2900,
+     "inKit": true,
+     "shop": "Aiglatson Studio",
+     "region": "TH",
+     "url": "https://aiglatsonstudio.com/products/mm-studio-class60-v2-keyboard",
+     "currency": "THB",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "Hotswap PCB",
+     "price": 0,
+     "inKit": true,
+     "shop": "Basekeys",
+     "region": "JP",
+     "url": "https://basekeys.jp/products/class60v2",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "Solder PCB",
+     "price": 0,
+     "inKit": true,
+     "shop": "Basekeys",
+     "region": "JP",
+     "url": "https://basekeys.jp/products/class60v2",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "RGB PCB",
+     "price": 7,
+     "inKit": true,
+     "shop": "Basekeys",
+     "region": "JP",
+     "url": "https://basekeys.jp/products/class60v2",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "64% PCB",
+     "price": 7,
+     "inKit": true,
+     "shop": "Basekeys",
+     "region": "JP",
+     "url": "https://basekeys.jp/products/class60v2",
+     "currency": "AUD",
+     "source": "page"
     }
    ],
    "sources": [
@@ -1640,6 +2159,17 @@
     "shop:swagkeys"
    ],
    "viewerSet": null,
+   "checked": {
+    "price": 485,
+    "currency": "AUD",
+    "shop": "Toro Studio",
+    "url": "https://torokeeb.store/products/gb-class60-v2",
+    "kit": 405,
+    "parts": [
+     "plate",
+     "PCB"
+    ]
+   },
    "ics": "calendar/x-kb-class60-v2-1.ics"
   },
   {
@@ -1736,11 +2266,12 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-red-devils-r2",
-     "price": 15.97,
+     "price": 24.37,
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "iLumKB",
@@ -1764,19 +2295,13 @@
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/gmk-red-devil-r2",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
-    },
-    {
-     "shop": "Keebz N Cables",
-     "region": "AU",
-     "url": "https://keebzncables.com/products/gmk-red-devil-r2",
-     "price": 24.27,
+     "price": 199,
      "currency": "AUD",
+     "end": null,
+     "source": "alexotos",
+     "base": true,
      "available": true,
-     "source": "shop:knc"
+     "read": "feed"
     }
    ],
    "sources": [
@@ -1824,17 +2349,21 @@
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "iLumKB",
      "region": "SG",
      "url": "https://ilumkb.com/products/group-buy-dcs-chladni",
-     "price": 29,
+     "price": 229,
      "currency": "SGD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     }
    ],
    "sources": [
@@ -1875,11 +2404,12 @@
      "shop": "Switchkeys",
      "region": "AU",
      "url": "https://www.switchkeys.com.au/products/neo80-cu-keyboard-kit-pre-order",
-     "price": 177,
+     "price": 265,
      "currency": "AUD",
      "end": "2027-01-02",
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "KeyPro",
@@ -1902,7 +2432,7 @@
     {
      "type": "kit",
      "name": "Neo80 Cu - Keyboard Kit",
-     "price": 177,
+     "price": 265,
      "available": true,
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1913,7 +2443,7 @@
     {
      "type": "plate",
      "name": "Alu Plate",
-     "price": 24,
+     "price": 35,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1924,7 +2454,7 @@
     {
      "type": "plate",
      "name": "PP Plate",
-     "price": 24,
+     "price": 35,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1935,7 +2465,7 @@
     {
      "type": "plate",
      "name": "Glossy Chamfer Alu Plate",
-     "price": 40,
+     "price": 60,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -2034,7 +2564,7 @@
     {
      "type": "pcb",
      "name": "Wired Hotswap PCB",
-     "price": 64,
+     "price": 95,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -2045,7 +2575,7 @@
     {
      "type": "pcb",
      "name": "Tri-Mode PCB",
-     "price": 70,
+     "price": 105,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -2133,7 +2663,7 @@
     {
      "type": "other",
      "name": "SS Battery Fillers",
-     "price": 6,
+     "price": 8.5,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -2144,7 +2674,7 @@
     {
      "type": "other",
      "name": "Extra Accessory Pack",
-     "price": 17,
+     "price": 25,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -2247,7 +2777,9 @@
      "currency": "SGD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "NovelKeys",
@@ -2257,7 +2789,9 @@
      "currency": "USD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Oblotzky Industries",
@@ -2267,7 +2801,9 @@
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     }
    ],
    "sources": [
@@ -2339,11 +2875,13 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-miami-and-tokyo-nights",
-     "price": 35.29,
+     "price": 116.81,
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     }
    ],
    "sources": [
@@ -2377,11 +2915,13 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-evil-dolch-r2",
-     "price": 10.92,
+     "price": 91.6,
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "NovelKeys",
@@ -2439,31 +2979,37 @@
      "shop": "iLumKB",
      "region": "SG",
      "url": "https://ilumkb.com/products/pre-order-gmk-analog-dreams-r3-keycaps",
-     "price": 49,
+     "price": 229,
      "currency": "SGD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "NovelKeys",
      "region": "US",
      "url": "https://novelkeys.com/products/gmk-analog-dreams-r3-keycaps",
-     "price": 35,
+     "price": 160,
      "currency": "USD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-analog-dreams-r3",
-     "price": 24.37,
+     "price": 125.21,
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     }
    ],
    "sources": [
@@ -2491,7 +3037,7 @@
     {
      "name": "From",
      "price": 120,
-     "currency": "SGD"
+     "currency": "USD"
     }
    ],
    "vendors": [],
@@ -2506,7 +3052,7 @@
      "region": "CA",
      "url": "https://unikeyboards.com/products/nexus-60-keyboard-kit-mechanical-and-he-compatible",
      "price": 120,
-     "currency": "SGD",
+     "currency": "USD",
      "end": null,
      "source": "alexotos"
     },
@@ -2538,7 +3084,7 @@
      "type": "kit",
      "name": "From",
      "price": 120,
-     "currency": "SGD",
+     "currency": "USD",
      "source": "kits"
     }
    ]
@@ -2560,7 +3106,7 @@
     {
      "name": "From",
      "price": 99,
-     "currency": "SGD"
+     "currency": "USD"
     }
    ],
    "vendors": [],
@@ -2575,7 +3121,7 @@
      "region": "CA",
      "url": "https://unikeyboards.com/products/gb-dcs-soju-blue-keycap-set",
      "price": 99,
-     "currency": "SGD",
+     "currency": "USD",
      "end": "2026-08-16",
      "source": "alexotos"
     },
@@ -2583,10 +3129,13 @@
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/dcs-soju-blue",
-     "price": null,
-     "currency": null,
+     "price": 185,
+     "currency": "AUD",
      "end": null,
-     "source": "alexotos"
+     "source": "alexotos",
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Ktechs",
@@ -2596,15 +3145,6 @@
      "currency": null,
      "end": null,
      "source": "alexotos"
-    },
-    {
-     "shop": "Keebz N Cables",
-     "region": "AU",
-     "url": "https://keebzncables.com/products/dcs-soju-blue",
-     "price": 28.82,
-     "currency": "AUD",
-     "available": true,
-     "source": "shop:knc"
     }
    ],
    "sources": [
@@ -2638,9 +3178,12 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-skidolcha",
-     "price": 32.77,
+     "price": 125.21,
      "currency": "EUR",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:oblotzky"
     },
     {
@@ -2650,6 +3193,7 @@
      "price": null,
      "currency": "EUR",
      "available": false,
+     "end": null,
      "source": "shop:gmk"
     }
    ],
@@ -2869,9 +3413,11 @@
      "shop": "SwitchKeys",
      "region": "AU",
      "url": "https://switchkeys.com.au/products/qk60he-case-kit-pre-order",
-     "price": 117,
+     "price": 175,
      "currency": "AUD",
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:switchkeys"
     }
    ],
@@ -2879,7 +3425,7 @@
     {
      "type": "kit",
      "name": "QK60HE Case Kit",
-     "price": 117,
+     "price": 175,
      "available": true,
      "shop": "SwitchKeys",
      "region": "AU",
@@ -3022,29 +3568,25 @@
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/gmk-cyl-salamander",
-     "price": null,
-     "currency": null,
+     "price": 230,
+     "currency": "AUD",
      "end": "2026-11-24",
-     "source": "alexotos"
+     "source": "alexotos",
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/gmk-cyl-salamander-group-buy",
-     "price": 27.49,
-     "currency": "GBP",
+     "price": 205,
+     "currency": "AUD",
      "end": "2026-11-09",
      "source": "alexotos",
-     "available": true
-    },
-    {
-     "shop": "Keebz N Cables",
-     "region": "AU",
-     "url": "https://keebzncables.com/products/gmk-cyl-salamander",
-     "price": 30.34,
-     "currency": "AUD",
+     "base": true,
      "available": true,
-     "source": "shop:knc"
+     "read": "feed"
     }
    ]
   },
@@ -3079,11 +3621,13 @@
      "shop": "NovelKeys",
      "region": "US",
      "url": "https://novelkeys.com/products/gmk-mtnu-1976",
-     "price": 45,
+     "price": 155,
      "currency": "USD",
      "end": "2027-01-01",
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Prototypist",
@@ -3098,21 +3642,25 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-mtnu-1976",
-     "price": 37.82,
+     "price": 130.25,
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "iLumKB",
      "region": "SG",
      "url": "https://ilumkb.com/products/group-buy-gmk-mtnu-1976",
-     "price": 65,
+     "price": 219,
      "currency": "SGD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "GMK",
@@ -3121,6 +3669,7 @@
      "price": null,
      "currency": "EUR",
      "available": false,
+     "end": null,
      "source": "shop:gmk"
     }
    ],
@@ -3168,7 +3717,8 @@
      "currency": "USD",
      "end": "2026-12-17",
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "KBDfans",
@@ -3178,7 +3728,8 @@
      "currency": "USD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Keybay",
@@ -3337,11 +3888,13 @@
      "shop": "KBDfans",
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-gorp",
-     "price": 39.99,
+     "price": 144.99,
      "currency": "USD",
      "end": "2026-12-14",
      "source": "alexotos",
-     "available": false
+     "base": true,
+     "available": false,
+     "read": "feed"
     },
     {
      "shop": "Prototypist",
@@ -3360,7 +3913,8 @@
      "currency": "EUR",
      "end": "2026-12-14",
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Deskhero",
@@ -3375,10 +3929,13 @@
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/gmk-gorp-keycaps",
-     "price": null,
-     "currency": null,
+     "price": 215,
+     "currency": "AUD",
      "end": null,
-     "source": "alexotos"
+     "source": "alexotos",
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Ktechs",
@@ -3388,15 +3945,6 @@
      "currency": null,
      "end": null,
      "source": "alexotos"
-    },
-    {
-     "shop": "Keebz N Cables",
-     "region": "AU",
-     "url": "https://keebzncables.com/products/gmk-gorp-keycaps",
-     "price": 43.99,
-     "currency": "AUD",
-     "available": true,
-     "source": "shop:knc"
     }
    ],
    "sources": [
@@ -3484,10 +4032,13 @@
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/gmk-cyl-pilot",
-     "price": null,
-     "currency": null,
+     "price": 132,
+     "currency": "AUD",
      "end": null,
-     "source": "alexotos"
+     "source": "alexotos",
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Ktechs",
@@ -3507,21 +4058,13 @@
      "source": "keyatlas"
     },
     {
-     "shop": "Keebz N Cables",
-     "region": "AU",
-     "url": "https://keebzncables.com/products/gmk-cyl-pilot",
-     "price": 15.93,
-     "currency": "AUD",
-     "available": true,
-     "source": "shop:knc"
-    },
-    {
      "shop": "GMK",
      "region": "DE",
      "url": "https://www.gmk.net/shop/en/gmk-cyl-pilot-keycaps/gmk10155",
      "price": null,
      "currency": "EUR",
      "available": false,
+     "end": null,
      "source": "shop:gmk"
     }
    ],
@@ -3582,11 +4125,13 @@
      "shop": "Bowl Keyboards",
      "region": "US",
      "url": "https://bowlkeyboards.com/products/gb-gmk-liminal",
-     "price": 25,
+     "price": 85,
      "currency": "USD",
      "end": "2026-12-22",
      "source": "alexotos",
-     "available": false
+     "base": true,
+     "available": false,
+     "read": "feed"
     },
     {
      "shop": "Pantheon Keys",
@@ -3622,6 +4167,7 @@
      "price": null,
      "currency": "EUR",
      "available": false,
+     "end": null,
      "source": "shop:gmk"
     }
    ],
@@ -3664,31 +4210,37 @@
      "shop": "NovelKeys",
      "region": "US",
      "url": "https://novelkeys.com/collections/frontpage/products/gmk-cyl-draco",
-     "price": 23,
+     "price": 129,
      "currency": "USD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "KBDfans",
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-draco",
-     "price": 23,
+     "price": 129,
      "currency": "USD",
-     "end": null,
+     "end": "2026-12-27",
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-draco",
-     "price": 139,
+     "price": 116.81,
      "currency": "EUR",
      "end": "2026-12-27",
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Keybay",
@@ -3703,21 +4255,25 @@
      "shop": "Switchkeys",
      "region": "AU",
      "url": "https://www.switchkeys.com.au/products/gmk-cyl-draco-group-buy",
-     "price": 30,
+     "price": 239.99,
      "currency": "AUD",
-     "end": null,
+     "end": "2026-12-27",
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Geon Works",
      "region": "KR",
      "url": "https://geon.works/products/group-buy-gmk-cyl-draco",
-     "price": 23,
+     "price": 129,
      "currency": "USD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Aiglatson Studio",
@@ -3735,6 +4291,7 @@
      "price": null,
      "currency": "EUR",
      "available": false,
+     "end": null,
      "source": "shop:gmk"
     }
    ],
@@ -3800,7 +4357,7 @@
      "region": "CA",
      "url": "https://unikeyboards.com/products/dcs-night-abs-double-shot-keycap-set-gb",
      "price": 7,
-     "currency": "SGD",
+     "currency": "USD",
      "end": null,
      "source": "alexotos"
     },
@@ -4042,11 +4599,13 @@
      "shop": "Geon Works",
      "region": "KR",
      "url": "https://geon.works/products/group-buy-gmk-cyl-denim-r2",
-     "price": 22,
+     "price": 130,
      "currency": "USD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "iLumKB",
@@ -4056,7 +4615,9 @@
      "currency": "SGD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Aiglatson Studio",
@@ -4075,33 +4636,21 @@
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/gmk-cyl-denim-r2",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
-    },
-    {
-     "shop": "TypeMachina",
-     "region": null,
-     "url": null,
-     "price": null,
-     "currency": null,
-     "source": "keyatlas"
-    },
-    {
-     "shop": "Keebz N Cables",
-     "region": "AU",
-     "url": "https://keebzncables.com/products/gmk-cyl-denim-r2",
-     "price": 28.06,
+     "price": 225,
      "currency": "AUD",
+     "end": null,
+     "source": "alexotos",
+     "base": true,
      "available": true,
-     "source": "shop:knc"
+     "read": "feed"
     },
     {
      "shop": "GMK",
@@ -4110,6 +4659,7 @@
      "price": null,
      "currency": "EUR",
      "available": false,
+     "end": null,
      "source": "shop:gmk"
     }
    ],
@@ -4204,14 +4754,6 @@
      "currency": null,
      "end": null,
      "source": "alexotos"
-    },
-    {
-     "shop": "TypeMachina",
-     "region": null,
-     "url": null,
-     "price": null,
-     "currency": null,
-     "source": "keyatlas"
     }
    ],
    "sources": [
@@ -4260,11 +4802,13 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-ghostship",
-     "price": 32.77,
+     "price": 113.45,
      "currency": "EUR",
      "end": "2026-12-20",
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Prototypist",
@@ -4279,10 +4823,13 @@
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/gmk-cyl-ghostship",
-     "price": null,
-     "currency": null,
+     "price": 225,
+     "currency": "AUD",
      "end": "2026-12-20",
-     "source": "alexotos"
+     "source": "alexotos",
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Ktechs",
@@ -4294,21 +4841,13 @@
      "source": "alexotos"
     },
     {
-     "shop": "Keebz N Cables",
-     "region": "AU",
-     "url": "https://keebzncables.com/products/gmk-cyl-ghostship",
-     "price": 45.51,
-     "currency": "AUD",
-     "available": true,
-     "source": "shop:knc"
-    },
-    {
      "shop": "GMK",
      "region": "DE",
      "url": "https://www.gmk.net/shop/en/gmk-cyl-ghostship-keycaps/gmk10153",
      "price": null,
      "currency": "EUR",
      "available": false,
+     "end": null,
      "source": "shop:gmk"
     }
    ],
@@ -4361,11 +4900,13 @@
      "shop": "NovelKeys",
      "region": "US",
      "url": "https://novelkeys.com/products/gmk-cyl-varenye",
-     "price": 65,
+     "price": 155,
      "currency": "USD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Prototypist",
@@ -4463,7 +5004,8 @@
      "currency": "USD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Keybay",
@@ -4530,21 +5072,25 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-beige-boogaloo",
-     "price": 32.77,
+     "price": 125.21,
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "iLumKB",
      "region": "SG",
      "url": "https://ilumkb.com/products/pre-order-gmk-cyl-beige-boogaloo",
-     "price": 65,
+     "price": 229,
      "currency": "SGD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Prototypist",
@@ -4559,9 +5105,12 @@
      "shop": "KBDfans",
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-beige-boogaloo",
-     "price": 45,
+     "price": 155,
      "currency": "USD",
+     "base": true,
+     "end": "2026-11-27",
      "available": false,
+     "read": "feed",
      "source": "shop:kbdfans"
     }
    ],
@@ -4625,9 +5174,10 @@
      "url": "https://sneakbox.com/products/pre-order-seal80-tkl-nights-edition-sensy-lab-x-kaptain-mike",
      "price": 465,
      "currency": "USD",
-     "end": null,
+     "end": "2026-12-18",
      "source": "alexotos",
-     "available": false
+     "available": false,
+     "read": "feed"
     },
     {
      "shop": "Ktechs",
@@ -4894,11 +5444,13 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-3077",
-     "price": 29.41,
+     "price": 125.21,
      "currency": "EUR",
      "end": "2026-12-20",
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Minokeys",
@@ -4952,6 +5504,7 @@
      "price": null,
      "currency": "EUR",
      "available": false,
+     "end": null,
      "source": "shop:gmk"
     }
    ],
@@ -4994,11 +5547,13 @@
      "shop": "iLumKB",
      "region": "SG",
      "url": "https://ilumkb.com/products/gmk-mtnu-oblivion",
-     "price": 49,
+     "price": 229,
      "currency": "SGD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Prototypist",
@@ -5013,11 +5568,13 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-mtnu-oblivion",
-     "price": 15.97,
+     "price": 125.21,
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     }
    ],
    "sources": [
@@ -5076,11 +5633,13 @@
      "shop": "iLumKB",
      "region": "SG",
      "url": "https://ilumkb.com/products/pre-order-gmk-cyl-burgundy",
-     "price": 79,
+     "price": 219,
      "currency": "SGD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     }
    ],
    "sources": [
@@ -5124,7 +5683,8 @@
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Prototypist",
@@ -5143,7 +5703,8 @@
      "currency": "SGD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Omnitype",
@@ -5151,7 +5712,9 @@
      "url": "https://omnitype.com/products/gmk-spacekeys-ec",
      "price": 14.99,
      "currency": "USD",
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:omnitype"
     }
    ],
@@ -5198,7 +5761,9 @@
      "currency": "USD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "NovelKeys",
@@ -5644,10 +6209,13 @@
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/gmk-cyl-purple",
-     "price": null,
-     "currency": null,
+     "price": 245,
+     "currency": "AUD",
      "end": "2026-11-10",
-     "source": "alexotos"
+     "source": "alexotos",
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Bowl Keyboards",
@@ -5656,15 +6224,6 @@
      "price": null,
      "currency": null,
      "source": "keyatlas"
-    },
-    {
-     "shop": "Keebz N Cables",
-     "region": "AU",
-     "url": "https://keebzncables.com/products/gmk-cyl-purple",
-     "price": 53.09,
-     "currency": "AUD",
-     "available": true,
-     "source": "shop:knc"
     }
    ]
   },
@@ -5773,9 +6332,11 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/vortex-x-hololive-hakos-baelz-tkl-numpad-keyboard",
-     "price": 379.22,
+     "price": 500,
      "currency": "AUD",
+     "end": "2027-01-11",
      "available": true,
+     "read": "feed",
      "source": "shop:knc"
     }
    ],
@@ -5783,7 +6344,7 @@
     {
      "type": "kit",
      "name": "Vortex x Hololive - Hakos Baelz TKL + Numpad Keyboard",
-     "price": 379.22,
+     "price": 500,
      "available": true,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -5873,11 +6434,13 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-zombie",
-     "price": 26.89,
+     "price": 125.21,
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     }
    ]
   },
@@ -6023,9 +6586,12 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-burgundy-keycaps",
-     "price": 62.95,
+     "price": 250,
      "currency": "AUD",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:knc"
     }
    ],
@@ -6133,21 +6699,25 @@
      "shop": "iLumKB",
      "region": "SG",
      "url": "https://ilumkb.com/products/pre-order-gmk-rainy-day-r3",
-     "price": 45,
+     "price": 219,
      "currency": "SGD",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "KBDfans",
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-rainy-day-r3",
-     "price": 29,
+     "price": 145,
      "currency": "USD",
      "end": "2026-11-02",
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Prototypist",
@@ -6162,10 +6732,13 @@
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/gmk-cyl-rainy-day-r3",
-     "price": null,
-     "currency": null,
+     "price": 250,
+     "currency": "AUD",
      "end": null,
-     "source": "alexotos"
+     "source": "alexotos",
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Coffeekeys",
@@ -6175,15 +6748,6 @@
      "currency": null,
      "end": null,
      "source": "alexotos"
-    },
-    {
-     "shop": "Keebz N Cables",
-     "region": "AU",
-     "url": "https://keebzncables.com/products/gmk-cyl-rainy-day-r3",
-     "price": 22.75,
-     "currency": "AUD",
-     "available": true,
-     "source": "shop:knc"
     }
    ]
   },
@@ -6220,9 +6784,12 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-burgundy-r5",
-     "price": 41.18,
+     "price": 125.21,
      "currency": "EUR",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:oblotzky"
     }
    ],
@@ -6322,11 +6889,13 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-mtnu-dasher",
-     "price": 41.18,
+     "price": 133.61,
      "currency": "EUR",
      "end": null,
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Prototypist",
@@ -6341,19 +6910,13 @@
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/gmk-mtnu-dasher",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
-    },
-    {
-     "shop": "Keebz N Cables",
-     "region": "AU",
-     "url": "https://keebzncables.com/products/gmk-mtnu-dasher",
-     "price": 74.33,
+     "price": 260,
      "currency": "AUD",
+     "end": null,
+     "source": "alexotos",
+     "base": true,
      "available": true,
-     "source": "shop:knc"
+     "read": "feed"
     }
    ]
   },
@@ -6519,7 +7082,9 @@
      "url": "https://qwertyqop.com/products/smurve80-r2-lume-edition-barebones-kit",
      "price": 103,
      "currency": "SGD",
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:qwertyqop"
     }
    ],
@@ -6640,7 +7205,9 @@
      "url": "https://klc-playground.com/products/keyboard-odyssey-60",
      "price": 330,
      "currency": "USD",
+     "end": "2026-09-30",
      "available": true,
+     "read": "feed",
      "source": "shop:klc"
     }
    ],
@@ -7032,9 +7599,11 @@
      "shop": "KLC",
      "region": "KR",
      "url": "https://klc-playground.com/products/stinga60",
-     "price": 185,
+     "price": 580,
      "currency": "USD",
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:klc"
     }
    ],
@@ -7042,7 +7611,7 @@
     {
      "type": "kit",
      "name": "[ Keyboard ] Stinga 60",
-     "price": 185,
+     "price": 580,
      "available": true,
      "shop": "KLC",
      "region": "KR",
@@ -7147,9 +7716,12 @@
      "shop": "iLumkb",
      "region": "SG",
      "url": "https://ilumkb.com/products/pre-order-gmk-cyl-red-devils",
-     "price": 42,
+     "price": 209,
      "currency": "SGD",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:ilumkb"
     }
    ],
@@ -7183,9 +7755,12 @@
      "shop": "NovelKeys",
      "region": "US",
      "url": "https://novelkeys.com/products/cyl-evil-dolch-the-split-keycaps",
-     "price": 18,
+     "price": 89,
      "currency": "USD",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:novelkeys"
     }
    ],
@@ -7219,9 +7794,12 @@
      "shop": "iLumkb",
      "region": "SG",
      "url": "https://ilumkb.com/products/gmk-cyl-boho-small-batch",
-     "price": 199,
+     "price": 229,
      "currency": "SGD",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:ilumkb"
     }
    ],
@@ -7255,9 +7833,12 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-boho-r2",
-     "price": 113.45,
+     "price": 133.61,
      "currency": "EUR",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:oblotzky"
     }
    ],
@@ -7291,9 +7872,11 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/nexus60",
-     "price": 151.69,
+     "price": 200,
      "currency": "AUD",
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:knc"
     }
    ],
@@ -7301,7 +7884,7 @@
     {
      "type": "kit",
      "name": "Nexus60 Custom Keyboard Kit",
-     "price": 151.69,
+     "price": 200,
      "available": true,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -7340,9 +7923,12 @@
      "shop": "NovelKeys",
      "region": "US",
      "url": "https://novelkeys.com/products/gmk-cyl-mothman",
-     "price": 55,
+     "price": 160,
      "currency": "USD",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:novelkeys"
     }
    ],
@@ -7532,7 +8118,7 @@
      "region": "CA",
      "url": "https://unikeyboards.com/products/gmk-orange-alert-keycap-set-group-buy",
      "price": 125,
-     "currency": "SGD",
+     "currency": "USD",
      "end": "2026-09-14",
      "source": "alexotos"
     },
@@ -7549,20 +8135,25 @@
      "shop": "KBDfans",
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-orange-alert",
-     "price": 38.5,
+     "price": 137.5,
      "currency": "USD",
      "end": "2026-09-14",
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/gmk-orange-alert",
-     "price": null,
-     "currency": null,
+     "price": 230,
+     "currency": "AUD",
      "end": null,
-     "source": "alexotos"
+     "source": "alexotos",
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Ktechs",
@@ -7572,15 +8163,6 @@
      "currency": null,
      "end": null,
      "source": "alexotos"
-    },
-    {
-     "shop": "Keebz N Cables",
-     "region": "AU",
-     "url": "https://keebzncables.com/products/gmk-orange-alert",
-     "price": 41.71,
-     "currency": "AUD",
-     "available": true,
-     "source": "shop:knc"
     }
    ]
   },
@@ -7609,9 +8191,12 @@
      "shop": "Bowl Keyboards",
      "region": "US",
      "url": "https://bowlkeyboards.com/products/gb-gmk-pompeii",
-     "price": 42,
+     "price": 150,
      "currency": "USD",
+     "base": true,
+     "end": "2026-12-16",
      "available": false,
+     "read": "feed",
      "source": "shop:bowl"
     }
    ],
@@ -7645,9 +8230,12 @@
      "shop": "Bowl Keyboards",
      "region": "US",
      "url": "https://bowlkeyboards.com/products/gb-gmk-coniferous-r2-5",
-     "price": 42,
+     "price": 150,
      "currency": "USD",
+     "base": true,
+     "end": "2026-12-28",
      "available": false,
+     "read": "feed",
      "source": "shop:bowl"
     }
    ],
@@ -7683,7 +8271,10 @@
      "url": "https://bowlkeyboards.com/products/gb-gmk-divina-papaya",
      "price": 145,
      "currency": "USD",
+     "base": true,
+     "end": "2027-01-18",
      "available": false,
+     "read": "feed",
      "source": "shop:bowl"
     }
    ],
@@ -7717,9 +8308,12 @@
      "shop": "Bowl Keyboards",
      "region": "US",
      "url": "https://bowlkeyboards.com/products/gb-dcs-orange-on-beige",
-     "price": 10,
+     "price": 100,
      "currency": "USD",
+     "base": true,
+     "end": "2027-02-15",
      "available": false,
+     "read": "feed",
      "source": "shop:bowl"
     }
    ],
@@ -7753,18 +8347,24 @@
      "shop": "NovelKeys",
      "region": "US",
      "url": "https://novelkeys.com/products/gmk-cyl-solarized-reborn-keycaps",
-     "price": 25,
+     "price": 155,
      "currency": "USD",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:novelkeys"
     },
     {
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-solarized-reborn",
-     "price": 15.97,
+     "price": 121.85,
      "currency": "EUR",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:oblotzky"
     }
    ],
@@ -7799,18 +8399,24 @@
      "shop": "NovelKeys",
      "region": "US",
      "url": "https://novelkeys.com/products/gmk-mtnu-just-keycaps",
-     "price": 90,
+     "price": 160,
      "currency": "USD",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:novelkeys"
     },
     {
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-mtnu-just",
-     "price": 66.39,
+     "price": 130.25,
      "currency": "EUR",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:oblotzky"
     }
    ],
@@ -7960,7 +8566,7 @@
      "region": "CA",
      "url": "https://unikeyboards.com/products/gmk-cyl-arcade-keycap-set-group-buy",
      "price": 130,
-     "currency": "SGD",
+     "currency": "USD",
      "end": "2026-08-29",
      "source": "alexotos"
     },
@@ -7968,11 +8574,13 @@
      "shop": "KBDfans",
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-arcade",
-     "price": 38,
+     "price": 135,
      "currency": "USD",
      "end": "2026-09-06",
      "source": "alexotos",
-     "available": true
+     "base": true,
+     "available": true,
+     "read": "feed"
     },
     {
      "shop": "Divinikey",
@@ -8010,9 +8618,12 @@
      "shop": "KBDfans",
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-chocolatier-2",
-     "price": 41.8,
+     "price": 152.9,
      "currency": "USD",
+     "base": true,
+     "end": "2026-04-17",
      "available": true,
+     "read": "feed",
      "source": "shop:kbdfans"
     }
    ],
@@ -8046,9 +8657,12 @@
      "shop": "NovelKeys",
      "region": "US",
      "url": "https://novelkeys.com/products/gmk-cyl-hyperfuse-r3-keycaps",
-     "price": 35,
+     "price": 120,
      "currency": "USD",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:novelkeys"
     }
    ],
@@ -8082,9 +8696,12 @@
      "shop": "KBDfans",
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-noire",
-     "price": 139,
+     "price": 159,
      "currency": "USD",
+     "base": true,
+     "end": "2026-07-24",
      "available": true,
+     "read": "feed",
      "source": "shop:kbdfans"
     }
    ],
@@ -8120,7 +8737,9 @@
      "url": "https://kbdfans.com/products/tofu-tkl-r2",
      "price": 59,
      "currency": "USD",
+     "end": "2026-08-15",
      "available": true,
+     "read": "feed",
      "source": "shop:kbdfans"
     }
    ],
@@ -8139,7 +8758,7 @@
     {
      "type": "plate",
      "name": "[III] Plate - FR4",
-     "price": 24,
+     "price": 27,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8150,7 +8769,7 @@
     {
      "type": "plate",
      "name": "[III] Plate - Aluminium Black",
-     "price": 24,
+     "price": 27,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8161,7 +8780,7 @@
     {
      "type": "plate",
      "name": "[III] Plate - PC",
-     "price": 24,
+     "price": 27,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8172,7 +8791,7 @@
     {
      "type": "plate",
      "name": "[III] Plate - Anodized Black-HE version",
-     "price": 24,
+     "price": 27,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8183,7 +8802,7 @@
     {
      "type": "plate",
      "name": "[III] Plate - Carbon Fibre",
-     "price": 35,
+     "price": 39,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8194,7 +8813,7 @@
     {
      "type": "plate",
      "name": "[III] Plate - Carbon Fibre-HE",
-     "price": 35,
+     "price": 39,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8205,7 +8824,7 @@
     {
      "type": "pcb",
      "name": "[II] DB for Venom TKL HE PCB",
-     "price": 11,
+     "price": 12,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8216,7 +8835,7 @@
     {
      "type": "pcb",
      "name": "[II] Solder PCB",
-     "price": 43,
+     "price": 49,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8227,7 +8846,7 @@
     {
      "type": "pcb",
      "name": "[II] Hotswap PCB-ANSI",
-     "price": 52,
+     "price": 59,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8238,7 +8857,7 @@
     {
      "type": "pcb",
      "name": "[II] Hotswap PCB-ISO",
-     "price": 52,
+     "price": 59,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8249,7 +8868,7 @@
     {
      "type": "pcb",
      "name": "[II] Dual-mode Hotswap PCB-ANSI",
-     "price": 63,
+     "price": 72,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8260,7 +8879,7 @@
     {
      "type": "pcb",
      "name": "[II] Dual-mode Hotswap PCB-ISO",
-     "price": 63,
+     "price": 72,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8271,7 +8890,7 @@
     {
      "type": "pcb",
      "name": "[II] HE PCB",
-     "price": 84,
+     "price": 95,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8282,7 +8901,7 @@
     {
      "type": "other",
      "name": "1000mAh Battery x 2",
-     "price": 8,
+     "price": 9,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8293,7 +8912,7 @@
     {
      "type": "other",
      "name": "[IV] Foam Kit - Solder",
-     "price": 15,
+     "price": 17,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8304,7 +8923,7 @@
     {
      "type": "other",
      "name": "[IV] Foam Kit - Hotswap",
-     "price": 15,
+     "price": 17,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8315,7 +8934,7 @@
     {
      "type": "other",
      "name": "[IV] Foam Kit - HE",
-     "price": 15,
+     "price": 17,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8326,7 +8945,7 @@
     {
      "type": "other",
      "name": "[I] Weight - Aluminium Silver",
-     "price": 43,
+     "price": 49,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8337,7 +8956,7 @@
     {
      "type": "other",
      "name": "[V] Wrist Rest - Anodized Black",
-     "price": 43,
+     "price": 49,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8348,7 +8967,7 @@
     {
      "type": "other",
      "name": "[V] Wrist Rest - Anodized Silver",
-     "price": 43,
+     "price": 49,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8359,7 +8978,7 @@
     {
      "type": "other",
      "name": "[V] Wrist Rest - PC",
-     "price": 52,
+     "price": 59,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8370,7 +8989,7 @@
     {
      "type": "other",
      "name": "[I] Weight - Sandblasted Stainless Steel",
-     "price": 78,
+     "price": 89,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8381,7 +9000,7 @@
     {
      "type": "other",
      "name": "[I] Weight - Sandblasted Copper",
-     "price": 113,
+     "price": 129,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8420,9 +9039,12 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-finer-things-r2",
-     "price": 34.13,
+     "price": 220,
      "currency": "AUD",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:knc"
     }
    ],
@@ -8458,7 +9080,10 @@
      "url": "https://oblotzky.industries/products/gmk-mtnu-analog-dreams",
      "price": 138.66,
      "currency": "EUR",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:oblotzky"
     }
    ],
@@ -8492,9 +9117,12 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-selene",
-     "price": 45.51,
+     "price": 60,
      "currency": "AUD",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:knc"
     }
    ],
@@ -8528,9 +9156,12 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/dcs-handarbeit",
-     "price": 7.56,
+     "price": 116.81,
      "currency": "EUR",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:oblotzky"
     }
    ],
@@ -8564,9 +9195,12 @@
      "shop": "KBDfans",
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-spark",
-     "price": 20,
+     "price": 209,
      "currency": "USD",
+     "base": true,
+     "end": "2026-06-21",
      "available": true,
+     "read": "feed",
      "source": "shop:kbdfans"
     }
    ],
@@ -8638,7 +9272,10 @@
      "url": "https://kbdfans.com/products/gmk-cyl-zooted-r2",
      "price": 176,
      "currency": "USD",
+     "base": true,
+     "end": "2026-04-25",
      "available": true,
+     "read": "feed",
      "source": "shop:kbdfans"
     }
    ],
@@ -8672,9 +9309,12 @@
      "shop": "KBDfans",
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-greg-2",
-     "price": 25,
+     "price": 145,
      "currency": "USD",
+     "base": true,
+     "end": "2026-05-29",
      "available": true,
+     "read": "feed",
      "source": "shop:kbdfans"
     }
    ],
@@ -8710,7 +9350,9 @@
      "url": "https://kbdfans.com/products/tofu-tkl-x-gmk-gurokawa",
      "price": 349,
      "currency": "USD",
+     "end": "2027-01-29",
      "available": false,
+     "read": "feed",
      "source": "shop:kbdfans"
     }
    ],
@@ -8744,9 +9386,12 @@
      "shop": "KBDfans",
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-gonzales",
-     "price": 33,
+     "price": 154,
      "currency": "USD",
+     "base": true,
+     "end": null,
      "available": true,
+     "read": "feed",
      "source": "shop:kbdfans"
     }
    ],
@@ -8782,7 +9427,10 @@
      "url": "https://kbdfans.com/products/gmk-cyl-hammerhead",
      "price": 170.5,
      "currency": "USD",
+     "base": true,
+     "end": "2026-03-02",
      "available": true,
+     "read": "feed",
      "source": "shop:kbdfans"
     }
    ],
@@ -8816,9 +9464,12 @@
      "shop": "KBDfans",
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-combobreaker",
-     "price": 22,
+     "price": 275,
      "currency": "USD",
+     "base": true,
+     "end": "2026-05-03",
      "available": true,
+     "read": "feed",
      "source": "shop:kbdfans"
     }
    ],

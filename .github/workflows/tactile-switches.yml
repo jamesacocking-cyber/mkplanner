@@ -13,7 +13,7 @@ on:
     paths-ignore: ['data/switches/**']
 
 concurrency:
-  group: tactile-switches
+  group: tactile-switches-${{ github.ref_name }} # each branch waits only for its own runs
   cancel-in-progress: false
 
 jobs:
@@ -49,6 +49,7 @@ jobs:
 
   deploy:
     needs: update
+    if: github.ref_name == 'claude/project-thread-2xk1gy' # a trial run on another branch doesn't publish
     runs-on: ubuntu-latest
     permissions:
       contents: read

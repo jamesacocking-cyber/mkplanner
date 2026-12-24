@@ -1,5 +1,5 @@
 {
-  "_about": "Hand-checked prices for the build planner's group buy boards. The group buy tracker reads each shop's listed price, which can be a part of the kit (a top case only) or a kit that still needs a plate or PCB. Each entry here gives the cheapest COMPLETE kit, what it includes, and the choices you must make. Keys are group buy ids in data/groupbuys/groupbuys.json. 'price' on an option is what it adds to the kit, or what it costs on its own when 'separate' is true; null means the shop doesn't publish it. Prices are what a shop charges Australians: Shopify shops price by country, so read pages with ?country=AU.",
+  "_about": "Hand-checked prices for the build planner's group buy boards. The group buy tracker reads each shop's listed price, which can be a part of the kit (a top case only) or a kit that still needs a plate or PCB. Each entry here gives the cheapest COMPLETE kit, what it includes, and the choices you must make. Keys are group buy ids in data/groupbuys/groupbuys.json. 'price' on an option is what it adds to the kit, or what it costs on its own when 'separate' is true; null means the shop doesn't publish it. Prices are what a shop charges Australians: Shopify shops price by country, so read pages with ?country=AU. The group buy tracker's cards show these prices too.",
   "x-kb-kbdfan-ko-onibi60-1": {
     "checked": "2026-12-24",
     "kit": {
@@ -85,7 +85,7 @@
         ]
       }
     ],
-    "notes": "Thocc Exchange sells each part on its own, so this is the cheapest full set: top case, bottom case, weight, PCB and plate. Swagkeys' US$92 listing is the top case alone. A foam kit is A$17 extra."
+    "notes": "Thocc Exchange prices every part on its own, so this is its cheapest top case, bottom case, weight, PCB and plate. A foam kit is A$17 extra. Pantheon Keys' kit comes with a weight too, but its page doesn't say if the steel or copper one costs more. Swagkeys' US$92 listing is the top case alone."
   },
   "x-kb-class60-v2-1": {
     "checked": "2026-12-24",
@@ -160,7 +160,7 @@
         ]
       }
     ],
-    "notes": "The kit has no plate or PCB: Toro sells both separately, so the cheapest complete set is A$485. Toro's group buy closes on 5 January."
+    "notes": "The kit has no plate or PCB: Toro sells both separately, so the cheapest complete set there is A$485. Toro's group buy closes on 5 January."
   },
   "x-kb-russ-work-rin60-2": {
     "checked": "2026-12-24",
@@ -232,8 +232,17 @@
         "Hot-swap PCB and plate"
       ]
     },
+    "alsoAt": [
+      {
+        "shop": "Keebz N Cables",
+        "region": "AU",
+        "price": 500,
+        "currency": "AUD",
+        "url": "https://www.keebzncables.com/products/vortex-x-hololive-hakos-baelz-tkl-numpad-keyboard"
+      }
+    ],
     "prebuilt": true,
     "choices": [],
-    "notes": "A fully built keyboard, so you don't need switches or stabilisers. Group buy at Prototypist until 11 January."
+    "notes": "A fully built keyboard, so you don't need switches or stabilisers. Open at Prototypist, and at Keebz N Cables as a pre-order, until 11 January."
   }
 }
