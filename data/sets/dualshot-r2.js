@@ -25,19 +25,24 @@ const COLOURED = {
   esc: 'red', grave: 'red', bksp: 'red', tab: 'yellow', backslash: 'yellow', caps: 'teal', enter: 'teal', kp_enter: 'teal',
   lshift: 'blue', rshift: 'blue',
 };
+const ARROWS = { left: 'yellow', up: 'red', down: 'teal', right: 'blue' };
 /** The colour of the Accent kit's cap for a key, or null if the kit has none */
 function accentCap(key) {
   if (key.id === 'del') return key.row === 'N' ? 'red' : null; // number-row Delete, as on a 65%
   if (key.id === 'fn') return key.w === 1 ? 'blue' : null;
   if (key.id === 'kp_enter') return null;
-  return COLOURED[key.id] ?? { left: 'yellow', up: 'red', down: 'teal', right: 'blue' }[key.id] ?? null;
+  return COLOURED[key.id] ?? ARROWS[key.id] ?? null;
 }
 
-/** Cap colour and legend for one key. choice = { addon: 'none'|'accent' } */
+/**
+ * Cap colour and legend for one key. choice = { addon: 'none'|'mods'|'accent'|'arrows' }: none,
+ * part or ('accent') all of the Accent kit.
+ */
 export function dualshotCap(key, { addon = 'none' } = {}) {
   const print = key.id === 'caps' ? { kind: 'icontext', icon: 'caps', text: 'Caps' }
     : KANA[key.id] ? { kana: KANA[key.id] } : wordPrint(key, 'Super');
-  const accent = addon === 'accent' && accentCap(key);
+  const added = addon === 'accent' || addon === (ARROWS[key.id] ? 'arrows' : 'mods');
+  const accent = added && accentCap(key);
   if (accent) return { cap: COLOURS[accent], legend: COLOURS.dark, kit: 'Accent', print };
   return { cap: COLOURS.grey, legend: COLOURS[COLOURED[key.id] ?? 'dark'], kit: 'Katakana Base', print };
 }
@@ -65,7 +70,11 @@ export const dualshotR2 = {
   ],
   colourNote: "Colours from the set's GMK codes: 2B caps, N9 legends, RO2, N6, TU2 and N5 accents.",
   options: [
-    { id: 'addon', label: 'Accent kit', choices: [['none', 'Not added'], ['accent', 'Added']] },
+    {
+      id: 'addon',
+      label: 'Accent kit',
+      choices: [['none', 'Not added'], ['mods', 'Mods, with grey arrows'], ['accent', 'Mods and arrows'], ['arrows', 'Arrows, with grey mods']],
+    },
   ],
   legendStyle: {
     kana: { main: { em: 5.1, right: 2.65, y: 10.15 }, shifted: { em: 4.5, right: 2.7, y: 3.8 } },

@@ -328,3 +328,19 @@ export function keycapWithAtlasUV(base, rect) {
   g.userData = { ...base.userData, atlas: true };
   return g;
 }
+
+/** The layer inside a see-through cap: the same cap a little smaller, on the same origin. */
+const SHELL_MM = { side: 0.25, top: 0.8 };
+export function innerCapGeometry(profile, sculptRow, wU, hU) {
+  const inset = ({ widthMm, depthMm }) => ({ widthMm: widthMm - 2 * SHELL_MM.side, depthMm: depthMm - 2 * SHELL_MM.side });
+  const { bottom, top } = profile.cornerRadiusMm;
+  const row = profile.rows[sculptRow];
+  return keycapGeometry({
+    ...profile,
+    id: `${profile.id}-inner`,
+    bottom: inset(profile.bottom),
+    top: { ...profile.top, ...inset(profile.top) },
+    cornerRadiusMm: { bottom: bottom - SHELL_MM.side, top: top - SHELL_MM.side },
+    rows: { [sculptRow]: { ...row, heightMm: row.heightMm - SHELL_MM.top } },
+  }, sculptRow, wU, hU);
+}

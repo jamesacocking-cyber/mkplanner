@@ -8,7 +8,7 @@ import { boards } from '../data/boards/index.js';
 import { profiles } from '../data/profiles/index.js';
 import { keycapSets } from '../data/sets/index.js';
 import { UNIT_MM, resolveKeys, defaultOptions, capSpec, southpawActive } from '../data/lib/layout.js';
-import { keycapGeometry, keycapWithAtlasUV } from './keycap.js';
+import { keycapGeometry, innerCapGeometry, keycapWithAtlasUV } from './keycap.js';
 import { buildLoftCase, buildModelCase, buildUnderside, CAP_BOTTOM_Y } from './case.js';
 import { caseDesign } from './caseShapes.js';
 import { slabEdge, sideStations } from './scoopedBase.js';
@@ -303,11 +303,15 @@ function applyDeskmat() {
 }
 
 // ---------------------------------------------------------------- keycap materials
-function capMaterial(profile, atlasTexture) {
+function capMaterial(profile, atlasTexture, seeThrough = false) {
   const pbt = /PBT/.test(profile.material);
   // ABS doubleshot (GMK, SP): smooth satin; PBT: drier, more matte
   const finish = pbt ? { roughness: 0.6, ior: 1.57 } : { roughness: 0.3, ior: 1.53 };
-  // one material for every cap: colours and legends both come from the atlas
+  // See-through plastic is as solid as the atlas's alpha says. That thins its reflections too,
+  // which a higher ior makes up for.
+  if (seeThrough) Object.assign(finish, { transparent: true, ior: 1.74 });
+  // one material for every cap (see-through ones have their own): colours and legends both come
+  // from the atlas
   return new THREE.MeshPhysicalMaterial({ ...finish, color: 0xffffff, map: atlasTexture });
 }
 
@@ -422,19 +426,35 @@ async function build() {
     const sculpt = profile.rowAssignment[k.row];
     const geo = keycapGeometry(profile, sculpt, k.w, k.h, Boolean(k.stepped));
     const c = set.capFor(k, state.kits);
-    caps.push({ key: k, geo, tw: geo.userData.tw, td: geo.userData.td, kit: c.kit, print: c.print, colours: { cap: c.cap, legend: c.legend, sub: c.sub, faint: c.faint } });
+    const cap = { key: k, geo, tw: geo.userData.tw, td: geo.userData.td, kit: c.kit, print: c.print, colours: { cap: c.cap, legend: c.legend, sub: c.sub, faint: c.faint } };
+    caps.push(cap);
+    if (c.seeThrough) {
+      const { under, slots, ...plastic } = c.seeThrough;
+      cap.colours.plastic = plastic;
+      const inside = innerCapGeometry(profile, sculpt, k.w, k.h);
+      cap.inner = { id: `${k.id} inside`, key: k, geo: inside, tw: inside.userData.tw, td: inside.userData.td, print: c.print, colours: { cap: under, slots } };
+    }
   }
-  const atlas = buildLegendAtlas(caps, { showLegends: state.legends, style: set.legendStyle });
+  const atlas = buildLegendAtlas(caps.flatMap((c) => (c.inner ? [c, c.inner] : c)), { showLegends: state.legends, style: set.legendStyle });
   const capMat = capMaterial(profile, atlas.texture);
+  const clearMat = caps.some((c) => c.inner) ? capMaterial(profile, atlas.texture, true) : null;
   for (const cap of caps) {
     const k = cap.key;
-    const mesh = new THREE.Mesh(keycapWithAtlasUV(cap.geo, atlas.rects.get(k.id)), capMat);
     const p = toDeck(k.x + k.w / 2, k.y + k.h / 2);
-    mesh.position.set(p.x, CAP_BOTTOM_Y, p.z);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
+    const add = (geo, id, material) => {
+      const mesh = new THREE.Mesh(keycapWithAtlasUV(geo, atlas.rects.get(id)), material);
+      mesh.position.set(p.x, CAP_BOTTOM_Y, p.z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      deckGroup.add(mesh);
+      return mesh;
+    };
+    const mesh = add(cap.geo, k.id, cap.inner ? clearMat : capMat);
     mesh.userData.key = k;
-    deckGroup.add(mesh);
+    if (cap.inner) {
+      add(cap.inner.geo, cap.inner.id, capMat);
+      mesh.castShadow = false; // so that light reaches the layer inside, which throws the shadow
+    }
   }
   if (seq !== buildSeq) { disposeGroup(group); return; }
 

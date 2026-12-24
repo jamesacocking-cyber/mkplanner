@@ -3,6 +3,7 @@ import { line, dot, arrowHead, arrow } from './strokes.js';
 import { ART } from './legendArt.js';
 import { drawMaths } from './mathSymbols.js';
 import { drawMtnu, MTNU_FONT } from './mtnuLegends.js';
+import { drawSlots, drawPlastic } from './seeThrough.js';
 
 // Keycap legends, laid out the way GMK does it on its standard (CYL) doubleshot sets:
 // top-left aligned, shifted symbol stacked above the base symbol on number and
@@ -289,16 +290,17 @@ function drawKana(g, w, style, [main, shifted]) {
  * @param cell   { x, y, w, h } inner rectangle in px (the cap top's full extent)
  * @param pxPerMm scale
  * @param legend from resolvePrint()
- * @param colours { cap, legend, sub, faint }
+ * @param colours { cap, legend, sub, faint }; a see-through cap has `plastic` in place of cap, and
+ *   the layer inside it cap and slots (see seeThrough.js)
  * @param showLegends
  * @param style  the set's legendStyle (see buildLegendAtlas)
  */
 function drawCap(g, cell, pad, pxPerMm, legend, colours, showLegends, style) {
-  g.fillStyle = colours.cap;
-  g.fillRect(cell.x - pad, cell.y - pad, cell.w + 2 * pad, cell.h + 2 * pad);
-  if (!showLegends || legend.kind === 'none') return;
-  g.fillStyle = colours.legend;
-  g.strokeStyle = colours.legend;
+  if (colours.plastic) drawPlastic(g, cell, pad, pxPerMm, colours.plastic);
+  else {
+    g.fillStyle = colours.cap;
+    g.fillRect(cell.x - pad, cell.y - pad, cell.w + 2 * pad, cell.h + 2 * pad);
+  }
   const wMm = cell.w / pxPerMm;
   const depth = cell.h / pxPerMm;
   const paint = (colour) => { g.fillStyle = colour ?? colours.legend; g.strokeStyle = colour ?? colours.legend; };
@@ -311,6 +313,9 @@ function drawCap(g, cell, pad, pxPerMm, legend, colours, showLegends, style) {
     draw();
     g.restore();
   };
+  if (colours.slots) mm(() => drawSlots(g, wMm, depth, legend), colours.slots);
+  if (!showLegends || legend.kind === 'none' || colours.slots) return;
+  paint();
   if (style.face === 'mtnu') {
     mm(() => drawMtnu(g, legend, wMm, depth));
     return;
@@ -464,10 +469,11 @@ function drawCap(g, cell, pad, pxPerMm, legend, colours, showLegends, style) {
 
 /**
  * Pack every cap top into one atlas.
- * @param caps [{ key, tw, td, colours }] (tw, td = top surface size in mm)
+ * @param caps [{ id, key, tw, td, colours }] (id: the key's, unless given; tw, td = top surface size
+ *   in mm)
  * @param style the set's legendStyle: { face: 'mtnu' } for MTNU's own lettering, wordWeight (mm
  *   added to the strokes of its words), kana (where its Japanese sub-legends go, see drawKana)
- * @returns { texture, rects: Map(key.id -> { u0, v0, du, dv }) }
+ * @returns { texture, rects: Map(id -> { u0, v0, du, dv }) }
  */
 export function buildLegendAtlas(caps, { showLegends = true, style = {}, size = 2048, maxPxPerMm = 12, minPxPerMm = 5 } = {}) {
   const pad = 6;
@@ -483,7 +489,7 @@ export function buildLegendAtlas(caps, { showLegends = true, style = {}, size = 
   for (const p of placed) {
     const key = p.cap.key;
     drawCap(g, p.cell, pad, ppm, resolvePrint(p.cap.print, key), p.cap.colours, showLegends, style);
-    rects.set(p.cap.key.id, {
+    rects.set(p.cap.id ?? key.id, {
       u0: p.cell.x / width,
       v0: 1 - (p.cell.y + p.cell.h) / height, // flipY: canvas top is v = 1
       du: p.cell.w / width,
