@@ -44,7 +44,7 @@
 /* the window under the picture */
 .rpg-panel { min-height: 216px; scroll-margin: 12px; background: var(--ink); border-radius: 0 0 var(--radius) var(--radius); padding: 16px 22px; box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 6px var(--paper);
   display: flex; flex-direction: column; justify-content: center; gap: 10px; }
-.rpg-panel p { margin: 0; font-size: 17px; line-height: 1.45; }
+.rpg-panel p { margin: 0; font-size: 17px; line-height: 1.45; text-wrap: balance; }
 .rpg-who { font: 400 18px/1.1 var(--pixel); text-transform: uppercase; color: var(--gold); }
 .rpg-quiet { color: var(--dim); font: 500 13px/1.5 var(--mono) !important; }
 .rpg-next { align-self: flex-end; border: 0; background: none; color: var(--go); font: 600 13px/1 var(--mono); cursor: pointer; padding: 8px 0; }
