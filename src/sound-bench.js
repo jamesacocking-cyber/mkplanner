@@ -84,7 +84,7 @@ export function createBench({ ids = [], info, onChange }) {
     box.dataset.n = String(bench.length);
     $('bench').hidden = !bench.length;
     box.replaceChildren(...bench.map(slot));
-    $('hint').textContent = bench.length < MAX ? `${MAX - bench.length} more slot${MAX - bench.length === 1 ? '' : 's'} free: press Compare on any video below.` : 'The bench is full: remove one to add another.';
+    $('hint').textContent = bench.length < MAX ? `${MAX - bench.length} more slot${MAX - bench.length === 1 ? '' : 's'} free: press ▶ on a switch to add its sound test.` : 'The bench is full: remove one to add another.';
     bench.forEach((id, n) => {
       const mount = $(`yt-${n}-${id}`);
       const plain = () => mount.isConnected && mount.replaceWith(el('iframe', {

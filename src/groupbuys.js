@@ -1,7 +1,7 @@
 // Renders data/groupbuys/groupbuys.json (written by tools/update-groupbuys.mjs).
 import { STATUSES, statusNow, toAUD, audText, money, priceOf, isOceania, onTracker, closings, closing, clockTime, sydneyTime, sydneyToday } from './groupbuys-lib.js';
 import { calendarEvents, monthWeeks, calendarMonths, googleLink } from './groupbuys-calendar.js';
-import { el, beside, stats, panel, arrowKeys, filterButton, picture } from './page.js';
+import { arrowKeys, beside, el, filterButton, mark, panel, picture, stats } from './page.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -236,11 +236,7 @@ let details = null;
 let shown = null; // the group buy in the details
 function show(i, open = false) {
   shown = i.id;
-  for (const r of document.querySelectorAll('.gb-row')) {
-    const on = r.dataset.id === i.id;
-    r.classList.toggle('on', on);
-    r.querySelector('.pg-open').setAttribute('aria-current', String(on));
-  }
+  mark($('grid'), i.id);
   details.content.replaceChildren(...detail(i));
   drawStars();
   if (open && (!beside.matches || state.view === 'calendar')) details.open();
@@ -395,8 +391,9 @@ async function main() {
   calendarLinks();
   render();
   // a link to one group buy (from the home page or a calendar entry) opens it straight away
-  const only = document.querySelectorAll('.gb-row');
-  if (params.get('q') && only.length === 1 && !beside.matches) show(data.items.find((i) => i.id === only[0].dataset.id), true);
+  const listed = [...document.querySelectorAll('.gb-row')].map((r) => data.items.find((i) => i.id === r.dataset.id));
+  const linked = listed.find((i) => i.name === params.get('q')) ?? (params.get('q') && listed.length === 1 ? listed[0] : null);
+  if (linked) show(linked, true);
 }
 // Which sources were read, and which can't be (with the reason).
 function sourcesNote(data) {
