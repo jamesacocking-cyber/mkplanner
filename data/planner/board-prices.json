@@ -1,0 +1,50 @@
+{
+  "_about": "Hand-checked prices for the build planner's group buy boards. The group buy tracker reads each shop's listed price, which can be a part of the kit (a top case only) or a kit that still needs a plate or PCB. Each entry here gives the cheapest COMPLETE kit, what it includes, and the choices you must make. Keys are group buy ids in data/groupbuys/groupbuys.json. 'price' on an option is what it adds to the kit, or what it costs on its own when 'separate' is true; null means the shop doesn't publish it.",
+  "x-kb-kbdfan-ko-onibi60-1": {
+    "checked": "2026-12-24",
+    "kit": { "price": 279, "currency": "USD", "shop": "Divinikey", "url": "https://divinikey.com/products/ko-onibi",
+      "includes": ["Top and bottom case", "Through weight bar", "Plate", "Wired PCB and daughterboard"] },
+    "choices": [
+      { "type": "weight", "label": "Weight bar", "required": true, "included": true,
+        "options": [{ "name": "Copper-coloured aluminium" }, { "name": "Sandblasted stainless steel" }, { "name": "Copper" }] },
+      { "type": "plate", "label": "Plate", "required": true, "included": true,
+        "options": [{ "name": "Aluminium" }, { "name": "FR4" }, { "name": "Carbon fibre" }, { "name": "PC" }] },
+      { "type": "pcb", "label": "PCB", "required": true, "included": true,
+        "options": [{ "name": "Hot-swap ANSI" }, { "name": "Hot-swap ISO" }, { "name": "Solder" }] }
+    ],
+    "notes": "Swagkeys' US$92 listing is the top case only; the bottom case and weight bar are extra. KBDfans prices each part in its configurator, which can't be read automatically, so option price differences aren't shown."
+  },
+  "x-kb-class60-v2-1": {
+    "checked": "2026-12-24",
+    "kit": { "price": 240, "currency": "USD", "shop": "KBDfans", "url": "https://kbdfans.com/products/class60-v2",
+      "includes": ["Case", "Two brass weights", "Solenoid and buzzer board", "Foam kit"] },
+    "alsoAt": [{ "shop": "Toro Studio", "region": "AU", "price": 405, "currency": "AUD", "url": "https://torokeeb.store/products/gb-class60-v2" }],
+    "choices": [
+      { "type": "plate", "label": "Plate", "required": true, "included": false, "separate": true,
+        "options": [{ "name": "PC (OG colour dyed)", "price": null }, { "name": "Aluminium", "price": null }, { "name": "Brass", "price": null }, { "name": "Copper", "price": null }, { "name": "Half plate, aluminium", "price": null }] },
+      { "type": "pcb", "label": "PCB", "required": true, "included": false, "separate": true,
+        "options": [{ "name": "Hot-swap", "price": null }, { "name": "Solder", "price": null }, { "name": "64%", "price": null }, { "name": "RGB", "price": null }] }
+    ],
+    "notes": "The kit has no plate or PCB: both are bought separately, and the shops don't show those prices on the kit page. Coffeekeys lists Class60 V2 plates and PCBs from €28."
+  },
+  "x-kb-russ-work-rin60-2": {
+    "checked": "2026-12-24",
+    "kit": { "price": 265, "currency": "USD", "shop": "UniKeys", "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
+      "includes": ["Case", "Brass internal and steel external weights", "PCB", "Plate", "Daughterboard", "Carrying case"] },
+    "choices": [
+      { "type": "plate", "label": "Plate", "required": true, "included": true,
+        "options": [{ "name": "Aluminium" }, { "name": "PC" }, { "name": "PP" }, { "name": "PEI" }] },
+      { "type": "pcb", "label": "PCB", "required": true, "included": true,
+        "options": [{ "name": "Hot-swap" }, { "name": "Fixed-layout hot-swap" }, { "name": "Solder" }] }
+    ],
+    "notes": "UniKeys charges in US dollars (the tracker had read C$265)."
+  },
+  "x-kb-vortex-x-hololive-hako-baelz-1": {
+    "checked": "2026-12-24",
+    "kit": { "price": 251.67, "currency": "GBP", "shop": "Prototypist", "url": "https://prototypist.net/products/vortex-x-hololive-hakos-baelz-tkl-keyboard-group-buy",
+      "includes": ["Assembled TKL with switches and keycaps", "Wireless numpad", "Hot-swap PCB and plate"] },
+    "prebuilt": true,
+    "choices": [],
+    "notes": "A fully built keyboard, so you don't need switches or stabilisers. Prototypist's page said the group buy had closed when checked."
+  }
+}
