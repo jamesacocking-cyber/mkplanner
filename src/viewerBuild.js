@@ -1,7 +1,7 @@
-// The 3D viewer's build (board, keycap set, kits, finishes, scene, desk mat, lighting, legends),
+// The 3D viewer's build (board, keycap set, kits, finishes, scene, desk mat, cable, lighting, legends),
 // remembered in this browser and kept in the page link.
 //
-// Link: board, set, scene, mat, light, legends=0, then the board's finishes and the set's kits by
+// Link: board, set, scene, mat, cable, light, legends=0, then the board's finishes and the set's kits by
 // their own ids (base=H-146, alphas=cyrillic). A kit whose id is also one of the board's finishes
 // (Constellation and Analog Dreams both have an "accent") is written as kit-accent.
 // Remembered: the same, with finishes kept for each board and kits for each set, so going back to
@@ -24,6 +24,7 @@ export function readBuild(params, stored) {
     set: get('set') ?? keycapSets[0].id,
     scene: get('scene'),
     mat: get('mat'),
+    cable: get('cable'),
     light: params.get('light') ?? (params.has('scene') ? undefined : text(was.light)),
     legends: params.has('legends') ? params.get('legends') !== '0' : was.legends !== false,
     finish: { ...object(was.finish) },
@@ -42,7 +43,7 @@ export function readBuild(params, stored) {
 }
 
 export function buildQuery(state) {
-  const q = new URLSearchParams({ board: state.boardId, set: state.setId, scene: state.scene, mat: state.deskmat, light: state.lighting });
+  const q = new URLSearchParams({ board: state.boardId, set: state.setId, scene: state.scene, mat: state.deskmat, cable: state.cable, light: state.lighting });
   q.set('legends', state.legends ? '1' : '0');
   for (const [k, v] of Object.entries(state.finish)) q.set(k, v);
   for (const [k, v] of Object.entries(state.kits)) q.set(q.has(k) ? `kit-${k}` : k, v);
@@ -61,9 +62,9 @@ export function saveBuild(state, saved, { store = false, keep = [] } = {}) {
   saved.finish[state.boardId] = { ...state.finish };
   saved.kits[state.setId] = { ...state.kits };
   if (store) {
-    const { boardId: board, setId: set, scene, deskmat: mat, lighting: light, legends } = state;
+    const { boardId: board, setId: set, scene, deskmat: mat, cable, lighting: light, legends } = state;
     try {
-      localStorage.setItem(KEY, JSON.stringify({ board, set, scene, mat, light, legends, finish: saved.finish, kits: saved.kits }));
+      localStorage.setItem(KEY, JSON.stringify({ board, set, scene, mat, cable, light, legends, finish: saved.finish, kits: saved.kits }));
     } catch { /* storage unavailable */ }
   }
   if (window.claude) return; // the claude.ai copy's address isn't the one people see
