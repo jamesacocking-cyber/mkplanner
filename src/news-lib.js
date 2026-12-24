@@ -1,10 +1,12 @@
 // Keyboard news: where it is read from, what is left out, and why a story is relevant to James.
 // Shared by tools/update-news.mjs (reads the sources), src/news.js (the page) and the hub.
 
-// type: 'feed' is RSS or Atom; 'keebpedia' is its news page, which has no feed.
+// type: 'feed' is RSS or Atom; 'keebpedia' is its news page, which has no feed; 'hackernews' its search.
 // `about: true` keeps only stories that are about keyboards, for sites that cover other things too:
 // ones that say so in the headline or extract, or mention keyboards at least three times.
 // `logo` is the site's own logo in its posts, which isn't a picture of the story.
+// `forYou: true` keeps only what would be "For you", for sites that post far more than that.
+// `roundup: true` is for lists of other sites' stories; a story's own site wins if both have it.
 export const SOURCES = [
   { id: 'kbdnews', name: 'KBD.news', kind: 'News', type: 'feed', url: 'https://kbd.news/rss.xml', site: 'https://kbd.news/' },
   { id: 'keebpedia', name: 'Keebpedia', kind: 'News', type: 'keebpedia', url: 'https://keebpedia.com/news', site: 'https://keebpedia.com/news' },
@@ -17,19 +19,26 @@ export const SOURCES = [
   { id: 'pcgamer', name: 'PC Gamer', kind: 'News', type: 'feed', url: 'https://www.pcgamer.com/feeds/tag/gaming-keyboards', site: 'https://www.pcgamer.com/hardware/gaming-keyboards/', about: true },
   { id: 'techradar', name: 'TechRadar', kind: 'News', type: 'feed', url: 'https://www.techradar.com/au/feeds/tag/keyboards', site: 'https://www.techradar.com/computing/keyboards', about: true },
   { id: 'hackaday', name: 'Hackaday', kind: 'News', type: 'feed', url: 'https://hackaday.com/tag/keyboard/feed/', site: 'https://hackaday.com/tag/keyboard/', about: true },
+  { id: 'greenkeys', name: 'Green Keys', kind: 'News', type: 'feed', url: 'https://green-keys.info/en/feed/', site: 'https://green-keys.info/en/', forYou: true },
+  { id: 'treehouse', name: 'Keyboard Treehouse', kind: 'Article', type: 'feed', url: 'https://keyboardtreehouse.com/blogs/news.atom', site: 'https://keyboardtreehouse.com/blogs/news', forYou: true },
+  { id: 'gkf', name: 'Good Keyboard Friends', kind: 'Podcast', type: 'feed', url: 'https://anchor.fm/s/104a616e8/podcast/rss', site: 'https://podcasts.apple.com/podcast/id1813195906', base: 2 },
+  { id: 'newswire', name: 'Keyboard Newswire', kind: 'News', type: 'feed', url: 'https://keyboard-newswire.com/feed.xml', site: 'https://keyboard-newswire.com/', forYou: true, roundup: true },
+  { id: 'hackernews', name: 'Hacker News', kind: 'Discussion', type: 'hackernews', url: 'https://hn.algolia.com/api/v1/search_by_date?query=keyboard&tags=story&restrictSearchableAttributes=title&numericFilters=points%3E40&hitsPerPage=40', site: 'https://news.ycombinator.com/', roundup: true },
   { id: 'keebtalk', name: 'KeebTalk', kind: 'Discussion', type: 'feed', url: 'https://www.keebtalk.com/latest.rss', site: 'https://www.keebtalk.com/', forum: true },
+  // new threads on Geekhack's Keyboards, Keyboard Keycaps, Reviews, Media and Making Stuff Together boards
+  { id: 'geekhack', name: 'Geekhack', kind: 'Discussion', type: 'feed', url: 'https://geekhack.org/index.php?action=.xml;type=rss2;sa=news;boards=31,80,139,113,117;limit=40', site: 'https://geekhack.org/', forum: true },
 ];
 export const sourceOf = (id) => SOURCES.find((s) => s.id === id);
 
 // Why a story might matter to James: his boards, what he buys and builds, and the things that
 // affect everyone in the hobby. `points` count in full for the title and half for the summary.
 export const TOPICS = [
-  { id: 'boards', label: 'Your boards', points: 5, re: /\bpangea\b|\bbowl keyboards?\b|\bneo ?65\w*|\bae ?boards?\b|\bconstellation\b/i },
+  { id: 'boards', label: 'Your boards', points: 5, re: /\bpangea\b|\bbowl keyboards?\b|\bneo ?65\w*|\bae ?boards?\b|\bconstellation\b/i, cased: /(?<!Super )\bBowl\b(?! of)/ }, // Bowl makes the Pangea
   { id: 'ec', label: 'EC', points: 4, re: /electro-?\s?capacitive|\btopre\b|\brealforce\b|\bhhkb\b(?! layout)|\bdynacap\b|\bmetapulse\b|\bcipulot\b/i, cased: /\bEC\b/ },
   { id: 'tactile', label: 'Tactile switches', points: 4, re: /\btactiles?\b|best-selling keyboard switches/i },
   { id: 'gmk', label: 'GMK, MTNU and DCS', points: 4, re: /\bGMK\b|\bMTNU\b|\bDCS\b|\bsignature plastics\b|\bpenguin belly/i },
   { id: 'safety', label: 'Security', points: 5, re: /\bmalware\b|\bvulnerabilit|\bsecurity (flaw|hole|issue|warning)|\bsoftware flaw\b|\bhacked\b|\bcompromised\b|\brecall(s|ed)?\b/i },
-  { id: 'industry', label: 'Shops and industry', points: 3, re: /\btariffs?\b|\bbankrupt|\binsolven|\bfinancial (trouble|difficult)|\brefunds?\b|\bclos(es|ing) (down|its doors|up shop)\b|\blast day (in|at|of)\b|\bshut(s|ting)? down\b|\bdiscontinued\b|\blead times?\b|\bburnout\b|\bfactory\b/i },
+  { id: 'industry', label: 'Shops and industry', points: 3, re: /\btariffs?\b|\bbankrupt|\binsolven|\bfinancial (trouble|difficult)|\brefunds?\b|\bclos(es|ing) (down|its doors|up shop)\b|\blast day (in|at|of)\b|\bshut(s|ting)? down\b|\bdiscontinued\b|\blead times?\b|\bburnout\b|\bfactory\b|\bout of business\b|\bstill alive\b|\bceas(e[sd]?|ing) (operations|trading|production)\b/i },
   { id: 'switches', label: 'Switches', points: 2, re: /\bswitch(es)?\b/i },
   { id: 'size', label: 'TKL and 60%', points: 2, re: /\bTKL\b|\btenkeyless\b|\b60 ?%|\b80 ?%|\bneo ?(60|80)\w*/i },
   { id: 'makers', label: 'Makers you follow', points: 3, re: /\bqwertykeys\b|\bneo ?\d{2}\w*\b|\bmode (designs|envoy|prologue|sonnet)\b|\bgeon\b|\bswagkeys\b|\bkbdfans\b|\bomnitype\b|\bcannonkeys\b|\bnovelkeys\b|\bmilktooth\b|\bunikeys\b|\bkeebz ?n ?cables\b|\bswitchkeys\b|\boblotzky\b|\bmatt3o\b/i },
@@ -41,7 +50,7 @@ export const topicOf = (id) => TOPICS.find((t) => t.id === id);
 // Outside what James is into: magnetic gaming boards, artisans, low profile and tiny or split boards,
 // and meetups he can't get to (an Australian one makes the points back).
 const LESS = [
-  [3, /\b(hall effect|magnetic|TMR|HE\d*|rapid trigger|8 ?khz)\b/i],
+  [3, /\b([Hh]all[- ][Ee]ffect|[Mm]agnetic|TMR|HE\d*|[Rr]apid [Tt]rigger|8 ?[Kk][Hh]z)\b/], // HE, but not "he"
   [3, /\bartisans?\b/i],
   [2, /\blow[- ]profile\b|\bchoc\b|\bsplit\b|\bmacro ?pads?\b|\bkeypad\b|\b40 ?%|\bgaming\b/i],
   [2, /\bmeet-?ups?\b|\bopen day\b/i],
@@ -49,12 +58,15 @@ const LESS = [
 ];
 
 // Group buys have their own page, and sales aren't news. A buy in trouble still is.
-const TRADE = /\bgroup[- ]buys?\b|\[(GB|IC|PO|WTB|WTS|WTT|H|W)\]|\binterest check\b|\bpre[- ]?orders?\b|\braffles?\b|\bupcoming:/i;
+const TRADE = /\bgroup[- ]?buys?\b|\[(GB|IC|PO|WTB|WTS|WTT|H|W)\]|\binterest check\b|\bpre[- ]?orders?\b|\braffles?\b|\bupcoming:/i;
 const DEALS = /\bdeals?\b|\bblack friday\b|\bcyber monday\b|\bprime day\b|\bhalf[- ]price\b|\b(now|just|only|for) (just )?(usd ?|[$£€])\d|(usd ?|[$£€])\d+ off\b|\d+ ?(%|percent) off\b|\blowest[- ]ever\b|\ball-time low\b|\b(christmas|year-end) sale\b|\bcloses its\b.*\bsale\b|\bgiveaway\b/i;
 const OTHER = /\bmouse\b|\bmice\b|\bdesk ?(mat|pad)s?\b|\bheadsets?\b|\bhow to buy\b/i;
 const ABOUT = /\bkeyboards?\b|\bkeycaps?\b|\bkeebs?\b|\bmechanical switch|\bswitches\b|\btactile|\bQMK\b|\bTKL\b|\b\d{2} ?% board/i;
 const aboutKeyboards = (lead, body) => ABOUT.test(lead) || TOPICS.some((t) => ['boards', 'ec', 'gmk'].includes(t.id) && mentions(t, lead)) || (body.match(new RegExp(ABOUT.source, 'gi')) ?? []).length >= 3;
 const FORUM_SKIP = /classified|group buys?|interest check|vendor|artisan|site feedback|introduc/i;
+const ASKING = /\?\s*$|^(what|which|how|where|who|is|are|does|do|can|should|any(one|body)?|has|have|need|help|looking for|hi|hello|hey|best)\b|\b(recommend(ation)?s?|help|identify)\b/i;
+// keyboards on a screen, or programs worked from one
+const ON_SCREEN = /\bkeyboard[- ]?(driven|centric|controlled|only|first|friendly|shortcuts?|navigation)\b|\b(virtual|on-?screen|touch ?screen|ios|iphone|ipad|android|(smart)?phones?|emoji|swipe|gboard|macbook|laptop|menu bar|tui|desktop app(lication)?|track-?pad|accordion|guitar|piano|synth\w*)\b/i;
 
 const unescaped = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 
@@ -69,13 +81,16 @@ export function wanted(item) {
   if (DEALS.test(item.title) && !/\breview\b/i.test(item.title)) return false; // a review may name the price
   if (OTHER.test(named) && !ABOUT.test(item.title)) return false;
   if (item.section === 'Events' && src.type === 'keebpedia') return false;
-  // a forum has far more threads than news: keep only those about something James cares about
-  if (src.forum && (FORUM_SKIP.test(item.section ?? '') || relevance(item).points < FOR_YOU)) return false;
+  const { points } = relevance(item);
+  if (src.forYou && points < FOR_YOU) return false;
+  // a forum has far more threads than news: keep those about something James cares about, and of the
+  // rest only the ones that touch on a topic and aren't a question or a call for help
+  if (src.forum && (FORUM_SKIP.test(item.section ?? '') || (points < FOR_YOU && (points < 1 || ASKING.test(item.title))))) return false;
   return true;
 }
 
 export const FOR_YOU = 3;
-const mentions = (topic, text) => topic.re.test(text) || !!topic.cased?.test(text); // `cased`: EC and VIA, but not "ec" or "via"
+const mentions = (topic, text) => topic.re.test(text) || !!topic.cased?.test(text); // `cased`: EC, VIA and Bowl, but not "ec", "via" or "bowl"
 
 // { points, topics: [ids] }. With `trouble`, counts only security and industry topics.
 export function relevance(item, { trouble = false } = {}) {
@@ -95,22 +110,27 @@ export function relevance(item, { trouble = false } = {}) {
 
 export const kindOf = (item) => {
   const base = sourceOf(item.source)?.kind ?? 'News';
-  if (base === 'Discussion' || base === 'Commentary') return base;
+  if (['Discussion', 'Commentary', 'Podcast'].includes(base)) return base;
   return /\breview(ed)?\b|\bhands[- ]on\b/i.test(item.title) ? 'Review' : base === 'Review' ? 'Article' : base;
 };
 
 const titleKey = (t) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
 
-// New readings over old ones, newest first; `added` is when a story was first gathered. The same headline from two places is listed once,
-// and a forum thread gives way to the article it is about.
+// New readings over old ones, newest first; `added` is when a story was first gathered. The same story or headline from two places is
+// listed once: a forum thread gives way to the article it is about, and a roundup to the story's own site.
 export function mergeNews(old, fresh, now = new Date(), { days = 120, max = 300 } = {}) {
   const byUrl = new Map(old.map((i) => [i.url, i]));
-  for (const i of fresh) byUrl.set(i.url, { added: byUrl.get(i.url)?.added ?? now.toISOString(), ...i });
+  for (const i of fresh) {
+    const had = byUrl.get(i.url);
+    if (had && had.source !== i.source && sourceOf(i.source).roundup) continue;
+    byUrl.set(i.url, { added: had?.added ?? now.toISOString(), ...i });
+  }
   const cutoff = now.getTime() - days * 864e5;
   const seen = new Map();
+  const second = (i) => { const s = sourceOf(i.source); return Number(!!(s.forum || s.roundup)); };
   const list = [...byUrl.values()]
     .filter((i) => wanted(i) && Date.parse(i.at) >= cutoff && Date.parse(i.at) <= now.getTime() + 864e5)
-    .sort((a, b) => Number(!!sourceOf(a.source).forum) - Number(!!sourceOf(b.source).forum) || a.at.localeCompare(b.at));
+    .sort((a, b) => second(a) - second(b) || a.at.localeCompare(b.at));
   for (const i of list) if (!seen.has(titleKey(i.title))) seen.set(titleKey(i.title), i);
   return [...seen.values()].sort((a, b) => b.at.localeCompare(a.at) || a.url.localeCompare(b.url)).slice(0, max);
 }
@@ -196,7 +216,7 @@ export function parseFeed(xml, source) {
     const desc = raw('description') || raw('summary');
     const body = raw('content:encoded') || raw('content') || desc;
     const inText = [...`${body} ${desc}`.matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/g)];
-    const full = [attachedPicture(block), ...inText.map((m) => m[1])].find((u) => u && !source.logo?.test(u));
+    const full = [attachedPicture(block), ...inText.map((m) => m[1]), block.match(/<itunes:image\b[^>]*\bhref="([^"]+)"/)?.[1]].find((u) => u && !source.logo?.test(u));
     const tag = inText.find((m) => m[1] === full)?.[0];
     const pic = (tag && listedSize(tag)) || full;
     const section = source.forum ? plain(raw('category')) : /\bswitch(es)? review\b/i.test(title) ? switchType(plain(body)) : '';
@@ -205,6 +225,7 @@ export function parseFeed(xml, source) {
       url: canonical(url), title, source: source.id, at, summary,
       image: pic ? cardSize(https(pic, source.site)) : null,
       author: plain(raw('dc:creator') || block.match(/<author>\s*<name>([\s\S]*?)<\/name>/)?.[1] || ''),
+      from: source.roundup ? plain(raw('source')) : null,
       section,
       offTopic: source.about && !aboutKeyboards(`${title} ${summary}`, plain(body)) ? true : null,
     }));
@@ -231,5 +252,22 @@ export function parseKeebpedia(html, source) {
   return out;
 }
 
+// Hacker News' search answers in JSON, and only with stories its readers voted up (points in the address).
+export function parseHackerNews(json, source) {
+  return JSON.parse(json).hits.flatMap((h) => {
+    const page = `https://news.ycombinator.com/item?id=${h.objectID}`;
+    const url = https(h.url || page, source.site);
+    const at = iso(h.created_at);
+    if (!url || !at || !h.title) return [];
+    return [clean({
+      url: canonical(url), title: h.title.replace(/^(Show|Ask|Tell) HN: /, ''), source: source.id, at,
+      summary: `${h.points} points and ${h.num_comments} comments on Hacker News.`,
+      from: new URL(url).host.replace(/^www\./, ''),
+      offTopic: ON_SCREEN.test(h.title) ? true : null,
+    })];
+  });
+}
+
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== ''));
-export const parseSource = (text, source) => (source.type === 'keebpedia' ? parseKeebpedia : parseFeed)(text, source);
+const PARSERS = { feed: parseFeed, keebpedia: parseKeebpedia, hackernews: parseHackerNews };
+export const parseSource = (text, source) => PARSERS[source.type](text, source);
