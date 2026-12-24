@@ -3,7 +3,7 @@
 import { LISTS } from '../data/typing/words.js';
 import { Game, KINDS } from './shooter/game.js';
 import { FLOORS, NIGHT } from './shooter/levels.js';
-import { PACES, addRun, bests, suggestPace } from './shooter/rules.js';
+import { PACES, addRun, bests, figures, goodCheckpoint, suggestPace } from './shooter/rules.js';
 import { play, setSound, startTune, stopTune, wake } from './shooter/sound.js';
 import { View } from './shooter/view.js';
 import { recordKeys } from './typing-lib.js';
@@ -27,12 +27,12 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 // ---------------------------------------------------------------- saved things
 
-const STORE = { settings: 'mkplanner-shooter', runs: 'mkplanner-shooter-runs', typing: 'mkplanner-typing-results', keys: 'mkplanner-typing-keys' };
+const STORE = { settings: 'mkplanner-shooter', runs: 'mkplanner-shooter-runs', checkpoint: 'mkplanner-shooter-checkpoint', typing: 'mkplanner-typing-results', keys: 'mkplanner-typing-keys' };
 const load = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 };
 const save = (key, value) => {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or unavailable */ }
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; /* storage full or unavailable */ }
 };
 const settings = { mode: 'floors', pace: suggestPace(load(STORE.typing, [])), list: 'everyday', sound: true, music: true };
 {
@@ -45,6 +45,9 @@ const settings = { mode: 'floors', pace: suggestPace(load(STORE.typing, [])), li
 }
 let runs = load(STORE.runs, []);
 if (!Array.isArray(runs)) runs = [];
+/** A three-floor run waiting to be carried on: { floor, pace, list, health, score, total }, or null. */
+const checkpoint = () => goodCheckpoint(load(STORE.checkpoint, null), FLOORS.length);
+const forget = () => { try { localStorage.removeItem(STORE.checkpoint); } catch { /* storage unavailable */ } };
 
 // ---------------------------------------------------------------- settings above the game
 
@@ -123,6 +126,12 @@ function happened(event, about) {
 function start(floor) {
   wake();
   clearTimeout(overTimer);
+  // a new run takes the place of one that was waiting, which still gets its score
+  const waiting = settings.mode === 'floors' && !carry && checkpoint();
+  if (waiting) {
+    record({ ...waiting, mode: 'floors', floor: waiting.floor - 1, won: true });
+    forget();
+  }
   const { mode, pace, list } = settings;
   game = new Game({ mode, floor, pace, list, carry, steady: calm.matches, on: happened });
   if (!carry) total = { right: 0, wrong: 0, fighting: 0, kills: 0, bestStreak: 0, missed: {} };
@@ -133,6 +142,18 @@ function start(floor) {
   startTune(plan.tune);
   setPhase('play');
   $('stage').scrollIntoView({ block: 'nearest' });
+}
+
+/** Go on with the run that was waiting, at the pace and with the words it was started with. */
+function carryOn() {
+  const from = checkpoint(); // another tab may have finished it
+  if (!from) { title(); return; }
+  Object.assign(settings, { pace: from.pace, list: from.list });
+  save(STORE.settings, settings);
+  drawSetup();
+  carry = { health: from.health, score: from.score };
+  total = from.total;
+  start(from.floor);
 }
 
 function setPhase(next) {
@@ -207,10 +228,14 @@ function title() {
   const box = $('panel'), hadFocus = box.contains(document.activeElement);
   setPhase('title');
   const best = bests(runs).find((r) => r.mode === settings.mode && r.pace === settings.pace);
+  const waiting = night ? null : checkpoint();
+  const go = button(night ? 'Clock on' : waiting ? 'Start a new run' : 'Go down', () => start(firstFloor()), waiting ? 'btn' : 'btn primary');
   box.classList.add('title');
   box.replaceChildren(
     el('div', '', el('h2', '', 'Bottom Out'), el('p', '', night ? 'The factory never closes. Hold one room for as long as you can while the pace climbs.' : 'Something is living under the keycap factory. Your keyboard is loaded.')),
-    el('div', '', button(night ? 'Clock on' : 'Go down', () => start(firstFloor()), 'btn primary'), el('p', 'quiet', `${plan.name}, ${settings.pace} wpm${best ? `. Your best is ${num(best.score)}` : ''}`)),
+    waiting
+      ? el('div', '', el('div', 'ts-buttons', button(`Carry on from floor ${waiting.floor + 1}`, carryOn, 'btn primary'), go), el('p', 'quiet', `Your run: ${FLOORS[waiting.floor].name} next, ${waiting.pace} wpm, score ${num(waiting.score)}`))
+      : el('div', '', go, el('p', 'quiet', `${plan.name}, ${settings.pace} wpm${best ? `. Your best is ${num(best.score)}` : ''}`)),
   );
   if (hadFocus) box.querySelector('button').focus({ preventScroll: true });
 }
@@ -236,11 +261,12 @@ function over() {
 
   if (won && !last) {
     carry = { health: game.health, score };
+    const kept = save(STORE.checkpoint, { floor: floor + 1, pace: settings.pace, list: settings.list, ...carry, total });
     parts.push(el('h2', 'small', `Floor ${floor + 1} clear`), facts([
       ['Speed', `${num(here.wpm)} wpm`], ['Accuracy', `${num(here.acc)}%`], ['Accuracy bonus', num(game.bonus.accuracy)], ['Health bonus', num(game.bonus.health)], ['Score', num(score), true],
-    ]), el('p', 'quiet', `Next: ${FLOORS[floor + 1].name}. ${FLOORS[floor + 1].about}`));
+    ]), el('p', 'quiet', `Next: ${FLOORS[floor + 1].name}. ${FLOORS[floor + 1].about}`), ...(kept ? [el('p', 'quiet', 'Your run is saved here, so you can close the page and carry on later.')] : []));
     setPhase('over');
-    panel(parts, [button('Go deeper', () => start(floor + 1), 'btn primary'), button('Stop here', () => { finish(); title(); })]);
+    panel(parts, [button('Go deeper', () => start(floor + 1), 'btn primary'), kept ? button('Carry on later', title) : button('Stop here', () => { finish(); title(); })]);
     $('say').textContent = `Floor ${floor + 1} clear. Score ${num(score)}.`;
     return;
   }
@@ -266,9 +292,14 @@ function over() {
 /** Save the go that just ended. */
 function finish() {
   const { mode, score, wave, floor } = game;
-  const wpm = total.fighting ? (total.right * 12) / total.fighting : 0;
-  const acc = total.right + total.wrong ? (100 * total.right) / (total.right + total.wrong) : 0;
-  const run = { at: Date.now(), mode, pace: settings.pace, list: settings.list, score, wpm: Math.round(wpm * 10) / 10, acc: Math.round(acc * 10) / 10, kills: total.kills, streak: total.bestStreak, ...(mode === 'night' ? { wave } : { floor: floor + 1, won: game.state === 'won' }) };
+  if (mode === 'floors') forget();
+  return record({ mode, score, wave, floor, total, pace: settings.pace, list: settings.list, won: game.state === 'won' });
+}
+
+/** Add a go to the saved scores. */
+function record({ mode, score, wave, floor, total, pace, list, won }) {
+  const { wpm, acc } = figures(total);
+  const run = { at: Date.now(), mode, pace, list, score, wpm: Math.round(wpm * 10) / 10, acc: Math.round(acc * 10) / 10, kills: total.kills, streak: total.bestStreak, ...(mode === 'night' ? { wave } : { floor: floor + 1, won }) };
   runs = load(STORE.runs, runs); // another tab may have added some
   if (!Array.isArray(runs)) runs = [];
   const before = bests(runs).find((r) => r.mode === mode && r.pace === run.pace);

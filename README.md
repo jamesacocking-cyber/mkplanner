@@ -265,6 +265,10 @@ The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `
 - **Code.** `src/racer-lib.js` has the rules, times and ghosts (checked by `tools/test-typing-racer.mjs`, part of `npm test`), `src/racer.js` the page, `src/racer-scene.js` the road, `src/racer-sprites.js` the pixel art and `src/racer-sound.js` the sounds. Everything is drawn and played in code: the cars are small voxel models rendered from 64 sides, so there are no image or sound files.
 - **Saved** in this browser's localStorage: `mkplanner-racer` (settings) and `mkplanner-racer-ghosts` (the best run on each track with each keyboard). Key presses also go into `mkplanner-typing-keys`, the typing test's key map; race times don't mix with the typing test's scores.
 
+### Backing up progress
+
+The bottom of `games.html` downloads the games' progress as one file and restores it, in this browser or another (`src/games-backup.js`, with the file's rules in `src/games-backup-lib.js`). A backup holds every localStorage key that starts with `mkplanner-racer`, `mkplanner-shooter` or `mkplanner-typing`, so it takes in the typing test's scores and key map too, and a new game is covered if its keys start with `mkplanner-typing-<id>`. Give the game a line in `PARTS` there to say how far along it is. Restoring replaces what's there, a part at a time, and can be undone until the page is closed. `tools/test-typing-backup.mjs` checks it.
+
 ## Typing shooter
 
 `typing-shooter.html` is Bottom Out, one of the typing games listed in `GAMES` in `src/nav.js`. Creatures made of keyboard parts come at you carrying words, and typing a word shoots its creature.
@@ -274,7 +278,7 @@ The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `
 - **Floors.** Stores, Moulding hall and Test lab are plans in `src/shooter/levels.js`: rooms, doors, a path you're walked along, and stops with a list of who turns up. The Night shift is one room that never ends, and each wave adds 12% of the starting pace.
 - **Points.** Ten a letter and 15 a shot knocked down, times a multiplier that grows every 20 right letters in a row, up to 8. A finished floor adds up to 1,000 for accuracy and 500 for health.
 - **Code.** `src/shooter/game.js` is the game itself and knows nothing of the page, with its rules in `rules.js`. `engine.js` draws the rooms a column at a time into a small 256-colour picture, without WebGL. `textures.js` and `sprites.js` work out all the art in code (the creatures are little 3D models, lit and turned into pixels by `sculpt.js`), and `sound.js` makes the noises and tunes, so there are no image or sound files. `src/typing-shooter.js` is the page.
-- **Saved** in this browser's localStorage: `mkplanner-shooter` (settings) and `mkplanner-shooter-runs` (scores). Letters typed inside words also go into `mkplanner-typing-keys`, the typing test's key map.
+- **Saved** in this browser's localStorage: `mkplanner-shooter` (settings), `mkplanner-shooter-runs` (scores) and `mkplanner-shooter-checkpoint` (a three-floor run, saved each time a floor is cleared so it can be carried on later, and removed when the run ends). Letters typed inside words also go into `mkplanner-typing-keys`, the typing test's key map.
 
 `node tools/test-typing-shooter.mjs` (part of `npm test`) walks every floor and has a pretend typist play them all: it must win at the pace that's set and lose at 40% of it. Add `-v` to see how each game went.
 
