@@ -1,0 +1,71 @@
+/* Wildcaps (typing-monsters.html), on top of typing-rpg.css, which has the picture, the window under it and the plates. */
+.wc-chip { display: inline-block; padding: 1px 6px 2px; border-radius: 3px; background: var(--el); color: #1a1423; font: 600 11px/1.3 var(--mono); font-style: normal !important; }
+.extra .wc-chip { color: #1a1423; }
+.rpg-row .about b.wc-strong { color: #8bf09a; }
+.rpg-row .about b.wc-weak { color: var(--bad); }
+.rpg-row .about b.wc-cost { color: var(--gold); }
+.rpg-row .about { white-space: nowrap; }
+@media (min-width: 701px) {
+  .rpg-rows .rpg-row { grid-template-columns: 128px minmax(0, auto) 1fr; }
+}
+
+.rpg-plate { min-width: 212px; }
+.wc-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; margin-top: 6px; max-width: 240px; }
+.wc-tags em { font-style: normal; color: var(--gold); }
+.wc-pips { display: inline-flex; gap: 3px; }
+.wc-pips i { width: 7px; height: 9px; background: #3b3147; }
+.wc-pips i.on { background: var(--gold); }
+
+.wc-order { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 3px; padding: 4px 7px; background: rgb(26 20 35 / .88); border-radius: 5px; font: 500 11px/1 var(--mono); pointer-events: none; }
+.wc-order span { margin-right: 4px; color: var(--dim); }
+.wc-order i { width: 16px; height: 14px; display: grid; place-items: center; background: #5b5068; }
+.wc-order i::before { content: ''; width: 5px; height: 8px; background: #d9d2e0; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.wc-order i.ours { background: var(--gold); }
+.wc-order i.ours::before { background: #1a1423; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+.wc-order i:nth-of-type(1) { outline: 2px solid var(--paper); }
+
+/* the team, beside the goal on the map */
+.rpg-status { min-width: 290px; }
+.wc-line { display: grid; grid-template-columns: 10px 1fr auto 76px; align-items: center; gap: 8px; padding: 2px 0; }
+.wc-line b { font-size: 15px !important; }
+.wc-line .wc-dot { width: 10px; height: 10px; background: var(--el); }
+.wc-line u { height: 8px; background: #3b3147; text-decoration: none; }
+.wc-line u i { display: block; height: 100%; background: var(--c); }
+.wc-line.out { opacity: .5; }
+.wc-bag { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.wc-team-btn { padding: 5px 12px; font-size: 12px; background: var(--gold); color: #1a1423; }
+.wc-team-btn:hover { background: var(--paper); color: #1a1423; }
+
+/* what beats what, and the rack */
+.wc-elements, .wc-dex { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 14px; }
+.wc-elements { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.wc-elements li { background: var(--card); border-radius: var(--radius); padding: 14px 18px 16px; border-top: 6px solid var(--el); }
+.wc-elements h3, .wc-dex h3 { margin: 0 0 6px; font: 400 22px/1.1 var(--pixel); text-transform: uppercase; }
+.wc-elements p { margin: 5px 0; font-size: 14px; }
+.wc-elements .wc-chip + .wc-chip { margin-left: 5px; }
+.wc-elements .clean { color: var(--muted); }
+.wc-dex { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+.wc-dex li { background: var(--card); border-radius: var(--radius); padding: 12px 16px 14px; }
+.wc-dex canvas, .wc-unknown { display: block; width: 120px; height: 108px; margin: 0 auto 10px; image-rendering: pixelated; }
+.wc-unknown { display: grid; place-items: center; font: 400 48px/1 var(--pixel); color: var(--muted); opacity: .4; }
+.wc-dex h3 { font-size: 18px; }
+.wc-dex p { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+:root:not([data-theme="dark"]) :is(.wc-dex, .wc-elements) li { box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 0 0 1px rgb(0 0 0 / .06); }
+
+@media (max-width: 700px) {
+  .rpg:not(.intro, .fight) .rpg-stage { aspect-ratio: 176 / 138; } /* room for the team underneath */
+  .rpg-row .about .long { display: none; }
+  .rpg-status { min-width: 0; display: block; }
+  .wc-line { grid-template-columns: 10px 1fr auto 90px; }
+  .rpg-status .wc-bag { text-align: left; margin-top: 6px; }
+  .rpg-plate { min-width: 0; width: 40%; }
+  .rpg-plate.hero .row, .rpg-plate.foe .row span { display: flex; }
+  .wc-tags { gap: 2px 5px; margin-top: 3px; font-size: 10px; }
+  .wc-tags .wc-chip { font-size: 9.5px; padding: 0 4px; }
+  .wc-pips i { width: 5px; height: 7px; }
+  .wc-order { top: auto; bottom: 5px; padding: 3px 4px; }
+  .wc-order span { display: none; }
+  .wc-order i { width: 12px; height: 11px; }
+  .wc-order i::before { width: 4px; height: 6px; }
+  .wc-dex { grid-template-columns: 1fr 1fr; }
+}
