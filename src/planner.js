@@ -162,7 +162,15 @@ function lines(b) {
     });
     for (const c of sheet.choices ?? []) {
       const pick = c.options[b.gb.pick[c.type] ?? 0] ?? c.options[0];
-      if (c.included) continue; // chosen at checkout, no extra cost known: shown on the board card
+      if (c.included) {
+        // chosen at checkout: only a dearer option than the kit's cheapest adds a line
+        if (!(pick.price > 0)) continue;
+        out.push({
+          key: `gb:${c.type}`, part: c.label, name: `${board.name} ${c.label}: ${pick.name}`, url: k.url,
+          detail: 'extra over the kit\'s cheapest choice', aud: gbToAud(pick.price, pick.currency ?? k.currency, gbFx),
+        });
+        continue;
+      }
       const typed = b.gb.manual[c.type];
       const price = pick.price != null ? gbToAud(pick.price, pick.currency ?? k.currency, gbFx) : typed ?? null;
       out.push({

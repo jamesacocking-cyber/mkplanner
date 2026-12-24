@@ -1,7 +1,7 @@
 // Checks src/news-lib.js: reading the feeds, what is left out, relevance and merging.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { SOURCES, sourceOf, parseFeed, parseKeebpedia, wanted, relevance, mergeNews, leads, kindOf, shorten, switchType, FOR_YOU, cardImage } from '../src/news-lib.js';
+import { SOURCES, sourceOf, parseFeed, parseKeebpedia, parseHackerNews, wanted, relevance, mergeNews, leads, kindOf, headline, shorten, switchType, FOR_YOU, cardImage } from '../src/news-lib.js';
 
 // RSS, as KBD.news writes it: a picture and a line of text in CDATA
 const rss = parseFeed(`<rss><channel><title>KBD</title><link>https://kbd.news</link>
@@ -27,6 +27,27 @@ const [kp] = parseKeebpedia(`<article class="news-card"><figure><a href="/news/x
 <h2><a href="/news/x">Archetype says financial trouble puts deliveries in doubt</a></h2><p>Text here.</p></article>`, sourceOf('keebpedia'));
 assert.deepEqual(kp, { url: 'https://keebpedia.com/news/x', title: 'Archetype says financial trouble puts deliveries in doubt', source: 'keebpedia', at: '2026-12-20T21:39:00.000Z', summary: 'Text here.', image: 'https://keebpedia.com/news/x.webp', section: 'Business' });
 
+// Geekhack cuts a title in two at a square bracket
+const [gh] = parseFeed('<item><title><![CDATA[[Made by Meow]]>]<![CDATA[ Tom & Jerry]]></title><link>https://geekhack.org/index.php?topic=1.0</link><description>It&#39;s &lt;b&gt;here&lt;/b&gt;</description><category><![CDATA[geekhack Media]]></category><pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate></item>', sourceOf('geekhack'));
+assert.deepEqual(gh, { url: 'https://geekhack.org/index.php?topic=1.0', title: '[Made by Meow] Tom & Jerry', source: 'geekhack', at: '2026-07-24T00:00:00.000Z', summary: "It's here", section: 'geekhack Media' });
+
+// Hacker News: stories its readers voted up, without keyboards on a screen or programs worked from one
+const hn = (title, url) => parseHackerNews(JSON.stringify({ hits: [{ title, url, created_at: '2026-10-25T03:47:56Z', points: 320, num_comments: 116, objectID: '7' }] }), sourceOf('hackernews'))[0];
+assert.deepEqual(hn('Show HN: A Truly Modular Keyboard', 'https://www.github.com/x/keybytes'), { url: 'https://www.github.com/x/keybytes', title: 'A Truly Modular Keyboard', source: 'hackernews', at: '2026-10-25T03:47:56.000Z', summary: '320 points and 116 comments on Hacker News.', from: 'github.com' });
+assert.equal(hn('Ask HN: Best keyboard?').url, 'https://news.ycombinator.com/item?id=7');
+for (const [t, ok] of [['GUIs should be fully keyboard-driven', false], ['Fix the iOS keyboard', false], ['Guitoro, a virtual guitar you strum with your keyboard', false], ['I spent 2 years designing a mechanical Magic Keyboard', true], ['Diatec, known for its mechanical keyboard brand FILCO, has ceased operations', true]]) assert.equal(wanted(hn(t, 'https://a.test/')), ok, t);
+assert.ok(relevance(hn('Diatec, known for its mechanical keyboard brand FILCO, has ceased operations', 'https://a.test/')).points >= FOR_YOU);
+
+// a roundup of other sites: where each story comes from, and nothing that sells something or that is read from its own site
+const wire = (title, from, summary, url = 'https://reddit.com/r/x') => parseFeed(`<item><title>${title}</title><link>${url}</link><pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate><source url="https://a.test">${from}</source><description>${summary} — ${from}</description></item>`, sourceOf('newswire'))[0];
+const psa = wire('Launcher distributed malware', 'r/MechanicalKeyboards', 'Scan your computer.');
+assert.deepEqual([psa.from, psa.summary, wanted(psa)], ['r/MechanicalKeyboards', 'Scan your computer.', true]);
+const late = wire('NovelKeys delays GMK CYL Motif', '✉ Novelkeys', 'Now due in 2027.');
+assert.deepEqual([late.from, late.summary, wanted(late)], ['Novelkeys', 'Now due in 2027.', true]);
+assert.equal(wanted(wire('Omnitype announces GMK Neon Vice', '✉ Omnitype', 'Omnitype has opened preorders.')), false);
+assert.equal(wanted(wire('Keychron firmware compromised', 'Hacker News', '6 pts')), false);
+assert.equal(wanted(wire('ZMK vim mode', 'r/olkb', 'A split board.')), false, 'only what is for James');
+
 // a site that covers other things too: judged on the headline, the extract, then the whole post
 const post = (title, body) => parseFeed(`<item><title>${title}</title><link>https://prototypist.net/x</link><pubDate>Fri, 04 Sep 2026 00:00:00 +0000</pubDate><description><![CDATA[Short.]]></description><content:encoded><![CDATA[<p>${body}</p>]]></content:encoded></item>`, sourceOf('prototypist'))[0];
 assert.equal(wanted(post('I am a hypocrite', 'keyboards '.repeat(3))), true);
@@ -45,11 +66,16 @@ for (const [t, s, x] of [
   ['Swagkeys serves up a salmon fillet', 'keebpedia', { url: 'https://keebpedia.com/news/swagkeys-salmon-deskmats' }], ['Hello? Caps closes its US$110 Vagabond sale', 'keebpedia'],
   ['GSK puts a wind-up monkey in its Toybox', 'keebpedia', { section: 'Product announcements', summary: 'A 12-hour raffle covers ten.' }],
   ['Selling a GMK set', 'keebtalk', { section: 'Classifieds' }], ['Wired or wireless?', 'keebtalk', { section: 'Custom keyboards' }],
+  ['Best keyboard for SA keycaps (also best switches)', 'geekhack', { section: 'Keyboards' }], ['How do I open switches without desoldering', 'geekhack', { section: 'Keyboards' }], ['Handmade Mahogany Case', 'keebtalk', { section: 'Making keyboards' }],
+  ['STINGA-60 groupbuy sold out', 'keebpedia'], ['GMK Arcade restocked', 'keebpedia'], ['[Sponsored] Topre review', 'geekhack'],
+  ['Akko to Debut LINX68, a Low-Profile Keyboard', 'greenkeys'], ['What is a Mechanical Keyboard Switch?', 'treehouse'],
 ]) assert.equal(wanted(item(t, s, x)), false, t);
 // kept
 for (const [t, s, x] of [
   ['Walarc', 'kbdnews'], ['Chilkey ND75 LP Review: Impressive performance for $100', 'tomshardware'], ['Mode Prologue: their first 98% board', 'alexotos', { summary: 'A keyboard.' }], ['RongYuan keyboard software flaw lets a website change key assignments', 'keebpedia'],
   ['KBDfans refunds a group buy after the maker went bankrupt', 'keebpedia'], ['A Way Too Complex GMK TriggerKey Breakdown', 'keebtalk', { section: 'Key switches' }],
+  ['Best Topre keyboard?', 'geekhack', { section: 'Keyboards' }], ['I built a switch database', 'keebtalk', { section: 'Key switches' }], ['How I film my switches', 'keebtalk', { section: 'Key switches' }], ['Is Mechboards still alive?', 'geekhack', { section: 'Keyboards' }],
+  ['Constellation vs Satellite', 'treehouse'], ['KBDfans to refund unshipped Chronos R4 orders', 'greenkeys'],
 ]) assert.equal(wanted(item(t, s, x)), true, t);
 
 const pts = (t, s, x) => relevance(item(t, s, x)).points;
@@ -62,6 +88,11 @@ assert.ok(pts('Epomaker HE75 V2 TMR review') < FOR_YOU);
 assert.ok(pts('Lazy Dragon 64') < FOR_YOU);
 assert.deepEqual(relevance(item('How second-hand specs help')).topics, [], 'EC only matches as a capitalised word');
 assert.equal(kindOf(item('Phenom Mini review')), 'Review');
+assert.equal(kindOf(item('GKFP #80 Oblotzky, Zambumon, and Gondo!', 'gkf')), 'Podcast');
+assert.ok(relevance(item('2026 Minnesota Meetup Recap With Bowl, Arfan, and Simon', 'gkf')).topics.includes('boards'), 'Bowl makes the Pangea');
+assert.deepEqual(relevance(item('A ramen bowl on a Super Bowl deskmat')).topics, []);
+assert.equal(pts('Topre boards and why he loves them'), pts('Topre boards and why I love them'), '"he" is not Hall effect');
+assert.deepEqual(['Short; and sweet', `${'Archetype cannot say when '.repeat(4)}; KBDfans refunds`].map((title) => headline({ title })), ['Short; and sweet', 'Archetype cannot say when '.repeat(4)]);
 
 assert.equal(switchType('tactile '.repeat(9) + 'linear '.repeat(2)), 'Tactile switch');
 assert.equal(switchType('linear '.repeat(9) + 'tactile '.repeat(2)), 'Linear switch');
@@ -78,6 +109,16 @@ assert.deepEqual(merged.map((i) => i.url), ['https://x.test/article']);
 assert.deepEqual(mergeNews(merged, [], now), merged, 'nothing new, nothing changes');
 assert.equal(merged[0].added, now.toISOString());
 assert.deepEqual(mergeNews(merged, [article], new Date('2026-12-23T00:00:00Z')), merged, 'reading it again keeps when it was first gathered');
+// a review posted to a forum with nearly the same title is the same story; one of another switch isn't
+const review = (title, source, day) => item(title, source, { url: `https://${source}.test/${title}`, at: `2026-11-${day}T00:00:00.000Z`, section: 'Reviews' });
+const emerald = review('Cherry MX Emerald tactile switch review', 'theremingoat', '08');
+assert.deepEqual(mergeNews([], [review('Cherry MX Emerald Reef tactile switch review', 'geekhack', '09'), emerald, review('Cherry MX Jade tactile switch review', 'geekhack', '09')], now).map((i) => i.title), ['Cherry MX Jade tactile switch review', emerald.title]);
+// a roundup gives way to the story's own site, whichever is read first
+const own = item('Topre news', 'kbdnews', { url: 'https://kbd.news/t' });
+const mention = item('Topre has news', 'newswire', { url: own.url });
+for (const [old, fresh] of [[[own], [mention]], [[mention], [own]], [[], [own, mention]], [[], [mention, own]]]) assert.deepEqual(mergeNews(old, fresh, now).map((i) => i.source), ['kbdnews']);
+assert.deepEqual(mergeNews([], [item('Keyboard sounds', 'newswire', { url: 'https://c.test/' }), item('Keyboard sounds', 'hackernews', { url: 'https://c.test/' })], now).map((i) => i.source), ['hackernews'], 'one roundup leaving a story out leaves it to the other');
+assert.deepEqual(leads([mention], now), [], 'read first is for articles, not a line in a roundup');
 // a sound test attached to a post isn't its picture, and doesn't linger from an earlier reading
 const [sound] = parseFeed('<item><title>T</title><link>https://kbd.news/s</link><pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate><description><![CDATA[<img src="https://kbd.news/s.jpg">]]></description><enclosure url="https://kbd.news/s.mp3" length="1" type="audio/mpeg"/></item>', sourceOf('kbdnews'));
 assert.equal(sound.image, 'https://kbd.news/s.jpg');

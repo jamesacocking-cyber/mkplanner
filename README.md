@@ -160,7 +160,8 @@ The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `
 
 `news.html` gathers keyboard news, reviews, commentary and forum discussion, and leaves out group buys, interest checks, pre-orders, raffles and sales (a group buy in trouble still counts as news).
 
-- **Sources** (`SOURCES` in `src/news-lib.js`): the feeds of KBD.news, Alexotos, ThereminGoat, proto[Typist], matt3o, Snacks & Clacks, Tom's Hardware, PC Gamer, TechRadar, Hackaday and KeebTalk, and Keebpedia's news page. Only the headline, a short extract, the picture's address and the link are saved.
+- **Sources** (`SOURCES` in `src/news-lib.js`): the feeds of KBD.news, Alexotos, ThereminGoat, proto[Typist], matt3o, Snacks & Clacks, Tom's Hardware, PC Gamer, TechRadar, Hackaday, Green Keys, Keyboard Treehouse, the Good Keyboard Friends podcast and Keyboard Newswire (a roundup with some Reddit threads in it; Reddit itself has no feeds any more), the KeebTalk and Geekhack forums, Keebpedia's news page, and Hacker News stories with over 40 points. Only the headline, a short extract, the picture's address and the link are saved.
+- **What is left out**: sites that post far more than I'd read (`forYou`) only get in with stories that are "For you". A forum thread has to touch on one of the topics, and a question has to be "For you". The Action's log lists everything it left out, with its points.
 - **For you**: each story gets points for the topics it mentions (`TOPICS`: my boards, EC, tactiles, GMK/MTNU/DCS, security, shops and industry, makers, TKL and 60%…), in full for the title and half for the extract, and loses some for magnetic gaming boards, artisans, low profile and split boards. Three points or more is "For you". **Read first** is the most relevant of the last three weeks, newer ones favoured.
 - **Longer reads**: hand-picked in `data/news/picks.json`, each with why it's relevant.
 - "New" marks stories gathered since the last visit (saved in this browser).

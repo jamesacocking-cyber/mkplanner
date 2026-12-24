@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { palettes } from '../data/finishes/cerakote.js';
+import { flakeCoat } from './flake.js';
 
 // How each board's case is built and finished.
 //
@@ -11,7 +12,8 @@ import { palettes } from '../data/finishes/cerakote.js';
 //   set into it.
 // Neo65: measured from Qwertykeys' product renders and published size: a 17 mm slab lying at
 //   the typing angle, ultra-slim side bezels, and a faceted wedge belly that grows from nothing
-//   at the front edge to its full depth at the back. Unibody black anodised aluminium. Underneath: the Mirror
+//   at the front edge to its full depth at the back. Unibody aluminium, coated in the
+//   owner's Cerakote FX Anthracite (see flake.js). Underneath: the Mirror
 //   Chroma PVD weight (Qwertykeys' bottom-view render, measured at 290 x 58 mm, 11 mm in
 //   from the back and 10 mm from the sides) and four rubber feet.
 // Constellation: AEBoards' own CAD (render STEP files) converted to models/constellation.json.
@@ -502,7 +504,9 @@ export function caseDesign(board, finish = {}) {
           feetHeightMm: 1.6,
         },
         materials: {
-          case: anodised(anodisedColours.black, 0.46),
+          // Cerakote FX-112 Anthracite over black: a dark, faintly cool metal that goes from near
+          // black to silver as it turns to the light, matched to Cerakote's photos of the finish
+          case: flakeCoat({ hex: '#74757b', roughness: 0.34 }),
           plate: anodised(anodisedColours.black, 0.5),
           rubber: rubber(),
           ...(() => { const m = chromaWeight({ widthMm: 289.75, depthMm: 58 }); return { weightFace: m.face, weightEdge: m.edge }; })(),

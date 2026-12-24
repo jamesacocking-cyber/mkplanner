@@ -142,9 +142,9 @@ async function switches() {
   list('l-sw', rest.map((g) => row(g, stock(g))));
 }
 async function news() {
-  const { leads, sourceOf, cardImage } = await import('./news-lib.js');
+  const { leads, headline, sourceOf, cardImage } = await import('./news-lib.js');
   const [first] = leads((await json('data/news/news.json')).items);
-  if (first) today('t-news', { title: first.title, note: sourceOf(first.source).name, href: first.url, image: first.image, small: cardImage(first.image) ?? undefined });
+  if (first) today('t-news', { title: headline(first), note: sourceOf(first.source).name, href: first.url, image: first.image, small: cardImage(first.image) ?? undefined });
 }
 // Each panel and list keeps its place on the page (class `filling`, src/hub.css) until it is filled.
 const parts = [groupBuys, switches, news].map((part) => part().catch(() => { /* not fetched yet */ }));
