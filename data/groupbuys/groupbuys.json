@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T09:19:18.265Z",
+ "checkedAt": "2026-12-24T09:22:22.640Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93425,
@@ -81,8 +81,16 @@
    "image": "https://cdn.shopify.com/s/files/1/0557/7673/9497/files/1_5631526b-f019-429c-a2aa-6b92a6560780.jpg?v=1797969517",
    "postedAt": "2026-12-24",
    "firstSeen": "2026-12-24",
-   "sources": [
-    "shop:qwertyqop"
+   "listings": [
+    {
+     "shop": "qwertyqop",
+     "region": "SG",
+     "url": "https://qwertyqop.com/products/qk60-he-hall-effect-gaming-keyboard-fully-assembled",
+     "price": 210,
+     "currency": "SGD",
+     "available": true,
+     "source": "shop:qwertyqop"
+    }
    ],
    "parts": [
     {
@@ -97,16 +105,8 @@
      "source": "shop:qwertyqop"
     }
    ],
-   "listings": [
-    {
-     "shop": "qwertyqop",
-     "region": "SG",
-     "url": "https://qwertyqop.com/products/qk60-he-hall-effect-gaming-keyboard-fully-assembled",
-     "price": 210,
-     "currency": "SGD",
-     "available": true,
-     "source": "shop:qwertyqop"
-    }
+   "sources": [
+    "shop:qwertyqop"
    ],
    "viewerSet": null
   },
@@ -130,8 +130,16 @@
    "image": "https://cdn.shopify.com/s/files/1/0557/7673/9497/files/Case_Kit_Meteorite_Grey.jpg?v=1797969832",
    "postedAt": "2026-12-24",
    "firstSeen": "2026-12-24",
-   "sources": [
-    "shop:qwertyqop"
+   "listings": [
+    {
+     "shop": "qwertyqop",
+     "region": "SG",
+     "url": "https://qwertyqop.com/products/qk60-he-case-kit",
+     "price": 115,
+     "currency": "SGD",
+     "available": true,
+     "source": "shop:qwertyqop"
+    }
    ],
    "parts": [
     {
@@ -146,16 +154,8 @@
      "source": "shop:qwertyqop"
     }
    ],
-   "listings": [
-    {
-     "shop": "qwertyqop",
-     "region": "SG",
-     "url": "https://qwertyqop.com/products/qk60-he-case-kit",
-     "price": 115,
-     "currency": "SGD",
-     "available": true,
-     "source": "shop:qwertyqop"
-    }
+   "sources": [
+    "shop:qwertyqop"
    ],
    "viewerSet": null
   },
@@ -8703,9 +8703,6 @@
    "image": "https://cdn.shopify.com/s/files/1/1473/3902/files/Blue1.png?v=1776056518",
    "postedAt": "2026-04-13",
    "firstSeen": "2026-12-24",
-   "sources": [
-    "shop:kbdfans"
-   ],
    "listings": [
     {
      "shop": "KBDfans",
@@ -8716,6 +8713,9 @@
      "available": false,
      "source": "shop:kbdfans"
     }
+   ],
+   "sources": [
+    "shop:kbdfans"
    ],
    "viewerSet": null
   },

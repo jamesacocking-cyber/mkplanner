@@ -97,3 +97,5 @@
 .opt .check .oname { display: flex; flex-direction: column; }
 .opt .check .oname .bmeta { font-size: 12px; }
 .opt .check.soldout { opacity: .5; }
+.checked { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; background: var(--panel); font-size: 14px; }
+.unchecked { margin: 0; padding: 8px 12px; border-radius: 8px; font-size: 13px; background: var(--pref-bg, #fdecd2); color: var(--pref, #8a4b00); }
