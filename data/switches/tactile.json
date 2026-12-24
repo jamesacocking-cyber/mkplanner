@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T19:02:53.164Z",
+ "checkedAt": "2026-12-24T20:39:00.944Z",
  "seededOn": "2026-12-16",
  "count": 296,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T19:02:53.164Z",
+   "checkedAt": "2026-12-24T20:39:00.944Z",
    "count": 51
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T19:02:53.164Z",
+   "checkedAt": "2026-12-24T20:39:00.944Z",
    "count": 18
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T19:02:53.164Z",
+   "checkedAt": "2026-12-24T20:39:00.944Z",
    "count": 5
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T19:02:53.164Z",
+   "checkedAt": "2026-12-24T20:39:00.944Z",
    "count": 11
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T19:02:53.164Z",
+   "checkedAt": "2026-12-24T20:39:00.944Z",
    "count": 71
   },
   "milktooth": {
@@ -76,7 +76,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T19:02:53.164Z",
+   "checkedAt": "2026-12-24T20:39:00.944Z",
    "count": 140
   }
  },
@@ -9755,14 +9755,19 @@
    },
    "writeup": null,
    "stock": {
-    "level": "in",
-    "qty": null
+    "level": "low",
+    "qty": 50
    },
    "stockLog": [
     {
      "at": "2026-12-18T09",
      "level": "in",
      "qty": null
+    },
+    {
+     "at": "2026-12-24T20",
+     "level": "low",
+     "qty": 50
     }
    ],
    "firstSeen": "2026-12-16"
@@ -11367,7 +11372,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-volume-0-t-silent-tactile-switch-factory-lubed-35pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/1_6426a341-7172-479c-b079-18a62e5ce6c2.png?v=1757958308",
-   "price": 23.31,
+   "price": 23.32,
    "currency": "AUD",
    "pack": 35,
    "available": true,

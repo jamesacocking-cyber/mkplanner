@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T14:55:39.889Z",
+ "checkedAt": "2026-12-24T20:36:00.103Z",
  "fx": {
   "perAUD": {
    "BRL": 3.6717,
@@ -82,6 +82,121 @@
   }
  ],
  "items": [
+  {
+   "id": "gh-126958",
+   "source": "geekhack",
+   "url": "https://geekhack.org/index.php?topic=126958.0",
+   "title": "[GB] GMK Arcade - August 3rd 2026",
+   "starter": "Rassles",
+   "designer": null,
+   "postedAt": "2026-07-27",
+   "lastPostAt": "2026-12-24",
+   "start": "2026-08-03",
+   "end": "2026-09-06",
+   "kits": [
+    {
+     "name": "Base",
+     "price": 135,
+     "currency": "USD"
+    },
+    {
+     "name": "Extensions",
+     "price": 42,
+     "currency": "USD"
+    },
+    {
+     "name": "Accents",
+     "price": 49,
+     "currency": "USD"
+    },
+    {
+     "name": "Novelties",
+     "price": 40,
+     "currency": "USD"
+    },
+    {
+     "name": "Numpad",
+     "price": 40,
+     "currency": "USD"
+    },
+    {
+     "name": "Deskpad",
+     "price": 30,
+     "currency": "USD"
+    }
+   ],
+   "vendors": [],
+   "eta": null,
+   "image": "https://i.imgur.com/RfrucN8.jpeg",
+   "status": "production",
+   "firstSeen": "2026-12-18",
+   "update": {
+    "date": "2026-12-24",
+    "text": "Latest update: Production has completed 15th of December, however unfortunately when I received my set on the 21st of December I noticed an error with the semicolon key. After I reported this to GMK and the vendors it seems that all sets are affected. Keys are already being…"
+   },
+   "kind": "GB",
+   "name": "GMK Arcade",
+   "note": "August 3rd 2026",
+   "profile": "GMK",
+   "category": "keycaps",
+   "viewerSet": null,
+   "layout": null,
+   "sources": [
+    "geekhack",
+    "alexotos",
+    "shop:kbdfans"
+   ],
+   "listings": [
+    {
+     "shop": "Prototypist",
+     "region": "UK",
+     "url": "https://prototypist.net/products/pre-order-gmk-cyl-arcade",
+     "price": null,
+     "currency": null,
+     "end": "2026-09-06",
+     "source": "alexotos"
+    },
+    {
+     "shop": "Delta Key Co",
+     "region": "EU",
+     "url": "https://deltakeyco.com/products/gmk-arcade",
+     "price": null,
+     "currency": null,
+     "end": null,
+     "source": "alexotos"
+    },
+    {
+     "shop": "Unikeys",
+     "region": "CA",
+     "url": "https://unikeyboards.com/products/gmk-cyl-arcade-keycap-set-group-buy",
+     "price": 130,
+     "currency": "USD",
+     "end": "2026-08-29",
+     "source": "alexotos"
+    },
+    {
+     "shop": "KBDfans",
+     "region": "CN",
+     "url": "https://kbdfans.com/products/gmk-cyl-arcade",
+     "price": 135,
+     "currency": "USD",
+     "end": "2026-09-06",
+     "source": "alexotos",
+     "base": true,
+     "available": true,
+     "read": "feed"
+    },
+    {
+     "shop": "Divinikey",
+     "region": "US",
+     "url": "https://divinikey.com/products/gmk-cyl-arcade-keycaps",
+     "price": null,
+     "currency": null,
+     "end": null,
+     "source": "alexotos"
+    }
+   ]
+  },
   {
    "id": "x-kb-qk60-he-60-hall-effect-gaming-fully-assembled-1",
    "source": "shop:qwertyqop",
@@ -1250,7 +1365,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
-     "price": 414.41,
+     "price": 414.68,
      "currency": "AUD",
      "end": "2027-01-02",
      "source": "alexotos",
@@ -1292,7 +1407,7 @@
     {
      "type": "kit",
      "name": "Russ.Works Rin60 R2 Keyboard Kit – Group Buy",
-     "price": 414.41,
+     "price": 414.68,
      "available": true,
      "shop": "Unikeys",
      "region": "CA",
@@ -1619,7 +1734,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "price": 665,
+     "price": 666,
      "currency": "AUD",
      "end": "2026-12-20",
      "source": "alexotos",
@@ -1647,7 +1762,7 @@
     {
      "type": "kit",
      "name": "BEACON 80% - WK F13 Mechanical Keyboard Kit Pre-Order",
-     "price": 665,
+     "price": 666,
      "available": true,
      "shop": "Thocc Exchange",
      "region": "UK",
@@ -1774,7 +1889,7 @@
      "shop": "Basekeys",
      "region": "JP",
      "url": "https://basekeys.jp/products/class60v2",
-     "price": 456,
+     "price": 457,
      "currency": "AUD",
      "end": null,
      "source": "alexotos",
@@ -1835,7 +1950,7 @@
     {
      "type": "kit",
      "name": "Class60 v2 Keyboard Kit",
-     "price": 456,
+     "price": 457,
      "available": true,
      "shop": "Basekeys",
      "region": "JP",
@@ -2132,7 +2247,7 @@
     {
      "type": "pcb",
      "name": "RGB PCB",
-     "price": 7,
+     "price": 6,
      "inKit": true,
      "shop": "Basekeys",
      "region": "JP",
@@ -2143,7 +2258,7 @@
     {
      "type": "pcb",
      "name": "64% PCB",
-     "price": 7,
+     "price": 6,
      "inKit": true,
      "shop": "Basekeys",
      "region": "JP",
@@ -3580,7 +3695,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/gmk-cyl-salamander-group-buy",
-     "price": 205,
+     "price": 206,
      "currency": "AUD",
      "end": "2026-11-09",
      "source": "alexotos",
@@ -8475,121 +8590,6 @@
      "price": 465,
      "currency": "USD",
      "source": "kits"
-    }
-   ]
-  },
-  {
-   "id": "gh-126958",
-   "source": "geekhack",
-   "url": "https://geekhack.org/index.php?topic=126958.0",
-   "title": "[GB] GMK Arcade - August 3rd 2026",
-   "starter": "Rassles",
-   "designer": null,
-   "postedAt": "2026-07-27",
-   "lastPostAt": "2026-07-28",
-   "start": "2026-08-03",
-   "end": "2026-09-06",
-   "kits": [
-    {
-     "name": "Base",
-     "price": 135,
-     "currency": "USD"
-    },
-    {
-     "name": "Extensions",
-     "price": 42,
-     "currency": "USD"
-    },
-    {
-     "name": "Accents",
-     "price": 49,
-     "currency": "USD"
-    },
-    {
-     "name": "Novelties",
-     "price": 40,
-     "currency": "USD"
-    },
-    {
-     "name": "Numpad",
-     "price": 40,
-     "currency": "USD"
-    },
-    {
-     "name": "Deskpad",
-     "price": 30,
-     "currency": "USD"
-    }
-   ],
-   "vendors": [],
-   "eta": null,
-   "image": "https://i.imgur.com/RfrucN8.jpeg",
-   "status": "production",
-   "firstSeen": "2026-12-18",
-   "update": {
-    "date": "2026-09-21",
-    "text": "MOQ update: all kits will be made except numpad which sadly will be cancelled. Deskmats will also be made"
-   },
-   "kind": "GB",
-   "name": "GMK Arcade",
-   "note": "August 3rd 2026",
-   "profile": "GMK",
-   "category": "keycaps",
-   "viewerSet": null,
-   "layout": null,
-   "sources": [
-    "geekhack",
-    "alexotos",
-    "shop:kbdfans"
-   ],
-   "listings": [
-    {
-     "shop": "Prototypist",
-     "region": "UK",
-     "url": "https://prototypist.net/products/pre-order-gmk-cyl-arcade",
-     "price": null,
-     "currency": null,
-     "end": "2026-09-06",
-     "source": "alexotos"
-    },
-    {
-     "shop": "Delta Key Co",
-     "region": "EU",
-     "url": "https://deltakeyco.com/products/gmk-arcade",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
-    },
-    {
-     "shop": "Unikeys",
-     "region": "CA",
-     "url": "https://unikeyboards.com/products/gmk-cyl-arcade-keycap-set-group-buy",
-     "price": 130,
-     "currency": "USD",
-     "end": "2026-08-29",
-     "source": "alexotos"
-    },
-    {
-     "shop": "KBDfans",
-     "region": "CN",
-     "url": "https://kbdfans.com/products/gmk-cyl-arcade",
-     "price": 135,
-     "currency": "USD",
-     "end": "2026-09-06",
-     "source": "alexotos",
-     "base": true,
-     "available": true,
-     "read": "feed"
-    },
-    {
-     "shop": "Divinikey",
-     "region": "US",
-     "url": "https://divinikey.com/products/gmk-cyl-arcade-keycaps",
-     "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
     }
    ]
   },
