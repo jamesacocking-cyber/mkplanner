@@ -1,5 +1,5 @@
 // Keeps data/news/news.json up to date with keyboard news, reviews, commentary and discussion
-// from the sites in src/news-lib.js (their feeds, and Keebpedia's news page). Only the headline,
+// from the sites in src/news-lib.js (mostly their feeds). Only the headline,
 // a one or two sentence extract, the picture's address and the link are kept.
 //
 //   node tools/update-news.mjs

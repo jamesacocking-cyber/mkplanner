@@ -1,5 +1,5 @@
 // Renders data/news/news.json (written by tools/update-news.mjs) and data/news/picks.json.
-import { SOURCES, TOPICS, FOR_YOU, relevance, topicOf, sourceOf, kindOf, leads, cardImage } from './news-lib.js';
+import { SOURCES, TOPICS, FOR_YOU, relevance, topicOf, sourceOf, kindOf, headline, leads, cardImage } from './news-lib.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -43,10 +43,10 @@ function card(i, lead) {
     el('div', { class: 'body' },
       el('div', { class: 'meta' },
         isNew(i) && el('span', { class: 'badge new' }, 'New'),
-        el('span', {}, i.from ? `${i.from}, via ${sourceOf(i.source).name}` : sourceOf(i.source).name),
+        i.from ? el('span', { title: `via ${sourceOf(i.source).name}` }, i.from) : el('span', {}, sourceOf(i.source).name),
         el('time', { datetime: i.at, title: new Date(i.at).toLocaleString('en-AU') }, ago(i.at)),
         el('span', {}, kindOf(i))),
-      el('h2', {}, link(i, i.title)),
+      el('h2', {}, link(i, headline(i))),
       i.summary && el('p', { class: 'overview' }, i.summary),
       chips.length ? el('ul', { class: 'chips', 'aria-label': 'Topics' }, chips.map((t) => el('li', {}, topicOf(t).label))) : null));
 }

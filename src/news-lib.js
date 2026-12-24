@@ -23,7 +23,7 @@ export const SOURCES = [
   { id: 'treehouse', name: 'Keyboard Treehouse', kind: 'Article', type: 'feed', url: 'https://keyboardtreehouse.com/blogs/news.atom', site: 'https://keyboardtreehouse.com/blogs/news', forYou: true },
   { id: 'gkf', name: 'Good Keyboard Friends', kind: 'Podcast', type: 'feed', url: 'https://anchor.fm/s/104a616e8/podcast/rss', site: 'https://podcasts.apple.com/podcast/id1813195906', base: 2 },
   { id: 'newswire', name: 'Keyboard Newswire', kind: 'News', type: 'feed', url: 'https://keyboard-newswire.com/feed.xml', site: 'https://keyboard-newswire.com/', forYou: true, roundup: true },
-  { id: 'hackernews', name: 'Hacker News', kind: 'Discussion', type: 'hackernews', url: 'https://hn.algolia.com/api/v1/search_by_date?query=keyboard&tags=story&restrictSearchableAttributes=title&numericFilters=points%3E40&hitsPerPage=40', site: 'https://news.ycombinator.com/', roundup: true },
+  { id: 'hackernews', name: 'Hacker News', kind: 'Article', type: 'hackernews', url: 'https://hn.algolia.com/api/v1/search_by_date?query=keyboard&tags=story&restrictSearchableAttributes=title&numericFilters=points%3E40&hitsPerPage=40', site: 'https://news.ycombinator.com/', roundup: true },
   { id: 'keebtalk', name: 'KeebTalk', kind: 'Discussion', type: 'feed', url: 'https://www.keebtalk.com/latest.rss', site: 'https://www.keebtalk.com/', forum: true },
   // new threads on Geekhack's Keyboards, Keyboard Keycaps, Reviews, Media and Making Stuff Together boards
   { id: 'geekhack', name: 'Geekhack', kind: 'Discussion', type: 'feed', url: 'https://geekhack.org/index.php?action=.xml;type=rss2;sa=news;boards=31,80,139,113,117;limit=40', site: 'https://geekhack.org/', forum: true },
@@ -38,7 +38,7 @@ export const TOPICS = [
   { id: 'tactile', label: 'Tactile switches', points: 4, re: /\btactiles?\b|best-selling keyboard switches/i },
   { id: 'gmk', label: 'GMK, MTNU and DCS', points: 4, re: /\bGMK\b|\bMTNU\b|\bDCS\b|\bsignature plastics\b|\bpenguin belly/i },
   { id: 'safety', label: 'Security', points: 5, re: /\bmalware\b|\bvulnerabilit|\bsecurity (flaw|hole|issue|warning)|\bsoftware flaw\b|\bhacked\b|\bcompromised\b|\brecall(s|ed)?\b/i },
-  { id: 'industry', label: 'Shops and industry', points: 3, re: /\btariffs?\b|\bbankrupt|\binsolven|\bfinancial (trouble|difficult)|\brefunds?\b|\bclos(es|ing) (down|its doors|up shop)\b|\blast day (in|at|of)\b|\bshut(s|ting)? down\b|\bdiscontinued\b|\blead times?\b|\bburnout\b|\bfactory\b|\bout of business\b|\bstill alive\b|\bceas(e[sd]?|ing) (operations|trading|production)\b/i },
+  { id: 'industry', label: 'Shops and industry', points: 3, re: /\btariffs?\b|\bbankrupt|\binsolven|\bfinancial (trouble|difficult)|\brefunds?\b|\bclos(es|ing) (down|its doors|up shop)\b|\blast day (in|at|of)\b|\bshut(s|ting)? down\b|\bdiscontinued\b|\blead times?\b|\bburnout\b|(?<!dwarf )\bfactory\b|\bout of business\b|\bstill alive\b|\bceas(e[sd]?|ing) (operations|trading|production)\b/i },
   { id: 'switches', label: 'Switches', points: 2, re: /\bswitch(es)?\b/i },
   { id: 'size', label: 'TKL and 60%', points: 2, re: /\bTKL\b|\btenkeyless\b|\b60 ?%|\b80 ?%|\bneo ?(60|80)\w*/i },
   { id: 'makers', label: 'Makers you follow', points: 3, re: /\bqwertykeys\b|\bneo ?\d{2}\w*\b|\bmode (designs|envoy|prologue|sonnet)\b|\bgeon\b|\bswagkeys\b|\bkbdfans\b|\bomnitype\b|\bcannonkeys\b|\bnovelkeys\b|\bmilktooth\b|\bunikeys\b|\bkeebz ?n ?cables\b|\bswitchkeys\b|\boblotzky\b|\bmatt3o\b/i },
@@ -64,7 +64,7 @@ const OTHER = /\bmouse\b|\bmice\b|\bdesk ?(mat|pad)s?\b|\bheadsets?\b|\bhow to b
 const ABOUT = /\bkeyboards?\b|\bkeycaps?\b|\bkeebs?\b|\bmechanical switch|\bswitches\b|\btactile|\bQMK\b|\bTKL\b|\b\d{2} ?% board/i;
 const aboutKeyboards = (lead, body) => ABOUT.test(lead) || TOPICS.some((t) => ['boards', 'ec', 'gmk'].includes(t.id) && mentions(t, lead)) || (body.match(new RegExp(ABOUT.source, 'gi')) ?? []).length >= 3;
 const FORUM_SKIP = /classified|group buys?|interest check|vendor|artisan|site feedback|introduc/i;
-const ASKING = /\?\s*$|^(what|which|how|where|who|is|are|does|do|can|should|any(one|body)?|has|have|need|help|looking for|hi|hello|hey|best)\b|\b(recommend(ation)?s?|help|identify)\b/i;
+const ASKING = /\?\s*$|^((what|how) (is|are|do|does|can|should|would|much|many|to)|which|where|who|is|are|does|do|can|should|any(one|body)?|has|have|need|help|looking for|hi|hello|hey|best)\b|\b(recommend(ation)?s?|help|identify)\b/i;
 // keyboards on a screen, or programs worked from one
 const ON_SCREEN = /\bkeyboard[- ]?(driven|centric|controlled|only|first|friendly|shortcuts?|navigation)\b|\b(virtual|on-?screen|touch ?screen|ios|iphone|ipad|android|(smart)?phones?|emoji|swipe|gboard|macbook|laptop|menu bar|tui|desktop app(lication)?|track-?pad|accordion|guitar|piano|synth\w*)\b/i;
 
@@ -114,6 +114,9 @@ export const kindOf = (item) => {
   if (['Discussion', 'Commentary', 'Podcast'].includes(base)) return base;
   return /\breview(ed)?\b|\bhands[- ]on\b/i.test(item.title) ? 'Review' : base === 'Review' ? 'Article' : base;
 };
+
+// Green Keys puts two headlines in one: a card has room for the first
+export const headline = (i) => (i.title.length > 90 ? i.title.split('; ')[0] : i.title);
 
 const titleKey = (t) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
 // a review posted to a forum as well, in the same week and with a word more or less in the title
