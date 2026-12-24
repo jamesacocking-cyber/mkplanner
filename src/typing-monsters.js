@@ -174,7 +174,10 @@ async function talk(name, lines) {
 function goOn(quick = false) {
   if (advance && performance.now() - spokeAt > (quick ? 150 : 450)) advance();
 }
-panel.addEventListener('click', () => { if (advance) goOn(true); else if (mode === 'fight') focusGame(true); });
+panel.addEventListener('click', () => {
+  if (advance) goOn(true);
+  if (mode === 'fight') focusGame(true); // a phone's keyboard can come up with the same tap
+});
 panel.addEventListener('mousedown', (e) => { if (mode === 'fight') e.preventDefault(); }); // a tap here must not put a phone's keyboard away
 
 const placeName = (id) => MAPS[id].name.replace(/^The /, 'the ');
@@ -224,7 +227,7 @@ function drawPlates() {
   const { mine, foe } = fight;
   $('heroPlate').replaceChildren(...plate(mine));
   $('foePlate').replaceChildren(...plate(foe, fight.trainer && fight.left ? el('em', '', `+${fight.left} more`) : null));
-  $('order').replaceChildren(el('span', '', 'Turns'), ...turnsAhead(mine, foe).map((ours) => el('i', ours ? 'ours' : 'theirs', ours ? '◀' : '▶')));
+  $('order').replaceChildren(el('span', '', 'Turns'), ...turnsAhead(mine, foe).map((ours) => el('i', ours ? 'ours' : 'theirs')));
 }
 
 function pop(text, side, cls = '') {
@@ -256,6 +259,7 @@ function picture(kind, dark) {
   c.setAttribute('aria-hidden', 'true');
   return c;
 }
+const inWords = (list) => (list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : list[0]);
 let dexDrawn = '';
 function drawDex() {
   const seen = G?.seen ?? [], caught = G?.caught ?? [];
@@ -265,14 +269,14 @@ function drawDex() {
   $('dexCount').textContent = `${caught.length} of ${DEX.length} caught, ${seen.length} seen.`;
   $('dex').replaceChildren(...DEX.map((kind, i) => {
     const s = SPECIES[kind], known = seen.includes(kind), mine = caught.includes(kind);
-    const where = MAP_ORDER.filter((id) => MAPS[id].wild.some((w) => w[0] === kind)).map((id) => MAPS[id].name);
-    const note2 = mine ? s.about : !known ? 'Not met yet' : where.length ? `Lives in ${where.join(' and ').replaceAll('The ', 'the ')}` : s.from ? `${SPECIES[s.from].name} grows into it` : 'Good luck.';
+    const where = MAP_ORDER.filter((id) => MAPS[id].wild.some((w) => w[0] === kind)).map(placeName);
+    const note2 = mine ? s.about : !known ? 'Not met yet' : where.length ? `Lives in ${inWords(where)}` : s.from ? `${SPECIES[s.from].name} grows into it` : 'Good luck.';
     return el('li', mine ? 'mine' : known ? 'known' : '', known ? picture(kind, !mine) : el('div', 'wc-unknown', '?'), el('h3', '', known ? s.name : `No. ${i + 1}`), known ? chip(s.el) : null, el('p', '', note2));
   }));
 }
 function drawElements() {
   $('elements').replaceChildren(...Object.entries(ELEMENTS).map(([id, e]) => {
-    const good = Object.entries(e.why).map(([k, why]) => el('p', '', 'Beats ', chip(k), ` ${why}`));
+    const good = Object.entries(e.why).map(([k, why]) => el('p', '', 'Beats ', chip(k), `: ${why}`));
     const bad = Object.keys(ELEMENTS).filter((k) => ELEMENTS[k].why[id]);
     const node = el('li', '', el('h3', '', e.name), ...good, el('p', 'weak', 'Loses to ', ...bad.map(chip)), el('p', 'clean', `Typed cleanly, ${e.heavy} ${e.clean}.`));
     node.style.setProperty('--el', e.colour);

@@ -13,6 +13,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **Typing racer** (`typing-racer.html`): a retro arcade racing game driven by typing, with a pace car and a ghost of the best run on each of my keyboards. See [Typing racer](#typing-racer).
 - **Typing shooter** (`typing-shooter.html`): Bottom Out, a retro first-person shooter played by typing, with three floors, a boss on each and an endless night shift. See [Typing shooter](#typing-shooter).
 - **Typing RPG** (`typing-rpg.html`): an old school role-playing game where typing is your weapon, with extra practice on my weakest keys. See [Typing RPG](#typing-rpg).
+- **Typing monsters** (`typing-monsters.html`): Wildcaps, a monster-catching game in the same pixel style, with 25 monsters of six elements to catch, train and battle by typing. See [Typing monsters](#typing-monsters).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
 **Profiles:** GMK (Cherry), MTNU, Keykobo (Cherry), PBS (Penguin Belly Slide), Signature Plastics DCS.
@@ -286,10 +287,23 @@ The bottom of `games.html` downloads the games' progress as one file and restore
 
 `typing-rpg.html`, *Legends of Thockmoor*: an old school role-playing game played by typing. You are an Escape keycap winning back the letters stolen from the Great Board, over five maps with a boss at the end of each but the first.
 
-- **Code.** `src/typing-rpg-lib.js` has the rules (typing, damage, levels, words) and touches no page, `src/typing-rpg-world.js` the maps (as text, with a key at the top), people, foes and lines, `src/typing-rpg-art.js` all the pixel art, drawn by code, `src/typing-rpg-sound.js` the sounds, and `src/typing-rpg.js` the game itself.
+- **Code.** `src/typing-rpg-lib.js` has the rules (typing, damage, levels, words) and touches no page, `src/typing-rpg-world.js` the maps (as text, with a key at the top), people, foes and lines, `src/typing-rpg-art.js` all the pixel art, drawn by code on the little grid in `src/pixel-pad.js`, `src/typing-rpg-sound.js` the sounds, and `src/typing-rpg.js` the game itself.
 - **Fights.** Each move shows words; typing them does the move. There is no clock on your turn. Speed is judged against the player's own running average (it starts from their latest typing test scores), so fights are as hard at 25 wpm as at 110. No slips is a critical hit. A foe's words must be typed before the bar runs out, and a clean block takes no damage.
 - **Focus** uses words full of the player's weakest letters, from the typing test's key figures (`mkplanner-typing-keys`). Keys typed in fights are added to those figures, but nothing is added to the typing test's scores.
 - **Keyboards.** The Pangea hits harder, the Neo65 gives more MP and time to block, the Constellation lands bigger criticals.
 - **Saving.** One game, in localStorage under `mkplanner-typing-rpg`, saved after every fight, conversation and change of map.
 
 `tools/test-typing-rpg.mjs` (part of `npm test`) checks that every map can be walked and is guarded by its boss, then has pretend typists of four kinds fight every foe and boss; add `--fights` to print how each boss went when changing the balance.
+
+## Typing monsters
+
+`typing-monsters.html`, *Wildcaps*: catch wild monsters in blank keycaps, train a team of four, and win the legends of six keepers to challenge the champion, over seven maps. It takes about an hour at 55 wpm. The monsters, their names and their art are all original.
+
+- **Elements.** Six in a ring: fire, frost, leaf, spark, water, stone. Each does 40% more to the next two and about 30% less to the two before it, so none is best. Every monster also has a move of a second element, which reaches something its own can't.
+- **Monsters.** Twelve families of two, and the Qwertyrant. Health, attack, guard and speed multiply to the same number for every one of them, so a monster that's better at one thing is worse at another. Grown ones get 7% more health, attack and guard.
+- **Battles.** Turns go by speed. A quick move earns a charge and the others spend them; the heavy one does something extra (burns, slows, drains and so on) if it's typed without a slip. Typing is judged against the player's own running pace, as in the RPG. The other side's words are typed against a bar, to take up to 40% off a hit.
+- **Catching.** Three words, each against its own bar. The more worn out the monster, the longer the bars last. There is no luck in it.
+- **Code.** `src/typing-monsters-lib.js` has the rules and the monsters and touches no page, `src/typing-monsters-world.js` the maps, people and what lives where, `src/typing-monsters-art.js` the monsters' art, and `src/typing-monsters.js` the game itself. Typing rules, maps' and people's art and the sounds come from the RPG's files.
+- **Saving.** One game, in localStorage under `mkplanner-typing-monsters`, saved after every battle, conversation and change of map, and when the page is closed on the map (`mkplanner-typing-monsters-sound` is the sound switch). A save is checked as it's read, since it can come from a backup file. Keys typed in battles go into `mkplanner-typing-keys`, the typing test's key map.
+
+`node tools/test-typing-monsters.mjs` (part of `npm test`) checks the elements, monsters and maps, has every monster fight every other to see that none wins too often, and has pretend typists of four kinds play the whole game with each starter. Add `--battles` to print the win rates and how each keeper went; look at them before changing any numbers.
