@@ -1,0 +1,116 @@
+/* Typing racer (typing-racer.html). Colours, .controls, .seg and .btn come from hub.css and skin.css.
+   The game itself looks the same in light and dark mode. */
+[hidden] { display: none !important; }
+.rc-setup { margin-bottom: 14px; gap: 10px 16px; }
+.rc-setup .seg { flex-wrap: wrap; }
+.rc-setup .seg button { padding: 8px 12px; }
+.rc-board { margin-left: auto; }
+.controls label { min-width: 0; max-width: 100%; }
+.controls select { min-width: 0; }
+.rc-setup .btn { padding: 8px 12px; }
+
+.rc-game { border-radius: var(--radius); overflow: hidden; background: #0d0d10; color: #f5f3ef; scroll-margin: 76px 0 16px; box-shadow: 0 0 0 1px rgb(0 0 0 / .3); position: relative; }
+.rc-screen { position: relative; aspect-ratio: 2 / 1; max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px); width: 100%; overflow: hidden; }
+#view { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+
+/* over the road */
+.rc-hud { position: absolute; inset: 0 0 auto; padding: 14px 18px 34px; display: flex; justify-content: space-between; gap: 12px; background: linear-gradient(rgb(13 13 16 / .8) 55%, transparent); }
+.rc-stat { display: flex; flex-direction: column; gap: 3px; min-width: 7ch; }
+.rc-stat:nth-child(2) { align-items: center; }
+.rc-stat:nth-child(3) { align-items: flex-end; }
+.rc-stat span { font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.rc-stat b { font: 400 34px/1 var(--pixel); font-variant-numeric: tabular-nums; }
+.rc-way { position: absolute; left: 18px; right: 18px; top: 74px; height: 6px; border-radius: 3px; background: rgb(0 0 0 / .45); box-shadow: 0 0 0 1px rgb(255 255 255 / .25); }
+.rc-way i { position: absolute; top: 50%; left: calc(var(--at, 0) * 100%); width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 2px; background: var(--c); box-shadow: 0 0 0 1.5px #0d0d10; }
+.rc-way i.me { width: 16px; height: 16px; margin: -8px 0 0 -8px; box-shadow: 0 0 0 2px #fff; z-index: 1; }
+.rc-shout { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font: 400 76px/1 var(--pixel); text-transform: uppercase; text-shadow: 3px 0 #0d0d10, -3px 0 #0d0d10, 0 3px #0d0d10, 0 -3px #0d0d10, 0 6px #0d0d10; pointer-events: none; }
+.rc-shout.small { font-size: 44px; text-shadow: 2px 0 #0d0d10, -2px 0 #0d0d10, 0 2px #0d0d10, 0 -2px #0d0d10, 0 4px #0d0d10; }
+.rc-shout.nitro { color: #ffd166; }
+.rc-shout.skid { color: #ff8d7a; }
+
+/* start, pause and results */
+.rc-panel { position: absolute; inset: 0; display: grid; place-content: safe center; justify-items: center; gap: 12px; padding: 16px; text-align: center; background: rgb(13 13 16 / .8); overflow: auto; z-index: 3; }
+.rc-panel:focus { outline: none; }
+.rc-panel h2 { margin: 0; font: 400 52px/1 var(--pixel); text-transform: uppercase; }
+.rc-panel p { margin: 0; max-width: 56ch; font-size: 16px; line-height: 1.45; }
+.rc-panel .rc-bigs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 34px; margin: 0; }
+.rc-panel .rc-bigs div { display: flex; flex-direction: column; gap: 4px; }
+.rc-panel dt { order: 1; font: 600 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #cfcac2; }
+.rc-panel dd { margin: 0; font: 400 32px/1 var(--pixel); }
+.rc-order { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font: 500 13px/1.5 var(--mono); }
+.rc-order li { display: flex; align-items: center; gap: 7px; }
+.rc-order li.me { font-weight: 700; color: #ffb37e; }
+.rc-order i, .rc-table i { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); box-shadow: 0 0 0 1px rgb(0 0 0 / .35); }
+.rc-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
+.rc-buttons .btn { padding: 11px 18px; font-size: 13px; background: #2f2f2c; color: #f5f3ef; }
+.rc-buttons .btn:hover { background: #3f3f3b; }
+.rc-buttons .btn.primary { background: var(--accent); color: var(--accent-ink); }
+.rc-buttons .btn.primary:hover { background: #ff8238; }
+.rc-panel kbd { font: 600 12px/1 var(--mono); padding: 3px 6px; border-radius: 4px; background: rgb(255 255 255 / .16); }
+.rc-keys { font: 12px/1.6 var(--mono); color: #cfcac2; }
+
+/* the words slide past a caret that stays put */
+.rc-dash { position: relative; padding: 14px 0 0; --size: 32px; background: #16161a; }
+.rc-window { position: relative; height: calc(var(--size) * 1.9); overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 88%, transparent); }
+.rc-words { position: absolute; left: 30%; top: 0; white-space: pre; font: 400 var(--size)/1.7 var(--mono); font-variant-ligatures: none; color: #a8a49c; transition: transform .09s linear; user-select: none; -webkit-user-select: none; }
+.rc-word { display: inline-block; margin-right: 1ch; }
+.rc-word.now { color: #f5f3ef; }
+.rc-word .right { color: #ff9a5c; }
+.rc-word .wrong { color: #ff8078; background: rgb(255 122 112 / .2); border-radius: 3px; }
+.rc-word .extra { color: #ff8078; opacity: .75; text-decoration: line-through; text-decoration-thickness: 1px; }
+.rc-word.off { text-decoration: underline 2px #ff8078; text-underline-offset: .25em; }
+.rc-caret { position: absolute; left: calc(30% - 2px); top: calc(var(--size) * .22); width: 3px; height: calc(var(--size) * 1.25); border-radius: 2px; background: var(--accent); }
+.rc-nitro { height: 6px; background: #26262c; }
+.rc-nitro i { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--n, 0)); background: #ffd166; }
+/* the box that takes the typing lies unseen over the game, so a tap anywhere opens a phone's keyboard */
+#typed { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: text; }
+.rc-game.waiting .rc-hud, .rc-game.waiting .rc-way { visibility: hidden; } /* the panel says it all */
+.rc-game.waiting .rc-window { filter: blur(5px); opacity: .5; }
+
+.rc-setup, .top, .pagetitle, #bests, .wrap > footer { transition: opacity .25s; }
+.rc-racing .rc-setup, .rc-racing .top, .rc-racing .pagetitle, .rc-racing #bests, .rc-racing .wrap > footer { opacity: .22; }
+
+/* best times */
+.rc-empty { color: var(--muted); }
+.rc-table { overflow-x: auto; margin: 14px 0; }
+.rc-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rc-table th, .rc-table td { text-align: left; font-weight: 400; padding: 9px 14px 9px 0; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rc-table thead th { border-top: 0; font: 600 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rc-table td small { color: var(--muted); font-size: 13px; }
+.rc-table td.best b { font-weight: 700; }
+.rc-table i { margin-right: 7px; }
+
+@media (max-width: 860px) { .rc-board { margin-left: 0; } }
+@media (max-width: 560px) {
+  #tracks { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .rc-screen { aspect-ratio: 4 / 3; }
+  .rc-dash { --size: 25px; padding-top: 8px; }
+  .rc-hud { padding: 10px 12px 28px; }
+  .rc-stat b { font-size: 25px; }
+  .rc-way { left: 12px; right: 12px; top: 56px; }
+  .rc-shout { font-size: 52px; }
+  .rc-shout.small { font-size: 32px; }
+  .rc-panel { gap: 9px; padding: 10px 12px; }
+  .rc-panel h2 { font-size: 32px; }
+  .rc-panel p { font-size: 14px; }
+  .rc-panel dd { font-size: 24px; }
+  .rc-panel .rc-bigs { gap: 6px 18px; }
+  .rc-order { font-size: 12px; gap: 3px 14px; }
+  .rc-keys { display: none; }
+}
+@media (max-height: 480px) { /* a phone on its side */
+  .rc-screen { max-height: calc(100vh - 132px); max-height: calc(100dvh - 132px); }
+  .rc-dash { --size: 25px; padding-top: 6px; }
+  .rc-panel { gap: 7px; padding: 8px 12px; }
+  .rc-panel h2 { font-size: 28px; }
+  .rc-panel p { font-size: 14px; }
+  .rc-panel dd { font-size: 22px; }
+  .rc-panel .rc-bigs { gap: 4px 24px; }
+  .rc-buttons { margin-top: 0; }
+  .rc-buttons .btn { padding: 8px 14px; }
+  .rc-shout { font-size: 44px; }
+  .rc-shout.small { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-words, .rc-setup, .top, .pagetitle, #bests, .wrap > footer { transition: none; }
+}

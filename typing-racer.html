@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typing racer – mkplanner</title>
+  <meta name="claude:search" content="A retro arcade racing game driven by typing: every right key moves the car, a slip sends it into a skid and thirty clean keys fire the nitro. Four tracks, a pace car, and ghosts of the best run on each of my keyboards, so the Pangea, Neo65 and Constellation can race each other.">
+  <script src="src/theme-init.js"></script>
+  <link rel="stylesheet" href="src/hub.css">
+  <link rel="stylesheet" href="src/skin.css">
+  <link rel="stylesheet" href="src/racer.css">
+  <link rel="stylesheet" href="src/nav.css">
+  <script src="src/nav.js"></script>
+</head>
+<body>
+  <div class="wrap filling">
+    <div class="top">
+      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Typing racer</span></h1>
+      <button id="theme" class="theme-toggle" type="button"></button>
+    </div>
+    <p class="pagetitle" aria-hidden="true">Typing racer</p>
+
+    <div class="controls rc-setup" id="setup">
+      <div class="seg" id="tracks" role="group" aria-label="Track"></div>
+      <label class="rc-board">Keyboard <select id="board"></select></label>
+      <label>Pace car <select id="pace"></select></label>
+      <button class="btn" id="sound" type="button"></button>
+    </div>
+
+    <section class="rc-game" id="game" aria-label="Typing racer">
+      <div class="rc-screen" id="screen">
+        <canvas id="view" aria-hidden="true"></canvas>
+        <div class="rc-hud" id="hud" aria-hidden="true">
+          <div class="rc-stat"><span>Place</span><b id="place"></b></div>
+          <div class="rc-stat"><span>Time</span><b id="time"></b></div>
+          <div class="rc-stat"><span>Wpm</span><b id="speed"></b></div>
+        </div>
+        <div class="rc-way" id="way" aria-hidden="true"></div>
+        <div class="rc-shout" id="shout" aria-hidden="true"></div>
+        <div class="rc-panel" id="panel" tabindex="-1"></div>
+      </div>
+      <div class="rc-dash">
+        <p class="sr" id="prompt"></p>
+        <div class="rc-window" aria-hidden="true"><div class="rc-words" id="words"></div><i class="rc-caret"></i></div>
+        <div class="rc-nitro" id="nitro" aria-hidden="true"><i></i></div>
+      </div>
+      <input id="typed" type="text" aria-label="Type the words shown" aria-describedby="prompt" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-gramm="false" data-1p-ignore data-lpignore="true">
+    </section>
+    <p class="sr" id="say" role="status"></p>
+
+    <section id="bests">
+      <h2 class="section">Best times</h2>
+      <p class="rc-empty" id="noBests">Finish a race and your best time on each track shows up here. It also becomes a ghost to race against.</p>
+      <div class="rc-table" id="bestTable"></div>
+      <button class="btn" id="wipe" type="button">Delete all times and ghosts</button>
+    </section>
+
+    <footer>
+      One right key drives one key’s length of road. The first slip in a word skids the car, and the next three right keys only steady it. Thirty clean keys in a row fire the nitro, worth three more. You can go back to fix a slip or carry on.
+      Times are kept in this browser only. The key presses also count towards <a href="typing.html#keys">Your keys</a> on the typing test.
+    </footer>
+  </div>
+  <script src="src/theme.js"></script>
+  <script type="module" src="src/racer.js"></script>
+</body>
+</html>

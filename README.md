@@ -9,6 +9,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **Keyboard news** (`news.html`): news, reviews and commentary outside of group buys, with what's relevant to me first. See [Keyboard news](#keyboard-news).
 - **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with estimated closing times in Sydney, prices in AUD, where to buy, the organiser's latest update and a calendar of opening and closing days you can subscribe to on your phone. See [Group buy tracker](#group-buy-tracker).
 - **Typing test** (`typing.html`): timed, word-count, quote, letter-practice and no-mistakes tests with scores for speed and accuracy, personal bests, a comparison of my keyboards and a map of slow and missed keys. See [Typing test](#typing-test).
+- **Typing racer** (`typing-racer.html`): a retro arcade racing game driven by typing, with a pace car and a ghost of the best run on each of my keyboards. See [Typing racer](#typing-racer).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
 **Profiles:** GMK (Cherry), MTNU, PBS (Penguin Belly Slide), Signature Plastics DCS.
@@ -220,3 +221,13 @@ The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `
 **Words.** `data/typing/words.js` has two hand-made lists, a wider one from [SCOWL](http://wordlist.aspell.net/) (licence in `data/typing/SCOWL-LICENSE.txt`) and one of keyboard terms, all in Australian spelling. `data/typing/quotes.js` has passages from Austen, Carroll, Melville, Milton and Shakespeare, cut from Project Gutenberg texts.
 
 `node tools/test-typing.mjs` (part of `npm test`) checks the word making, scoring, records and per-key figures.
+
+## Typing racer
+
+`typing-racer.html` is the first of the typing games. The games are listed once, in `GAMES` in `src/nav.js`: one with `ready: true` gets a link under "Typing test" in the site menu and a card on `typing.html`, with its picture from `src/img/games/<id>.png`.
+
+- **Driving.** One right key is one key's length of road. The first slip in a word skids the car, and the next three right keys only steady it. Thirty clean keys in a row fire the nitro, worth three more. Going back to fix a slip is optional, and letters typed again don't pay twice.
+- **Tracks.** Sunset Coast (200 keys, common words), Neon City (260, keyboard talk), Keycap Canyon (300, capitals and punctuation) and Snow Pass (360, harder words). The words change every race; the road doesn't.
+- **Rivals.** A pace car at a set speed, or at the average of the last ten typing tests, and a ghost of the best run on each keyboard, so the Pangea can race the Neo65. Up to four at once.
+- **Code.** `src/racer-lib.js` has the rules, times and ghosts (checked by `tools/test-typing-racer.mjs`, part of `npm test`), `src/racer.js` the page, `src/racer-scene.js` the road, `src/racer-sprites.js` the pixel art and `src/racer-sound.js` the sounds. Everything is drawn and played in code: the cars are small voxel models rendered from 64 sides, so there are no image or sound files.
+- **Saved** in this browser's localStorage: `mkplanner-racer` (settings) and `mkplanner-racer-ghosts` (the best run on each track with each keyboard). Key presses also go into `mkplanner-typing-keys`, the typing test's key map; race times don't mix with the typing test's scores.
