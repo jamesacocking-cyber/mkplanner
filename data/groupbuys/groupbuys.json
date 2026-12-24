@@ -1,19 +1,17 @@
 {
- "checkedAt": "2026-12-24T14:31:33.203Z",
+ "checkedAt": "2026-12-24T14:12:28.529Z",
  "fx": {
   "perAUD": {
-   "CAD": 0.93423,
-   "CNY": 4.3545,
-   "EUR": 0.60838,
-   "GBP": 0.50903,
-   "HKD": 5.0913,
-   "JPY": 105.09,
-   "KRW": 869.66,
-   "SGD": 0.84529,
-   "THB": 22.114,
-   "USD": 0.64963
+   "CAD": 0.93425,
+   "CNY": 4.3459,
+   "EUR": 0.60544,
+   "GBP": 0.50701,
+   "JPY": 104.77,
+   "KRW": 864.27,
+   "SGD": 0.84362,
+   "USD": 0.64824
   },
-  "date": "2026-12-23",
+  "date": "2026-12-21",
   "source": "European Central Bank via frankfurter.dev"
  },
  "sourcesRead": [
@@ -476,7 +474,7 @@
      "region": "CA",
      "url": "https://unikeyboards.com/products/gmk-cyl-distortion-keycap-set-group-buy",
      "price": 140,
-     "currency": "USD",
+     "currency": "SGD",
      "end": "2026-07-24",
      "source": "alexotos"
     },
@@ -1196,7 +1194,7 @@
     {
      "type": "kit",
      "name": "Neo80v2 Keyboard Kit",
-     "price": 275,
+     "price": 183,
      "available": true,
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1207,7 +1205,7 @@
     {
      "type": "plate",
      "name": "Aluminium plate",
-     "price": 35,
+     "price": 24,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1218,7 +1216,7 @@
     {
      "type": "plate",
      "name": "PP plate",
-     "price": 35,
+     "price": 24,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1229,7 +1227,7 @@
     {
      "type": "pcb",
      "name": "Wired hot-swap PCB",
-     "price": 95,
+     "price": 64,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1240,7 +1238,7 @@
     {
      "type": "pcb",
      "name": "Tri-mode hot-swap PCB",
-     "price": 95,
+     "price": 64,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1251,7 +1249,7 @@
     {
      "type": "other",
      "name": "Stainless steel battery compartment fillers",
-     "price": 15,
+     "price": 10,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1262,7 +1260,7 @@
     {
      "type": "other",
      "name": "Accessory pack",
-     "price": 30,
+     "price": 20,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1422,8 +1420,8 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "price": 665,
-     "currency": "AUD",
+     "price": 476.93,
+     "currency": "GBP",
      "end": "2026-12-20",
      "source": "alexotos",
      "available": true
@@ -1449,12 +1447,12 @@
     {
      "type": "kit",
      "name": "BEACON 80% - WK F13 Mechanical Keyboard Kit Pre-Order",
-     "price": 665,
+     "price": 476.93,
      "available": true,
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "currency": "AUD",
+     "currency": "GBP",
      "source": "shop:thocc"
     }
    ],
@@ -1775,7 +1773,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-red-devil-r2",
-     "price": 32,
+     "price": 24.27,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -1877,7 +1875,7 @@
      "shop": "Switchkeys",
      "region": "AU",
      "url": "https://www.switchkeys.com.au/products/neo80-cu-keyboard-kit-pre-order",
-     "price": 265,
+     "price": 177,
      "currency": "AUD",
      "end": "2027-01-02",
      "source": "alexotos",
@@ -1904,7 +1902,7 @@
     {
      "type": "kit",
      "name": "Neo80 Cu - Keyboard Kit",
-     "price": 265,
+     "price": 177,
      "available": true,
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1915,7 +1913,7 @@
     {
      "type": "plate",
      "name": "Alu Plate",
-     "price": 35,
+     "price": 24,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1926,7 +1924,7 @@
     {
      "type": "plate",
      "name": "PP Plate",
-     "price": 35,
+     "price": 24,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -1937,7 +1935,7 @@
     {
      "type": "plate",
      "name": "Glossy Chamfer Alu Plate",
-     "price": 60,
+     "price": 40,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -2036,7 +2034,7 @@
     {
      "type": "pcb",
      "name": "Wired Hotswap PCB",
-     "price": 95,
+     "price": 64,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -2047,7 +2045,7 @@
     {
      "type": "pcb",
      "name": "Tri-Mode PCB",
-     "price": 105,
+     "price": 70,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -2135,7 +2133,7 @@
     {
      "type": "other",
      "name": "SS Battery Fillers",
-     "price": 8.5,
+     "price": 6,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -2146,7 +2144,7 @@
     {
      "type": "other",
      "name": "Extra Accessory Pack",
-     "price": 25,
+     "price": 17,
      "currency": "AUD",
      "shop": "SwitchKeys",
      "region": "AU",
@@ -2493,7 +2491,7 @@
     {
      "name": "From",
      "price": 120,
-     "currency": "USD"
+     "currency": "SGD"
     }
    ],
    "vendors": [],
@@ -2508,7 +2506,7 @@
      "region": "CA",
      "url": "https://unikeyboards.com/products/nexus-60-keyboard-kit-mechanical-and-he-compatible",
      "price": 120,
-     "currency": "USD",
+     "currency": "SGD",
      "end": null,
      "source": "alexotos"
     },
@@ -2540,7 +2538,7 @@
      "type": "kit",
      "name": "From",
      "price": 120,
-     "currency": "USD",
+     "currency": "SGD",
      "source": "kits"
     }
    ]
@@ -2562,7 +2560,7 @@
     {
      "name": "From",
      "price": 99,
-     "currency": "USD"
+     "currency": "SGD"
     }
    ],
    "vendors": [],
@@ -2577,7 +2575,7 @@
      "region": "CA",
      "url": "https://unikeyboards.com/products/gb-dcs-soju-blue-keycap-set",
      "price": 99,
-     "currency": "USD",
+     "currency": "SGD",
      "end": "2026-08-16",
      "source": "alexotos"
     },
@@ -2603,7 +2601,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/dcs-soju-blue",
-     "price": 38,
+     "price": 28.82,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -2871,7 +2869,7 @@
      "shop": "SwitchKeys",
      "region": "AU",
      "url": "https://switchkeys.com.au/products/qk60he-case-kit-pre-order",
-     "price": 175,
+     "price": 117,
      "currency": "AUD",
      "available": true,
      "source": "shop:switchkeys"
@@ -2881,7 +2879,7 @@
     {
      "type": "kit",
      "name": "QK60HE Case Kit",
-     "price": 175,
+     "price": 117,
      "available": true,
      "shop": "SwitchKeys",
      "region": "AU",
@@ -3033,8 +3031,8 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/gmk-cyl-salamander-group-buy",
-     "price": 39,
-     "currency": "AUD",
+     "price": 27.49,
+     "currency": "GBP",
      "end": "2026-11-09",
      "source": "alexotos",
      "available": true
@@ -3043,7 +3041,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-salamander",
-     "price": 40,
+     "price": 30.34,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3395,7 +3393,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-gorp-keycaps",
-     "price": 58,
+     "price": 43.99,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3512,7 +3510,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-pilot",
-     "price": 21,
+     "price": 15.93,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -3705,7 +3703,7 @@
      "shop": "Switchkeys",
      "region": "AU",
      "url": "https://www.switchkeys.com.au/products/gmk-cyl-draco-group-buy",
-     "price": 44.99,
+     "price": 30,
      "currency": "AUD",
      "end": null,
      "source": "alexotos",
@@ -3802,7 +3800,7 @@
      "region": "CA",
      "url": "https://unikeyboards.com/products/dcs-night-abs-double-shot-keycap-set-gb",
      "price": 7,
-     "currency": "USD",
+     "currency": "SGD",
      "end": null,
      "source": "alexotos"
     },
@@ -4100,7 +4098,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-denim-r2",
-     "price": 37,
+     "price": 28.06,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -4299,7 +4297,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-ghostship",
-     "price": 60,
+     "price": 45.51,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -5663,7 +5661,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-purple",
-     "price": 70,
+     "price": 53.09,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -5775,7 +5773,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/vortex-x-hololive-hakos-baelz-tkl-numpad-keyboard",
-     "price": 500,
+     "price": 379.22,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -5785,7 +5783,7 @@
     {
      "type": "kit",
      "name": "Vortex x Hololive - Hakos Baelz TKL + Numpad Keyboard",
-     "price": 500,
+     "price": 379.22,
      "available": true,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -6025,7 +6023,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-burgundy-keycaps",
-     "price": 83,
+     "price": 62.95,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -6182,7 +6180,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-rainy-day-r3",
-     "price": 30,
+     "price": 22.75,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -6352,7 +6350,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-mtnu-dasher",
-     "price": 98,
+     "price": 74.33,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7293,7 +7291,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/nexus60",
-     "price": 200,
+     "price": 151.69,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7303,7 +7301,7 @@
     {
      "type": "kit",
      "name": "Nexus60 Custom Keyboard Kit",
-     "price": 200,
+     "price": 151.69,
      "available": true,
      "shop": "Keebz N Cables",
      "region": "AU",
@@ -7534,7 +7532,7 @@
      "region": "CA",
      "url": "https://unikeyboards.com/products/gmk-orange-alert-keycap-set-group-buy",
      "price": 125,
-     "currency": "USD",
+     "currency": "SGD",
      "end": "2026-09-14",
      "source": "alexotos"
     },
@@ -7579,7 +7577,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-orange-alert",
-     "price": 55,
+     "price": 41.71,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -7962,7 +7960,7 @@
      "region": "CA",
      "url": "https://unikeyboards.com/products/gmk-cyl-arcade-keycap-set-group-buy",
      "price": 130,
-     "currency": "USD",
+     "currency": "SGD",
      "end": "2026-08-29",
      "source": "alexotos"
     },
@@ -8141,7 +8139,7 @@
     {
      "type": "plate",
      "name": "[III] Plate - FR4",
-     "price": 27,
+     "price": 24,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8152,7 +8150,7 @@
     {
      "type": "plate",
      "name": "[III] Plate - Aluminium Black",
-     "price": 27,
+     "price": 24,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8163,7 +8161,7 @@
     {
      "type": "plate",
      "name": "[III] Plate - PC",
-     "price": 27,
+     "price": 24,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8174,7 +8172,7 @@
     {
      "type": "plate",
      "name": "[III] Plate - Anodized Black-HE version",
-     "price": 27,
+     "price": 24,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8185,7 +8183,7 @@
     {
      "type": "plate",
      "name": "[III] Plate - Carbon Fibre",
-     "price": 39,
+     "price": 35,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8196,7 +8194,7 @@
     {
      "type": "plate",
      "name": "[III] Plate - Carbon Fibre-HE",
-     "price": 39,
+     "price": 35,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8207,7 +8205,7 @@
     {
      "type": "pcb",
      "name": "[II] DB for Venom TKL HE PCB",
-     "price": 12,
+     "price": 11,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8218,7 +8216,7 @@
     {
      "type": "pcb",
      "name": "[II] Solder PCB",
-     "price": 49,
+     "price": 43,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8229,7 +8227,7 @@
     {
      "type": "pcb",
      "name": "[II] Hotswap PCB-ANSI",
-     "price": 59,
+     "price": 52,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8240,7 +8238,7 @@
     {
      "type": "pcb",
      "name": "[II] Hotswap PCB-ISO",
-     "price": 59,
+     "price": 52,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8251,7 +8249,7 @@
     {
      "type": "pcb",
      "name": "[II] Dual-mode Hotswap PCB-ANSI",
-     "price": 72,
+     "price": 63,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8262,7 +8260,7 @@
     {
      "type": "pcb",
      "name": "[II] Dual-mode Hotswap PCB-ISO",
-     "price": 72,
+     "price": 63,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8273,7 +8271,7 @@
     {
      "type": "pcb",
      "name": "[II] HE PCB",
-     "price": 95,
+     "price": 84,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8284,7 +8282,7 @@
     {
      "type": "other",
      "name": "1000mAh Battery x 2",
-     "price": 9,
+     "price": 8,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8295,7 +8293,7 @@
     {
      "type": "other",
      "name": "[IV] Foam Kit - Solder",
-     "price": 17,
+     "price": 15,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8306,7 +8304,7 @@
     {
      "type": "other",
      "name": "[IV] Foam Kit - Hotswap",
-     "price": 17,
+     "price": 15,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8317,7 +8315,7 @@
     {
      "type": "other",
      "name": "[IV] Foam Kit - HE",
-     "price": 17,
+     "price": 15,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8328,7 +8326,7 @@
     {
      "type": "other",
      "name": "[I] Weight - Aluminium Silver",
-     "price": 49,
+     "price": 43,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8339,7 +8337,7 @@
     {
      "type": "other",
      "name": "[V] Wrist Rest - Anodized Black",
-     "price": 49,
+     "price": 43,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8350,7 +8348,7 @@
     {
      "type": "other",
      "name": "[V] Wrist Rest - Anodized Silver",
-     "price": 49,
+     "price": 43,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8361,7 +8359,7 @@
     {
      "type": "other",
      "name": "[V] Wrist Rest - PC",
-     "price": 59,
+     "price": 52,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8372,7 +8370,7 @@
     {
      "type": "other",
      "name": "[I] Weight - Sandblasted Stainless Steel",
-     "price": 89,
+     "price": 78,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8383,7 +8381,7 @@
     {
      "type": "other",
      "name": "[I] Weight - Sandblasted Copper",
-     "price": 129,
+     "price": 113,
      "currency": "AUD",
      "shop": "SoupKeys",
      "region": "AU",
@@ -8422,7 +8420,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-finer-things-r2",
-     "price": 45,
+     "price": 34.13,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"
@@ -8494,7 +8492,7 @@
      "shop": "Keebz N Cables",
      "region": "AU",
      "url": "https://keebzncables.com/products/gmk-cyl-selene",
-     "price": 60,
+     "price": 45.51,
      "currency": "AUD",
      "available": true,
      "source": "shop:knc"

@@ -3,6 +3,7 @@ import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildScoopedBase } from './scoopedBase.js';
 import { flatPart, traceOutline, grow } from './flatParts.js';
 import { buildInternals } from './internals.js';
+import { flakeUVs } from './flake.js';
 
 // Case models.
 //
@@ -182,7 +183,7 @@ function loftPart(spec, outline, deck) {
 export function buildLoftCase(shape, outline, { windows, openings, fillers, keyArea, keys }, materials, deck) {
   const group = new THREE.Group();
   const add = (geometry, material) => {
-    const mesh = new THREE.Mesh(geometry, material);
+    const mesh = new THREE.Mesh(material.userData.flakes ? flakeUVs(geometry) : geometry, material);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     group.add(mesh);
