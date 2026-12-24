@@ -63,6 +63,27 @@ function pullDown(sheet) {
   for (const end of ['touchend', 'touchcancel']) sheet.addEventListener(end, () => { from = null; if (by > 90) sheet.close(); else sheet.style.transform = ''; });
 }
 
+/** A button that is one of a set. `id` is how redraw() finds it again. */
+export const choice = (id, on, cls, onclick, ...kids) => el('button', { type: 'button', class: cls, 'data-pick': id, 'aria-pressed': String(on), onclick }, kids);
+
+/** Runs `draw`, then gives the focus back to the control (by its data-pick) that had it. */
+export function redraw(draw) {
+  const had = document.activeElement?.dataset.pick;
+  draw();
+  if (had) document.querySelector(`[data-pick="${CSS.escape(had)}"]`)?.focus({ preventScroll: true });
+}
+
+/** Copies text and says so on its button. Where copying is blocked, the text comes up to be copied by hand. */
+export async function copy(text, button) {
+  said ??= document.body.appendChild(el('span', { class: 'sr', role: 'status' }));
+  try { await navigator.clipboard.writeText(text); } catch { prompt('Copy this:', text); return; }
+  const was = button.textContent;
+  button.textContent = '✓ Copied';
+  said.textContent = 'Copied';
+  setTimeout(() => { button.textContent = was; said.textContent = ''; }, 1800);
+}
+let said; // tells screen readers
+
 /** The up and down arrows move through a list's rows, taking the details along where they're beside it. */
 export function arrowKeys(list) {
   list.addEventListener('keydown', (e) => {
@@ -84,6 +105,32 @@ export function mark(list, id) {
     r.classList.toggle('on', on);
     r.querySelector('.pg-open')?.setAttribute('aria-current', String(on));
   }
+}
+
+/**
+ * A row of tabs: role="tab" buttons, each naming its panel in aria-controls. `onpick(id)` hears which
+ * panel was asked for, by a click or the arrow keys; the function that comes back shows one.
+ */
+export function tabs(box, onpick) {
+  const all = [...box.querySelectorAll('[role=tab]')];
+  const idOf = (t) => t.getAttribute('aria-controls');
+  box.addEventListener('click', (e) => { const t = e.target.closest('[role=tab]'); if (t) onpick(idOf(t)); });
+  box.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = all[(all.indexOf(e.target.closest('[role=tab]')) + step + all.length) % all.length];
+    onpick(idOf(next));
+    next.focus();
+  });
+  return (id) => {
+    for (const t of all) {
+      const on = idOf(t) === id;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(idOf(t)).hidden = !on;
+    }
+  };
 }
 
 /** A button (`box`'s first child) whose choices drop down under it. Phones show them in the filter panel instead. */

@@ -4,80 +4,90 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wallpaper creator – mkplanner</title>
-  <meta name="claude:search" content="Make desktop and phone wallpapers from photos of your keyboards: the board is cut out of the photo automatically and set into generated scenes in four graphic design trends (Hyper bloom, Neo noir micro industrial, Hyper individualism, Digi-cute), or used in photo styles such as full bleed, floating print, collage, scattered prints, keycap mosaic, halftone and palette card, with colour grades, text and PNG export.">
+  <meta name="claude:search" content="Make desktop and phone wallpapers from photos of your keyboards: the board is cut out of the photo automatically and set into generated scenes in nine graphic design styles (Hyper bloom, Neo noir micro industrial, Hyper individualism, Digi-cute, Minimalism, Neo-brutalism, Retro serif, Rounded UI, Retrofuturism), or used in photo styles such as full bleed, floating print, collage, scattered prints, keycap mosaic, halftone and palette card, with colour grades, text and PNG export.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
-  <link rel="stylesheet" href="src/wallpaper.css">
   <link rel="stylesheet" href="src/skin.css">
   <link rel="stylesheet" href="src/nav.css">
+  <link rel="stylesheet" href="src/page.css">
+  <link rel="stylesheet" href="src/wallpaper.css">
   <script src="src/nav.js"></script>
 </head>
 <body class="wp">
-  <div class="wrap wide filling">
-    <div class="top">
-      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Wallpapers</span></h1>
+  <div class="wrap filling">
+    <header class="pg-head">
+      <h1>Wallpapers</h1>
+      <p class="pg-when"><span></span><span class="clock"></span></p>
       <button id="theme" class="theme-toggle" type="button"></button>
-    </div>
-    <p class="pagetitle" aria-hidden="true">Wallpapers</p>
+    </header>
 
-    <div class="studio">
-      <section class="stage" id="stage">
+    <main class="wp-studio">
+      <section class="wp-stage" aria-label="Your wallpaper">
         <div class="canvas-box" id="canvasBox">
           <canvas id="view" aria-label="Wallpaper preview"></canvas>
           <div class="drop" id="drop" hidden>
             <div>
-              <p><b>Drop photos of your boards here</b><br>or use Add photos. They stay on this device.</p>
+              <p id="dropSay"><b><span class="wp-long">Drop photos of your boards here</span><span class="wp-short">Add photos of your boards</span></b> They stay on this device.</p>
+              <p id="dropOff" hidden><b>No photo is in use</b> Tap one under Photos to put it back.</p>
               <div class="drop-btns">
-                <label class="btn primary">Add photos<input type="file" accept="image/*" multiple hidden data-add></label>
-                <button class="btn" type="button" id="samples">Try with sample renders</button>
+                <label class="pg-chip big go">+ Add photos<input type="file" accept="image/*" multiple hidden data-add></label>
+                <button class="pg-chip big" type="button" id="samples">Try with sample renders</button>
               </div>
             </div>
           </div>
         </div>
-        <div class="cut-status" id="cutStatus" role="status" hidden><span></span><button class="btn small primary" type="button" id="cutRetry" hidden>Try again</button><button class="btn small" type="button" id="cutByHand" hidden>Cut out by hand</button></div>
-        <div class="under">
-          <p class="hint" id="hint">Drag the picture to move it, scroll or pinch to zoom.</p>
-          <button class="btn" type="button" id="fixOutline" title="Move the edge of the cut-out where it isn't right" hidden>Fix outline</button>
+        <div class="wp-on size">
+          <label class="pg-chip big wp-pick"><span class="wp-long" id="sizeName"></span><span class="wp-short" id="sizeKind"></span><select id="preset" aria-label="Screen size"></select></label>
+          <span class="pg-sub wp-short" id="sizeLabel"></span>
+          <span class="custom" id="custom" hidden>
+            <input id="cw" type="number" min="320" max="8000" step="1" inputmode="numeric" aria-label="Width in pixels"> ×
+            <input id="ch" type="number" min="320" max="8000" step="1" inputmode="numeric" aria-label="Height in pixels">
+          </span>
+          <label class="pg-chip big wp-check" title="Shows where a phone's clock goes. It isn't in the file."><input type="checkbox" id="guides"> Clock</label>
         </div>
-        <div class="export">
-          <span class="size" id="sizeLabel"></span>
-          <select id="format" aria-label="File format">
+        <div class="wp-on file">
+          <button class="pg-chip big go" type="button" id="download"><span class="wp-long">↓ Download</span><span class="wp-short">↓ Save</span></button>
+          <label class="pg-chip big wp-pick"><span id="formatName"></span><select id="format" aria-label="File format">
             <option value="png">PNG</option>
             <option value="jpeg">JPEG</option>
-          </select>
-          <button class="btn primary" type="button" id="download">Download</button>
-          <button class="btn" type="button" id="share" hidden>Save to Photos…</button>
+          </select></label>
+          <button class="pg-chip big" type="button" id="share" hidden>Share…</button>
+        </div>
+        <div class="wp-on foot">
+          <div class="cut-status" id="cutStatus" role="status" hidden><span></span><button class="btn small primary" type="button" id="cutRetry" hidden>Try again</button><button class="btn small" type="button" id="cutByHand" hidden>Cut out by hand</button></div>
+          <p class="pg-sub" id="hint"></p>
+          <button class="pg-chip big" type="button" id="fixOutline" title="Move the edge of the cut-out where it isn't right" hidden><span class="wp-long">Fix outline</span><span class="wp-short">Outline</span></button>
         </div>
       </section>
 
-      <aside class="panel">
-        <div class="group">
-          <div class="group-head"><h2>Photos</h2><label class="btn small">Add<input type="file" accept="image/*" multiple hidden data-add></label></div>
+      <aside class="wp-panel" aria-label="Settings">
+        <div class="wp-tabs" id="tabs" role="tablist" aria-label="Settings">
+          <button type="button" role="tab" aria-controls="panePhotos" id="tabPhotos">Photos</button>
+          <button type="button" role="tab" aria-controls="paneStyle" id="tabStyle">Style</button>
+          <button type="button" role="tab" aria-controls="paneColour" id="tabColour">Colour</button>
+          <button type="button" role="tab" aria-controls="paneText" id="tabText">Text</button>
+        </div>
+
+        <section class="wp-pane" role="tabpanel" id="panePhotos" aria-labelledby="tabPhotos" hidden>
           <ul class="thumbs" id="thumbs"></ul>
-          <p class="note" id="thumbNote">Tick the photos to use. Scenes cut out up to four, Collage and Prints use all ticked photos, the other photo styles use the first.</p>
+          <label class="pg-chip big wp-add">+ Add photos<input type="file" accept="image/*" multiple hidden data-add></label>
+          <p class="pg-note" id="thumbNote">Tap a photo to use it or leave it out. Scenes cut out up to four, Collage and Prints use every photo that's on, and the other photo styles use the first.</p>
           <label class="check scene-only"><input type="checkbox" id="upscale"> <span>Sharpen small photos with AI</span></label>
-          <p class="note scene-only">A board from a small photo is redrawn 4× bigger on your graphics card, once. Nothing is uploaded.</p>
-        </div>
+          <p class="pg-note scene-only">A board from a small photo is redrawn 4× bigger on your graphics card, once. Nothing is uploaded.</p>
+        </section>
 
-        <div class="group">
-          <h2>Screen</h2>
-          <select id="preset" aria-label="Screen size"></select>
-          <div class="custom" id="custom" hidden>
-            <input id="cw" type="number" min="320" max="8000" step="1" aria-label="Width in pixels"> ×
-            <input id="ch" type="number" min="320" max="8000" step="1" aria-label="Height in pixels"> px
-          </div>
-          <label class="check"><input type="checkbox" id="guides" checked> <span id="guidesLabel">Show lock screen clock</span></label>
-        </div>
+        <section class="wp-pane" role="tabpanel" id="paneStyle" aria-labelledby="tabStyle" hidden>
+          <h2 class="pg-lab" id="scenesTitle">Cut-out scenes</h2>
+          <div class="wp-cards" id="scenes" role="group" aria-labelledby="scenesTitle"></div>
+          <div class="wp-opts" id="styleOpts"></div>
+          <h2 class="pg-lab" id="plainTitle">Photo styles</h2>
+          <div class="wp-chips" id="plain" role="group" aria-labelledby="plainTitle"></div>
+          <button class="pg-link" type="button" id="reset">Reset style, colour and text settings</button>
+        </section>
 
-        <div class="group">
-          <h2>Style</h2>
-          <div class="styles" id="styles" role="radiogroup" aria-label="Style"></div>
-          <div id="styleOpts"></div>
-        </div>
-
-        <div class="group">
-          <h2>Colour</h2>
-          <div class="row"><span>Palette</span><div class="palette" id="palette"></div></div>
+        <section class="wp-pane" role="tabpanel" id="paneColour" aria-labelledby="tabColour" hidden>
+          <div class="wp-opts" id="colourOpts"></div>
+          <div class="row"><span>Accent</span><div class="palette" id="palette" role="group" aria-label="Accent colour"></div></div>
           <label class="row"><span>Grade</span>
             <select id="grade">
               <option value="none">Natural</option>
@@ -92,12 +102,11 @@
           <div class="row" id="duoRow" hidden><span>Duotone</span><span class="pair"><input type="color" id="duoA" aria-label="Shadow colour"><input type="color" id="duoB" aria-label="Highlight colour"></span></div>
           <label class="row"><span>Vignette</span><input type="range" id="vignette" min="0" max="1" step="0.01"></label>
           <label class="row"><span>Grain</span><input type="range" id="grain" min="0" max="1" step="0.01"></label>
-        </div>
+        </section>
 
-        <div class="group">
-          <h2>Text</h2>
-          <input id="title" type="text" placeholder="Title, e.g. Pangea · Dualshot R2" autocomplete="off">
-          <input id="subtitle" type="text" placeholder="Second line (optional)" autocomplete="off">
+        <section class="wp-pane" role="tabpanel" id="paneText" aria-labelledby="tabText" hidden>
+          <input id="title" type="text" placeholder="Title, e.g. Pangea · Dualshot R2" aria-label="Title" autocomplete="off">
+          <input id="subtitle" type="text" placeholder="Second line (optional)" aria-label="Second line" autocomplete="off">
           <label class="row overlay-only"><span>Font</span>
             <select id="font">
               <option value="helvetica">Helvetica</option>
@@ -105,7 +114,7 @@
               <option value="mono">Monospace</option>
             </select>
           </label>
-          <p class="note" id="sceneNote" hidden>Cut-out scenes set your title and second line into the design. Every other word and number in a scene can be changed below.</p>
+          <p class="pg-note" id="sceneNote" hidden>Cut-out scenes set your title and second line into the design. Every other word and number in a scene can be changed below.</p>
           <div class="scene-text" id="sceneText" hidden></div>
           <label class="row overlay-only"><span>Place</span>
             <select id="textPos">
@@ -125,11 +134,9 @@
               <button type="button" data-v="accent">Accent</button>
             </div>
           </div>
-        </div>
-
-        <button class="btn reset" type="button" id="reset">Reset style settings</button>
+        </section>
       </aside>
-    </div>
+    </main>
   </div>
 
   <dialog class="fit" id="fit" aria-labelledby="fitTitle">

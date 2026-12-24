@@ -6,6 +6,7 @@ import { SCENES, SCENE_COMMON, FONTS, IMG, preloadScenes, loadSceneFonts } from 
 import { recolour, boardColours } from './scenes/kit.js';
 import { cutOut } from './cutout.js';
 import { boxOf } from './cutout-edge.js';
+import { choice, el, redraw, tabs } from './page.js';
 
 // ---------- screens ----------
 const PRESETS = [
@@ -21,6 +22,7 @@ const PRESETS = [
   { group: 'Phone', id: 'ip-std', label: 'iPhone 15, 16 · 1179 × 2556', w: 1179, h: 2556, phone: true },
   { group: 'Phone', id: 'pixel-xl', label: 'Pixel 9 / 10 Pro XL · 1344 × 2992', w: 1344, h: 2992, phone: true },
   { group: 'Phone', id: 's25u', label: 'Galaxy S25 Ultra · 1440 × 3120', w: 1440, h: 3120, phone: true },
+  { group: 'Phone', id: 'android', label: 'Other Android phones · 1080 × 2400', w: 1080, h: 2400, phone: true },
   { group: 'Other', id: 'custom', label: 'Custom size…' },
 ];
 
@@ -80,22 +82,11 @@ const STYLES = {
 };
 for (const [id, sc] of Object.entries(SCENES)) STYLES[id] = { name: sc.name, scene: true, opts: SCENE_COMMON };
 const isScene = (id = S.style) => !!STYLES[id]?.scene;
-const STYLE_ICONS = {
-  ...Object.fromEntries(Object.entries(SCENES).map(([id, sc]) => [id, sc.icon])),
-  hero: '<rect x="0" y="0" width="64" height="30" fill="currentColor" opacity=".55"/>',
-  float: '<rect x="0" y="0" width="64" height="30" fill="currentColor" opacity=".2"/><rect x="14" y="5" width="36" height="20" rx="3" fill="currentColor" opacity=".7"/>',
-  collage: '<rect x="3" y="3" width="28" height="24" rx="2" fill="currentColor" opacity=".6"/><rect x="34" y="3" width="27" height="11" rx="2" fill="currentColor" opacity=".45"/><rect x="34" y="16" width="27" height="11" rx="2" fill="currentColor" opacity=".7"/>',
-  prints: '<g fill="#fff" stroke="currentColor" stroke-opacity=".3"><rect x="8" y="6" width="16" height="19" transform="rotate(-8 16 15)"/><rect x="25" y="4" width="16" height="19" transform="rotate(5 33 14)"/><rect x="42" y="6" width="16" height="19" transform="rotate(-3 50 15)"/></g><g fill="currentColor" opacity=".6"><rect x="10" y="8" width="12" height="12" transform="rotate(-8 16 15)"/><rect x="27" y="6" width="12" height="12" transform="rotate(5 33 14)"/><rect x="44" y="8" width="12" height="12" transform="rotate(-3 50 15)"/></g>',
-  mosaic: Array.from({ length: 24 }, (_, i) => `<rect x="${(i % 8) * 8 + 1}" y="${Math.floor(i / 8) * 10 + 1}" width="6" height="8" rx="1.5" fill="currentColor" opacity="${(0.25 + ((i * 37) % 11) / 16).toFixed(2)}"/>`).join(''),
-  halftone: Array.from({ length: 40 }, (_, i) => { const x = (i % 10) * 6.4 + 3.2 + (Math.floor(i / 10) % 2) * 3.2; const y = Math.floor(i / 10) * 7.5 + 4; return `<circle cx="${x}" cy="${y}" r="${(0.6 + 2.4 * Math.abs(Math.sin(i * 0.7))).toFixed(1)}" fill="currentColor" opacity=".7"/>`; }).join(''),
-  card: '<rect x="0" y="0" width="64" height="30" fill="currentColor" opacity=".08"/><rect x="4" y="4" width="36" height="22" rx="1" fill="currentColor" opacity=".6"/><rect x="44" y="4" width="16" height="4" fill="#d24"/><rect x="44" y="10" width="16" height="4" fill="#fb3"/><rect x="44" y="16" width="16" height="4" fill="#29c"/><rect x="44" y="22" width="16" height="4" fill="#888"/>',
-};
-
 const DEFAULTS = {
   preset: 'uw3440', cw: 3440, ch: 1440, guides: true, style: 'bloom', v: 2,
   grade: 'none', duoA: '#1d2340', duoB: '#f3c9a6', vignette: 0.25, grain: 0.15,
   title: '', subtitle: '', font: 'helvetica', textPos: 'bl', textSize: 1, textColor: 'white', accent: null,
-  opts: {}, upscale: true, texts: {},
+  opts: {}, upscale: true, texts: {}, format: 'png', tab: null, // tab: the settings last looked at
 };
 const STORE_KEY = 'mkplanner-wallpaper';
 let S = load();
@@ -174,12 +165,14 @@ async function addPhoto(blob, name, rec = {}) {
   return p;
 }
 async function addFiles(files) {
+  const first = !photos.length;
   const list = [...files].filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|avif)$/i.test(f.name));
   for (const f of list) {
     try { const p = await addPhoto(f, f.name); dbPut(p); } catch { alert(`Couldn't open ${f.name}. Try a JPEG or PNG.`); }
   }
   photos.forEach((p, i) => { p.order = i; });
   refreshPhotos();
+  if (first) openTab();
 }
 
 // k-means palette of a photo, most common colour first
@@ -968,13 +961,12 @@ function drawScene(ctx, W, H, u, vIdx = versionIdx()) {
 
 // Small previews of each version on the current screen shape and photos.
 const thumbs = debounce(() => {
-  const cs = document.querySelectorAll('#styleOpts canvas.thumb');
+  const cs = $('styleOpts').querySelectorAll('canvas');
   if (!cs.length || !primary()) return;
-  const { w, h } = size(), tw = 150, th = 84, k = Math.min(tw / w, th / h);
+  const { w, h } = size(), k = h > w ? 85 / w : Math.min(150 / w, 84 / h);
   const keepHits = hits;
   for (const c of cs) {
     c.width = Math.round(w * k * 2); c.height = Math.round(h * k * 2);
-    c.style.aspectRatio = `${w} / ${h}`;
     const x = c.getContext('2d'), W = c.width, H = c.height;
     x.fillStyle = '#16171a'; x.fillRect(0, 0, W, H);
     try { drawScene(x, W, H, Math.min(W, H) / 1000, Number(c.dataset.v)); } catch (e) { console.warn(e); }
@@ -983,10 +975,57 @@ const thumbs = debounce(() => {
 }, 350);
 
 // ---------- page ----------
-const view = $('view'), box = $('canvasBox');
+const view = $('view'), box = $('canvasBox'), stage = box.parentElement;
+const PHONE = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+
+// This device's own screen: the size the page opens at, until another one is picked.
+function ownScreen() {
+  const [a, b] = [screen.width, screen.height].map((v) => Math.round(v * devicePixelRatio));
+  const [w, h] = PHONE ? [Math.min(a, b), Math.max(a, b)] : [a, b]; // a phone may be on its side
+  const listed = PRESETS.find((p) => !!p.phone === PHONE && Math.abs(p.w - w) < w * 0.01 && Math.abs(p.h - h) < h * 0.01);
+  if (listed || !PHONE) return listed;
+  const own = { group: 'Phone', id: 'own', label: `This phone · ${w} × ${h}`, w, h, phone: true };
+  PRESETS.splice(PRESETS.findIndex((p) => p.phone), 0, own);
+  return own;
+}
+const own = ownScreen();
+if (own && !S.sized && S.preset === DEFAULTS.preset) setSize(own.id);
+
 function size() {
   if (S.preset === 'custom') return { w: clamp(Math.round(S.cw) || 1920, 320, 8000), h: clamp(Math.round(S.ch) || 1080, 320, 8000), phone: S.ch > S.cw };
-  return PRESETS.find((p) => p.id === S.preset) ?? PRESETS[0];
+  return PRESETS.find((p) => p.id === S.preset) ?? own ?? PRESETS[0];
+}
+function setSize(id) {
+  const before = size();
+  S.preset = id;
+  if (id === 'custom') { S.cw = before.w; S.ch = before.h; }
+  // moving between a wide screen and a phone: a fresh focus point suits the new crop better
+  if (!!before.phone !== !!size().phone) photos.forEach((p) => { p.zoom = 1; });
+  if (size().phone && S.textPos === 'bl') S.textPos = 'bc';
+}
+
+// The picture as big as it goes, between the buttons on it or below them. Small screens try the buttons in columns and in a row.
+const sizeBox = stage.querySelector('.wp-on.size'), fileBox = stage.querySelector('.wp-on.file');
+const compact = matchMedia('(max-width: 1279px), (max-height: 600px) and (orientation: landscape)'); // as in wallpaper.css
+function fitView() {
+  const { w, h, phone } = size(), W = box.clientWidth, H = box.clientHeight;
+  box.style.paddingTop = '';
+  const cs = getComputedStyle(box), [top, side, foot] = [cs.paddingTop, cs.paddingLeft, cs.paddingBottom].map(parseFloat);
+  const at = (t, inset) => ({ t, rows: stage.classList.contains('rows'), k: Math.max(0.01, Math.min((W - 2 * inset) / w, (H - t - foot) / h)) });
+  let best = null;
+  for (const rows of [false, true]) {
+    stage.classList.toggle('rows', rows);
+    const left = sizeBox.offsetLeft + sizeBox.offsetWidth, right = fileBox.offsetLeft;
+    if (left + 8 > right) continue; // they'd run into each other
+    const under = Math.max(...[sizeBox, fileBox].map((b) => b.offsetTop + b.offsetHeight)) + 10;
+    for (const c of [at(top, Math.max(side, left + 8, W - right + 8)), at(Math.max(top, under), side)]) if (c.k > (best?.k ?? 0) * 1.01) best = c;
+  }
+  best ??= at(top, side);
+  stage.classList.toggle('rows', best.rows);
+  box.style.paddingTop = `${best.t}px`;
+  view.style.width = `${Math.round(w * best.k)}px`; view.style.height = `${Math.round(h * best.k)}px`;
+  view.classList.toggle('phone', !!phone);
+  draw();
 }
 
 let queued = false;
@@ -994,55 +1033,41 @@ function draw() {
   if (queued) return; queued = true;
   requestAnimationFrame(() => {
     queued = false;
-    const { w, h, phone } = size();
-    const mobile = matchMedia('(max-width: 860px)').matches;
-    const cs = getComputedStyle(box);
-    const availW = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const availH = mobile ? innerHeight * 0.66 : box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    const k = Math.min(availW / w, availH / h);
-    view.style.width = `${Math.round(w * k)}px`; view.style.height = `${Math.round(h * k)}px`;
-    view.classList.toggle('phone', !!phone);
-    const q = Math.min(1, (k * devicePixelRatio) || 1);
+    const { w, h } = size(), q = Math.min(1, ((view.offsetWidth / w) * devicePixelRatio) || 1);
     const W = Math.max(1, Math.round(w * q)), H = Math.max(1, Math.round(h * q));
     if (view.width !== W || view.height !== H) { view.width = W; view.height = H; }
-    $('drop').hidden = photos.length > 0;
     render(view, W, H, true);
   });
 }
 
 function refreshPhotos() {
-  const ul = $('thumbs'); ul.textContent = '';
   let n = 0;
-  photos.forEach((p, i) => {
-    const li = document.createElement('li'); li.className = p.on ? 'on' : '';
-    const img = document.createElement('img'); img.src = p.url; img.alt = p.name; img.title = p.on ? 'Click to leave out' : 'Click to use';
-    img.onclick = () => { p.on = !p.on; persistPhotos(); refreshPhotos(); };
-    const num = document.createElement('span'); num.className = 'n'; num.textContent = p.on ? ++n : '';
-    const x = document.createElement('button'); x.className = 'x'; x.type = 'button'; x.textContent = '×'; x.title = 'Remove';
-    x.onclick = () => { photos.splice(i, 1); dbDel(p.id); URL.revokeObjectURL(p.url); persistPhotos(); refreshPhotos(); };
-    li.append(img, num, x);
-    if (i > 0) { const f = document.createElement('button'); f.className = 'first'; f.type = 'button'; f.textContent = 'First'; f.title = 'Move to the front'; f.onclick = () => { photos.splice(i, 1); photos.unshift(p); p.on = true; persistPhotos(); refreshPhotos(); }; li.append(f); }
-    ul.append(li);
-  });
+  const again = (fn) => () => { fn(); persistPhotos(); refreshPhotos(); };
+  redraw(() => $('thumbs').replaceChildren(...photos.map((p, i) => el('li', { class: p.on && 'on' },
+    choice(`photo-${p.id}`, p.on, 'pick', again(() => { p.on = !p.on; }), el('img', { src: p.url, alt: p.name, title: p.on ? 'Leave out' : 'Use' })),
+    p.on && el('span', { class: 'n', 'aria-hidden': 'true' }, String(++n)),
+    el('button', { type: 'button', class: 'x', 'aria-label': `Remove ${p.name}`, title: 'Remove', onclick: again(() => { photos.splice(i, 1); dbDel(p.id); URL.revokeObjectURL(p.url); }) }, '×'),
+    i > 0 && el('button', { type: 'button', class: 'first', title: 'Move to the front', onclick: again(() => { photos.splice(i, 1); photos.unshift(p); p.on = true; }) }, 'First')))));
   $('thumbNote').hidden = photos.length < 2;
+  $('drop').hidden = !!primary();
+  $('dropSay').hidden = photos.length > 0; $('dropOff').hidden = !photos.length;
+  $('hint').hidden = $('download').disabled = $('share').disabled = !primary();
   refreshPalette(); showStatus();
-  draw();
+  draw(); thumbs();
 }
 
 function refreshPalette() {
-  const box2 = $('palette'); box2.textContent = '';
-  const auto = document.createElement('button'); auto.type = 'button'; auto.title = 'Automatic accent';
-  auto.style.background = `linear-gradient(135deg, ${hex(accent())} 50%, transparent 50%)`; auto.setAttribute('aria-pressed', String(!S.accent));
-  auto.onclick = () => { S.accent = null; changed(); refreshPalette(); };
-  box2.append(auto);
-  for (const c of palette()) {
-    const b = document.createElement('button'); b.type = 'button'; b.style.background = hex(c); b.title = `Use ${hex(c)} as the accent`;
-    b.setAttribute('aria-pressed', String(S.accent === hex(c)));
-    b.onclick = () => { S.accent = hex(c); changed(); refreshPalette(); };
-    box2.append(b);
-  }
+  const swatch = (id, title, background, pick) => {
+    const b = choice(`accent-${id ?? 'auto'}`, S.accent === id, '', () => { S.accent = pick; changed(); refreshPalette(); });
+    b.title = title; b.setAttribute('aria-label', title); b.style.background = background;
+    return b;
+  };
+  redraw(() => $('palette').replaceChildren(
+    swatch(null, 'Automatic accent', `linear-gradient(135deg, ${hex(S.accent ? accentOf(palette()) : accent())} 50%, transparent 50%)`, null),
+    ...palette().map((c) => swatch(hex(c), `Use ${hex(c)} as the accent`, hex(c), hex(c)))));
 }
 
+const openTab = () => showTab(photos.length ? S.tab ?? 'paneStyle' : 'panePhotos'); // the settings start with the photos while there are none
 function changed() { save(); draw(); if (isScene()) thumbs(); }
 
 // ---------- the words in the current scene version ----------
@@ -1057,9 +1082,9 @@ function syncSceneText() {
   const key = `${f.style}:${f.id}:${f.fields.map((x) => x.key).join('|')}`;
   if (key !== sceneTextKey) { // a different version or set of words: build the boxes again
     sceneTextKey = key; box2.textContent = '';
-    const head = document.createElement('div'); head.className = 'st-head';
-    const h = document.createElement('h3'); h.textContent = 'Words in this version';
-    const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'btn small'; reset.textContent = 'Reset';
+    const head = document.createElement('div'); head.className = 'wp-line';
+    const h = document.createElement('h2'); h.className = 'pg-lab'; h.textContent = 'Words in this version';
+    const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'pg-link'; reset.textContent = 'Reset';
     reset.title = 'Put back all the original words of this version';
     reset.onclick = () => { if (S.texts?.[f.style]) delete S.texts[f.style][f.id]; sceneTextKey = ''; changed(); };
     head.append(h, reset); box2.append(head);
@@ -1091,86 +1116,64 @@ function syncSceneText() {
   }
 }
 
-function buildStyleOpts() {
-  const wrap = $('styleOpts'); wrap.textContent = '';
-  if (isScene() && versionList().length) {
-    const head = document.createElement('div'); head.className = 'row';
-    const lab = document.createElement('span'); lab.textContent = 'Edition';
-    const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Edition');
-    for (const e of editions.list) sel.append(new Option(e.id === editions.latest ? `${e.title} (latest)` : e.title, e.id, false, e.id === edition?.edition));
-    sel.onchange = () => { S.edition = sel.value === editions.latest ? null : sel.value; save(); loadEdition(sel.value); };
-    head.append(lab, sel); wrap.append(head);
-    const grid = document.createElement('div'); grid.className = 'versions'; grid.setAttribute('role', 'radiogroup'); grid.setAttribute('aria-label', 'Version');
-    versionList().forEach((v, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(i === versionIdx()));
-      b.title = v.blurb ?? v.name;
-      const c = document.createElement('canvas'); c.className = 'thumb'; c.dataset.v = i;
-      const n = document.createElement('span'); n.textContent = v.name;
-      b.append(c, n);
-      b.onclick = () => { (S.versions ??= {})[S.style] = i; for (const o of grid.children) o.setAttribute('aria-checked', String(o === b)); $('versionBlurb').textContent = v.blurb ?? ''; changed(); };
-      grid.append(b);
-    });
-    const blurb = document.createElement('p'); blurb.className = 'note'; blurb.id = 'versionBlurb'; blurb.textContent = versionList()[versionIdx()]?.blurb ?? '';
-    wrap.append(grid, blurb);
-    thumbs();
-  }
-  for (const o of STYLES[S.style].opts) {
-    const set = (v) => { (S.opts[S.style] ??= {})[o.k] = v; changed(); };
-    if (o.type === 'button') {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = o.text;
-      b.onclick = () => set((opt(S.style, o.k) || 1) + 1); wrap.append(b); continue;
-    }
-    const row = document.createElement('label'); row.className = 'row';
-    const span = document.createElement('span'); span.textContent = o.label; row.append(span);
-    let el;
-    if (o.type === 'range') {
-      el = Object.assign(document.createElement('input'), { type: 'range', min: o.min, max: o.max, step: o.step, value: opt(S.style, o.k) });
-      el.oninput = () => set(Number(el.value));
-    } else if (o.type === 'select') {
-      el = document.createElement('select');
-      for (const [v, t] of o.options) el.append(new Option(t, v, false, v === opt(S.style, o.k)));
-      el.onchange = () => set(el.value);
-    } else {
-      el = Object.assign(document.createElement('input'), { type: 'checkbox', checked: !!opt(S.style, o.k) });
-      el.onchange = () => set(el.checked);
-      el.style.justifySelf = 'start';
-    }
-    row.append(el); wrap.append(row);
-  }
-}
-
+// The styles: scenes as cards, photo styles as buttons. The one in use has its options under its group.
+const SHORT = { noir: 'Neo noir', individual: 'Individualism', bento: 'Bento' }; // names that don't fit on a card
 function buildStyles() {
-  const wrap = $('styles');
-  const ids = Object.keys(STYLES), scenes = ids.filter((id) => isScene(id)), plain = ids.filter((id) => !isScene(id));
-  for (const id of [...scenes, ...plain]) {
-    const st = STYLES[id];
-    if (id === scenes[0] || id === plain[0]) {
-      const h = document.createElement('h3'); h.className = 'style-head';
-      h.textContent = isScene(id) ? 'Cut-out scenes' : 'Photo styles'; wrap.append(h);
-    }
-    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.id = id;
-    b.innerHTML = `<svg viewBox="0 0 64 30" aria-hidden="true">${STYLE_ICONS[id]}</svg><span></span>`;
-    b.querySelector('span').textContent = st.name;
-    if (st.scene) b.classList.add('scene');
-    b.onclick = () => { S.style = id; syncStyles(); buildStyleOpts(); changed(); };
-    wrap.append(b);
+  for (const [id, st] of Object.entries(STYLES)) {
+    const pick = () => { S.style = id; syncStyles(); buildStyleOpts(); changed(); };
+    if (st.scene) {
+      const b = choice(id, false, 'wp-card', pick);
+      b.innerHTML = `<svg viewBox="0 0 64 30" aria-hidden="true">${SCENES[id].icon}</svg><span>${SHORT[id] ?? st.name}</span>`;
+      b.title = st.name;
+      $('scenes').append(b);
+    } else $('plain').append(choice(id, false, 'pg-chip', pick, st.name));
   }
   syncStyles();
 }
 function syncStyles() {
-  const wrap = $('styles'), optsEl = $('styleOpts');
-  for (const b of wrap.querySelectorAll('button[data-id]')) b.setAttribute('aria-checked', String(b.dataset.id === S.style));
-  // a scene's versions and options sit right under the scene buttons
-  const photoHead = [...wrap.querySelectorAll('.style-head')][1];
-  if (isScene() && photoHead) wrap.insertBefore(optsEl, photoHead); else wrap.after(optsEl);
-  for (const el of document.querySelectorAll('.overlay-only')) el.hidden = isScene();
-  for (const el of document.querySelectorAll('.scene-only')) el.hidden = !isScene();
+  for (const b of document.querySelectorAll('#scenes button, #plain button')) b.setAttribute('aria-pressed', String(b.dataset.pick === S.style));
+  $(isScene() ? 'scenes' : 'plain').after($('styleOpts'));
+  for (const e of document.querySelectorAll('.overlay-only')) e.hidden = isScene();
+  for (const e of document.querySelectorAll('.scene-only')) e.hidden = !isScene();
   $('sceneNote').hidden = !isScene();
   syncSceneText();
-  $('hint').textContent = isScene() ? 'Drag a board to move it. Drag a corner handle to resize it and the round handle to turn it (or scroll / pinch to resize). Tap a board to pick it.' : 'Drag the picture to move it, scroll or pinch to zoom.';
+  $('hint').textContent = isScene() ? 'Drag the board to move it, a corner to resize it, the round handle to turn it' : 'Drag the picture to move it, scroll to zoom';
   showStatus();
 }
+function buildStyleOpts() {
+  const rows = STYLES[S.style].opts.map((o) => {
+    const v = opt(S.style, o.k), set = (to) => { (S.opts[S.style] ??= {})[o.k] = to; changed(); };
+    if (o.type === 'button') return el('button', { type: 'button', class: 'pg-chip', onclick: () => set((opt(S.style, o.k) || 1) + 1) }, o.text);
+    const input = o.type === 'range' ? el('input', { type: 'range', min: o.min, max: o.max, step: o.step, value: v, oninput: () => set(Number(input.value)) })
+      : o.type === 'select' ? el('select', { onchange: () => set(input.value) }, o.options.map(([id, name]) => el('option', { value: id, selected: id === v }, name)))
+        : el('input', { type: 'checkbox', checked: !!v, onchange: () => set(input.checked) });
+    return el('label', { class: 'row' }, el('span', {}, o.label), input);
+  });
+  const colours = STYLES[S.style].opts.findIndex((o) => o.k === 'colours'); // a scene's colours go with the other colours
+  $('colourOpts').replaceChildren(...(colours < 0 ? [] : rows.splice(colours, 1)));
+  redraw(() => $('styleOpts').replaceChildren(...(isScene() && versionList().length ? versionCards() : []), ...rows));
+  thumbs();
+}
+// The versions of a scene in the chosen monthly edition, each with a small picture of it.
+function versionCards() {
+  const month = editions.list.length > 1
+    ? el('select', { 'aria-label': 'Edition', 'data-pick': 'edition', onchange: (e) => { const id = e.target.value; S.edition = id === editions.latest ? null : id; save(); loadEdition(id); } },
+      editions.list.map((e) => el('option', { value: e.id, selected: e.id === edition?.edition }, e.title)))
+    : el('span', { class: 'pg-sub' }, editions.list[0]?.title);
+  const { w, h } = size(), cards = el('div', { class: `wp-cards v${h > w ? ' tall' : ''}`, role: 'group', 'aria-label': 'Version' });
+  cards.append(...versionList().map((v, i) => {
+    const b = choice(`version-${i}`, i === versionIdx(), 'wp-card', () => {
+      (S.versions ??= {})[S.style] = i;
+      for (const o of cards.children) o.setAttribute('aria-pressed', String(o === b));
+      changed();
+    }, el('canvas', { 'data-v': i, width: 170, height: h > w ? 170 : Math.round((170 * h) / w) }), el('span', {}, v.name));
+    b.title = v.blurb ?? v.name;
+    return b;
+  }));
+  return [el('div', { class: 'wp-line' }, el('h2', { class: 'pg-lab' }, 'Version'), month), cards];
+}
 
+let showTab = null;
 function bindControls() {
   $('cutRetry').onclick = () => { for (const p of photos) p.cutFailed = null; draw(); };
   $('cutByHand').onclick = () => fixOutline(used().find((p) => p.cutFailed && !p.cutting));
@@ -1182,24 +1185,28 @@ function bindControls() {
     group.append(new Option(p.label, p.id, false, p.id === S.preset));
   }
   const syncSize = () => {
-    const s = size();
-    $('custom').hidden = S.preset !== 'custom';
+    const s = size(), custom = S.preset === 'custom';
+    $('custom').hidden = !custom;
     $('cw').value = S.cw; $('ch').value = S.ch;
-    $('sizeLabel').textContent = `${s.w} × ${s.h} px`;
+    $('sizeName').textContent = custom ? 'Custom size' : s.label; $('sizeKind').textContent = custom ? 'Custom' : s.group;
+    $('sizeLabel').textContent = custom ? '' : `${s.w} × ${s.h}`;
     $('guides').closest('label').hidden = !s.phone;
-  };
-  sel.onchange = () => {
-    const before = size();
-    S.preset = sel.value;
-    if (S.preset === 'custom') { S.cw = before.w; S.ch = before.h; }
-    // moving between a wide screen and a phone: a fresh focus point suits the new crop better
-    if (!!before.phone !== !!size().phone) photos.forEach((p) => { p.zoom = 1; });
-    if (size().phone && S.textPos === 'bl') S.textPos = 'bc';
     $('textPos').value = S.textPos;
-    syncSize(); changed(); persistPhotos();
+    $('styleOpts').querySelector('.wp-cards.v')?.classList.toggle('tall', s.h > s.w);
+    fitView();
   };
+  sel.onchange = () => { setSize(sel.value); S.sized = true; syncSize(); changed(); persistPhotos(); };
   for (const id of ['cw', 'ch']) $(id).oninput = () => { S[id] = Number($(id).value); syncSize(); changed(); };
   syncSize();
+  const watch = new ResizeObserver(() => requestAnimationFrame(fitView)); // the window, or the buttons, changed size
+  for (const e of [stage, sizeBox, fileBox]) watch.observe(e);
+  const foot = stage.querySelector('.wp-on.foot'), place = () => (compact.matches ? sizeBox : foot).append($('fixOutline')); // under the picture, or with the other buttons
+  compact.addEventListener('change', place); place();
+
+  showTab = tabs($('tabs'), (id) => { S.tab = id; save(); showTab(id); });
+  const showFormat = () => { $('formatName').textContent = $('format').selectedOptions[0].textContent; };
+  $('format').value = S.format; $('format').onchange = () => { S.format = $('format').value; save(); showFormat(); };
+  showFormat();
 
   $('guides').checked = S.guides; $('guides').onchange = () => { S.guides = $('guides').checked; changed(); };
   $('upscale').checked = S.upscale; $('upscale').onchange = () => { S.upscale = $('upscale').checked; changed(); };
@@ -1222,7 +1229,8 @@ function bindControls() {
   syncTc();
 
   $('reset').onclick = () => {
-    const keep = { preset: S.preset, cw: S.cw, ch: S.ch, title: S.title, subtitle: S.subtitle, upscale: S.upscale, texts: S.texts };
+    const { preset, sized, cw, ch, title, subtitle, upscale, texts, format, tab } = S;
+    const keep = { preset, sized, cw, ch, title, subtitle, upscale, texts, format, tab };
     S = { ...structuredClone(DEFAULTS), ...keep };
     photos.forEach((p) => { p.fx = 0.5; p.fy = 0.5; p.zoom = 1; p.places = {}; p.turn = undefined; });
     for (const [id, prop] of Object.entries(simple)) $(id)[prop] = S[id];
@@ -1231,10 +1239,10 @@ function bindControls() {
 
   for (const input of document.querySelectorAll('[data-add]')) input.onchange = () => { addFiles(input.files); input.value = ''; };
   $('samples').onclick = async () => {
-    for (const [f, n] of [['constellation-lilac.jpg', 'Constellation, lilac'], ['pangea-glacier.jpg', 'Pangea, Glacier'], ['neo65-black.jpg', 'Neo65, black']]) {
-      try { const b = await (await fetch(`src/img/wallpaper-samples/${f}`)).blob(); const p = await addPhoto(b, n); dbPut(p); } catch { /* sample missing */ }
+    for (const [f, n] of [['pangea-glacier.jpg', 'Pangea, Glacier'], ['constellation-lilac.jpg', 'Constellation, lilac'], ['neo65-black.jpg', 'Neo65, black']]) {
+      try { const b = await (await fetch(`src/img/wallpaper-samples/${f}`)).blob(); const p = await addPhoto(b, n, { on: !photos.length }); dbPut(p); } catch { /* sample missing */ } // the first in use, the others there to tap
     }
-    refreshPhotos();
+    refreshPhotos(); openTab();
   };
 
   // drop and paste
@@ -1243,10 +1251,12 @@ function bindControls() {
   box.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files); });
   document.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files ?? [])]; if (f.length) addFiles(f); });
 
-  $('download').onclick = () => exportImage('download');
-  $('share').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] }) && matchMedia('(pointer: coarse)').matches);
-  $('share').onclick = () => exportImage('share');
-  addEventListener('resize', draw);
+  // an iPhone or iPad saves a picture to its photos from the share sheet; elsewhere sharing has its own button
+  const shares = matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [new File([''], 'x.png', { type: 'image/png' })] });
+  const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  $('download').onclick = () => exportImage($('download'), shares && apple);
+  $('share').hidden = !shares || apple;
+  $('share').onclick = () => exportImage($('share'), true);
 }
 
 // ---------- drag to move, wheel or pinch to zoom ----------
@@ -1327,26 +1337,24 @@ function bindDrag() {
 }
 
 // ---------- export ----------
-async function exportImage(mode) {
-  if (!photos.length) return;
-  const { w, h } = size(), btn = mode === 'share' ? $('share') : $('download');
-  const label = btn.textContent; btn.textContent = 'Making…'; btn.disabled = true;
+async function exportImage(btn, share) {
+  const { w, h } = size(), label = [...btn.childNodes];
+  btn.replaceChildren('Making…'); btn.disabled = true;
   await new Promise((r) => setTimeout(r, 30));
   try {
     const c = canvas(w, h);
     render(c, w, h, false);
     draw(); // put the preview's hit areas back
-    const type = $('format').value === 'jpeg' ? 'image/jpeg' : 'image/png';
+    const type = S.format === 'jpeg' ? 'image/jpeg' : 'image/png';
     const blob = await new Promise((r) => c.toBlob(r, type, 0.93));
     const name = `mkplanner-${S.style}-${w}x${h}.${type === 'image/png' ? 'png' : 'jpg'}`;
-    if (mode === 'share') {
-      await navigator.share({ files: [new File([blob], name, { type })], title: 'Wallpaper' }).catch(() => {});
-    } else {
-      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
-      document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    if (share) {
+      try { await navigator.share({ files: [new File([blob], name, { type })], title: 'Wallpaper' }); return; } catch (e) { if (e.name === 'AbortError') return; } // closed without sharing, or else it isn't allowed here: download it
     }
-  } finally { btn.textContent = label; btn.disabled = false; }
+    const a = el('a', { href: URL.createObjectURL(blob), download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } finally { btn.replaceChildren(...label); btn.disabled = false; }
 }
 
 // ---------- start ----------
@@ -1359,5 +1367,5 @@ try { const f = new FontFace('OpenCherry', 'url(fonts/OpenCherry-Regular.otf)');
 for (const r of (await dbAll()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))) {
   try { await addPhoto(r.blob, r.name, r); } catch { dbDel(r.id); }
 }
-refreshPhotos();
+refreshPhotos(); openTab();
 window.__wp = { get S() { return S; }, handles: () => { const h = handleSpots(); return h && { corners: h.corners, rotate: h.rotate }; }, photos: () => photos, render, size, addFiles, versions: (st) => versionList(st), fields: () => sceneFields };

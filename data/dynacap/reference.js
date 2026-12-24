@@ -105,7 +105,6 @@ export const PLATE_MATERIALS = [
   { id: 'aluminium', label: '5052 aluminium', est: { '60': 60, '65': 65, tkl: 80, alice: 75, other: 70 } },
   { id: 'brass', label: 'Brass', est: { '60': 120, '65': 130, tkl: 160, alice: 145, other: 140 } },
 ];
-export const PLATE_FAB_ESTIMATE = PLATE_MATERIALS[0].est;
 
 // Who can help with a DynaCap plate (checked 20 Dec 2026). design: people who draw the plate
 // file; cut: laser cutters that take a DXF. Stainless: DynaCap housings clip into 1.5 mm plates

@@ -5,7 +5,7 @@ import { stabs, sizes, extraPresets } from '../data/planner/parts.js';
 import { TIERS, PREFERRED, forces, tiersFor } from './weights.js';
 import { DATA_URL, groupSwitches, toAud } from './switch-groups.js';
 import { audText, closesOn, isOceania, onTracker, priceOf, statusNow, toAUD as gbToAud } from './groupbuys-lib.js';
-import { el, menu, panel, picture } from './page.js';
+import { choice, copy, el, menu, panel, picture, redraw } from './page.js';
 
 // Live and upcoming group buys only: no pre-orders, extras, in-stock listings or interest checks (James, 2026-12-21).
 const isGroupBuy = (i) => onTracker(i) && !/pre-?order|extras|in stock|\bic\b/i.test(i.kind ?? '');
@@ -285,14 +285,6 @@ function lines(b) {
 
 // ---------- rendering: the choices (redrawn when what's on offer changes)
 
-// A button that is one of a set. Redrawing the set gives the focus back to the button that had it.
-const choice = (id, on, cls, onclick, ...kids) => el('button', { type: 'button', class: cls, 'data-pick': id, 'aria-pressed': String(on), onclick }, kids);
-function redraw(draw) {
-  const had = document.activeElement?.dataset.pick;
-  draw();
-  if (had) document.querySelector(`[data-pick="${CSS.escape(had)}"]`)?.focus({ preventScroll: true });
-}
-
 function renderBuilds() {
   $('build').replaceChildren(...store.builds.map((b) => el('option', { value: b.id, selected: b.id === store.current }, b.name || 'Untitled build')));
   $('buildName').value = cur().name;
@@ -525,22 +517,15 @@ function renderAll() {
 
 // ---------- copying and the other controls
 
-async function copy(text, msg, button) {
-  try { await navigator.clipboard.writeText(text); } catch { prompt('Copy this:', text); return; }
-  $('flash').textContent = msg;
-  const was = button.textContent;
-  button.textContent = '✓ Copied';
-  setTimeout(() => { button.textContent = was; $('flash').textContent = ''; }, 1800);
-}
 function copyLink(button) {
   const data = btoa(unescape(encodeURIComponent(JSON.stringify(cur())))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  copy(`${location.origin}${location.pathname}#b=${data}`, 'Link copied', button);
+  copy(`${location.origin}${location.pathname}#b=${data}`, button);
 }
 function copyList(button) {
   const b = cur();
   const ls = lines(b);
   const total = ls.reduce((s, l) => s + (l.aud ?? 0), 0);
-  copy([b.name, ...ls.map((l) => `${b.got[l.key] ? '☑' : '☐'} ${l.part}: ${l.name}${l.detail ? ` (${l.detail})` : ''} ${aud(l.aud)}`), `Total ${aud(total)}`].join('\n'), 'Checklist copied', button);
+  copy([b.name, ...ls.map((l) => `${b.got[l.key] ? '☑' : '☐'} ${l.part}: ${l.name}${l.detail ? ` (${l.detail})` : ''} ${aud(l.aud)}`), `Total ${aud(total)}`].join('\n'), button);
 }
 
 function wire() {
