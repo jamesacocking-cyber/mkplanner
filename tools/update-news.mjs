@@ -41,7 +41,7 @@ async function gather(s) {
     if (!found.length) throw new Error('nothing readable on the page');
     fresh.push(...found);
     sources[s.id] = { ok: true };
-    const skipped = found.filter((i) => !wanted(i)).map((i) => `${relevance(i).points}  ${i.title}`);
+    const skipped = found.filter((i) => !wanted(i)).map((i) => `${relevance(i).points}  ${i.title}${i.from ? ` (${i.from})` : ''}`);
     console.log(`${s.name}: ${found.length} read, ${skipped.length} left out${skipped.length ? `:\n  ${skipped.join('\n  ')}` : ''}`);
   } catch (e) {
     // its earlier stories stay; the page says it couldn't be read

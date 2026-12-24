@@ -6,7 +6,7 @@
 // ones that say so in the headline or extract, or mention keyboards at least three times.
 // `logo` is the site's own logo in its posts, which isn't a picture of the story.
 // `forYou: true` keeps only what would be "For you", for sites that post far more than that.
-// `roundup: true` is for lists of other sites' stories; a story's own site wins if both have it.
+// `roundup: true` is for lists of other sites' stories (`from` in the story); a story's own site wins if both have it.
 export const SOURCES = [
   { id: 'kbdnews', name: 'KBD.news', kind: 'News', type: 'feed', url: 'https://kbd.news/rss.xml', site: 'https://kbd.news/' },
   { id: 'keebpedia', name: 'Keebpedia', kind: 'News', type: 'keebpedia', url: 'https://keebpedia.com/news', site: 'https://keebpedia.com/news' },
@@ -58,7 +58,7 @@ const LESS = [
 ];
 
 // Group buys have their own page, and sales aren't news. A buy in trouble still is.
-const TRADE = /\bgroup[- ]?buys?\b|\[(GB|IC|PO|WTB|WTS|WTT|H|W)\]|\binterest check\b|\bpre[- ]?orders?\b|\braffles?\b|\bupcoming:/i;
+const TRADE = /\bgroup[- ]?buys?\b|\[(GB|IC|PO|WTB|WTS|WTT|H|W)\]|\binterest check\b|\bpre[- ]?orders?\b|\braffles?\b|\blottery\b|\bupcoming:|\bsponsored\b|\brestock(s|ed)?\b|\bback in stock\b|\bavailable for purchase\b/i;
 const DEALS = /\bdeals?\b|\bblack friday\b|\bcyber monday\b|\bprime day\b|\bhalf[- ]price\b|\b(now|just|only|for) (just )?(usd ?|[$£€])\d|(usd ?|[$£€])\d+ off\b|\d+ ?(%|percent) off\b|\blowest[- ]ever\b|\ball-time low\b|\b(christmas|year-end) sale\b|\bcloses its\b.*\bsale\b|\bgiveaway\b/i;
 const OTHER = /\bmouse\b|\bmice\b|\bdesk ?(mat|pad)s?\b|\bheadsets?\b|\bhow to buy\b/i;
 const ABOUT = /\bkeyboards?\b|\bkeycaps?\b|\bkeebs?\b|\bmechanical switch|\bswitches\b|\btactile|\bQMK\b|\bTKL\b|\b\d{2} ?% board/i;
@@ -75,12 +75,13 @@ export function wanted(item) {
   if (!src || !item.title || !item.url || !item.at || item.offTopic) return false;
   // the address often says what the headline doesn't ("…-60-interest-check")
   const named = `${item.title} | ${unescaped(new URL(item.url).pathname).replace(/[-_/]+/g, ' ')}`;
-  // and a product announcement that mentions a raffle or group buy is there to sell it
-  const offer = item.section === 'Product announcements' ? `${named} | ${item.summary ?? ''}` : named;
+  // and a product announcement, or a shop's in a roundup, that mentions a raffle or group buy is there to sell it
+  const offer = item.section === 'Product announcements' || src.roundup ? `${named} | ${item.summary ?? ''}` : named;
   if (TRADE.test(offer) && !relevance(item, { trouble: true }).points) return false;
   if (DEALS.test(item.title) && !/\breview\b/i.test(item.title)) return false; // a review may name the price
   if (OTHER.test(named) && !ABOUT.test(item.title)) return false;
   if (item.section === 'Events' && src.type === 'keebpedia') return false;
+  if (src.roundup && SOURCES.some((s) => s.name === item.from)) return false; // read from that site itself
   const { points } = relevance(item);
   if (src.forYou && points < FOR_YOU) return false;
   // a forum has far more threads than news: keep those about something James cares about, and of the
@@ -115,32 +116,40 @@ export const kindOf = (item) => {
 };
 
 const titleKey = (t) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
+// a review posted to a forum as well, in the same week and with a word more or less in the title
+function sameStory(a, b) {
+  if (Math.abs(Date.parse(a.at) - Date.parse(b.at)) > 7 * 864e5) return false;
+  const [x, y] = [a, b].map((i) => new Set(titleKey(i.title).split(' ')));
+  const both = [...x].filter((w) => y.has(w)).length;
+  return both / (x.size + y.size - both) >= 0.8;
+}
 
 // New readings over old ones, newest first; `added` is when a story was first gathered. The same story or headline from two places is
 // listed once: a forum thread gives way to the article it is about, and a roundup to the story's own site.
 export function mergeNews(old, fresh, now = new Date(), { days = 120, max = 300 } = {}) {
   const byUrl = new Map(old.map((i) => [i.url, i]));
+  const roundup = (i) => !!sourceOf(i.source)?.roundup;
   for (const i of fresh) {
     const had = byUrl.get(i.url);
-    if (had && had.source !== i.source && sourceOf(i.source).roundup) continue;
+    if (roundup(i) && (!wanted(i) || (had && !roundup(had)))) continue;
     byUrl.set(i.url, { added: had?.added ?? now.toISOString(), ...i });
   }
   const cutoff = now.getTime() - days * 864e5;
   const seen = new Map();
-  const second = (i) => { const s = sourceOf(i.source); return Number(!!(s.forum || s.roundup)); };
+  const second = (i) => Number(roundup(i) || !!sourceOf(i.source).forum);
   const list = [...byUrl.values()]
     .filter((i) => wanted(i) && Date.parse(i.at) >= cutoff && Date.parse(i.at) <= now.getTime() + 864e5)
     .sort((a, b) => second(a) - second(b) || a.at.localeCompare(b.at));
-  for (const i of list) if (!seen.has(titleKey(i.title))) seen.set(titleKey(i.title), i);
+  for (const i of list) if (!seen.has(titleKey(i.title)) && !(second(i) && [...seen.values()].some((a) => sameStory(a, i)))) seen.set(titleKey(i.title), i);
   return [...seen.values()].sort((a, b) => b.at.localeCompare(a.at) || a.url.localeCompare(b.url)).slice(0, max);
 }
 
-// The few to read first: most relevant, with a point off for every four days of age.
+// The few to read first: most relevant, with a point off for every four days of age. Articles, not threads or a roundup's one line.
 export function leads(items, now = new Date(), n = 3) {
   const picked = [];
   const ranked = items
     .map((i) => ({ i, age: (now - Date.parse(i.at)) / 864e5, points: relevance(i).points }))
-    .filter((r) => r.age <= 21 && r.points >= FOR_YOU && kindOf(r.i) !== 'Discussion')
+    .filter((r) => r.age <= 21 && r.points >= FOR_YOU && kindOf(r.i) !== 'Discussion' && !sourceOf(r.i.source).roundup)
     .sort((a, b) => (b.points - b.age / 4) - (a.points - a.age / 4));
   for (const { i } of ranked) {
     if (picked.length === n) break;
@@ -204,9 +213,7 @@ export function parseFeed(xml, source) {
   for (const [, , block] of xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
     const raw = (tag) => {
       const m = block.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`));
-      if (!m) return '';
-      const c = m[1].match(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/);
-      return c ? c[1] : decode(m[1]);
+      return m ? m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>|[^<]+/g, (text, asIs) => asIs ?? decode(text)) : ''; // Geekhack cuts CDATA in two at a "]"
     };
     const link = raw('link').trim() || block.match(/<link\b[^>]*rel="alternate"[^>]*href="([^"]+)"/)?.[1] || block.match(/<link\b[^>]*href="([^"]+)"/)?.[1] || '';
     const url = https(link, source.site);
@@ -216,16 +223,18 @@ export function parseFeed(xml, source) {
     const desc = raw('description') || raw('summary');
     const body = raw('content:encoded') || raw('content') || desc;
     const inText = [...`${body} ${desc}`.matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/g)];
-    const full = [attachedPicture(block), ...inText.map((m) => m[1]), block.match(/<itunes:image\b[^>]*\bhref="([^"]+)"/)?.[1]].find((u) => u && !source.logo?.test(u));
+    const full = [attachedPicture(block), ...inText.map((m) => m[1])].find((u) => u && !source.logo?.test(u));
     const tag = inText.find((m) => m[1] === full)?.[0];
     const pic = (tag && listedSize(tag)) || full;
     const section = source.forum ? plain(raw('category')) : /\bswitch(es)? review\b/i.test(title) ? switchType(plain(body)) : '';
-    const summary = shorten(plain(desc) || plain(body));
+    const from = source.roundup ? plain(raw('source')) : '';
+    const text = plain(desc) || plain(body);
+    const summary = shorten(from ? text.replace(` — ${from}`, '') : text);
     out.push(clean({
       url: canonical(url), title, source: source.id, at, summary,
       image: pic ? cardSize(https(pic, source.site)) : null,
       author: plain(raw('dc:creator') || block.match(/<author>\s*<name>([\s\S]*?)<\/name>/)?.[1] || ''),
-      from: source.roundup ? plain(raw('source')) : null,
+      from: from.replace(/^✉ /, ''), // a shop's newsletter
       section,
       offTopic: source.about && !aboutKeyboards(`${title} ${summary}`, plain(body)) ? true : null,
     }));

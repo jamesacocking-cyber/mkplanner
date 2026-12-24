@@ -43,7 +43,7 @@ function card(i, lead) {
     el('div', { class: 'body' },
       el('div', { class: 'meta' },
         isNew(i) && el('span', { class: 'badge new' }, 'New'),
-        el('span', {}, sourceOf(i.source).name),
+        el('span', {}, i.from ? `${i.from}, via ${sourceOf(i.source).name}` : sourceOf(i.source).name),
         el('time', { datetime: i.at, title: new Date(i.at).toLocaleString('en-AU') }, ago(i.at)),
         el('span', {}, kindOf(i))),
       el('h2', {}, link(i, i.title)),
@@ -59,7 +59,7 @@ function render(all) {
   const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
   const inView = all.filter((i) => state.view === 'all' || i.points >= FOR_YOU);
   const list = inView.filter((i) => (!state.topic || i.topics.includes(state.topic))
-    && words.every((w) => `${i.title} ${i.summary ?? ''} ${sourceOf(i.source).name}`.toLowerCase().includes(w)));
+    && words.every((w) => `${i.title} ${i.summary ?? ''} ${i.from ?? ''} ${sourceOf(i.source).name} ${new URL(i.url).host}`.toLowerCase().includes(w)));
 
   for (const b of $('view').children) b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
   const topics = TOPICS.map((t) => [t, inView.filter((i) => i.topics.includes(t.id)).length]).filter(([t, n]) => n || t.id === state.topic);
