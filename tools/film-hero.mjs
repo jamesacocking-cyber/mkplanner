@@ -20,9 +20,9 @@ const FPS = 24, SECONDS = 21, FRAMES = 204; // 7 s a board plus the 1.5 s it tak
 const LIGHT = 'studio', SIZE = { width: 1440, height: 780 };
 // from / to: [degrees round, degrees up, degrees of camera roll]
 const BOARDS = [
-  { id: 'pangea', q: 'board=pangea-fullsize&set=prussian-alert', from: [-34, 33, 5], to: [8, 46, -3] },
-  { id: 'neo65', q: 'board=neo65&set=analog-dreams-r3&accent=yellow', from: [36, 52, -7], to: [-6, 34, 3] },
-  { id: 'constellation', q: 'board=constellation&set=prussian-alert&alphas=cyrillic&accent=blue&plate=blue', from: [-8, 27, 4], to: [36, 48, -6] },
+  { id: 'pangea', q: 'board=pangea-fullsize&set=dualshot-r2&addon=accent', from: [-34, 33, 5], to: [8, 46, -3] },
+  { id: 'neo65', q: 'board=neo65&set=mtnu-wob', from: [36, 52, -7], to: [-6, 34, 3] },
+  { id: 'constellation', q: 'board=constellation&set=striker-r2&accent=red', from: [-8, 27, 4], to: [36, 48, -6] },
 ];
 const pose = (b, u) => b.from.map((v, i) => v + (b.to[i] - v) * (u * 0.55 + u * u * (3 - 2 * u) * 0.45));
 
