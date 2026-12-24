@@ -10,7 +10,7 @@ import {
   PART_TYPES, ASTRO_DOMES, DYNACAP_DOMES, METAPULSE_DOMES, SYSTEMS, countsFromKeys, countsFromPlateOptions, countsFromSize, needs, keysOf, toAUD, cheapest, nameScore, norm, boardFrom,
 } from './dynacap-lib.js';
 import { dxfToSvg } from './dxf-preview.js';
-import { choice, copy, el, panel, redraw } from './page.js';
+import { choice, copy, el, panel, redraw, tabs } from './page.js';
 
 const $ = (id) => document.getElementById(id);
 const STORE = 'mkplanner-dynacap';
@@ -279,6 +279,7 @@ function wireSearch() {
 // ---------- drawing
 
 let list = null; // the parts list, in the column beside the answers or in its sheet
+let showTab = null;
 
 const head = (title, note) => el('h2', { class: 'pg-group' }, title, note && el('small', {}, note));
 const lab = (text) => el('h3', { class: 'pg-lab' }, text);
@@ -321,15 +322,13 @@ function renderTabs(r, plate, pcb, c) {
     counts: c ? [`${c.one} × 1u, ${c.two} × 2u`, `${plural(keysOf(c), 'key')} and ${plural(bars, 'spacebar')}`] : ['Pick its size', 'to count the housings', true],
   };
   for (const id of TABS) {
-    const tab = $(`tab-${id}`), on = state.tab === id;
+    const tab = $(`tab-${id}`);
     const [big, sub, no = false] = answers[id];
-    tab.setAttribute('aria-selected', String(on));
-    tab.tabIndex = on ? 0 : -1;
     tab.children[1].textContent = big;
     tab.children[1].classList.toggle('no', no);
     tab.children[2].textContent = sub;
-    $(id).hidden = !on;
   }
+  showTab(state.tab);
 }
 
 const files = new Map(); // a plate file's address → its text
@@ -549,14 +548,7 @@ async function main() {
   $('openList').addEventListener('click', () => list.open());
   wireSearch();
   for (const b of $('system').children) b.addEventListener('click', () => { state.system = b.dataset.system; fitDomes(); change({ plateChoice: null, pcbChoice: null, plateFab: null }); });
-  for (const id of TABS) $(`tab-${id}`).addEventListener('click', () => change({ tab: id }));
-  $('tabs').addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    change({ tab: TABS[(TABS.indexOf(state.tab) + step + TABS.length) % TABS.length] });
-    $(`tab-${state.tab}`).focus();
-  });
+  showTab = tabs($('tabs'), (id) => change({ tab: id }));
   try {
     data = await (await fetch(DATA_URL, { cache: 'no-cache' })).json();
   } catch {
