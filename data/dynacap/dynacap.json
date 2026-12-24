@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T14:37:42.071Z",
+ "checkedAt": "2026-12-24T14:48:35.804Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93383,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2026-12-24T14:36:26.339Z",
+  "checkedAt": "2026-12-24T14:47:41.024Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -850,7 +850,7 @@
    "ok": true,
    "products": 283,
    "listings": 31,
-   "checkedAt": "2026-12-24T14:36:27.431Z"
+   "checkedAt": "2026-12-24T14:47:41.900Z"
   },
   {
    "id": "dailyclack",
@@ -861,7 +861,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2026-12-24T14:36:32.208Z"
+   "checkedAt": "2026-12-24T14:47:45.899Z"
   },
   {
    "id": "dynacap",
@@ -872,7 +872,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2026-12-24T14:36:32.525Z"
+   "checkedAt": "2026-12-24T14:47:46.213Z"
   },
   {
    "id": "cleverkeebs",
@@ -883,7 +883,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2026-12-24T14:36:32.977Z"
+   "checkedAt": "2026-12-24T14:47:46.515Z"
   },
   {
    "id": "cannonkeys",
@@ -894,7 +894,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2026-12-24T14:36:39.044Z"
+   "checkedAt": "2026-12-24T14:47:51.253Z"
   },
   {
    "id": "ktechs",
@@ -905,7 +905,7 @@
    "ok": true,
    "products": 1414,
    "listings": 202,
-   "checkedAt": "2026-12-24T14:36:48.045Z"
+   "checkedAt": "2026-12-24T14:47:54.795Z"
   },
   {
    "id": "prototypist",
@@ -916,7 +916,7 @@
    "ok": true,
    "products": 4325,
    "listings": 80,
-   "checkedAt": "2026-12-24T14:37:09.714Z"
+   "checkedAt": "2026-12-24T14:48:10.037Z"
   },
   {
    "id": "oblotzky",
@@ -927,7 +927,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2026-12-24T14:37:12.059Z"
+   "checkedAt": "2026-12-24T14:48:11.378Z"
   },
   {
    "id": "geon",
@@ -938,7 +938,7 @@
    "ok": true,
    "products": 143,
    "listings": 0,
-   "checkedAt": "2026-12-24T14:37:12.350Z"
+   "checkedAt": "2026-12-24T14:48:11.553Z"
   },
   {
    "id": "deskhero",
@@ -949,7 +949,7 @@
    "ok": true,
    "products": 1339,
    "listings": 35,
-   "checkedAt": "2026-12-24T14:37:23.206Z"
+   "checkedAt": "2026-12-24T14:48:19.651Z"
   },
   {
    "id": "kbdfans",
@@ -960,7 +960,7 @@
    "ok": true,
    "products": 446,
    "listings": 24,
-   "checkedAt": "2026-12-24T14:37:25.372Z"
+   "checkedAt": "2026-12-24T14:48:21.717Z"
   },
   {
    "id": "metakeebs",
@@ -971,7 +971,7 @@
    "ok": true,
    "products": 56,
    "listings": 197,
-   "checkedAt": "2026-12-24T14:37:26.171Z"
+   "checkedAt": "2026-12-24T14:48:22.412Z"
   },
   {
    "id": "divinikey",
@@ -982,7 +982,7 @@
    "ok": true,
    "products": 1550,
    "listings": 158,
-   "checkedAt": "2026-12-24T14:37:36.194Z"
+   "checkedAt": "2026-12-24T14:48:31.628Z"
   },
   {
    "id": "unikeys",
@@ -993,7 +993,7 @@
    "ok": true,
    "products": 581,
    "listings": 114,
-   "checkedAt": "2026-12-24T14:37:38.844Z"
+   "checkedAt": "2026-12-24T14:48:34.576Z"
   },
   {
    "id": "monacokeys",
@@ -1004,7 +1004,7 @@
    "ok": true,
    "products": 428,
    "listings": 31,
-   "checkedAt": "2026-12-24T14:37:42.071Z"
+   "checkedAt": "2026-12-24T14:48:35.804Z"
   }
  ],
  "items": [
@@ -15743,7 +15743,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-40",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15758,7 +15758,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-50",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15773,7 +15773,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-65",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15788,7 +15788,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-75",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15803,7 +15803,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-25",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15818,7 +15818,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-30",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15833,7 +15833,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-35",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15848,7 +15848,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-40",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15863,7 +15863,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-45",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15878,7 +15878,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-50",
-   "pack": 23,
+   "pack": 70,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15893,7 +15893,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-40",
-   "pack": 23,
+   "pack": 90,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15908,7 +15908,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-50",
-   "pack": 23,
+   "pack": 90,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15923,7 +15923,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-65",
-   "pack": 23,
+   "pack": 90,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15938,7 +15938,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-bs-75",
-   "pack": 23,
+   "pack": 90,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15953,7 +15953,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-25",
-   "pack": 23,
+   "pack": 90,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15968,7 +15968,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-30",
-   "pack": 23,
+   "pack": 90,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15983,7 +15983,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-35",
-   "pack": 23,
+   "pack": 90,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -15998,7 +15998,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-40",
-   "pack": 23,
+   "pack": 90,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -16013,7 +16013,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-45",
-   "pack": 23,
+   "pack": 90,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
@@ -16028,7 +16028,7 @@
    "brand": "metapulse",
    "type": "domes",
    "weight": "mp-rs-50",
-   "pack": 23,
+   "pack": 90,
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC01632.jpg?v=1775543938"
   },
   {
