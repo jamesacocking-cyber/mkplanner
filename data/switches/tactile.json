@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-24T14:24:43.275Z",
+ "checkedAt": "2026-12-24T14:34:20.188Z",
  "seededOn": "2026-12-16",
- "count": 297,
+ "count": 296,
  "fx": {
   "AUD": 1.5426,
   "rates": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T14:24:43.275Z",
+   "checkedAt": "2026-12-24T14:34:20.188Z",
    "count": 51
   },
   "knc": {
@@ -32,8 +32,8 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T14:24:43.275Z",
-   "count": 19
+   "checkedAt": "2026-12-24T14:34:20.188Z",
+   "count": 18
   },
   "cafege": {
    "name": "Cafege",
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T14:24:43.275Z",
+   "checkedAt": "2026-12-24T14:34:20.188Z",
    "count": 5
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T14:24:43.275Z",
+   "checkedAt": "2026-12-24T14:34:20.188Z",
    "count": 11
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T14:24:43.275Z",
+   "checkedAt": "2026-12-24T14:34:20.188Z",
    "count": 71
   },
   "milktooth": {
@@ -76,7 +76,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T14:24:43.275Z",
+   "checkedAt": "2026-12-24T14:34:20.188Z",
    "count": 140
   }
  },
@@ -1537,7 +1537,7 @@
     "stem": "Ly",
     "spring": "Stainless steel"
    },
-   "overview": "50g bottom-out, 3.5mm total travel. Ly stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. The Bordeaux features a bright, poppy sound profile. Its pronounced tactile bump delivers satisfying snappy feedback. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "50g bottom-out, 3.5mm total travel. Ly stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. The Bordeaux features a bright, poppy sound profile. Its pronounced tactile bump delivers satisfying snappy feedback. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "8WF32nvsdwU",
@@ -1586,7 +1586,7 @@
     "stem": "POM",
     "spring": "21mm single-staged spring"
    },
-   "overview": "48g actuation, 68g bottom-out, 3.3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 21mm single-staged spring spring, 5-pin. Factory lubed. With the tactile variant of these Bumblebee switches, we find an invigorating tactile feel as well as a bright sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "48g actuation, 68g bottom-out, 3.3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 21mm single-staged spring spring, 5-pin. Factory lubed. With the tactile variant of these Bumblebee switches, we find an invigorating tactile feel as well as a bright sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -1629,7 +1629,7 @@
     "stem": "Ly",
     "spring": "Stainless steel"
    },
-   "overview": "37g actuation, 45g bottom-out, 3.6mm total travel. Ly stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. With the Cliff tactile switches, we detect a medium tactility as well as a crisp sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "37g actuation, 45g bottom-out, 3.6mm total travel. Ly stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. With the Cliff tactile switches, we detect a medium tactility as well as a crisp sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -1810,7 +1810,7 @@
     "stem": "POK",
     "spring": "20.5mm single-staged spring"
    },
-   "overview": "40g actuation, 49g bottom-out, 3.5mm total travel. POK stem, Polycarbonate top / Nylon bottom housing, 20.5mm single-staged spring spring, 5-pin. Factory lubed. Featuring a medium-heavy spring and a prominent tactile bump, paired with a balanced sound profile, the Hutt switch presents a distinctive and enjoyable typing experience. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "40g actuation, 49g bottom-out, 3.5mm total travel. POK stem, Polycarbonate top / Nylon bottom housing, 20.5mm single-staged spring spring, 5-pin. Factory lubed. Featuring a medium-heavy spring and a prominent tactile bump, paired with a balanced sound profile, the Hutt switch presents a distinctive and enjoyable typing experience. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -1987,7 +1987,7 @@
     "stem": "Ly",
     "spring": "Stainless steel"
    },
-   "overview": "50g bottom-out, 3.5mm total travel. Ly stem, Ly housing, Stainless steel spring, 5-pin. Factory lubed. The Peach Mellow offers a deep and thocky sound profile with its full LY housing construction. We find silky-smooth keystrokes with a large tactile bump when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "50g bottom-out, 3.5mm total travel. Ly stem, Ly housing, Stainless steel spring, 5-pin. Factory lubed. The Peach Mellow offers a deep and thocky sound profile with its full LY housing construction. We find silky-smooth keystrokes with a large tactile bump when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "8WF32nvsdwU",
@@ -2079,7 +2079,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "45g actuation, 55g bottom-out, 4mm total travel. POM stem, Nylon housing, Stainless steel spring, 3-pin. Factory lubed. One word best encapsulates these Cherry MX Browns: subtlety. These switches offer a relatively light typing experience with gentle tactility and subdued audio feedback. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "45g actuation, 55g bottom-out, 4mm total travel. POM stem, Nylon housing, Stainless steel spring, 3-pin. Factory lubed. One word best encapsulates these Cherry MX Browns: subtlety. These switches offer a relatively light typing experience with gentle tactility and subdued audio feedback. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "7DIPY2SrMQU",
@@ -2127,7 +2127,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "50g actuation, 3.5mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. Cherry's first longpole stem switch with extended stem design for earlier housing contact. Delivers heavy-tactile feedback with a powerful, defined bottom-out and rich acoustic profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "50g actuation, 3.5mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. Cherry's first longpole stem switch with extended stem design for earlier housing contact. Delivers heavy-tactile feedback with a powerful, defined bottom-out and rich acoustic profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -2169,7 +2169,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "45g actuation, 4mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. Cherry MX Purple switches offer a refined tactile experience with a short, medium-strength bump, developed in collaboration with keyboard enthusiast Glarses. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "45g actuation, 4mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. Cherry MX Purple switches offer a refined tactile experience with a short, medium-strength bump, developed in collaboration with keyboard enthusiast Glarses. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -2567,7 +2567,7 @@
     "stem": "POM",
     "spring": "Gold-plated spring"
    },
-   "overview": "65g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Gold-plated spring spring, 5-pin. Factory lubed. We love this particular flavor of tactile switch Durock has created with this Medium Tactile. It features a pronounced yet balanced tactility, and it has a jelly-like sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "65g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Gold-plated spring spring, 5-pin. Factory lubed. We love this particular flavor of tactile switch Durock has created with this Medium Tactile. It features a pronounced yet balanced tactility, and it has a jelly-like sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "LxGt5cZLYHs",
@@ -2706,7 +2706,7 @@
     "stem": "POM",
     "spring": "Gold-plated"
    },
-   "overview": "67g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Gold-plated spring, 5-pin. Factory lubed. This tactile switch is super comfortable to type on. We find a medium bump when pressing down, and the sound reminds us of rain falling on the window. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "67g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Gold-plated spring, 5-pin. Factory lubed. This tactile switch is super comfortable to type on. We find a medium bump when pressing down, and the sound reminds us of rain falling on the window. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "SFDvToF-HKg",
@@ -2798,7 +2798,7 @@
     "stem": "POM",
     "spring": "Gold-plated"
    },
-   "overview": "43g actuation, 62g bottom-out, 4mm total travel. POM stem, PBT housing, Gold-plated spring, 5-pin. Factory lubed. When typing on these Bamboo Green switches, we detect a clacky sound signature along with a crisp and sparkling tactility. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "43g actuation, 62g bottom-out, 4mm total travel. POM stem, PBT housing, Gold-plated spring, 5-pin. Factory lubed. When typing on these Bamboo Green switches, we detect a clacky sound signature along with a crisp and sparkling tactility. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "FHl0W4sv1As",
@@ -3073,7 +3073,7 @@
     "stem": "POM",
     "spring": "Dual-stage spring"
    },
-   "overview": "60g actuation, 3.6mm total travel. POM stem, POM housing, Dual-stage spring spring, 5-pin. Factory lubed. Gateron's Banana Smoothie packs the most pronounced tactile punch out of the all-POM Smoothie lineup. Expect clear, deliberate feedback with every press. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "60g actuation, 3.6mm total travel. POM stem, POM housing, Dual-stage spring spring, 5-pin. Factory lubed. Gateron's Banana Smoothie packs the most pronounced tactile punch out of the all-POM Smoothie lineup. Expect clear, deliberate feedback with every press. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "h1EX6rGCMUU",
@@ -3749,7 +3749,7 @@
     "stem": "POM",
     "spring": "22mm double-staged spring"
    },
-   "overview": "50g actuation, 3.4mm total travel. POM stem, Nylon housing, 22mm double-staged spring spring, 5-pin. Factory lubed. These Weightlessness switches offer a subtle to moderate tactile feel. Their balanced sound profile complements their tactile characteristics. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "50g actuation, 3.4mm total travel. POM stem, Nylon housing, 22mm double-staged spring spring, 5-pin. Factory lubed. These Weightlessness switches offer a subtle to moderate tactile feel. Their balanced sound profile complements their tactile characteristics. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "3wAbhS73sWk",
@@ -3995,7 +3995,7 @@
     "stem": "Ly",
     "spring": "20mm extended spring"
    },
-   "overview": "47g actuation, 55g bottom-out, 3.6mm total travel. Ly stem, POM housing, 20mm extended spring spring, 5-pin. Factory lubed. Premium tactile switch featuring a unique metal stem insert that enhances the tactile experience by delivering a bright, metallic sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "47g actuation, 55g bottom-out, 3.6mm total travel. Ly stem, POM housing, 20mm extended spring spring, 5-pin. Factory lubed. Premium tactile switch featuring a unique metal stem insert that enhances the tactile experience by delivering a bright, metallic sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "ratok_Aah8Q",
@@ -4366,7 +4366,7 @@
     "stem": "POM",
     "spring": "22mm single-stage Korean spring"
    },
-   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [
     {
      "id": "SIjIUU_9f0k",
@@ -4464,7 +4464,7 @@
     "stem": "POM",
     "spring": "22mm single-stage Korean spring"
    },
-   "overview": "48g actuation, 55g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Ice Lotus features a large, satisfying tactile bump. The full-nylon housings offer a fuller clacky sound signature that is neither overly bright or muffled. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "48g actuation, 55g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Ice Lotus features a large, satisfying tactile bump. The full-nylon housings offer a fuller clacky sound signature that is neither overly bright or muffled. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "ybhosX67xRc",
@@ -4691,7 +4691,7 @@
     "stem": "POM+PTFE",
     "spring": "22mm single-stage"
    },
-   "overview": "37g actuation, 43g bottom-out, 3.5mm total travel. POM+PTFE stem, Nylon housing, 22mm single-stage spring, 5-pin. Factory lubed. HMX's deepest sounding tactile switch, featuring a POM+PTFE stem with a spherical tip and nylon housings engineered to minimize clacky tones for a rich, low-pitched sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "37g actuation, 43g bottom-out, 3.5mm total travel. POM+PTFE stem, Nylon housing, 22mm single-stage spring, 5-pin. Factory lubed. HMX's deepest sounding tactile switch, featuring a POM+PTFE stem with a spherical tip and nylon housings engineered to minimize clacky tones for a rich, low-pitched sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "6E-zsh0hhEQ",
@@ -4838,7 +4838,7 @@
     "stem": "POM",
     "spring": "18mm single-stage Korean spring"
    },
-   "overview": "50g actuation, 55g bottom-out, 3.2mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Sandstorm features a moderate tactile bump with no pre-travel and medium actuation weight. We find a bright and clacky sound signature when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "50g actuation, 55g bottom-out, 3.2mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Sandstorm features a moderate tactile bump with no pre-travel and medium actuation weight. We find a bright and clacky sound signature when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "_jlDDbi4gVA",
@@ -4887,7 +4887,7 @@
     "stem": "Modified POM",
     "spring": "20mm KOS single-stage"
    },
-   "overview": "48g actuation, 52g bottom-out, 2.9mm total travel. Modified POM stem, Nylon housing, 20mm KOS single-stage spring, 5-pin. Factory lubed. The Saru V2 is a full tactile, so its big bump starts the instant you press down and carries through most of the keystroke with almost no linear travel on either side. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "48g actuation, 52g bottom-out, 2.9mm total travel. Modified POM stem, Nylon housing, 20mm KOS single-stage spring, 5-pin. Factory lubed. The Saru V2 is a full tactile, so its big bump starts the instant you press down and carries through most of the keystroke with almost no linear travel on either side. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "gdXZsV5HfPc",
@@ -5123,7 +5123,7 @@
     "stem": "POM",
     "spring": "22mm single-stage Korean spring"
    },
-   "overview": "40g actuation, 52g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Yamatake delivers a refined tactile experience with its distinctive p-shaped bump and smooth long-pole stem. We find a bright yet not resonant sound signature with these switches. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "40g actuation, 52g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Yamatake delivers a refined tactile experience with its distinctive p-shaped bump and smooth long-pole stem. We find a bright yet not resonant sound signature with these switches. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "EZ0AYTqh1Ao",
@@ -5415,7 +5415,7 @@
     "stem": "Ly",
     "spring": "Single-stage stainless steel"
    },
-   "overview": "40g actuation, 55g bottom-out, 3.4mm total travel. Ly stem, POM housing, Single-stage stainless steel spring, 5-pin. Factory lubed. A light tactile switch featuring a clacky, mahjong-inspired sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "40g actuation, 55g bottom-out, 3.4mm total travel. Ly stem, POM housing, Single-stage stainless steel spring, 5-pin. Factory lubed. A light tactile switch featuring a clacky, mahjong-inspired sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5676,7 +5676,7 @@
     "stem": "POM",
     "spring": "18mm spring"
    },
-   "overview": "38g actuation, 53g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm spring spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "38g actuation, 53g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm spring spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5718,7 +5718,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5852,7 +5852,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "55g actuation, 3.6mm total travel. POM stem, POM housing, Stainless steel spring, 5-pin. Factory lubed. A smooth, all-POM construction delivers a gentle tactile experience that remains subtle yet satisfying. We find a restrained, refined sound signature when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "55g actuation, 3.6mm total travel. POM stem, POM housing, Stainless steel spring, 5-pin. Factory lubed. A smooth, all-POM construction delivers a gentle tactile experience that remains subtle yet satisfying. We find a restrained, refined sound signature when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5895,7 +5895,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "48g actuation, 53g bottom-out, 3mm total travel. POM stem, POM top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. A tactile switch with a pronounced tactile bump and clacky sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "48g actuation, 53g bottom-out, 3mm total travel. POM stem, POM top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. A tactile switch with a pronounced tactile bump and clacky sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5937,7 +5937,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "62g bottom-out, 3.1mm total travel. POM stem, POM top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. A tactile switch featuring a pronounced tactile bump with a clacky sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "62g bottom-out, 3.1mm total travel. POM stem, POM top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. A tactile switch featuring a pronounced tactile bump with a clacky sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5980,7 +5980,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "53g actuation, 65g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "53g actuation, 65g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6023,7 +6023,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "45g actuation, 55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "45g actuation, 55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6066,7 +6066,7 @@
     "stem": "pom",
     "spring": "Stainless steel"
    },
-   "overview": "45g actuation, 65g bottom-out, 4mm total travel. Pom stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "45g actuation, 65g bottom-out, 4mm total travel. Pom stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6109,7 +6109,7 @@
     "stem": "pom",
     "spring": "Stainless steel"
    },
-   "overview": "55g actuation, 65g bottom-out, 4mm total travel. Pom stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "55g actuation, 65g bottom-out, 4mm total travel. Pom stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6152,7 +6152,7 @@
     "stem": "pom",
     "spring": "Stainless steel"
    },
-   "overview": "55g actuation, 65g bottom-out, 3.3mm total travel. Pom stem, Nylon housing, Stainless steel spring, 3-pin. Factory lubed. Outemu Maple Leaf switches offer a snappy, slightly louder typing experience, perfect for those seeking pronounced feedback. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "55g actuation, 65g bottom-out, 3.3mm total travel. Pom stem, Nylon housing, Stainless steel spring, 3-pin. Factory lubed. Outemu Maple Leaf switches offer a snappy, slightly louder typing experience, perfect for those seeking pronounced feedback. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6194,7 +6194,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "45g actuation, 4mm total travel. POM stem, Ly top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "45g actuation, 4mm total travel. POM stem, Ly top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6236,7 +6236,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "55g actuation, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "55g actuation, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6279,7 +6279,7 @@
     "stem": "Nylon",
     "spring": "21.5mm single stage spring"
    },
-   "overview": "35g actuation, 50g bottom-out, 3.3mm total travel. Nylon stem, POM housing, 21.5mm single stage spring spring, 5-pin. Factory lubed. A light tactile switch featuring a prominent tactile bump and POM housings. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "35g actuation, 50g bottom-out, 3.3mm total travel. Nylon stem, POM housing, 21.5mm single stage spring spring, 5-pin. Factory lubed. A light tactile switch featuring a prominent tactile bump and POM housings. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "GhPpXCWT7OY",
@@ -6327,7 +6327,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "50g actuation, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "50g actuation, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6370,7 +6370,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "50g actuation, 60g bottom-out, 3.3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. When typing on these switches, we find a light-medium amount of tactility alongside a bassier, raindrop-like bottom-out sound and a clackier, higher-pitched top-out sound. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "50g actuation, 60g bottom-out, 3.3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. When typing on these switches, we find a light-medium amount of tactility alongside a bassier, raindrop-like bottom-out sound and a clackier, higher-pitched top-out sound. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6412,7 +6412,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "55g actuation, 3.3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "55g actuation, 3.3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6497,7 +6497,7 @@
     "stem": "POM",
     "spring": "Gold plated"
    },
-   "overview": "58g bottom-out, 4mm total travel. POM stem, Polycarbonate housing, Gold plated spring, 5-pin. Factory lubed. If you're looking for a more subtle tactile typing experience, these Duck switches are perfect. We find a gentle tactility when typing on them; the sound profile is clean and crispy. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "58g bottom-out, 4mm total travel. POM stem, Polycarbonate housing, Gold plated spring, 5-pin. Factory lubed. If you're looking for a more subtle tactile typing experience, these Duck switches are perfect. We find a gentle tactility when typing on them; the sound profile is clean and crispy. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "DQKZLLeZ8rU",
@@ -6545,7 +6545,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "57g bottom-out, 4mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. These Meteor Orange switches are exquisitively gentle. We love their soft and seductive tactility and their neutral sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "57g bottom-out, 4mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. These Meteor Orange switches are exquisitively gentle. We love their soft and seductive tactility and their neutral sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "PvwpN7nOyZw",
@@ -6593,7 +6593,7 @@
     "stem": "POM",
     "spring": "Gold plated"
    },
-   "overview": "67g bottom-out, 4mm total travel. POM stem, Polycarbonate housing, Gold plated spring, 5-pin. Factory lubed. The big tactile bump on these Polaris Purples provides a exhilarating tactile typing experience. We find the sound profile to be snappy. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "67g bottom-out, 4mm total travel. POM stem, Polycarbonate housing, Gold plated spring, 5-pin. Factory lubed. The big tactile bump on these Polaris Purples provides a exhilarating tactile typing experience. We find the sound profile to be snappy. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "_KcMsDGHcjo",
@@ -6691,7 +6691,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [
     {
      "id": "2G7Zby7Tysg",
@@ -6970,7 +6970,7 @@
     "stem": "POM",
     "spring": "19mm single-stage spring"
    },
-   "overview": "37g actuation, 3.8mm total travel. POM stem, Nylon housing, 19mm single-stage spring spring, 5-pin. Factory lubed. When using the Wingtree Gardenside, we find a subtle grainy texture and light-medium bump. In terms of sound, we find a delicate clack that is not overwhelming. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "37g actuation, 3.8mm total travel. POM stem, Nylon housing, 19mm single-stage spring spring, 5-pin. Factory lubed. When using the Wingtree Gardenside, we find a subtle grainy texture and light-medium bump. In terms of sound, we find a delicate clack that is not overwhelming. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -7359,7 +7359,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-Gateron-TypeR.webp?v=1797162041",
    "price": 6.5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2026-12-13T19:40:46+08:00",
@@ -7392,7 +7392,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-HMX-CreamTea.webp?v=1797658844",
    "price": 5.4,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2026-12-13T18:32:01+08:00",
@@ -7585,7 +7585,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-HaimuLotus.webp?v=1795789701",
    "price": 4.5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2026-11-23T17:28:40+08:00",
@@ -7618,7 +7618,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/wingtree_bluebell_v2.jpg?v=1795084355",
    "price": 4.5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2026-11-19T18:33:40+08:00",
@@ -7844,7 +7844,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs_Amiya.webp?v=1794120115",
    "price": 4.5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2026-11-08T14:39:37+08:00",
@@ -8025,7 +8025,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs_-_Sakura_Tactile_-_Cover_c8851b48-d90a-4db1-be91-b7f6af49c358.webp?v=1791720905",
    "price": 4.5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2026-10-11T20:10:23+08:00",
@@ -8148,7 +8148,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/SakuraTactile1_msr9ozxw.avif?v=1793935021",
    "price": 6.5,
    "currency": "AUD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": true,
    "publishedAt": "2026-10-06T19:56:36+08:00",
@@ -8928,7 +8928,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-TorreroCoverImage.webp?v=1787570118",
    "price": 4.5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2026-07-30T15:38:05+08:00",
@@ -8964,7 +8964,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-HMXSaruV2Cover.webp?v=1785061035",
    "price": 9,
    "currency": "SGD",
-   "pack": null,
+   "pack": 18,
    "available": true,
    "preorder": false,
    "publishedAt": "2026-07-23T13:58:27+08:00",
@@ -9005,7 +9005,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-WingtreePurpleBudTopCover.jpg?v=1784871567",
    "price": 5.2,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2026-07-16T15:35:51+08:00",
@@ -9156,7 +9156,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/GateronChocolateSmoothie_c1919eee-805a-4f88-bf73-228f523cca52.webp?v=1783166967",
    "price": 3.8,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2026-07-04T20:10:35+08:00",
@@ -9189,7 +9189,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/GateronGrapeSmoothie.jpg?v=1783165883",
    "price": 5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2026-07-04T19:54:06+08:00",
@@ -9222,7 +9222,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/IMG_8305_8b074079-f1a2-4105-b424-dcb8720514d5.jpg?v=1761725902",
    "price": 6.5,
    "currency": "AUD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2026-06-24T09:36:35+08:00",
@@ -9647,7 +9647,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-GateronBananaTactileCover.webp?v=1784806487",
    "price": 5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2026-04-29T17:40:07+08:00",
@@ -9680,7 +9680,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/WingtreeGoldenApple3.webp?v=1777117986",
    "price": 4.8,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2026-04-25T14:56:32+08:00",
@@ -9772,7 +9772,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/HMXYamatake.webp?v=1776754018",
    "price": 5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2026-04-21T15:52:01+08:00",
@@ -9805,7 +9805,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/HaimuPinkSalt1_2d5cb536-0fe4-44f3-a0c4-faee24f8b117.webp?v=1776423007",
    "price": 4.4,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2026-04-17T18:56:13+08:00",
@@ -9841,7 +9841,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/whisper.webp?v=1734107126",
    "price": 4.4,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2026-04-15T17:42:40+08:00",
@@ -9874,7 +9874,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/WR_Single.webp?v=1774526888",
    "price": 4.9,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2026-03-26T20:08:52+08:00",
@@ -10025,7 +10025,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSF3558.webp?v=1771571717",
    "price": 5.9,
    "currency": "AUD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2026-02-20T15:15:25+08:00",
@@ -10156,44 +10156,6 @@
     "value": 5,
     "count": 2
    },
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "backorder",
-     "qty": null
-    },
-    {
-     "at": "2026-12-18T20",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "knc:10084888183093",
-   "shop": "knc",
-   "name": "KnC Exclusives 3rd Edition",
-   "title": "KnC Exclusives 3rd Edition",
-   "vendor": "",
-   "url": "https://www.keebzncables.com/products/knc-exclusives-2nd-edition",
-   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/PXL_20260120_044010046_61562df8-fc86-41c0-bfd8-5094741fa13e.jpg?v=1768892740",
-   "price": 5,
-   "currency": "AUD",
-   "pack": null,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2026-01-20T15:08:21+08:00",
-   "specs": {},
-   "overview": "With so many sample packs out there, we thought it's only fair we do one with just our own switches.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
    "writeup": null,
    "stock": {
     "level": "in",
@@ -10516,7 +10478,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/csm_e0adbc73b9da580c36388953c7d69ef4_d797809e4c.webp?v=1766055743",
    "price": 5.8,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2025-12-19T20:53:17+08:00",
@@ -10549,7 +10511,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/DSCF7821-edited.jpg?v=1766045317",
    "price": 4.5,
    "currency": "AUD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2025-12-18T21:06:55+08:00",
@@ -10609,7 +10571,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/images.png?v=1766055743",
    "price": 25,
    "currency": "SGD",
-   "pack": null,
+   "pack": 50,
    "available": false,
    "preorder": false,
    "publishedAt": "2025-12-18T18:59:03+08:00",
@@ -10768,7 +10730,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/preorder-mozzarella-cheese-switch-tactile-6673777.webp?v=1763112792",
    "price": 5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2025-11-14T17:33:44+08:00",
@@ -10857,7 +10819,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-SnowfallCover.webp?v=1787573980",
    "price": 4.5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2025-11-11T14:29:43+08:00",
@@ -11071,14 +11033,14 @@
   {
    "id": "unikeys:12067660693822",
    "shop": "unikeys",
-   "name": "CHERRY MX Falcon Tactile Switch (10PCS）",
+   "name": "CHERRY MX Falcon",
    "title": "CHERRY MX Falcon Tactile Switch Factory Lubed (10PCS）",
    "vendor": "CHERRY",
    "url": "https://unikeyboards.com/products/cherry-mx-falcon-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/9a12a71b61567165e4f5890ec8a2e1bd.webp?v=1760551399",
    "price": 8.6,
    "currency": "AUD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2025-10-21T23:21:56-04:00",
@@ -11183,7 +11145,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/FullSizeRender.webp?v=1760091072",
    "price": 50,
    "currency": "SGD",
-   "pack": null,
+   "pack": 90,
    "available": false,
    "preorder": false,
    "publishedAt": "2025-10-10T18:10:26+08:00",
@@ -11279,7 +11241,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/cherry-keyboard-switches-default-title-cherry-hyperglide-mx-brown-tactile-switches-47015748075829.jpg?v=1745914609",
    "price": 5,
    "currency": "AUD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2025-10-07T19:38:44+08:00",
@@ -11359,7 +11321,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-MX2AUnlubedBrown-Cover.webp?v=1787685582",
    "price": 5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2025-09-17T22:11:40+08:00",
@@ -11638,7 +11600,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/LimeV33.webp?v=1758262604",
    "price": 3.7,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2025-08-08T19:02:47+08:00",
@@ -11754,7 +11716,7 @@
    "image": null,
    "price": 5.94,
    "currency": "SGD",
-   "pack": null,
+   "pack": 33,
    "available": true,
    "preorder": false,
    "publishedAt": "2025-07-20T16:23:47+08:00",
@@ -11796,7 +11758,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/KeychronKProSwitch-red-2_20588227-2e59-49d2-9be3-be4224b6f559.webp?v=1752925910",
    "price": 3,
    "currency": "SGD",
-   "pack": null,
+   "pack": 20,
    "available": false,
    "preorder": false,
    "publishedAt": "2025-07-19T19:47:55+08:00",
@@ -11835,7 +11797,7 @@
    "image": null,
    "price": 1.5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 86,
    "available": false,
    "preorder": false,
    "publishedAt": "2025-07-19T18:46:04+08:00",
@@ -11915,7 +11877,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/mmd-princess-v2-tactile.webp?v=1752906979",
    "price": 3.5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2025-07-19T14:39:51+08:00",
@@ -11954,7 +11916,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/DSC02247.webp?v=1752832439",
    "price": 24,
    "currency": "SGD",
-   "pack": null,
+   "pack": 60,
    "available": false,
    "preorder": false,
    "publishedAt": "2025-07-18T17:54:20+08:00",
@@ -11992,7 +11954,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/MMDPrincessV4Cover.webp?v=1752771502",
    "price": 38.4,
    "currency": "SGD",
-   "pack": null,
+   "pack": 85,
    "available": false,
    "preorder": false,
    "publishedAt": "2025-07-18T00:57:05+08:00",
@@ -12037,7 +11999,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/KAILHBOXBROWNS.webp?v=1752318262",
    "price": 4.8,
    "currency": "SGD",
-   "pack": null,
+   "pack": 8,
    "available": true,
    "preorder": false,
    "publishedAt": "2025-07-12T19:11:39+08:00",
@@ -12369,7 +12331,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/Akko-V3-Creamy-Purple-Pro-Switch.png?v=1734105118",
    "price": 15.75,
    "currency": "SGD",
-   "pack": null,
+   "pack": 45,
    "available": false,
    "preorder": false,
    "publishedAt": "2024-10-29T15:33:50+08:00",
@@ -12438,7 +12400,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/Akko-CS-Jelly-Purple-X2.jpg?v=1734105487",
    "price": 5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 18,
    "available": false,
    "preorder": false,
    "publishedAt": "2024-10-02T16:45:30+08:00",
@@ -12477,7 +12439,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/Hojicha_Reserve_7414fefb-8f7b-4b2a-90a9-de5fc603c933.png?v=1734105764",
    "price": 13,
    "currency": "SGD",
-   "pack": null,
+   "pack": 18,
    "available": false,
    "preorder": false,
    "publishedAt": "2024-09-27T15:28:57+08:00",
@@ -12600,7 +12562,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/Main28v2_1800x1800_38b2e95d-206a-41bc-a204-ddb140010737.webp?v=1734105937",
    "price": 50,
    "currency": "SGD",
-   "pack": null,
+   "pack": 100,
    "available": false,
    "preorder": false,
    "publishedAt": "2024-08-21T21:12:05+08:00",
@@ -12683,7 +12645,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/JerrziGlacier.webp?v=1734106235",
    "price": 12,
    "currency": "SGD",
-   "pack": null,
+   "pack": 97,
    "available": false,
    "preorder": false,
    "publishedAt": "2024-06-26T19:46:32+08:00",
@@ -12794,7 +12756,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/products/keebz-n-cables-keyboard-switches-lubed-10-ice-kachang-v2-tactile-switches-hand-lubed-or-unlubed-40986317521205.jpg?v=1745914745",
    "price": 4.5,
    "currency": "AUD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2024-04-12T16:47:51+08:00",
@@ -12840,7 +12802,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0651/6018/4053/files/Pine1.png?v=1711967737",
    "price": 7.7,
    "currency": "AUD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2024-04-01T21:35:35+11:00",
@@ -12882,7 +12844,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/RootBeerFloat1.webp?v=1734106568",
    "price": 11,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2024-03-18T18:17:23+08:00",
@@ -12923,7 +12885,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/AkkoPenguin.webp?v=1734106657",
    "price": 18.9,
    "currency": "SGD",
-   "pack": null,
+   "pack": 45,
    "available": false,
    "preorder": false,
    "publishedAt": "2024-02-11T18:49:54+08:00",
@@ -12995,7 +12957,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/LICHIX.webp?v=1734106696",
    "price": 0.7,
    "currency": "SGD",
-   "pack": null,
+   "pack": 17,
    "available": false,
    "preorder": false,
    "publishedAt": "2024-01-01T01:46:08+08:00",
@@ -13078,7 +13040,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/DSC00067copy.jpg?v=1734106774",
    "price": 7.5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2023-11-09T02:25:26+08:00",
@@ -13161,7 +13123,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/GeonxHaimuWhite.jpg?v=1734106833",
    "price": 6,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2023-10-29T22:17:46+08:00",
@@ -13201,7 +13163,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0651/6018/4053/files/GeonClear3.png?v=1698382224",
    "price": 17,
    "currency": "AUD",
-   "pack": null,
+   "pack": 35,
    "available": true,
    "preorder": false,
    "publishedAt": "2023-10-27T15:50:42+11:00",
@@ -13317,7 +13279,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/lavenderv3.webp?v=1734106922",
    "price": 22.44,
    "currency": "SGD",
-   "pack": null,
+   "pack": 68,
    "available": false,
    "preorder": false,
    "publishedAt": "2023-09-24T23:31:35+08:00",
@@ -13350,7 +13312,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-BabyKangarooCover.jpg?v=1787575853",
    "price": 6.9,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2023-09-11T20:59:49+08:00",
@@ -13383,7 +13345,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/GateronBeer.webp?v=1734106932",
    "price": 8,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2023-09-11T20:54:06+08:00",
@@ -13428,7 +13390,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/wsbrown.webp?v=1734106939",
    "price": 19.8,
    "currency": "SGD",
-   "pack": null,
+   "pack": 33,
    "available": true,
    "preorder": false,
    "publishedAt": "2023-09-06T22:58:02+08:00",
@@ -13467,7 +13429,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/blueberrychiffon.webp?v=1734107045",
    "price": 1,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2023-06-08T23:50:58+08:00",
@@ -13722,7 +13684,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0651/6018/4053/products/ErgoClear2.png?v=1678621753",
    "price": 8.6,
    "currency": "AUD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2023-03-12T22:52:51+11:00",
@@ -13755,7 +13717,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0651/6018/4053/products/CherryBrown2.png?v=1678621262",
    "price": 5,
    "currency": "AUD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2023-03-12T22:33:58+11:00",
@@ -13875,7 +13837,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/sg-11134201-7ra0t-m4r8nd896kuzb1.jpg?v=1793311190",
    "price": 4.5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2023-02-17T19:08:52+08:00",
@@ -13916,7 +13878,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0651/6018/4053/products/HGBlack1.png?v=1676361809",
    "price": 4.8,
    "currency": "AUD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2023-02-14T19:10:32+11:00",
@@ -14021,7 +13983,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/AflionMelody.jpg?v=1734107175",
    "price": 0.9,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2022-12-02T16:25:25+08:00",
@@ -14059,7 +14021,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/products/AflionPanda.jpg?v=1734107176",
    "price": 0.7,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2022-12-02T15:40:06+08:00",
@@ -14098,7 +14060,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/products/P1150103.jpg?v=1734107195",
    "price": 1.1,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2022-11-01T01:12:25+08:00",
@@ -14140,7 +14102,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/snow1.jpg?v=1734107201",
    "price": 0.6,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2022-10-16T22:55:48+08:00",
@@ -14284,7 +14246,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/Silent_Bluish_White_2.webp?v=1758261880",
    "price": 5.9,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": true,
    "preorder": false,
    "publishedAt": "2022-08-30T16:37:04+08:00",
@@ -14317,7 +14279,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/DSC09400-Recovered.jpg?v=1734107226",
    "price": 1.1,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2022-08-02T14:53:20+08:00",
@@ -14392,7 +14354,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/products/JWKT1.jpg?v=1734107266",
    "price": 0.5,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2022-06-18T12:50:02+08:00",
@@ -14434,7 +14396,7 @@
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/products/shadow2.jpg?v=1734107276",
    "price": 0.7,
    "currency": "SGD",
-   "pack": null,
+   "pack": 10,
    "available": false,
    "preorder": false,
    "publishedAt": "2022-06-05T20:20:31+08:00",
