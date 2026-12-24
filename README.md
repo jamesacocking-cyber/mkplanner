@@ -9,6 +9,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **Keyboard news** (`news.html`): news, reviews and commentary outside of group buys, with what's relevant to me first. See [Keyboard news](#keyboard-news).
 - **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with estimated closing times in Sydney, prices in AUD, where to buy, the organiser's latest update and a calendar of opening and closing days you can subscribe to on your phone. See [Group buy tracker](#group-buy-tracker).
 - **Typing test** (`typing.html`): timed, word-count, quote, letter-practice and no-mistakes tests with scores for speed and accuracy, personal bests, a comparison of my keyboards and a map of slow and missed keys. See [Typing test](#typing-test).
+- **Typing shooter** (`typing-shooter.html`): Bottom Out, a retro first-person shooter played by typing, with three floors, a boss on each and an endless night shift. See [Typing shooter](#typing-shooter).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
 **Profiles:** GMK (Cherry), MTNU, PBS (Penguin Belly Slide), Signature Plastics DCS.
@@ -219,3 +220,16 @@ The daily update also writes the calendar files (`src/groupbuys-calendar.js`): `
 **Words.** `data/typing/words.js` has two hand-made lists, a wider one from [SCOWL](http://wordlist.aspell.net/) (licence in `data/typing/SCOWL-LICENSE.txt`) and one of keyboard terms, all in Australian spelling. `data/typing/quotes.js` has passages from Austen, Carroll, Melville, Milton and Shakespeare, cut from Project Gutenberg texts.
 
 `node tools/test-typing.mjs` (part of `npm test`) checks the word making, scoring, records and per-key figures.
+
+## Typing shooter
+
+`typing-shooter.html` is Bottom Out, one of the typing games listed in `GAMES` in `src/nav.js`. Creatures made of keyboard parts come at you carrying words, and typing a word shoots its creature.
+
+- **Pace.** The one difficulty setting is a typing speed, 10 to 120 wpm. Every creature gets long enough to type everything on the screen at that speed, plus a moment to spot it. It starts at about three quarters of the average of the last ten typing tests, or at 30 wpm without any.
+- **Typing.** The first letter picks the creature whose word starts with it, and no two on the screen start alike. A letter in a yellow box is a shot coming at you, and can be hit halfway through a word. Backspace lets go of a word. The word on a mug of coffee heals, and the one on a drum blows up everything but a boss.
+- **Floors.** Stores, Moulding hall and Test lab are plans in `src/shooter/levels.js`: rooms, doors, a path you're walked along, and stops with a list of who turns up. The Night shift is one room that never ends, and each wave adds 12% of the starting pace.
+- **Points.** Ten a letter and 15 a shot knocked down, times a multiplier that grows every 20 right letters in a row, up to 8. A finished floor adds up to 1,000 for accuracy and 500 for health.
+- **Code.** `src/shooter/game.js` is the game itself and knows nothing of the page, with its rules in `rules.js`. `engine.js` draws the rooms a column at a time into a small 256-colour picture, without WebGL. `textures.js` and `sprites.js` work out all the art in code (the creatures are little 3D models, lit and turned into pixels by `sculpt.js`), and `sound.js` makes the noises and tunes, so there are no image or sound files. `src/typing-shooter.js` is the page.
+- **Saved** in this browser's localStorage: `mkplanner-shooter` (settings) and `mkplanner-shooter-runs` (scores). Letters typed inside words also go into `mkplanner-typing-keys`, the typing test's key map.
+
+`node tools/test-typing-shooter.mjs` (part of `npm test`) walks every floor and has a pretend typist play them all: it must win at the pace that's set and lose at 40% of it. Add `-v` to see how each game went.
