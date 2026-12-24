@@ -23,7 +23,7 @@ Personal keyboard tools. `index.html` is the hub that links them:
 
 ## Using the viewer
 
-- **Keyboard** and, for the Constellation, **accent and plate colours** (brass, red, blue, green, lilac; plates default to black anodised on every board).
+- **Keyboard** and, for the Constellation, **accent and plate colours** (brass, red, navy blue, green, lilac, matched to the shop's photos; plates default to black anodised on every board).
 - **Keycap set**: GMK CYL Prussian Alert or Analog Dreams R3, each with its own kit pickers. There is no profile picker: each set is drawn in its own profile (both are GMK CYL, Cherry profile), set by `profile` in its file under `data/sets/`. For Prussian Alert, pick the alphas (Base kit or Cyrillic Alphas kit) and the number row (the Base kit's blue alert keys or the Alertless kit). The kit list shows how many caps of each kit the board uses.
 - **Scene**: a seamless studio backdrop, or one of four minimalist home offices (light oak, walnut and plaster, white, evening dark oak) with a timber or painted desk, a window, a monitor that is switched on, a working desk lamp, a mouse and a few objects. Each office picks a matching lighting preset, which you can change.
 - **Desk mat**: 900 × 450 mm, matte cloth with a stitched edge, in six pastels and nine muted corporate tones (greys, greige, taupe, steel blue, navy, deep green, charcoal, black).
