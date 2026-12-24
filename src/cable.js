@@ -256,21 +256,23 @@ function tube(points, radius, sides) {
 function contactStrip(points, surface) {
   const across = [[-7, 0], [-3.5, 0.4], [0, 1], [3.5, 0.4], [7, 0]];
   const pos = [], col = [], idx = [];
+  let was; // the last point's surface: no strip on the step between the desk and its mat
   points.forEach((p, i) => {
     const a = points[Math.max(0, i - 1)], b = points[Math.min(points.length - 1, i + 1)];
     const len = Math.hypot(b.x - a.x, b.z - a.z) || 1;
     const y = surface(p);
-    // none across the desk mat's edge, where the strip would stand on end
+    // fades out before the desk mat's edge
     const level = [[-9, 0], [9, 0], [0, -9], [0, 9]].every(([dx, dz]) => surface({ x: p.x + dx, z: p.z + dz }) === y);
     const near = level ? Math.max(0, 1 - (p.y - RADIUS - y) / 9) : 0;
     across.forEach(([d, s], k) => {
       pos.push(p.x - ((b.z - a.z) / len) * d, y + 0.03, p.z + ((b.x - a.x) / len) * d);
       col.push(0, 0, 0, 0.5 * s * near * near);
-      if (i && k) {
+      if (y === was && k) {
         const c = i * across.length + k, e = c - across.length;
         idx.push(e - 1, c, e, e - 1, c - 1, c);
       }
     });
+    was = y;
   });
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
