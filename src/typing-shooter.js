@@ -344,6 +344,9 @@ function fit() {
     $('stage').style.setProperty('--vt', `${v.offsetTop}px`);
   }
   view.resize();
+  // no word goes under the Pause button
+  const pic = $('view').getBoundingClientRect(), b = $('pause').getBoundingClientRect(), { dpr } = view;
+  view.keepClear = { left: (b.left - pic.left) * dpr, up: (b.top - pic.top) * dpr, wide: b.width * dpr, high: b.height * dpr };
   dirty = true;
 }
 new ResizeObserver(fit).observe($('stage'));

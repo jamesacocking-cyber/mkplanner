@@ -24,6 +24,7 @@ export class View {
     this.calm = calm; // no shaking, bobbing or flashing
     this.pops = [];
     this.banner = null;
+    this.keepClear = null; // a box over the picture, in its pixels, that words stay out of
     this.resize();
   }
 
@@ -91,9 +92,10 @@ export class View {
     this.g.drawImage(this.small, 0, 0, screen.w * this.chunk, screen.h * this.chunk);
     if (bar) this.drawBarText(game, viewH, barH);
     if (!words) return;
-    this.drawWords(game, viewH);
+    // the words you have to type go on last, so nothing hides them
     this.drawPops(dt);
     this.drawBanner(dt, viewH, game.alive().some((f) => f.boss));
+    this.drawWords(game, viewH);
   }
 
   drawFoe(f, time) {
@@ -195,16 +197,16 @@ export class View {
 
     // lay them out: the word being typed first, then the nearest, each nudged up clear of the others
     labels.sort((a, b) => (b.o === game.target) - (a.o === game.target) || a.depth - b.depth);
-    const placed = [];
+    const placed = this.keepClear ? [this.keepClear] : [];
+    const boss = game.alive().find((f) => f.boss);
+    const edge = px(6), top = boss ? px(38) : edge; // a boss's health goes above everyone's words
     for (const l of labels) {
       g.font = `400 ${l.size}px ${PIXEL}`;
       l.lines = wrap(g, l.o.word, W * (l.boss ? 0.86 : 0.95));
       l.line = l.size * 1.25;
       l.wide = Math.max(...l.lines.map((s) => g.measureText(s).width)) + l.size * 0.7;
       l.high = l.line * l.lines.length + l.size * 0.25;
-      const edge = px(6);
       l.left = Math.max(edge, Math.min(W - l.wide - edge, l.x - l.wide / 2));
-      const top = l.boss ? px(38) : edge; // a boss's health goes above its words
       l.up = Math.max(top, Math.min(floor - l.high - edge, l.o.isBolt ? l.y - l.high / 2 : l.y - l.high));
       const hits = () => placed.find((q) => l.left < q.left + q.wide + 2 && q.left < l.left + l.wide + 2 && l.up < q.up + q.high + 2 && q.up < l.up + l.high + 2);
       for (let n = 0, q = hits(); q && n < 8; n++, q = hits()) {
@@ -213,8 +215,7 @@ export class View {
       }
       placed.push(l);
     }
-    for (const l of placed.reverse()) this.drawLabel(l, l.o === game.target);
-    const boss = game.alive().find((f) => f.boss);
+    for (const l of labels.reverse()) this.drawLabel(l, l.o === game.target);
     if (boss) this.drawBossBar(boss);
   }
 
