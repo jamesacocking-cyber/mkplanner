@@ -6,7 +6,7 @@ export const PER_KEY = 7; // road pieces driven for each key
 const PIECE = 200, ROAD = 2000, CAM_UP = 1300, DEPTH = 0.84, SEE = 170;
 export const CAR_AHEAD = 7; // pieces between the camera and the player's car
 export const RUN_OUT = 400; // road after the finish line
-const LINE = 15; // the start line, pieces past the front of the grid
+const LINE = 26; // the start line, pieces past the front of the grid
 
 const LOOKS = {
   coast: {
