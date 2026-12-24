@@ -89,7 +89,7 @@ for (const set of keycapSets) {
   for (const board of boards) {
     for (const key of resolveKeys(board, defaultOptions(board)).filter((k) => !k.blocked)) {
       for (const combo of combos) {
-        const { cap, legend, sub, faint, kit, print, seeThrough } = set.capFor(key, combo);
+        const { cap, legend, sub, faint, kit, print, seeThrough, row } = set.capFor(key, combo);
         const at = `${board.id} ${JSON.stringify(combo)} ${key.id}`;
         const colours = [cap, legend, sub ?? legend, faint ?? legend];
         if (seeThrough) {
@@ -100,6 +100,7 @@ for (const set of keycapSets) {
         }
         for (const colour of colours) if (!HEX.test(colour)) fail(`${at}: colour ${colour}`);
         if (!kits.has(kit)) fail(`${at}: kit ${kit}`);
+        if (row && !profiles.find((p) => p.id === set.profile)?.rowAssignment[row]) fail(`${at}: row ${row}`);
         if (print?.kind === 'art' && !ART[print.art]) fail(`${at}: drawing ${print.art}`);
       }
     }

@@ -23,10 +23,10 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - GMK CYL Analog Dreams R3 (PWade3): Latin Base kit with mint, yellow or pink Esc and Enter.
 - GMK CYL Dualshot R2 (GarrettSucks, 2021): Katakana Base kit, with the Accent kit's mods, arrows or both as an add-on.
 - GMK CYL Tiramisu (JohnYYZ, 2021): Base kit, with the Novelties kit as an add-on (its pictures redrawn).
-- GMK MTNU Classic Beige and MTNU WoB (black): Grand Base kits.
+- GMK MTNU Classic Beige and MTNU WoB (black): Grand Base kits, with or without one of the seven coloured alert rows from the Everything Alert kit (not out yet).
 - GMK CYL Striker R2 (Zambumon, 2021): Core kit, with hiragana.
 - GMK CYL Windbreaker (pwade3): Base and Numpad kits.
-- Keykobo Ohm (Jr.Mars): Circuit Base and Numbers kits, with green or dark accent keys, or the Ω Esc and waveform Enter; and the Semi-Transparent kit's see-through number row, Esc, Enter and arrows.
+- Keykobo Ohm (Jr.Mars): Circuit Base and Numbers kits, with green or dark accent keys, or the Ω Esc and waveform Enter; and the Semi-Transparent kit's see-through number row, arrows and Esc and Enter (darker or lighter). That kit's Home, Page Up and Delete are number-row caps, so where a board has them in the second row they stand a little taller.
 
 The 528-set GMK library (`data/sets/gmk.js`) is now only used by the build planner.
 
@@ -52,7 +52,7 @@ The controls are in four tabs: **Keycaps**, **Keyboard**, **Scene** and **Detail
 - On a phone the tabs run along the bottom and only the open tab scrolls, so the 3D view stays in sight. Held sideways, the view and the controls sit side by side.
 - **The build is remembered** in the browser (`mkplanner-viewer-build`), with finishes kept for each board and kits for each set, and the page link always holds the whole build, so it can be bookmarked or sent (`src/viewerBuild.js`). Opening a link doesn't replace the remembered build until something is changed.
 
-URL parameters: `board` (`pangea-fullsize`, `neo65`, `constellation`), `set` (`prussian-alert`, `analog-dreams-r3`, `dualshot-r2`, `tiramisu`, `mtnu-classic-beige`, `mtnu-wob`, `striker-r2`, `windbreaker`, `ohm`), the set's kit picks (Prussian Alert `alphas` and `alerts`, Analog Dreams `accent`, Dualshot `addon`, Tiramisu `novelties`, Ohm `numrow` and `ohmkeys`), `scene` (`studio`, `oak`, `walnut`, `white`, `evening`), `mat` (`none`, `pink`, `peach`, `butter`, `mint`, `blue`, `lavender`), `light` (a preset id), `base` (Pangea, `stock` or a Cerakote code), `accent` / `plate` (Constellation; a kit pick with the same name as a finish is written `kit-accent`), `legends=0`, `view` (`angled`, `top`, `front`, `side`, `bottom`), `theme` (`light`, `dark`), `photo=1`.
+URL parameters: `board` (`pangea-fullsize`, `neo65`, `constellation`), `set` (`prussian-alert`, `analog-dreams-r3`, `dualshot-r2`, `tiramisu`, `mtnu-classic-beige`, `mtnu-wob`, `striker-r2`, `windbreaker`, `ohm`), the set's kit picks (Prussian Alert `alphas` and `alerts`, Analog Dreams `accent`, Dualshot `addon`, Tiramisu `novelties`, both MTNU sets' `alert`, Ohm `numrow` and `ohmkeys`), `scene` (`studio`, `oak`, `walnut`, `white`, `evening`), `mat` (`none`, `pink`, `peach`, `butter`, `mint`, `blue`, `lavender`), `light` (a preset id), `base` (Pangea, `stock` or a Cerakote code), `accent` / `plate` (Constellation; a kit pick with the same name as a finish is written `kit-accent`), `legends=0`, `view` (`angled`, `top`, `front`, `side`, `bottom`), `theme` (`light`, `dark`), `photo=1`.
 
 ## Data
 
@@ -84,6 +84,7 @@ Run `npm test` to check every layout (no overlaps, keys inside the board, rows m
 | Stepped Caps Lock step height | Estimated from photos (45% of the cap height) | Estimate |
 | Prussian Alert colours and kitting | RAL codes; Base and Cyrillic kit renders. Alertless kit estimated (render not seen) | Good / approximate |
 | Dualshot R2, MTNU Classic Beige and WoB colours | GMK's published colour codes; MTNU's black and white sampled from the kit images | Good |
+| MTNU alert row colours | Matched to a picture of the Everything Alert kit; no values are published for its codes | Approximate |
 | Tiramisu colours | Cream from its RAL code; brown and caramel estimated from the kit renders | Good / approximate |
 | Striker R2, Windbreaker and Ohm colours | Estimated from the kit images and photos (no published codes) | Approximate |
 | Kitting and legends of those seven sets | Official kit images; Tiramisu's novelties are redrawn, vendor logo keys left out | High |

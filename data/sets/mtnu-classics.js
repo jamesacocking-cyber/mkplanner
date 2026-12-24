@@ -1,8 +1,11 @@
 // GMK MTNU Classic Beige and MTNU WoB (white on black), the Grand Base kits (GMK Lab), in
-// MTNU's own profile and lettering.
+// MTNU's own profile and lettering, and the coloured alert rows coming for MTNU (not released as
+// of December 2026).
 //
 // Colours: L9 and U9 are GMK's published codes; the two darks (CR, "carbon") and WoB's white
-// (WS1) are GMK codes sampled from the kit images. Kitting from the same images.
+// (WS1) are GMK codes sampled from the kit images. The alert rows' codes and colours are from a
+// picture of the "Everything Alert" kit: no values are published for them. Kitting from the same
+// images.
 
 const COLOURS = {
   light: '#d8d2c3', // L9
@@ -10,6 +13,19 @@ const COLOURS = {
   ink: '#1b1b1d', // CR
   black: '#1b1b1d', // CR
   white: '#f7f2ea', // WS1
+};
+
+// The Everything Alert kit: a whole number row in one colour, with its Esc. The 3D view's light
+// washes colours out a little, so these are deeper than in the picture, to look the same as in it.
+const ALERT_KIT = 'Everything Alert (not out yet)';
+const ALERTS = {
+  red: { name: 'Red (XP3)', cap: '#f32234' },
+  pink: { name: 'Pink (XMG1)', cap: '#f5267d' },
+  orange: { name: 'Orange (XV2)', cap: '#fa7f2b' },
+  yellow: { name: 'Yellow (XCV)', cap: '#f9d233', legend: COLOURS.ink },
+  purple: { name: 'Purple (XDY)', cap: '#6c308e' },
+  blue: { name: 'Blue (XV4)', cap: '#0061bf' },
+  green: { name: 'Green (XN7)', cap: '#00974b' },
 };
 
 // The kits print capitals only, long words short or on two lines
@@ -30,6 +46,13 @@ function mtnuPrint(key) {
   return null;
 }
 
+/** The alert row's cap for a key, or null. choice = { alert: 'none' or a colour of ALERTS } */
+function alertCap(key, { alert = 'none' } = {}) {
+  if (!ALERTS[alert] || (key.row !== 'N' && key.id !== 'esc')) return null;
+  const { cap, legend = COLOURS.white } = ALERTS[alert];
+  return { cap, legend, kit: ALERT_KIT, print: mtnuPrint(key) };
+}
+
 // Classic Beige's light keys; the rest is grey
 const LIGHT = /^([a-z0-9]|f([1-4]|9|1[0-2])|grave|minus|equal|lbracket|rbracket|backslash|semicolon|quote|comma|period|slash|space|kp[0-9]|kp_dot)$/;
 
@@ -37,22 +60,27 @@ const shared = {
   designer: 'GMK Lab, profile by Matt3o',
   profile: 'mtnu',
   currency: 'US$',
-  options: [],
+  options: [{ id: 'alert', label: 'Alert row', choices: [['none', 'Not added'], ...Object.entries(ALERTS).map(([id, { name }]) => [id, name])] }],
   legendStyle: { face: 'mtnu' },
 };
+const KITS = [
+  { id: 'grand', name: 'Grand Base', price: 179.99, shown: true },
+  { id: 'alert', name: ALERT_KIT, price: null, shown: true },
+];
 
 export const mtnuClassicBeige = {
   ...shared,
   id: 'mtnu-classic-beige',
   name: 'GMK MTNU Classic Beige',
   links: { page: 'https://omnitype.com/products/mtnu-classic-beige' },
-  kits: [{ id: 'grand', name: 'Grand Base', price: 179.99, shown: true }],
+  kits: KITS,
   swatches: [
     { cap: COLOURS.light, legend: COLOURS.ink, letter: 'B', title: 'Beige, GMK L9' },
     { cap: COLOURS.grey, legend: COLOURS.ink, letter: 'G', title: 'Grey beige, GMK U9' },
   ],
-  colourNote: "Colours from GMK's codes: L9 and U9 caps, CR legends. Lettering drawn with the closest open font.",
-  capFor: (key) => ({ cap: LIGHT.test(key.id) ? COLOURS.light : COLOURS.grey, legend: COLOURS.ink, kit: 'Grand Base', print: mtnuPrint(key) }),
+  colourNote: "Colours from GMK's codes: L9 and U9 caps, CR legends. Alert rows matched to a picture of them. Lettering drawn with the closest open font.",
+  capFor: (key, choice) => alertCap(key, choice)
+    ?? { cap: LIGHT.test(key.id) ? COLOURS.light : COLOURS.grey, legend: COLOURS.ink, kit: 'Grand Base', print: mtnuPrint(key) },
 };
 
 export const mtnuWob = {
@@ -60,8 +88,8 @@ export const mtnuWob = {
   id: 'mtnu-wob',
   name: 'GMK MTNU WoB (black)',
   links: { page: 'https://omnitype.com/collections/all/products/mtnu-wob' },
-  kits: [{ id: 'grand', name: 'Grand Base', price: 179.99, shown: true }],
+  kits: KITS,
   swatches: [{ cap: COLOURS.black, legend: COLOURS.white, letter: 'B', title: 'Black, GMK CR' }],
-  colourNote: "Colours from GMK's codes: CR caps, WS1 legends. Lettering drawn with the closest open font.",
-  capFor: (key) => ({ cap: COLOURS.black, legend: COLOURS.white, kit: 'Grand Base', print: mtnuPrint(key) }),
+  colourNote: "Colours from GMK's codes: CR caps, WS1 legends. Alert rows matched to a picture of them. Lettering drawn with the closest open font.",
+  capFor: (key, choice) => alertCap(key, choice) ?? { cap: COLOURS.black, legend: COLOURS.white, kit: 'Grand Base', print: mtnuPrint(key) },
 };
