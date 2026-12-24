@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { FLOORS, NIGHT, buildLevel } from '../src/shooter/levels.js';
 import { TEXTURES } from '../src/shooter/textures.js';
 import { Game, KINDS } from '../src/shooter/game.js';
-import { PACES, SPEECHES, WordDeck, addRun, bests, bonuses, figures, multiplier, suggestPace } from '../src/shooter/rules.js';
+import { PACES, SPEECHES, WordDeck, addRun, bests, bonuses, figures, goodCheckpoint, multiplier, suggestPace } from '../src/shooter/rules.js';
 
 function rng(seed) {
   let a = seed;
@@ -128,5 +128,16 @@ assert.ok(PACES.includes(suggestPace([{ wpm: 5, mode: 'time' }])));
   for (let i = 1; i < 260; i++) runs = addRun(runs, { at: i, mode: 'floors', pace: 30, score: i });
   assert.equal(runs.length, 200);
   assert.equal(bests(runs)[0].score, 9999);
+}
+{ // a run left between floors comes back whole, and a broken one is ignored
+  const total = { right: 90, wrong: 3, fighting: 40, kills: 12, bestStreak: 33, missed: { a: 1 } };
+  const kept = { floor: 1, pace: 30, list: 'everyday', health: 62, score: 2400, total };
+  assert.deepEqual(goodCheckpoint(JSON.parse(JSON.stringify(kept)), 3), kept);
+  const g = new Game({ floor: 1, carry: { health: kept.health, score: kept.score } });
+  assert.deepEqual([g.score, g.health], [2400, 97]);
+  for (const bad of [{ floor: 0 }, { floor: 3 }, { floor: 1.5 }, { pace: 31 }, { list: 'gone' }, { health: 0 }, { score: null }, { total: {} }, { total: { ...total, missed: null } }]) {
+    assert.equal(goodCheckpoint({ ...kept, ...bad }, 3), null, JSON.stringify(bad));
+  }
+  for (const nothing of [null, 7, 'x', []]) assert.equal(goodCheckpoint(nothing, 3), null);
 }
 console.log('typing shooter: ok');

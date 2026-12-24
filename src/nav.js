@@ -33,6 +33,11 @@
       blurb: 'Words are your attacks, and accuracy lands critical hits.',
       ready: true,
     },
+    {
+      id: 'monsters', href: 'typing-monsters.html', name: 'Monsters',
+      blurb: 'Catch wild monsters, train a team and battle, all by typing.',
+      ready: true,
+    },
   ];
   window.TYPING_GAMES = GAMES.filter((g) => g.ready);
   const root = document.documentElement;

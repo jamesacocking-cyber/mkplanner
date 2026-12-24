@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T20:36:00.103Z",
+ "checkedAt": "2026-12-24T21:10:06.081Z",
  "fx": {
   "perAUD": {
    "BRL": 3.6717,
@@ -1365,7 +1365,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
-     "price": 414.68,
+     "price": 414.78,
      "currency": "AUD",
      "end": "2027-01-02",
      "source": "alexotos",
@@ -1407,7 +1407,7 @@
     {
      "type": "kit",
      "name": "Russ.Works Rin60 R2 Keyboard Kit – Group Buy",
-     "price": 414.68,
+     "price": 414.78,
      "available": true,
      "shop": "Unikeys",
      "region": "CA",

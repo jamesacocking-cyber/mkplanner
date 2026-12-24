@@ -22,9 +22,22 @@
 
     <div class="gm-cards" id="cards"></div>
 
+    <section class="gm-backup" id="backup">
+      <h2 class="section">Back up your progress</h2>
+      <p>The games save as you play, but only in this browser. A backup file keeps your progress safe if you clear your browsing data, and moves it to another browser or device. It holds all the games, plus your typing test scores and key map.</p>
+      <div class="gm-buttons">
+        <button class="btn primary" id="download" type="button">Download a backup</button>
+        <button class="btn" id="choose" type="button">Restore from a backup</button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div class="gm-restore" id="restore" hidden></div>
+      <p id="said" role="status"></p>
+    </section>
+
     <footer>Best times, scores and progress are kept in this browser only.</footer>
   </div>
   <script src="src/theme.js"></script>
   <script type="module" src="src/games.js"></script>
+  <script type="module" src="src/games-backup.js"></script>
 </body>
 </html>
