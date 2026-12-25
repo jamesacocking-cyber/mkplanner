@@ -39,8 +39,7 @@
 /* What nav.js takes out of the page headers is left out from the first paint, and the Sydney
    clock's line is held for it, so nothing moves when the bar and the clock arrive. */
 html.has-sitenav .top h1 { font-size: 0; min-height: 12px; }
-html.has-sitenav .top h1 > :not(.clock), html.has-sitenav :is(.top, .pg-head) .theme-toggle,
-html.has-sitenav aside > header { display: none; }
+html.has-sitenav .top h1 > :not(.clock), html.has-sitenav :is(.top, .pg-head) .theme-toggle { display: none; }
 
 /* Desktop: fixed sidebar down the left; the page sits to its right. */
 @media (min-width: 900px) {
@@ -66,7 +65,4 @@ html.has-sitenav aside > header { display: none; }
   .sitenav li a { padding: 13px 12px; font-size: 16px; }
   .sitenav .sitenav-sub a { padding-block: 11px; font-size: 15px; }
   .sitenav-foot { padding: 12px 2px 2px; margin-top: 8px; }
-  /* things that stick to the top of a page sit under the bar instead */
-  html.has-sitenav .stage { top: calc(var(--nav-h) + 12px); }
-  html.has-sitenav .summary-card { top: calc(var(--nav-h) + 16px); }
 }

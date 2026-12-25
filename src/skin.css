@@ -18,10 +18,7 @@
 }
 :root:not([data-theme="dark"]) a { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 :root:not([data-theme="dark"]) a:not([class]):hover { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 18%, transparent); }
-:root:not([data-theme="dark"]) .tool, :root:not([data-theme="dark"]) .sw, :root:not([data-theme="dark"]) .gb,
-:root:not([data-theme="dark"]) .part, :root:not([data-theme="dark"]) .summary-card, :root:not([data-theme="dark"]) .grp,
 :root:not([data-theme="dark"]) .bench { box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 0 0 1px rgb(0 0 0 / .06); }
-:root:not([data-theme="dark"]) .tool:hover { box-shadow: 0 0 0 2px var(--accent); background: var(--card); }
 :root[data-theme="dark"] {
   --bg: #282828; --panel: #222222; --card: #1c1c1c; --border: transparent; --text: #ededed; --muted: #9a9a9a;
   --field: #2f2f2c; --field-border: #3a3a37; --button: #2f2f2c; --button-hover: #3a3a37;
@@ -39,55 +36,40 @@ a { color: var(--link); text-underline-offset: 2px; }
 .top { margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
 .top h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .top h1 .crumb, .top h1 .clock { font: 500 12px/1 var(--mono); color: var(--muted); letter-spacing: 0; }
-.top h1.brand { align-items: center; }
 
 /* big pixel headings */
 .pagetitle { font: 400 64px/1 var(--pixel); text-transform: uppercase; letter-spacing: .02em; margin: 4px 0 14px; color: var(--text); }
 .pagetitle::after { content: ""; display: block; width: 64px; height: 6px; margin-top: 14px; background: var(--accent); }
-.top + .lede, .lede { font-size: 15px; }
-h2.section, .bench-head h2, .part h2, .summary-card h2, .grp-head h3, .tool h2 {
+h2.section, .bench-head h2 {
   font-family: var(--pixel); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; line-height: 1.05;
 }
-.tool h2 { font-size: 26px; margin: 2px 0 8px; }
 h2.section { font-size: 40px; margin: 48px 0 8px; }
 .bench-head h2 { font-size: 30px; }
-.part h2, .summary-card h2 { font-size: 22px; }
-.grp-head h3 { font-size: 20px; }
-.totals dd.big { font-family: var(--pixel); font-weight: 400; font-size: 40px; color: var(--accent); }
 
 /* mono small-caps labels */
-.badge, .st, .chips li, .weight, .kind, .tag, .update time, .checklist .kind, .group h2, .wbtns button, .seg button,
-.theme-toggle, .btn, .follow-filter, .weightbar .lab, .controls label, .det, .meta, .sw .meta, .bmeta, .lab, kbd,
-.tool .latest, footer {
+.badge, .st, .weight, .update time, .wbtns button, .seg button, .theme-toggle, .btn, .controls label, .det, .lab, kbd, footer {
   font-family: var(--mono);
 }
-.badge, .st, .kind, .tag, .update time, .checklist .kind, .group h2, .weightbar .lab {
+.badge, .st, .update time {
   font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
 }
-.chips li, .weight { font-size: 11px; }
+.weight { font-size: 11px; }
 
 /* tiles: no outline, darker than the page, generous padding */
-.tool, .sw, .gb, .wbc, .part, .summary-card, .slot, .grp, .group, .bench, .empty {
+.slot, .bench, .empty {
   border-color: var(--border) !important; border-radius: var(--radius); box-shadow: none;
 }
 .empty { border: 1px dashed var(--field-border) !important; }
-.tool .art, .sw .pic { border-bottom: 0; background: var(--panel); }
-.tool .body { padding: 20px 22px 22px; }
-.tool:hover, .sw:hover, .gb:hover { border-color: transparent; transform: translateY(-2px); background: color-mix(in srgb, var(--card) 88%, var(--text)); }
-.tool .art svg { color: var(--muted); }
-.tool .latest ul { list-style: square; }
-.tool .latest li::marker { color: var(--accent); }
-.tools, .grid { gap: 18px; }
 
 /* controls: flat dark chips, orange when pressed */
-.theme-toggle, .btn, .wbtns button, .follow-filter, .seg, .controls input[type=search], .controls select, select, input[type=text], input[type=number], input[type=url], input[type=search] {
+.theme-toggle, .btn, .wbtns button, .seg, .controls select, select, input[type=text], input[type=number], input[type=url], input[type=search] {
   border-radius: 8px;
 }
 .theme-toggle, .btn, .wbtns button { background: var(--button); border-color: transparent; font-size: 12px; }
 .seg { border-color: transparent; background: var(--button); }
 .seg button { background: transparent; }
 .seg button + button { border-left-color: var(--field-border); }
-.seg button[aria-pressed=true], .wbtns button[aria-pressed=true], .btn.primary, .follow-filter[aria-pressed=true] {
+.seg button[aria-pressed=true], .wbtns button[aria-pressed=true], .btn.primary {
   background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
 }
 .wbtns button[aria-pressed=true] .n { color: var(--accent-ink); }
@@ -97,28 +79,14 @@ input[type=checkbox], input[type=radio], input[type=range] { accent-color: var(-
 /* "3 hrs left" style amber pills for highlights */
 .badge.new { color: var(--accent-ink); background: var(--amber); }
 .weight.pref { color: var(--accent-ink); background: var(--amber); }
-.rating .stars { color: var(--accent); }
 
 footer { border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); padding-top: 16px; }
 @media (max-width: 560px) {
   h2.section { font-size: 30px; }
-  .tool h2 { font-size: 22px; }
   .pagetitle { font-size: 40px; }
 }
 
-/* selected states in orange */
-.boardopt { border-color: transparent; }
-.boardopt:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.thumbs li.on, .styles button[aria-checked=true] { border-color: var(--accent); }
-.styles button[aria-checked=true] { box-shadow: 0 0 0 1px var(--accent); }
-.palette button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
-.thumbs .n { background: var(--accent); color: var(--accent-ink); }
-.btn.add.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-
 /* New Tactile Switches: price and stock rows per shop */
-.offers th, .offers td { border-top-color: color-mix(in srgb, var(--text) 10%, transparent); }
-.offers th a { color: var(--text); }
-.offers td { font-family: var(--mono); font-size: 12px; }
 .stock { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
 .stock.in { color: var(--accent-ink); background: color-mix(in srgb, #6fcf97 85%, var(--card)); }
 .stock.low { color: var(--accent-ink); background: var(--amber); }
