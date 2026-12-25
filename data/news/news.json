@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T20:42:54.834Z",
+ "updatedAt": "2026-12-25T08:54:33.255Z",
  "sources": {
   "kbdnews": {
    "ok": false,
@@ -9,8 +9,7 @@
    "ok": true
   },
   "alexotos": {
-   "ok": false,
-   "error": "HTTP 202"
+   "ok": true
   },
   "theremingoat": {
    "ok": true
@@ -59,6 +58,16 @@
   }
  },
  "items": [
+  {
+   "added": "2026-12-25T08:54:33.236Z",
+   "url": "https://keebpedia.com/news/trmkcaps-ominous-key-lento",
+   "title": "TRMKCAPS lists Ominous Key Lento at $97",
+   "source": "keebpedia",
+   "at": "2026-12-24T21:16:01.000Z",
+   "summary": "The handmade resin artisan fits MX stems. Shipping brings a single cap to $112 for the US and Singapore, with a 24-hour payment window for winners.",
+   "image": "https://keebpedia.com/news/trmk-ominous-key-lento.png",
+   "section": "Product announcements"
+  },
   {
    "added": "2026-12-24T20:42:54.811Z",
    "url": "https://www.keebtalk.com/t/smilepcb-turns-a-kle-layout-into-a-routed-two-layer-kicad-board-and-qmk-firmware/24901",
