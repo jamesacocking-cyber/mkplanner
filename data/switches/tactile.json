@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25T19:00:29.626Z",
+ "checkedAt": "2026-12-25T21:49:31.927Z",
  "seededOn": "2026-12-16",
  "count": 214,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-25T19:00:29.626Z",
+   "checkedAt": "2026-12-25T21:49:31.927Z",
    "count": 41
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-25T19:00:29.626Z",
+   "checkedAt": "2026-12-25T21:49:31.927Z",
    "count": 13
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-25T19:00:29.626Z",
+   "checkedAt": "2026-12-25T21:49:31.927Z",
    "count": 3
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-25T19:00:29.626Z",
+   "checkedAt": "2026-12-25T21:49:31.927Z",
    "count": 8
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-25T19:00:29.626Z",
+   "checkedAt": "2026-12-25T21:49:31.927Z",
    "count": 49
   },
   "milktooth": {
@@ -76,7 +76,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-25T19:00:29.626Z",
+   "checkedAt": "2026-12-25T21:49:31.927Z",
    "count": 100
   }
  },
@@ -1577,7 +1577,7 @@
     "stem": "Ly",
     "spring": "Stainless steel"
    },
-   "overview": "50g bottom-out, 3.5mm total travel. Ly stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. The Bordeaux features a bright, poppy sound profile. Its pronounced tactile bump delivers satisfying snappy feedback. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "50g bottom-out, 3.5mm total travel. Ly stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. The Bordeaux features a bright, poppy sound profile. Its pronounced tactile bump delivers satisfying snappy feedback. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "8WF32nvsdwU",
@@ -1669,7 +1669,7 @@
     "stem": "Ly",
     "spring": "Stainless steel"
    },
-   "overview": "37g actuation, 45g bottom-out, 3.6mm total travel. Ly stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. With the Cliff tactile switches, we detect a medium tactility as well as a crisp sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "37g actuation, 45g bottom-out, 3.6mm total travel. Ly stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. With the Cliff tactile switches, we detect a medium tactility as well as a crisp sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -2705,7 +2705,7 @@
     "stem": "POM",
     "spring": "Gold-plated"
    },
-   "overview": "43g actuation, 62g bottom-out, 4mm total travel. POM stem, PBT housing, Gold-plated spring, 5-pin. Factory lubed. When typing on these Bamboo Green switches, we detect a clacky sound signature along with a crisp and sparkling tactility. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "43g actuation, 62g bottom-out, 4mm total travel. POM stem, PBT housing, Gold-plated spring, 5-pin. Factory lubed. When typing on these Bamboo Green switches, we detect a clacky sound signature along with a crisp and sparkling tactility. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "FHl0W4sv1As",
@@ -2883,7 +2883,7 @@
     "stem": "Ly",
     "spring": "20mm extended spring"
    },
-   "overview": "47g actuation, 55g bottom-out, 3.6mm total travel. Ly stem, POM housing, 20mm extended spring spring, 5-pin. Factory lubed. Premium tactile switch featuring a unique metal stem insert that enhances the tactile experience by delivering a bright, metallic sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "47g actuation, 55g bottom-out, 3.6mm total travel. Ly stem, POM housing, 20mm extended spring spring, 5-pin. Factory lubed. Premium tactile switch featuring a unique metal stem insert that enhances the tactile experience by delivering a bright, metallic sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "ratok_Aah8Q",
@@ -3254,7 +3254,7 @@
     "stem": "POM",
     "spring": "22mm single-stage Korean spring"
    },
-   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 High-Profile Wireless Mechanical Keyboard - Gray",
    "videos": [
     {
      "id": "SIjIUU_9f0k",
@@ -3352,7 +3352,7 @@
     "stem": "POM",
     "spring": "22mm single-stage Korean spring"
    },
-   "overview": "48g actuation, 55g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Ice Lotus features a large, satisfying tactile bump. The full-nylon housings offer a fuller clacky sound signature that is neither overly bright or muffled. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "48g actuation, 55g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Ice Lotus features a large, satisfying tactile bump. The full-nylon housings offer a fuller clacky sound signature that is neither overly bright or muffled. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "ybhosX67xRc",
@@ -3726,7 +3726,7 @@
     "stem": "POM",
     "spring": "18mm single-stage Korean spring"
    },
-   "overview": "50g actuation, 55g bottom-out, 3.2mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Sandstorm features a moderate tactile bump with no pre-travel and medium actuation weight. We find a bright and clacky sound signature when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "50g actuation, 55g bottom-out, 3.2mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Sandstorm features a moderate tactile bump with no pre-travel and medium actuation weight. We find a bright and clacky sound signature when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "_jlDDbi4gVA",
@@ -3775,7 +3775,7 @@
     "stem": "Modified POM",
     "spring": "20mm KOS single-stage"
    },
-   "overview": "48g actuation, 52g bottom-out, 2.9mm total travel. Modified POM stem, Nylon housing, 20mm KOS single-stage spring, 5-pin. Factory lubed. The Saru V2 is a full tactile, so its big bump starts the instant you press down and carries through most of the keystroke with almost no linear travel on either side. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "48g actuation, 52g bottom-out, 2.9mm total travel. Modified POM stem, Nylon housing, 20mm KOS single-stage spring, 5-pin. Factory lubed. The Saru V2 is a full tactile, so its big bump starts the instant you press down and carries through most of the keystroke with almost no linear travel on either side. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "gdXZsV5HfPc",
@@ -4255,7 +4255,7 @@
     "stem": "Ly",
     "spring": "Single-stage stainless steel"
    },
-   "overview": "40g actuation, 55g bottom-out, 3.4mm total travel. Ly stem, POM housing, Single-stage stainless steel spring, 5-pin. Factory lubed. A light tactile switch featuring a clacky, mahjong-inspired sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "40g actuation, 55g bottom-out, 3.4mm total travel. Ly stem, POM housing, Single-stage stainless steel spring, 5-pin. Factory lubed. A light tactile switch featuring a clacky, mahjong-inspired sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -4516,7 +4516,7 @@
     "stem": "POM",
     "spring": "18mm spring"
    },
-   "overview": "38g actuation, 53g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm spring spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "38g actuation, 53g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm spring spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -4558,7 +4558,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 High-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -4692,7 +4692,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "55g actuation, 3.6mm total travel. POM stem, POM housing, Stainless steel spring, 5-pin. Factory lubed. A smooth, all-POM construction delivers a gentle tactile experience that remains subtle yet satisfying. We find a restrained, refined sound signature when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "55g actuation, 3.6mm total travel. POM stem, POM housing, Stainless steel spring, 5-pin. Factory lubed. A smooth, all-POM construction delivers a gentle tactile experience that remains subtle yet satisfying. We find a restrained, refined sound signature when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -4735,7 +4735,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "48g actuation, 53g bottom-out, 3mm total travel. POM stem, POM top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. A tactile switch with a pronounced tactile bump and clacky sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "48g actuation, 53g bottom-out, 3mm total travel. POM stem, POM top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. A tactile switch with a pronounced tactile bump and clacky sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -4910,7 +4910,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "57g bottom-out, 4mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. These Meteor Orange switches are exquisitively gentle. We love their soft and seductive tactility and their neutral sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "57g bottom-out, 4mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. These Meteor Orange switches are exquisitively gentle. We love their soft and seductive tactility and their neutral sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [
     {
      "id": "PvwpN7nOyZw",
@@ -5056,7 +5056,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 High-Profile Wireless Mechanical Keyboard - Pink",
+   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Kick75 Low-Profile Wireless Mechanical Keyboard - Tape Gray",
    "videos": [
     {
      "id": "2G7Zby7Tysg",
@@ -5335,7 +5335,7 @@
     "stem": "POM",
     "spring": "19mm single-stage spring"
    },
-   "overview": "37g actuation, 3.8mm total travel. POM stem, Nylon housing, 19mm single-stage spring spring, 5-pin. Factory lubed. When using the Wingtree Gardenside, we find a subtle grainy texture and light-medium bump. In terms of sound, we find a delicate clack that is not overwhelming. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
+   "overview": "37g actuation, 3.8mm total travel. POM stem, Nylon housing, 19mm single-stage spring spring, 5-pin. Factory lubed. When using the Wingtree Gardenside, we find a subtle grainy texture and light-medium bump. In terms of sound, we find a delicate clack that is not overwhelming. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6722,14 +6722,19 @@
    },
    "writeup": null,
    "stock": {
-    "level": "in",
-    "qty": null
+    "level": "low",
+    "qty": 32
    },
    "stockLog": [
     {
      "at": "2026-12-18T09",
      "level": "in",
      "qty": null
+    },
+    {
+     "at": "2026-12-25T21",
+     "level": "low",
+     "qty": 32
     }
    ],
    "firstSeen": "2026-12-16"
