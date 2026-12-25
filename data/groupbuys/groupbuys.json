@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25T03:24:16.024Z",
+ "checkedAt": "2026-12-25T21:12:51.925Z",
  "fx": {
   "perAUD": {
    "BRL": 3.6717,
@@ -1365,7 +1365,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
-     "price": 414.72,
+     "price": 414.43,
      "currency": "AUD",
      "end": "2027-01-02",
      "source": "alexotos",
@@ -1407,7 +1407,7 @@
     {
      "type": "kit",
      "name": "Russ.Works Rin60 R2 Keyboard Kit – Group Buy",
-     "price": 414.72,
+     "price": 414.43,
      "available": true,
      "shop": "Unikeys",
      "region": "CA",
@@ -8721,11 +8721,11 @@
    "layout": "TKL",
    "kind": "GB",
    "status": "live",
-   "start": "2026-07-15",
-   "end": "2026-08-15",
+   "start": null,
+   "end": null,
    "kits": [],
    "vendors": [],
-   "eta": "date: Q4, 2026",
+   "eta": null,
    "designer": null,
    "image": "https://cdn.shopify.com/s/files/1/1473/3902/files/3_49b7cbb4-190b-4767-a1e6-c0fdd3e69067.jpg?v=1784023580",
    "postedAt": "2026-07-08",
@@ -8737,7 +8737,7 @@
      "url": "https://kbdfans.com/products/tofu-tkl-r2",
      "price": 59,
      "currency": "USD",
-     "end": "2026-08-15",
+     "end": null,
      "available": true,
      "read": "feed",
      "source": "shop:kbdfans"
