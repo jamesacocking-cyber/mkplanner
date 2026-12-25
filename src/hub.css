@@ -1,4 +1,4 @@
-/* Hub and switch tracker pages. Colours match src/style.css (the 3D viewer). */
+/* What every page but the 3D viewer shares (its colours are in src/style.css). src/skin.css gives it the look. */
 :root {
   --bg: #ececee; --panel: #f6f6f7; --card: #ffffff; --border: #dcdce0; --text: #1d1d20; --muted: #6c6c74;
   --field: #ffffff; --field-border: #c8c8ce; --button: #ffffff; --button-hover: #ececef;
@@ -26,75 +26,33 @@ button, input, select { font: inherit; color: inherit; }
   border-radius: 6px; cursor: pointer; white-space: nowrap;
 }
 .theme-toggle:hover, .btn:hover { background: var(--button-hover); }
-.lede { color: var(--muted); margin: -8px 0 24px; max-width: 640px; }
 
-/* hub */
-.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.tool {
-  display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  overflow: hidden; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s;
-}
-.tool:hover { border-color: var(--muted); transform: translateY(-1px); }
-.tool .art { height: 150px; background: var(--panel); border-bottom: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; }
-.tool .art svg { width: 78%; height: auto; }
-.tool .body { padding: 14px 16px 16px; }
-.tool h2 { font-size: 17px; margin: 0 0 4px; }
-.tool p { margin: 0; color: var(--muted); font-size: 14px; }
-.tool .latest { margin-top: 10px; font-size: 13px; color: var(--text); }
-.tool .latest li { margin: 2px 0; }
-.tool .latest ul { margin: 4px 0 0; padding-left: 18px; }
-
-/* switch tracker */
-.summary { color: var(--muted); font-size: 14px; margin: -8px 0 16px; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 18px; }
-.controls input[type=search], .controls select {
+.controls select {
   padding: 6px 8px; font-size: 14px; background: var(--field); border: 1px solid var(--field-border); border-radius: 6px;
 }
-.controls input[type=search] { flex: 1 1 220px; min-width: 0; }
 .seg { display: inline-flex; border: 1px solid var(--field-border); border-radius: 6px; overflow: hidden; }
 .seg button { border: 0; background: var(--button); padding: 6px 10px; font-size: 13px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--field-border); }
 .seg button[aria-pressed=true] { background: var(--text); color: var(--bg); }
 .controls label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-.sw { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-.sw.gone { opacity: .6; }
-.sw .pic { aspect-ratio: 4 / 3; background: var(--panel); border-bottom: 1px solid var(--border); display: grid; place-items: center; }
-.sw .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sw .pic span { color: var(--muted); font-size: 13px; }
-.sw .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.sw h2 { font-size: 16px; margin: 0; line-height: 1.3; }
-.sw .meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; }
 .badge { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; }
 .badge.new { color: var(--new); background: var(--new-bg); }
 .badge.out, .badge.gone { color: var(--gone); background: var(--chip); }
-.sw .overview { margin: 0; font-size: 14px; }
-.chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.chips li { font-size: 12px; background: var(--chip); border-radius: 4px; padding: 2px 6px; }
-.chips b { font-weight: 600; color: var(--muted); }
-.sw .go { margin-top: auto; font-size: 14px; font-weight: 600; }
 .empty { background: var(--card); border: 1px dashed var(--field-border); border-radius: 12px; padding: 24px; color: var(--muted); }
 .empty code { background: var(--chip); padding: 1px 4px; border-radius: 3px; }
 footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
 /* A page waits with its lists and forms until its script has filled them, then shows them in
    place at once instead of shuffling down the screen. The script takes `filling` off; if it
    can't, they show anyway after 4 seconds. */
-.filling > :not(.top, .pagetitle, .summary, .pg-head) { visibility: hidden; animation: filled 0s 4s forwards; }
+.filling > :not(.top, .pagetitle, .pg-head) { visibility: hidden; animation: filled 0s 4s forwards; }
 @keyframes filled { to { visibility: visible; } }
 @media (max-width: 560px) {
   .wrap { padding: 16px 12px 40px; }
   .top h1 { font-size: 19px; }
-  .grid, .tools { grid-template-columns: 1fr; }
 }
-.sw a.pic { text-decoration: none; }
-
-/* the chomping mascot beside the hub title (20% of its old 240px banner size) */
-.top h1.brand { display: flex; align-items: center; gap: 8px; }
-.top h1 .mascot { width: 48px; height: auto; }
 
 /* bottom-out weight tiers (Milktooth wording) */
-.weightbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -6px 0 18px; }
-.weightbar .lab { font-size: 13px; color: var(--muted); }
 .wbtns { display: flex; flex-wrap: wrap; gap: 6px; }
 .wbtns button {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer;
@@ -103,30 +61,14 @@ footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
 .wbtns button .n { font-size: 11px; color: var(--muted); }
 .wbtns button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .wbtns button[aria-pressed=true] .n { color: inherit; opacity: .7; }
-.weights { display: flex; flex-wrap: wrap; gap: 4px; margin-top: -2px; }
 .weight { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); }
 .weight.pref { background: var(--pref-bg); color: var(--pref); }
 :root { --pref: #8a4b00; --pref-bg: #fdecd2; --star: #e0a100; }
 :root[data-theme="dark"] { --pref: #ffc979; --pref-bg: #3a2a14; --star: #ffcf4d; }
-.rating { color: inherit; text-decoration: none; }
-.rating .stars { color: var(--star); letter-spacing: 1px; }
-.media { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; }
-.media a { text-decoration: none; }
-.media a:hover { text-decoration: underline; }
-.media a.search { color: var(--muted); }
 
-/* price and stock at each shop, on a switch card */
+/* price and stock at each shop */
 :root { --in: #1f7a4d; --in-bg: #e2f4ea; --low: #8a4b00; --low-bg: #fdecd2; --pre: #2b5fb4; --pre-bg: #e3ecfa; }
 :root[data-theme="dark"] { --in: #7fdcaa; --in-bg: #173527; --low: #ffc979; --low-bg: #3a2a14; --pre: #9cc0ff; --pre-bg: #1c2a44; }
-.offers { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: auto; }
-.offers th, .offers td { padding: 5px 0; border-top: 1px solid var(--border); text-align: left; vertical-align: middle; font-weight: normal; }
-.offers th { padding-right: 8px; }
-.offers th a { font-weight: 600; text-decoration: none; }
-.offers th a:hover { text-decoration: underline; }
-.offers td small { color: var(--muted); }
-.offers td.stk { text-align: right; white-space: nowrap; }
-.offers tr.gone { opacity: .55; }
-.offers .muted { color: var(--muted); }
 .stock { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--chip); color: var(--muted); }
 .stock.in { background: var(--in-bg); color: var(--in); }
 .stock.low { background: var(--low-bg); color: var(--low); }
@@ -163,7 +105,7 @@ kbd { font: 12px/1 ui-monospace, Menlo, monospace; padding: 2px 5px; border: 1px
 .acts { display: flex; gap: 4px; flex-shrink: 0; }
 .hint { font-size: 13px; color: var(--muted); margin: 10px 0 0; min-height: 1.2em; transition: color .2s; }
 .hint.warn { color: var(--gone); }
-/* a card's videos: Compare toggle plus a YouTube link */
+/* a switch's videos: Compare toggle plus a YouTube link */
 .vpair { display: inline-flex; align-items: stretch; }
 .vbtn { font: inherit; font-size: 12px; cursor: pointer; padding: 3px 8px; color: var(--text); background: var(--chip); border: 1px solid transparent; border-radius: 999px 0 0 999px; }
 .vbtn.sound { font-weight: 600; }

@@ -8,19 +8,21 @@
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
   <link rel="stylesheet" href="src/skin.css">
-  <link rel="stylesheet" href="src/typing.css">
   <link rel="stylesheet" href="src/nav.css">
+  <link rel="stylesheet" href="src/page.css">
+  <link rel="stylesheet" href="src/typing.css">
   <script src="src/nav.js"></script>
 </head>
 <body>
   <div class="wrap filling">
-    <div class="top">
-      <h1><a href="index.html">mkplanner</a> <span class="crumb">/ Typing test</span></h1>
+    <header class="pg-head">
+      <h1>Typing test</h1>
+      <p class="pg-stats" id="summary"></p>
+      <p class="pg-when"><span class="clock"></span></p>
       <button id="theme" class="theme-toggle" type="button"></button>
-    </div>
-    <p class="pagetitle" aria-hidden="true">Typing test</p>
+    </header>
 
-    <div class="controls ty-setup" id="setup">
+    <div class="pg-bar ty-setup" id="setup">
       <div class="seg" id="modes" role="group" aria-label="Kind of test">
         <button type="button" data-mode="time">Time</button>
         <button type="button" data-mode="words">Words</button>
@@ -29,80 +31,103 @@
         <button type="button" data-mode="flawless">No mistakes</button>
       </div>
       <div class="seg" id="sizes" role="group" aria-label="Length"></div>
-      <label id="targetLabel">Target speed <select id="target"></select></label>
-      <label class="ty-board">Keyboard <select id="board"></select></label>
-      <div class="ty-options" id="wordOptions">
-        <label>Word list <select id="list"></select></label>
-        <label class="ty-check"><input type="checkbox" id="punct"> Punctuation</label>
-        <label class="ty-check"><input type="checkbox" id="nums"> Numbers</label>
+      <div class="pg-menu" id="wordMenu">
+        <button type="button" class="pg-chip line ty-pick" id="wordButton" aria-expanded="false" aria-controls="wordChoices"></button>
+        <div class="pg-pop" id="wordChoices" role="group" aria-label="Words to type"></div>
       </div>
+      <select class="pg-chip line ty-pick" id="target" aria-label="Target speed"></select>
+      <select class="pg-chip line ty-pick" id="board" aria-label="Keyboard"></select>
     </div>
 
-    <section class="ty-card" id="card" aria-label="Typing test">
-      <div id="run">
-        <p class="ty-about" id="about"></p>
-        <div class="ty-letters" id="letters" hidden></div>
-        <div class="ty-live" aria-hidden="true"><span id="clock"></span><span id="speed"></span></div>
-        <div class="ty-type">
-          <p class="sr" id="prompt"></p>
-          <div class="ty-window" aria-hidden="true"><div class="ty-words" id="words"></div></div>
-          <input id="typed" type="text" aria-label="Type the words shown" aria-describedby="prompt" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-gramm="false" data-1p-ignore data-lpignore="true">
-          <div class="ty-start" id="startHint" aria-hidden="true"></div>
-        </div>
-        <div class="ty-foot">
-          <button class="btn" id="restart" type="button">New words</button>
-          <span class="ty-source" id="source"></span>
-          <span class="ty-keys"><kbd>Esc</kbd> or <kbd>Tab</kbd> <kbd>Enter</kbd> to start over</span>
-        </div>
-      </div>
-      <div id="result" tabindex="-1" hidden></div>
-    </section>
-    <p class="sr" id="say" role="status"></p>
-
-    <section id="scores">
-      <h2 class="section">Your scores</h2>
-      <p class="ty-empty" id="noScores">Finish a test and your speed, accuracy and personal bests show up here.</p>
-      <div id="scoreBody" hidden>
-        <div class="controls" id="filters">
-          <label>Test <select id="fTest"></select></label>
-          <label>Keyboard <select id="fBoard"></select></label>
-          <label>Period <select id="fSince">
-            <option value="0">All time</option>
-            <option value="30">Last 30 days</option>
-            <option value="7">Last 7 days</option>
-          </select></label>
-        </div>
-        <div class="ty-tiles" id="tiles"></div>
-        <div class="ty-charts" id="trends"></div>
-        <div class="ty-tables" id="tables"></div>
-        <div class="ty-foot">
-          <button class="btn" id="csv" type="button">Download as a spreadsheet</button>
-          <button class="btn" id="wipe" type="button">Delete all scores</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="keys">
-      <h2 class="section">Your keys</h2>
-      <p class="ty-empty" id="noKeys">After a few tests this shows which keys slow you down and which ones you miss.</p>
-      <div id="keyBody" hidden>
-        <div class="controls">
-          <div class="seg" id="measure" role="group" aria-label="What the colours show">
-            <button type="button" data-measure="wpm">Speed</button>
-            <button type="button" data-measure="acc">Accuracy</button>
+    <main>
+      <section class="ty-card" id="card" aria-label="Typing test">
+        <div id="run">
+          <p class="ty-about" id="about"></p>
+          <div class="ty-letters" id="letters" hidden></div>
+          <div class="ty-live" aria-hidden="true"><span id="clock"></span><span id="speed"></span></div>
+          <div class="ty-type">
+            <p class="sr" id="prompt"></p>
+            <div class="ty-window" aria-hidden="true"><div class="ty-words" id="words"></div></div>
+            <input id="typed" type="text" aria-label="Type the words shown" aria-describedby="prompt" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-gramm="false" data-1p-ignore data-lpignore="true">
+            <div class="ty-start" id="startHint" aria-hidden="true"></div>
           </div>
-          <span class="ty-scale" id="scale"></span>
-          <button class="btn" id="drill" type="button">Practise weak letters</button>
+          <div class="ty-acts">
+            <button class="pg-chip" id="restart" type="button">New words</button>
+            <span class="ty-source" id="source"></span>
+            <span class="ty-hint"><kbd>Esc</kbd> or <kbd>Tab</kbd> <kbd>Enter</kbd> to start over</span>
+          </div>
         </div>
-        <div class="ty-board-map" id="map"></div>
-        <p class="ty-weak" id="weak"></p>
-        <details class="ty-details"><summary>Every key as a table</summary><div id="keyTable"></div></details>
-      </div>
-    </section>
+        <div class="ty-result" id="result" tabindex="-1" hidden></div>
+      </section>
+      <p class="sr" id="say" role="status"></p>
 
-    <footer>
-      Speed is words per minute, counting five characters as a word and only words typed correctly. Raw speed counts the wrong words too, but not letters you deleted. Accuracy is the share of key presses that were right, even if you fixed the wrong ones. Consistency is how even your pace was, out of 100.
-      Scores are kept in this browser only. Longer words come from <a href="data/typing/SCOWL-LICENSE.txt">SCOWL</a>; the passages are from books out of copyright.
+      <section class="ty-scores" id="scores" aria-label="Your scores">
+        <div class="pg-bar">
+          <div class="seg" id="tabs" role="tablist" aria-label="Your scores">
+            <button type="button" role="tab" id="tab-progress" aria-controls="progress">Progress</button>
+            <button type="button" role="tab" id="tab-keys" aria-controls="keys">Your keys</button>
+            <button type="button" role="tab" id="tab-keyboards" aria-controls="keyboards">Keyboards</button>
+            <button type="button" role="tab" id="tab-recent" aria-controls="recent">Recent</button>
+          </div>
+          <div class="ty-tools" id="filters" role="group" aria-label="Which scores" hidden>
+            <select class="pg-chip line ty-pick" id="fTest" aria-label="Test"></select>
+            <select class="pg-chip line ty-pick" id="fBoard" aria-label="Keyboard"></select>
+            <select class="pg-chip line ty-pick" id="fSince" aria-label="Period">
+              <option value="0">All time</option>
+              <option value="30">Last 30 days</option>
+              <option value="7">Last 7 days</option>
+            </select>
+          </div>
+          <div class="ty-tools" id="keyTools" hidden>
+            <div class="seg" id="measure" role="group" aria-label="What the colours show">
+              <button type="button" data-measure="wpm">Speed</button>
+              <button type="button" data-measure="acc">Accuracy</button>
+            </div>
+            <span class="ty-scale" id="scale"></span>
+          </div>
+        </div>
+
+        <section role="tabpanel" id="progress" aria-labelledby="tab-progress" hidden>
+          <div class="ty-tiles" id="tiles"></div>
+          <div class="ty-charts" id="trends"></div>
+          <div id="bests"></div>
+        </section>
+
+        <section role="tabpanel" id="keys" aria-labelledby="tab-keys" hidden>
+          <p class="ty-empty" id="noKeys">After a few tests this shows which keys slow you down and which ones you miss.</p>
+          <div id="keyBody" hidden>
+            <div class="ty-split">
+              <div class="ty-map" id="map"></div>
+              <div class="ty-weak">
+                <div class="ty-worst" id="weak"></div>
+                <button class="pg-chip big dark" id="drill" type="button">Practise weak letters</button>
+                <p class="pg-sub" id="drawn"></p>
+              </div>
+            </div>
+            <details class="pg-more ty-details"><summary>Every key as a table</summary><div id="keyTable"></div></details>
+          </div>
+        </section>
+
+        <section role="tabpanel" id="keyboards" aria-labelledby="tab-keyboards" hidden></section>
+
+        <section role="tabpanel" id="recent" aria-labelledby="tab-recent" hidden>
+          <div id="history"></div>
+          <div class="ty-acts" id="keep">
+            <button class="pg-chip" id="more" type="button">Show more</button>
+            <button class="pg-chip" id="csv" type="button">Download as a spreadsheet</button>
+            <button class="pg-chip" id="wipe" type="button">Delete all scores</button>
+            <span class="pg-note">Kept in this browser only. The <a href="games.html#backup">games’ backup</a> has them too.</span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="pg-about">
+      <details>
+        <summary>How the scores work</summary>
+        <p>Speed is words per minute, counting five characters as a word and only words typed correctly. Raw speed counts the wrong words too, but not letters you deleted. Accuracy is the share of key presses that were right, even if you fixed the wrong ones. Consistency is how even your pace was, out of 100.</p>
+        <p>Scores are kept in this browser only. Longer words come from <a href="data/typing/SCOWL-LICENSE.txt">SCOWL</a>; the passages are from books out of copyright.</p>
+      </details>
     </footer>
   </div>
   <div class="ty-tip" id="tip" hidden></div>

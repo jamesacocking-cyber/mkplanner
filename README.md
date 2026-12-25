@@ -107,11 +107,12 @@ ES modules need a web server: from the repo folder run e.g. `python3 -m http.ser
 
 ## Page layout
 
-The list and builder pages share one layout, in `src/page.css` and `src/page.js` (the 3D viewer has its own of the same kind, and the home page and the games theirs):
+The list and builder pages and the typing test share one layout, in `src/page.css` and `src/page.js` (the 3D viewer has its own of the same kind, and the home page and the games theirs):
 
 - A title row (`.pg-head`) with the counts and when the data was last checked, then search, filters and views on one line (`.pg-bar`). Phones keep the filters behind a **Filter** button that says how many are on.
 - Lists are compact rows (`.pg-row`) whose name is the button, and the whole row is its click area. The arrow keys move through them.
 - From 1,280 px wide the chosen row's details have a column beside the list. Below that `panel()` shows the same details in a `<dialog>`: a sheet from the bottom on phones (up to 899 px, like the menu), which the back button, a tap outside or pulling it down closes.
+- Pages with several parts to them split into tabs (`tabs()`): the EC builder, wallpapers and the typing test.
 - The method and sources are folded at the foot of the page (`.pg-about`).
 
 A page loads `page.css` after `skin.css` and `nav.css`, then its own stylesheet.
@@ -286,9 +287,11 @@ The picture fills the window, with its screen size, file type, Download and Fix 
 - **Letters**: starts with six letters and adds one whenever every letter so far reaches the target speed at 90% accuracy. Most words contain the weakest letter; while there are few letters, made-up words fill in. Figures from every other test count too, so letters you already know join at once.
 - **No mistakes**: goes on until the first wrong key; the score is how many keys came before it.
 
+**The page** (in the shared [page layout](#page-layout)) has the test's settings on one line, then the test, then the scores in four tabs: Progress, Your keys, Keyboards and Recent. What goes with the open tab sits beside the tabs: which scores to show, or how to colour the keys. The page remembers the tab, and a link such as `typing.html#keys` opens one.
+
 **Scoring.** *Speed* is the characters in correctly typed words, with their spaces, divided by five, per minute. *Raw* counts everything left standing. *Accuracy* is right key presses out of all of them, corrected or not. *Consistency* maps how much the speed varies from second to second onto 0 to 100. A run isn't kept when its words had been seen before, when typing stopped for more than 10 seconds, or when more than half the keys were wrong.
 
-**Scores and keys.** Each score carries the keyboard picked at the top, so speeds on the Pangea, Neo65 and Constellation can be compared. The key map draws that board from `data/boards` and colours each key by its recent speed (about its last 30 timed presses) or accuracy (about its last 50). Everything is in this browser's localStorage: `mkplanner-typing` (settings), `mkplanner-typing-results` (the last 3,000 scores) and `mkplanner-typing-keys`.
+**Scores and keys.** Each score carries the keyboard picked above the test, so speeds on the Pangea, Neo65 and Constellation can be compared. The key map draws that board from `data/boards` and colours each key by its recent speed (about its last 30 timed presses) or accuracy (about its last 50). Everything is in this browser's localStorage: `mkplanner-typing` (settings), `mkplanner-typing-results` (the last 3,000 scores) and `mkplanner-typing-keys`.
 
 **Words.** `data/typing/words.js` has two hand-made lists, a wider one from [SCOWL](http://wordlist.aspell.net/) (licence in `data/typing/SCOWL-LICENSE.txt`) and one of keyboard terms, all in Australian spelling. `data/typing/quotes.js` has passages from Austen, Carroll, Melville, Milton and Shakespeare, cut from Project Gutenberg texts.
 
@@ -296,7 +299,7 @@ The picture fills the window, with its screen size, file type, Download and Fix 
 
 ## Typing racer
 
-`typing-racer.html` is the first of the typing games. The games are listed once, in `GAMES` in `src/nav.js`: one with `ready: true` gets a link under "Typing games" in the site menu and a card on `games.html` (`src/games.js`), with its picture from `src/img/games/<id>.png`.
+`typing-racer.html` is the first of the typing games. The games are listed once, in `GAMES` in `src/nav.js`: one with `ready: true` gets a link under "Typing games" in the site menu and a card on `games.html` (`src/games.js`), with its picture from `src/img/games/<id>.png`. The card also says how far you've got, from what the game has saved: that line is the `about` of its entry in `PARTS` in `src/games-backup-lib.js`. Every game has a *Full screen* button (`src/fullscreen.js`), which stays hidden in a browser that can't do it.
 
 - **Driving.** One right key is one key's length of road. The first slip in a word skids the car, and the next three right keys only steady it. Thirty clean keys in a row fire the nitro, worth three more. Going back to fix a slip is optional, and letters typed again don't pay twice.
 - **Tracks.** Sunset Coast (200 keys, common words), Neon City (260, keyboard talk), Keycap Canyon (300, capitals and punctuation) and Snow Pass (360, harder words). The words change every race; the road doesn't.
