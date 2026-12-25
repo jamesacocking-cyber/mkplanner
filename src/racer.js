@@ -2,6 +2,7 @@
 // The rules are in racer-lib.js and the picture in racer-scene.js; everything is kept in this
 // browser's localStorage.
 import { LISTS } from '../data/typing/words.js';
+import { fullScreen } from './fullscreen.js';
 import { recordKeys, wordStream } from './typing-lib.js';
 import {
   NITRO_EVERY, TRACKS, back, distAt, ghostOf, keepGhost, lapTime, newRace, ordinal, paceTimes, placeOf, press, summary, topUp,
@@ -116,6 +117,12 @@ $('sound').addEventListener('click', () => {
   saveSettings();
   drawSetup();
   focusRace();
+});
+// Esc leaves the full screen, so that pauses a race; on the way in, Enter starts or carries on
+fullScreen($('full'), $('game'), (on) => {
+  if (!on) away();
+  if (state === 'ready') drawStart(trackNow());
+  if (!$('panel').hidden) $('panel').focus({ preventScroll: true });
 });
 
 // ---------------------------------------------------------------- the race
@@ -446,7 +453,7 @@ function drawStart(track) {
   const row = el('div', 'rc-buttons');
   row.append(button('Start race', start, 'btn primary'));
   showPanel(el('h2', '', track.name), el('p', '', `${track.about}. Every right key drives the car. Slip up and you skid; ${NITRO_EVERY} clean keys in a row fire the nitro.`),
-    ...(rivals.length ? [orderList([...rivals].sort((a, b) => a.ms - b.ms))] : []), row, hints([['Enter', 'start'], ['Esc', 'start over']]));
+    ...(rivals.length ? [orderList([...rivals].sort((a, b) => a.ms - b.ms))] : []), row, hints([['Enter', 'start'], ['Esc', document.fullscreenElement ? 'leave full screen' : 'start over']]));
 }
 
 function finish() {

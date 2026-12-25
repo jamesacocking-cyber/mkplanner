@@ -87,6 +87,31 @@
 .rpg-rules li { margin: 6px 0; }
 .rpg-rules li::marker { color: var(--accent); }
 
+/* full screen: the picture as big as fits, with its window filling what's below. A long list covers the picture's foot */
+.rpg:fullscreen { --below: 228px; --game-width: min(100vw, max(520px, (100vh - var(--below)) * 2)); width: 100vw; max-width: none; height: 100vh; margin: 0; overflow: auto; background: var(--ink);
+  display: grid; grid-template: auto 1fr / var(--game-width); justify-content: center; }
+.rpg:fullscreen .rpg-stage { border-radius: 0; }
+.rpg:fullscreen .rpg-panel { position: relative; border-radius: 0; }
+@media (pointer: coarse) {
+  .rpg:fullscreen { grid-template-rows: auto auto; align-content: safe center; }
+  .rpg.fight:fullscreen { align-content: start; } /* clear of the keyboard */
+}
+@media (pointer: coarse) and (min-width: 701px) and (max-height: 480px) { /* a phone on its side: the window goes beside the picture */
+  .rpg:fullscreen { grid-template: auto / minmax(0, 1fr) 380px; align-items: start; }
+  .rpg:fullscreen .rpg-panel { min-height: 0; padding: 14px 16px; }
+  .rpg:fullscreen .rpg-map { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .rpg:fullscreen .rpg-rows > .rpg-row { grid-template-columns: 82px minmax(0, 1fr) auto; }
+  .rpg:fullscreen .rpg-row { gap: 8px; padding: 4px 5px; }
+  .rpg:fullscreen .rpg-row .name { font-size: 13px; }
+  .rpg:fullscreen .rpg-row .about { font-size: 11px; }
+  .rpg:fullscreen .rpg-row .about .long { display: none; }
+  .rpg:fullscreen .rpg-text { font-size: 16px; }
+}
+@media (min-width: 1800px) and (min-height: 960px) {
+  .rpg:fullscreen { --below: 342px; }
+  .rpg:fullscreen :is(.rpg-panel, .rpg-plate, .wc-order) { zoom: 1.5; }
+}
+
 @media (max-width: 899px) { .rpg { scroll-margin: 70px 0 12px; } } /* clear of the site's bar */
 @media (max-width: 700px) {
   .rpg { margin: 0 -8px; max-width: none; scroll-margin: 66px; }
@@ -122,6 +147,8 @@
   .rpg-plate .extra, .rpg-plate.hero .row, .rpg-plate.foe .row span { display: none; }
   .rpg-fighting .sitenav { position: static; }
   .rpg-fighting .rpg { scroll-margin: 0; }
+  .rpg:fullscreen { --game-width: 100vw; --map: 129vw; }
+  .rpg:not(.intro, .fight):fullscreen .rpg-stage { aspect-ratio: auto; height: min(var(--map), 100vh - 240px); } /* more of the map */
 }
 @media (prefers-reduced-motion: reduce) {
   .rpg-pop { animation-name: rpg-still; }

@@ -54,6 +54,7 @@
 
 @media (max-width: 700px) {
   .rpg:not(.intro, .fight) .rpg-stage { aspect-ratio: 176 / 138; } /* room for the team underneath */
+  .rpg:fullscreen { --map: 113vw; }
   .rpg-row .about .long { display: none; }
   .rpg-status { min-width: 0; display: block; }
   .wc-line { grid-template-columns: 10px 1fr auto 90px; }
@@ -69,3 +70,4 @@
   .wc-order i::before { width: 4px; height: 6px; }
   .wc-dex { grid-template-columns: 1fr 1fr; }
 }
+@media (pointer: coarse) and (min-width: 701px) and (max-height: 480px) { .rpg:fullscreen .wc-order { top: auto; bottom: 5px; } } /* the plates fill the top */

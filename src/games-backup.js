@@ -1,6 +1,7 @@
 // Backing up and restoring the games' progress, at the bottom of games.html. The file itself is dealt
 // with in games-backup-lib.js.
 import { makeBackup, partsOf, putSaves, readBackup, readSaves } from './games-backup-lib.js';
+import { showProgress } from './games.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, ...inside) => {
@@ -76,7 +77,8 @@ function restore(saves, parts) {
     return;
   }
   close();
+  showProgress();
   say(`Restored: ${parts.map((p) => p.name).join(', ')}.`, button('Undo', () => {
-    try { undo(); say('Undone. Your progress is back as it was.'); } catch { say('This browser wouldn’t undo it.'); }
+    try { undo(); showProgress(); say('Undone. Your progress is back as it was.'); } catch { say('This browser wouldn’t undo it.'); }
   }));
 }

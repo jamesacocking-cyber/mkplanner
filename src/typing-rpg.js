@@ -2,6 +2,7 @@
 // fighting. Rules are in typing-rpg-lib.js, the world in typing-rpg-world.js, the drawing in
 // typing-rpg-art.js. The game is kept in this browser's localStorage.
 import { WIDE } from '../data/typing/words.js';
+import { fullScreen } from './fullscreen.js';
 import { recordKeys } from './typing-lib.js';
 import {
   BOOSTS, COFFEE_MOST, COFFEE_PRICE, GEAR, GEAR_TIERS, MOVES, ROWS, WEAPONS, blockResult, blockTime, findPath, gainXp, gearPrice, heroStats, letGo,
@@ -972,6 +973,7 @@ const canStand = (g) => { const c = tileAt(MAPS[g.map], g.x, g.y); return Boolea
 let soundOn = load(STORE.sound, true) !== false;
 function drawSound() { setSound(soundOn); $('sound').textContent = soundOn ? 'Sound: on' : 'Sound: off'; $('sound').setAttribute('aria-pressed', String(soundOn)); }
 $('sound').addEventListener('click', () => { soundOn = !soundOn; store(STORE.sound, soundOn); drawSound(); if (soundOn) sounds.coin(); focusGame(); });
+fullScreen($('full'), game, () => { started = true; size(); focusGame(!touch.matches); });
 
 drawSound();
 G = loadGame();

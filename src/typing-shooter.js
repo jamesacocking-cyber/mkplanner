@@ -1,6 +1,7 @@
 // Typing shooter page (typing-shooter.html): menus, keys, sound and saved scores around the game in
 // src/shooter/. Everything is kept in this browser's localStorage.
 import { LISTS } from '../data/typing/words.js';
+import { fullScreen } from './fullscreen.js';
 import { Game, KINDS } from './shooter/game.js';
 import { FLOORS, NIGHT } from './shooter/levels.js';
 import { PACES, addRun, bests, figures, goodCheckpoint, suggestPace } from './shooter/rules.js';
@@ -84,10 +85,8 @@ for (const k of ['sound', 'music']) {
   });
 }
 
-$('full').hidden = !document.fullscreenEnabled;
-$('full').addEventListener('click', () => {
-  $('stage').requestFullscreen({ navigationUI: 'hide' }).then(() => $('panel').querySelector('button')?.focus()).catch(() => { $('full').hidden = true; });
-});
+// Esc leaves the full screen, so that pauses the game as it does on the page
+fullScreen($('full'), $('stage'), (on) => { if (on) $('panel').querySelector('button')?.focus(); else pause(); });
 
 // ---------------------------------------------------------------- playing
 

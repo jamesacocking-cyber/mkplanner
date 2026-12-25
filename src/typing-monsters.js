@@ -3,6 +3,7 @@
 // typing-monsters-world.js, the monsters' art in typing-monsters-art.js; maps, people, typing rules
 // and sounds are shared with the RPG. The game is kept in this browser's localStorage.
 import { WIDE } from '../data/typing/words.js';
+import { fullScreen } from './fullscreen.js';
 import { recordKeys } from './typing-lib.js';
 import { findPath, letGo, makeTyper, pick, rowWords, someWords, typeChar, weakLetters, weakWords } from './typing-rpg-lib.js';
 import {
@@ -1204,6 +1205,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && G &
 let soundOn = load(STORE.sound, true) !== false;
 function drawSound() { setSound(soundOn); $('sound').textContent = soundOn ? 'Sound: on' : 'Sound: off'; $('sound').setAttribute('aria-pressed', String(soundOn)); }
 $('sound').addEventListener('click', () => { soundOn = !soundOn; store(STORE.sound, soundOn); drawSound(); if (soundOn) sounds.coin(); focusGame(); });
+fullScreen($('full'), game, () => { started = true; size(); focusGame(!touch.matches); });
 
 drawSound();
 G = loadGame();

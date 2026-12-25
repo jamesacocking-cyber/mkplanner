@@ -297,7 +297,7 @@ The picture fills the window, with its screen size, file type, Download and Fix 
 
 ## Typing racer
 
-`typing-racer.html` is the first of the typing games. The games are listed once, in `GAMES` in `src/nav.js`: one with `ready: true` gets a link under "Typing games" in the site menu and a card on `games.html` (`src/games.js`), with its picture from `src/img/games/<id>.png`.
+`typing-racer.html` is the first of the typing games. The games are listed once, in `GAMES` in `src/nav.js`: one with `ready: true` gets a link under "Typing games" in the site menu and a card on `games.html` (`src/games.js`), with its picture from `src/img/games/<id>.png`. The card also says how far you've got, from what the game has saved: that line is the `about` of its entry in `PARTS` in `src/games-backup-lib.js`. Every game has a *Full screen* button (`src/fullscreen.js`), which stays hidden in a browser that can't do it.
 
 - **Driving.** One right key is one key's length of road. The first slip in a word skids the car, and the next three right keys only steady it. Thirty clean keys in a row fire the nitro, worth three more. Going back to fix a slip is optional, and letters typed again don't pay twice.
 - **Tracks.** Sunset Coast (200 keys, common words), Neon City (260, keyboard talk), Keycap Canyon (300, capitals and punctuation) and Snow Pass (360, harder words). The words change every race; the road doesn't.
