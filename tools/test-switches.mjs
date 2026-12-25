@@ -2,7 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { merge, isTactileSwitch, parseVideos, parseRating, parseBlogFeed, matchWriteup, fromShopify, fromMilktooth, parseStock, packOf, pagePack, cleanName, fromOldFile, SHOPS } from './update-tactile-switches.mjs';
-import { groupSwitches, groupKey, toAud, perSwitchAud, isNewGroup } from '../src/switch-groups.js';
+import { groupSwitches, groupKey, toAud, perSwitchAud, isNewGroup, isExcludedBrand } from '../src/switch-groups.js';
 import { tiersFor, forces } from '../src/weights.js';
 
 const { products } = JSON.parse(await readFile(new URL('./fixtures/unikeys-products.json', import.meta.url), 'utf8'));
@@ -277,6 +277,24 @@ assert.equal(perSwitchAud(lotus[1], fx), 1.35);
 assert.equal(groupSwitches({ fx, shops, items: lotus })[0].cheapest.shop, 'milktooth');
 assert.equal(groupSwitches({ fx, shops, items: lotus.slice(0, 1) })[0].cheapest.shop, 'ktechs', 'still shown when no other shop has it');
 assert.ok(!isNewGroup(grouped.find((g) => g.key !== 'bluebell'), new Date('2026-12-18').getTime()), "a shop's first check isn't news");
+
+// brands James isn't interested in: Gateron, Gazzew, Invyr, Cherry, Wuque Studio, Outemu
+const brand = (name, vendor = '', specs = {}) => isExcludedBrand({ name, title: name, vendor, specs });
+for (const [name, vendor] of [['SILLYWORKS X GATERON Type R', 'Gateron'], ['Gateron x Siliworks Type R', 'Gateron'], ['Ergo Clear', 'Cherry'],
+  ['Cherry MX Brown', ''], ['Lubed, Filmed, And Spring Swapped CHERRY Falcon', 'CHERRY'], ['Baby Kangaroo V2', 'Gateron'], ['Gazzew U4Tx RGB', 'Gazzew'],
+  ['Invyr Holy Panda', 'Invyr'], ['Wuque Studio WS Heavy', 'Wuque Studio'], ['WS Brown', 'WS Studios'], ['Outemu Silent Lime V3 Pro', 'Outemu'], ['Outemu', 'Outemu']]) {
+  assert.ok(brand(name, vendor), `${name} is left out`);
+}
+assert.ok(brand('Milk Tea', '', { manufacturer: 'Outemu' }), 'the maker field counts when the name names no maker');
+for (const [name, vendor] of [['MMD Holy Panda V3', 'MMD'], ['HMX Cherry Blossom', 'HMX'], ['Bsun Ocean', 'Bsun'], ['Akko Ocean', 'Akko'], ['Wingtree Bluebell', 'Wingtree']]) {
+  assert.ok(!brand(name, vendor), `${name} stays`);
+}
+assert.equal(fromMilktooth(shop.milktooth, 'https://milktooth.com/products/gazzew-u4t', mtPage.replace(/Durock Medium Tactile/g, 'Gazzew U4T')), null, 'skipped, so it is not read again');
+const dropped = merge({ items: [{ id: 'unikeys:1', shop: 'unikeys', name: 'GATERON Baby Kangaroo', vendor: 'Gateron', available: true, specs: {}, videos: [] }] },
+  { unikeys: { items: [], listed: new Set(['unikeys:1']) } }).data;
+assert.equal(dropped.items.length, 0, 'still listed by the shop, but no longer kept or marked delisted');
+assert.equal(groupSwitches({ fx, shops, items: [{ id: 'k:1', shop: 'ktechs', name: 'MX2A Brown', vendor: 'Cherry', price: 5, currency: 'SGD', pack: 10, available: true, specs: {}, videos: [] }] }).length, 0,
+  'the pages leave them out before the next update');
 
 // the old UniKeys-only file carries over
 const old = fromOldFile({ seededOn: '2026-12-16', fx: { AUD: 1.55, date: '2026-12-17', source: 'x' }, count: 1, items: [{ id: 5, name: 'A', available: true, specs: {}, videos: [] }] });

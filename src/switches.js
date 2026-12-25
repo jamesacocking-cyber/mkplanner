@@ -2,7 +2,7 @@
 // one switch to a row, the new ones first. The chosen switch's photo, shops, specs and videos are
 // beside the list, and a bench compares the switches' sound tests side by side (src/sound-bench.js).
 import { TIERS, PREFERRED, tiersFor, forces } from './weights.js';
-import { DATA_URL, NEW_DAYS, byOffer, groupSwitches, groupKey, isNewGroup, perSwitchAud, toAud } from './switch-groups.js';
+import { DATA_URL, NEW_DAYS, byOffer, groupSwitches, groupKey, isExcludedBrand, isNewGroup, perSwitchAud, toAud } from './switch-groups.js';
 import { createBench, MAX } from './sound-bench.js';
 import { arrowKeys, beside, el, filterButton, mark, menu, panel, picture, stats } from './page.js';
 
@@ -414,6 +414,8 @@ async function main() {
     const res = await fetch(DATA_URL, { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
     data = await res.json();
+    // brands James isn't interested in, until the next stock update drops them from the file
+    data.items = (data.items ?? []).filter((i) => !isExcludedBrand(i));
   } catch {
     $('side').hidden = true;
     $('grid').replaceChildren(el('div', { class: 'empty' },

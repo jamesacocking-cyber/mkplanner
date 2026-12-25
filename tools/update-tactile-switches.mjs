@@ -23,6 +23,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inAustralia, feedCurrency } from './shopify.mjs';
+import { isExcludedBrand } from '../src/switch-groups.js';
 
 const OUT = fileURLToPath(new URL('../data/switches/tactile.json', import.meta.url));
 const OLD = fileURLToPath(new URL('../data/switches/unikeys-tactile.json', import.meta.url));
@@ -448,7 +449,7 @@ export function fromMilktooth(shop, url, html) {
   const availability = String(offer?.availability ?? '');
   const out = availability ? !/InStock|LimitedAvailability|PreOrder|BackOrder/i.test(availability) : /out of stock|sold out|notify me when (it'?s )?back/i.test(text);
   const p = { title: rawTitle };
-  return {
+  const item = {
     id: `${shop.id}:${slugOf(url)}`,
     shop: shop.id,
     name: cleanName(rawTitle.replace(/\btactile\s+tactile\b/i, 'Tactile')),
@@ -466,6 +467,8 @@ export function fromMilktooth(shop, url, html) {
     overview: overview(p, specs, rest.filter((l) => !/free shipping|notify me|add to cart|show more/i.test(l))),
     videos: parseVideos(html),
   };
+  // a brand James isn't interested in: skipped like a linear, so it isn't read again
+  return isExcludedBrand(item) ? null : item;
 }
 
 async function milktoothUrls(shop) {
@@ -508,7 +511,8 @@ async function readShopify(shop, previous, extras) {
   const currency = await feedCurrency(shop, products, get);
   const seen = new Map();
   for (const p of products) if (isTactileSwitch(p) && !seen.has(p.id)) seen.set(p.id, fromShopify({ ...shop, currency }, p));
-  const listings = [...seen.values()];
+  // brands James isn't interested in: dropped here, so the merge forgets them (they're still listed)
+  const listings = [...seen.values()].filter((i) => !isExcludedBrand(i));
   const hadLive = (previous?.items ?? []).some((i) => i.shop === shop.id && !i.gone);
   if (!listings.length && hadLive) throw new Error('no tactile switches found: the shop layout may have changed');
   await readPages(listings, extras);
@@ -665,7 +669,7 @@ async function main() {
   if (fromArg > 0) {
     const { products } = JSON.parse(await readFile(process.argv[fromArg + 1], 'utf8'));
     const shop = shopById.unikeys;
-    fresh.unikeys = { items: products.filter(isTactileSwitch).map((p) => fromShopify(shop, p)), listed: new Set(products.map((p) => `unikeys:${p.id}`)) };
+    fresh.unikeys = { items: products.filter(isTactileSwitch).map((p) => fromShopify(shop, p)).filter((i) => !isExcludedBrand(i)), listed: new Set(products.map((p) => `unikeys:${p.id}`)) };
     delete extras.ratings; delete extras.videos; delete extras.stock;
   } else {
     for (const shop of SHOPS) {

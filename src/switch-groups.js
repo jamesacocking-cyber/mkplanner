@@ -74,11 +74,27 @@ function makersOf(item) {
 }
 const compatible = (a, b) => !a.size || !b.size || [...a].some((w) => b.has(w));
 
+// Brands James isn't interested in (2026-12-24): left out of the tracker, the build planner and the
+// home page, and the stock update stops collecting them. Words as they appear in names and maker fields.
+export const EXCLUDED_BRANDS = ['Gateron', 'Gazzew', 'Invyr', 'Cherry', 'Wuque Studio', 'Outemu'];
+const EXCLUDED = new Set(['gateron', 'gazzew', 'invyr', 'cherry', 'wuque', 'ws', 'outemu']);
+
+// True for a listing from one of those brands: the name leads with the brand or names it in a collab
+// ("Sillyworks x Gateron Type R"), or the name names no other maker and the brand turns up in the name
+// or the maker field (Ktechs lists Cherry's "Ergo Clear" with no brand in the name). A switch from
+// another maker that only borrows the word ("HMX Cherry Blossom") stays.
+export function isExcludedBrand(item) {
+  const name = tokens(item.name || item.title);
+  if (EXCLUDED.has(name[0]) || name.some((w, k) => EXCLUDED.has(w) && (name[k - 1] === 'x' || name[k + 1] === 'x'))) return true;
+  if (name.some((w) => MAKERS.has(w) && !SHOP_WORDS.has(w) && !EXCLUDED.has(w))) return false;
+  return [...name, ...tokens(item.vendor), ...tokens(item.specs?.manufacturer)].some((w) => EXCLUDED.has(w));
+}
+
 export function groupSwitches(data) {
   const fx = data.fx;
   const groups = new Map();
   const clusters = new Map(); // key → [{ makers, id }]
-  for (const i of data.items ?? []) {
+  for (const i of (data.items ?? []).filter((i) => !isExcludedBrand(i))) {
     const base = groupKey(i);
     const makers = makersOf(i);
     const list = clusters.get(base) ?? [];
