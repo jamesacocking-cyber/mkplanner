@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-24T23:49:42.057Z",
+ "checkedAt": "2026-12-25T00:05:21.445Z",
  "seededOn": "2026-12-16",
- "count": 296,
+ "count": 214,
  "fx": {
   "AUD": 1.5345,
   "rates": {
@@ -21,8 +21,8 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T23:49:42.057Z",
-   "count": 51
+   "checkedAt": "2026-12-25T00:05:21.445Z",
+   "count": 41
   },
   "knc": {
    "name": "Keebz N Cables",
@@ -32,8 +32,8 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T23:49:42.057Z",
-   "count": 18
+   "checkedAt": "2026-12-25T00:05:21.445Z",
+   "count": 13
   },
   "cafege": {
    "name": "Cafege",
@@ -43,8 +43,8 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T23:49:42.057Z",
-   "count": 5
+   "checkedAt": "2026-12-25T00:05:21.445Z",
+   "count": 3
   },
   "switchkeys": {
    "name": "SwitchKeys",
@@ -54,8 +54,8 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T23:49:42.057Z",
-   "count": 11
+   "checkedAt": "2026-12-25T00:05:21.445Z",
+   "count": 8
   },
   "ktechs": {
    "name": "Ktechs",
@@ -65,8 +65,8 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T23:49:42.057Z",
-   "count": 71
+   "checkedAt": "2026-12-25T00:05:21.445Z",
+   "count": 49
   },
   "milktooth": {
    "name": "Milktooth",
@@ -76,8 +76,8 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-24T23:49:42.057Z",
-   "count": 140
+   "checkedAt": "2026-12-25T00:05:21.445Z",
+   "count": 100
   }
  },
  "skip": {
@@ -105,12 +105,17 @@
    "ayara",
    "azalea",
    "azure",
+   "azure-dragon-v4",
+   "baby-kangaroo",
    "baby-raccoon",
    "bad-sweetheart",
+   "banana-smoothie",
    "bcp",
+   "beer",
    "berry",
    "biglucky-clicky",
    "biglucky-linear",
+   "biglucky-tactile",
    "black-knight",
    "black-lotus",
    "blackberry",
@@ -147,6 +152,7 @@
    "cheese",
    "chiikawa-28",
    "chiikawa-45",
+   "chocolate-smoothie",
    "cinnamon-pink",
    "cj",
    "cloud-heavy",
@@ -203,6 +209,7 @@
    "eva",
    "everfree-cedar",
    "everfree-curry",
+   "everfree-grayish",
    "evoworks-evo75-baby-pink",
    "evoworks-evo75-basalt-gray",
    "evoworks-evo75-eclipse-gray",
@@ -234,6 +241,7 @@
    "flash",
    "g-one",
    "g-pro-3-black",
+   "g-pro-3-brown",
    "g-pro-3-red",
    "g-pro-3-silver",
    "g-pro-3-white",
@@ -268,6 +276,7 @@
    "grape-smoothie",
    "grapefruit",
    "gravel",
+   "green-apple",
    "green-fog",
    "guava",
    "gulf",
@@ -320,6 +329,7 @@
    "hibiscus",
    "higanbana-v2",
    "hmx-quantum",
+   "holy-panda",
    "honey",
    "honey-bean",
    "honeyhoney",
@@ -378,6 +388,8 @@
    "jelly",
    "jerrzi-orange",
    "joker",
+   "jupiter-banana",
+   "jupiter-brown",
    "jupiter-red",
    "k1-37g",
    "k1-45g",
@@ -447,6 +459,7 @@
    "little-elf",
    "little-ghost",
    "little-witch",
+   "longjing",
    "lotus",
    "lotus-heavy",
    "lotus-v2",
@@ -492,11 +505,13 @@
    "miaowu",
    "milk-tea",
    "milkette",
+   "milky-pro-heavy-tactile",
    "milky-pro-silent-linear",
    "milky-pro-silent-tactile",
    "milky-red-pro",
    "milky-white",
    "milky-yellow-pro",
+   "mini-i",
    "mint",
    "mint-smoothie",
    "mirror",
@@ -509,9 +524,12 @@
    "mountain-top",
    "mx-black",
    "mx-blossom",
+   "mx-brown",
+   "mx-falcon",
    "mx-honey",
    "mx-northern-light",
    "mx-orange",
+   "mx-purple-rgb",
    "mx-red",
    "mx-silent-red",
    "mx-slow-extreme-ii-springs-60g",
@@ -548,6 +566,7 @@
    "nuphy-dot-matrix-nebula-dark-wob",
    "nuphy-dot-matrix-nova-white-bow",
    "oil-king",
+   "oil-king-heavy-tactile",
    "oil-king-silent-linear",
    "oil-king-silent-tactile",
    "orange",
@@ -555,21 +574,29 @@
    "outemu-black",
    "outemu-blue",
    "outemu-blue-jade",
+   "outemu-brown",
    "outemu-cold-plum",
    "outemu-cream-blue",
    "outemu-cream-pink",
    "outemu-cream-yellow",
+   "outemu-crystal-brown",
    "outemu-dustproof-black",
    "outemu-dustproof-blue",
+   "outemu-dustproof-brown",
    "outemu-dustproof-green",
+   "outemu-dustproof-purple",
    "outemu-dustproof-red",
    "outemu-dustproof-silent-ocean",
    "outemu-gold",
    "outemu-green",
    "outemu-lotus",
+   "outemu-maple-leaf",
    "outemu-milk-blue",
    "outemu-milk-peach",
+   "outemu-milk-tea",
+   "outemu-ocean",
    "outemu-peach",
+   "outemu-purple",
    "outemu-red",
    "outemu-silent-green",
    "outemu-silent-grey",
@@ -579,10 +606,12 @@
    "outemu-silent-yellow-jade",
    "outemu-silver",
    "outemu-spring-breeze",
+   "outemu-tom",
    "pea-flower",
    "peach",
    "peach-cheesecake",
    "peachy",
+   "pear",
    "pearl-milk-tea",
    "penguin",
    "perky",
@@ -601,6 +630,7 @@
    "purple-click",
    "purple-haze",
    "purple-star",
+   "quinn",
    "raeds-he",
    "ragdoll",
    "raptor-he-v2",
@@ -608,6 +638,7 @@
    "raw-he-40g",
    "raw-he-50g",
    "raw-he-60g",
+   "red-panda",
    "redblue",
    "retro-c",
    "retro-r",
@@ -719,12 +750,17 @@
    "twilight-silent",
    "type-a",
    "type-l",
+   "type-r",
    "type-s",
    "typeplus-stabilizers-fullsize",
    "typeplus-stabilizers-tkl",
    "u4",
    "u4-black-62g",
    "u4-v3",
+   "u4t",
+   "u4t-black-62g",
+   "u4tx",
+   "u4tx-rgb",
    "ur-studio-ice",
    "uranus",
    "v2-plate-mount-stabilizer-set-black",
@@ -739,6 +775,7 @@
    "vintage-citrus",
    "vivian-v2",
    "volume-0-t",
+   "weightlessness",
    "weikav-nut65-black",
    "weikav-nut65-cool-white",
    "weikav-nut65-cu-black",
@@ -815,11 +852,14 @@
    "wobkey-zen65-ultra-white",
    "ws-aurora-clear",
    "ws-black-arowana",
+   "ws-brown",
    "ws-dash",
    "ws-flux",
    "ws-gold-arowana",
    "ws-gr-irish",
+   "ws-heavy-tactile",
    "ws-jade",
+   "ws-light-tactile",
    "ws-morandi",
    "ws-onion",
    "ws-pbt-basic-yellow",
@@ -1537,7 +1577,7 @@
     "stem": "Ly",
     "spring": "Stainless steel"
    },
-   "overview": "50g bottom-out, 3.5mm total travel. Ly stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. The Bordeaux features a bright, poppy sound profile. Its pronounced tactile bump delivers satisfying snappy feedback. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "50g bottom-out, 3.5mm total travel. Ly stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. The Bordeaux features a bright, poppy sound profile. Its pronounced tactile bump delivers satisfying snappy feedback. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "8WF32nvsdwU",
@@ -1586,7 +1626,7 @@
     "stem": "POM",
     "spring": "21mm single-staged spring"
    },
-   "overview": "48g actuation, 68g bottom-out, 3.3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 21mm single-staged spring spring, 5-pin. Factory lubed. With the tactile variant of these Bumblebee switches, we find an invigorating tactile feel as well as a bright sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "48g actuation, 68g bottom-out, 3.3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 21mm single-staged spring spring, 5-pin. Factory lubed. With the tactile variant of these Bumblebee switches, we find an invigorating tactile feel as well as a bright sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -1629,7 +1669,7 @@
     "stem": "Ly",
     "spring": "Stainless steel"
    },
-   "overview": "37g actuation, 45g bottom-out, 3.6mm total travel. Ly stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. With the Cliff tactile switches, we detect a medium tactility as well as a crisp sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "37g actuation, 45g bottom-out, 3.6mm total travel. Ly stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. With the Cliff tactile switches, we detect a medium tactility as well as a crisp sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -1810,7 +1850,7 @@
     "stem": "POK",
     "spring": "20.5mm single-staged spring"
    },
-   "overview": "40g actuation, 49g bottom-out, 3.5mm total travel. POK stem, Polycarbonate top / Nylon bottom housing, 20.5mm single-staged spring spring, 5-pin. Factory lubed. Featuring a medium-heavy spring and a prominent tactile bump, paired with a balanced sound profile, the Hutt switch presents a distinctive and enjoyable typing experience. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "40g actuation, 49g bottom-out, 3.5mm total travel. POK stem, Polycarbonate top / Nylon bottom housing, 20.5mm single-staged spring spring, 5-pin. Factory lubed. Featuring a medium-heavy spring and a prominent tactile bump, paired with a balanced sound profile, the Hutt switch presents a distinctive and enjoyable typing experience. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -1987,7 +2027,7 @@
     "stem": "Ly",
     "spring": "Stainless steel"
    },
-   "overview": "50g bottom-out, 3.5mm total travel. Ly stem, Ly housing, Stainless steel spring, 5-pin. Factory lubed. The Peach Mellow offers a deep and thocky sound profile with its full LY housing construction. We find silky-smooth keystrokes with a large tactile bump when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "50g bottom-out, 3.5mm total travel. Ly stem, Ly housing, Stainless steel spring, 5-pin. Factory lubed. The Peach Mellow offers a deep and thocky sound profile with its full LY housing construction. We find silky-smooth keystrokes with a large tactile bump when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "8WF32nvsdwU",
@@ -2037,139 +2077,6 @@
     "spring": "Stainless steel"
    },
    "overview": "45g actuation, 65g bottom-out, 3.4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. The BSUN Pine switches offer a unique typing experience with their notably sharp tactile bump and long pole stem, ensuring a distinct and quick bottom-out. Their clear-cut feedback and fast action make them a favorite for those who appreciate direct,…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:mx-brown",
-   "shop": "milktooth",
-   "name": "Cherry MX Brown",
-   "title": "Cherry MX Brown Tactile Switch",
-   "vendor": "Cherry",
-   "url": "https://milktooth.com/products/mx-brown",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/mx-brown/mx_brown_1_rmbrm1/w1600",
-   "price": 4,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "45g",
-    "bottomOutForce": "55g",
-    "totalTravel": "4mm",
-    "pins": "3 pins",
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "45g actuation, 55g bottom-out, 4mm total travel. POM stem, Nylon housing, Stainless steel spring, 3-pin. Factory lubed. One word best encapsulates these Cherry MX Browns: subtlety. These switches offer a relatively light typing experience with gentle tactility and subdued audio feedback. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
-   "videos": [
-    {
-     "id": "7DIPY2SrMQU",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:mx-falcon",
-   "shop": "milktooth",
-   "name": "Cherry MX Falcon",
-   "title": "Cherry MX Falcon Tactile Switch",
-   "vendor": "Cherry",
-   "url": "https://milktooth.com/products/mx-falcon",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/mx-falcon/mx_falcon_1_nr40u7/w1600",
-   "price": 5.55,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "50g",
-    "totalTravel": "3.5mm",
-    "pins": "5 pins",
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "50g actuation, 3.5mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. Cherry's first longpole stem switch with extended stem design for earlier housing contact. Delivers heavy-tactile feedback with a powerful, defined bottom-out and rich acoustic profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T13",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:mx-purple-rgb",
-   "shop": "milktooth",
-   "name": "Cherry MX Purple RGB",
-   "title": "Cherry MX Purple RGB Tactile Switch",
-   "vendor": "Cherry",
-   "url": "https://milktooth.com/products/mx-purple-rgb",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/mx-purple-rgb/mx_purple_rgb_1_xwehx1/w1600",
-   "price": 5.79,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "45g",
-    "totalTravel": "4mm",
-    "pins": "5 pins",
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "45g actuation, 4mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. Cherry MX Purple switches offer a refined tactile experience with a short, medium-strength bump, developed in collaboration with keyboard enthusiast Glarses. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -2567,7 +2474,7 @@
     "stem": "POM",
     "spring": "Gold-plated spring"
    },
-   "overview": "65g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Gold-plated spring spring, 5-pin. Factory lubed. We love this particular flavor of tactile switch Durock has created with this Medium Tactile. It features a pronounced yet balanced tactility, and it has a jelly-like sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "65g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Gold-plated spring spring, 5-pin. Factory lubed. We love this particular flavor of tactile switch Durock has created with this Medium Tactile. It features a pronounced yet balanced tactility, and it has a jelly-like sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "LxGt5cZLYHs",
@@ -2706,7 +2613,7 @@
     "stem": "POM",
     "spring": "Gold-plated"
    },
-   "overview": "67g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Gold-plated spring, 5-pin. Factory lubed. This tactile switch is super comfortable to type on. We find a medium bump when pressing down, and the sound reminds us of rain falling on the window. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "67g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Gold-plated spring, 5-pin. Factory lubed. This tactile switch is super comfortable to type on. We find a medium bump when pressing down, and the sound reminds us of rain falling on the window. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "SFDvToF-HKg",
@@ -2798,7 +2705,7 @@
     "stem": "POM",
     "spring": "Gold-plated"
    },
-   "overview": "43g actuation, 62g bottom-out, 4mm total travel. POM stem, PBT housing, Gold-plated spring, 5-pin. Factory lubed. When typing on these Bamboo Green switches, we detect a clacky sound signature along with a crisp and sparkling tactility. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "43g actuation, 62g bottom-out, 4mm total travel. POM stem, PBT housing, Gold-plated spring, 5-pin. Factory lubed. When typing on these Bamboo Green switches, we detect a clacky sound signature along with a crisp and sparkling tactility. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "FHl0W4sv1As",
@@ -2952,1035 +2859,6 @@
    "firstSeen": "2026-12-18"
   },
   {
-   "id": "milktooth:azure-dragon-v4",
-   "shop": "milktooth",
-   "name": "Gateron Azure Dragon V4",
-   "title": "Gateron Azure Dragon V4 Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/azure-dragon-v4",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/azure-dragon-v4/azure_dragon_v4_1_ymhad1/w1600",
-   "price": 4.99,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "55g",
-    "bottomOutForce": "60g",
-    "totalTravel": "3mm",
-    "pins": "5 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "22mm double-stage extended spring"
-   },
-   "overview": "55g actuation, 60g bottom-out, 3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 22mm double-stage extended spring spring, 5-pin. Factory lubed. The Gateron Azure Dragon V4 delivers near-immediate tactile feedback with its ultra-short pre-travel; after the tactile bump there is minimal post-travel as well. This creates a responsive typing experience paired with a bright, crisp sound signature. NuPhy…",
-   "videos": [
-    {
-     "id": "fn9ebZ-vdP8",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:baby-kangaroo",
-   "shop": "milktooth",
-   "name": "Gateron Baby Kangaroo (V2)",
-   "title": "Gateron Baby Kangaroo (V2) Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/baby-kangaroo",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/baby-kangaroo-v2/baby_kangaroo_1_wlxt2g/w1600",
-   "price": 5.5,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "59g",
-    "bottomOutForce": "67g",
-    "totalTravel": "3.4mm",
-    "pins": "5 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "22mm double-stage gold-plated"
-   },
-   "overview": "59g actuation, 67g bottom-out, 3.4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 22mm double-stage gold-plated spring, 5-pin. Factory lubed. Gateron Baby Kangaroo (V2) Tactile Switch · Milktooth We are super excited to be offering these Baby Kangaroo switches. We experience a crisp, light switch-like tactility along with a marbley sound profile when using them.",
-   "videos": [
-    {
-     "id": "DiHnww3B9Kg",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:banana-smoothie",
-   "shop": "milktooth",
-   "name": "Gateron Banana Smoothie",
-   "title": "Gateron Banana Smoothie Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/banana-smoothie",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/banana-smoothie/banana_smoothie_1_s9jsbi/w1600",
-   "price": 5,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "60g",
-    "totalTravel": "3.6mm",
-    "pins": "5 pins",
-    "topHousing": "POM",
-    "bottomHousing": "POM",
-    "stem": "POM",
-    "spring": "Dual-stage spring"
-   },
-   "overview": "60g actuation, 3.6mm total travel. POM stem, POM housing, Dual-stage spring spring, 5-pin. Factory lubed. Gateron's Banana Smoothie packs the most pronounced tactile punch out of the all-POM Smoothie lineup. Expect clear, deliberate feedback with every press. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
-   "videos": [
-    {
-     "id": "h1EX6rGCMUU",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T13",
-     "level": "out",
-     "qty": 0
-    },
-    {
-     "at": "2026-12-24T21",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:beer",
-   "shop": "milktooth",
-   "name": "Gateron Beer",
-   "title": "Gateron Beer Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/beer",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/beer/beer_4_hokqnx/w1600",
-   "price": 4.59,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "38g",
-    "bottomOutForce": "50g",
-    "totalTravel": "3.4mm",
-    "pins": "5 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Polycarbonate",
-    "stem": "POM",
-    "spring": "22mm lengthened gold-plated spring"
-   },
-   "overview": "38g actuation, 50g bottom-out, 3.4mm total travel. POM stem, Polycarbonate housing, 22mm lengthened gold-plated spring spring, 5-pin. Factory lubed. Evoking the sparkling allure of a Tsingtao beer bottle with its mesmerizing translucent green, Gateron presents its Beer tactile switches. Distinct from Gateron's usual repertoire, these switches are refreshingly lightweight. They boast a stepped tactility,…",
-   "videos": [
-    {
-     "id": "3wAbhS73sWk",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:chocolate-smoothie",
-   "shop": "milktooth",
-   "name": "Gateron Chocolate Smoothie",
-   "title": "Gateron Chocolate Smoothie Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/chocolate-smoothie",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/chocolate-smoothie/chocolate_smoothie_1_ee9rg9/w1600",
-   "price": 3,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "55g",
-    "totalTravel": "3.6mm",
-    "pins": "5 pins",
-    "topHousing": "POM",
-    "bottomHousing": "POM",
-    "stem": "POM",
-    "spring": "Single-stage spring"
-   },
-   "overview": "55g actuation, 3.6mm total travel. POM stem, POM housing, Single-stage spring spring, 5-pin. Factory lubed. Gateron Chocolate Smoothie Tactile Switch · Milktooth Gateron's Chocolate Smoothie gives you just a hint of tactility. The light tactile bump guides your fingers without interrupting flow, perfect for those who want very minimal tactile feedback.",
-   "videos": [
-    {
-     "id": "2G7Zby7Tysg",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T13",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:everfree-grayish",
-   "shop": "milktooth",
-   "name": "Gateron EverFree (EF) Grayish",
-   "title": "Gateron EverFree (EF) Grayish Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/everfree-grayish",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/everfree-ef-grayish/everfree_ef_grayish_1_j6xmyy/w1600",
-   "price": 2.69,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "59g",
-    "totalTravel": "3.4mm",
-    "pins": "5 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Double-staged spring"
-   },
-   "overview": "59g actuation, 3.4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Double-staged spring spring, 5-pin. Factory lubed. Gateron EverFree (EF) Grayish Tactile Switch · Milktooth The EF Grayish switches from Gateron's sub-brand, Everfree, are crafted using custom molds. We find it positioned to be a stellar default tactile option with its medium weight, neutral sound signature,…",
-   "videos": [
-    {
-     "id": "3wAbhS73sWk",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:g-pro-3-brown",
-   "shop": "milktooth",
-   "name": "Gateron G Pro 3.0 Brown",
-   "title": "Gateron G Pro 3.0 Brown Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/g-pro-3-brown",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/g-pro-3-0-brown/g_pro_3-0_brown_4_fkjr5r/w1600",
-   "price": 2.77,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "55g",
-    "bottomOutForce": "63g",
-    "totalTravel": "4mm",
-    "pins": "5 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "20.5mm lengthened stainless steel spring"
-   },
-   "overview": "55g actuation, 63g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 20.5mm lengthened stainless steel spring spring, 5-pin. Factory lubed. Presenting the Gateron G Pro Brown: an exceptional addition to Gateron's budget-friendly G Pro series. These switches offer an economical solution without compromising on quality. Experience a delightful and subtle tactile sensation, carefully crafted to…",
-   "videos": [
-    {
-     "id": "3wAbhS73sWk",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:green-apple",
-   "shop": "milktooth",
-   "name": "Gateron Green Apple",
-   "title": "Gateron Green Apple Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/green-apple",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/green-apple/green_apple_1_xx71rd/w1600",
-   "price": 5.29,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "63g",
-    "totalTravel": "3.4mm",
-    "pins": "5 pins",
-    "topHousing": "POM",
-    "bottomHousing": "POM",
-    "stem": "POM",
-    "spring": "Double-staged spring"
-   },
-   "overview": "63g actuation, 3.4mm total travel. POM stem, POM housing, Double-staged spring spring, 5-pin. Factory lubed. Gateron Green Apple Switches are heavy tactile switches with a full POM housing and stem. The Green Apple Switch features the distinctly deep and poppy sound signature of a full POM switch. Expect a heavy tactile bump as well. NuPhy Air75 V3 Low Profile…",
-   "videos": [
-    {
-     "id": "3wAbhS73sWk",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:jupiter-banana",
-   "shop": "milktooth",
-   "name": "Gateron Jupiter Banana",
-   "title": "Gateron Jupiter Banana Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/jupiter-banana",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/jupiter-banana/jupiter_banana_4_aef4zj/w1600",
-   "price": 2.8,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "59g",
-    "bottomOutForce": "69g",
-    "totalTravel": "3.4mm",
-    "pins": "5 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Spring steel"
-   },
-   "overview": "59g actuation, 69g bottom-out, 3.4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Spring steel spring, 5-pin. Factory lubed. The Jupiter Bananas from Gateron are tactile switches distinct for their high-precision molds and softer backlight effects. Enhanced with two-stage springs, these switches ensure a strong return and consistent feel. NuPhy Air75 V3 Low Profile Wireless Hotswap…",
-   "videos": [
-    {
-     "id": "3wAbhS73sWk",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:jupiter-brown",
-   "shop": "milktooth",
-   "name": "Gateron Jupiter Brown",
-   "title": "Gateron Jupiter Brown Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/jupiter-brown",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/jupiter-brown/jupiter_brown_4_hbatn4/w1600",
-   "price": 2.8,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "55g",
-    "bottomOutForce": "70g",
-    "totalTravel": "4mm",
-    "pins": "5 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Spring steel"
-   },
-   "overview": "55g actuation, 70g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Spring steel spring, 5-pin. Factory lubed. The Jupiter Browns are tactile switches that blend tradition with innovation. They feature a single-stage spring, offering a more classic keystroke feel at a medium-heavy weight. Like their counterparts, these switches also boast high-precision molds and…",
-   "videos": [
-    {
-     "id": "3wAbhS73sWk",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:longjing",
-   "shop": "milktooth",
-   "name": "Gateron LongJing",
-   "title": "Gateron LongJing Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/longjing",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/longjing/longjing_1_xvpcv3/w1600",
-   "price": 3.29,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "48g",
-    "bottomOutForce": "55g",
-    "totalTravel": "4mm",
-    "pins": "5 pins",
-    "topHousing": "POM",
-    "bottomHousing": "POM",
-    "stem": "POM",
-    "spring": "Gold-plated spring"
-   },
-   "overview": "48g actuation, 55g bottom-out, 4mm total travel. POM stem, POM housing, Gold-plated spring spring, 5-pin. Factory lubed. Gateron's LongJing switch offers a deeper sound signature than MX Browns thanks to its full POM construction, featuring a slightly larger and more rounded tactile bump, smooth operation, and full 4mm travel. NuPhy Air75 V3 Low Profile Wireless Hotswap…",
-   "videos": [
-    {
-     "id": "3wAbhS73sWk",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:milky-pro-heavy-tactile",
-   "shop": "milktooth",
-   "name": "Gateron Milky Pro Heavy",
-   "title": "Gateron Milky Pro Heavy Tactile Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/milky-pro-heavy-tactile",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/milky-pro-heavy-tactile/milky-pro-heavy-tactile-1_moxrx8zy/w1600",
-   "price": 3,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "50g",
-    "bottomOutForce": "62g",
-    "totalTravel": "3.2mm",
-    "pins": "5 pins",
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "50g actuation, 62g bottom-out, 3.2mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. Gateron Milky Pro Heavy Tactile Tactile Switch · Milktooth Say hello to the heaviest tactile in the celebrated Milky lineup. Every press lands with conviction, giving you a prominent bump, a confident bottom-out, and the signature thocky sound the series is…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T13",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:mini-i",
-   "shop": "milktooth",
-   "name": "Gateron Mini i",
-   "title": "Gateron Mini i Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/mini-i",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/mini-i/mini_i_4_gakuak/w1600",
-   "price": 6,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "40g",
-    "bottomOutForce": "50g",
-    "totalTravel": "3.4mm",
-    "pins": "5 pins",
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "22mm double-stage spring"
-   },
-   "overview": "40g actuation, 50g bottom-out, 3.4mm total travel. POM stem, Nylon housing, 22mm double-stage spring spring, 5-pin. Factory lubed. Gateron Mini i switches make a subtle entrance in office-centric keyboard tech, offering gentle tactility in each keystroke. They strike a balance with a fairly muted sound profile that doesn't sacrifice the satisfying feedback of typing. These switches are…",
-   "videos": [
-    {
-     "id": "lLzRMxyhe4A",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:oil-king-heavy-tactile",
-   "shop": "milktooth",
-   "name": "Gateron Oil King Heavy",
-   "title": "Gateron Oil King Heavy Tactile Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/oil-king-heavy-tactile",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/oil-king-heavy-tactile/oil-king-heavy-tactile-4_mo2g6ksb/w1600",
-   "price": 6.5,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "50g",
-    "bottomOutForce": "65g",
-    "totalTravel": "3.2mm",
-    "pins": "5 pins",
-    "topHousing": "Nylon",
-    "bottomHousing": "Proprietary INK blend",
-    "stem": "POM",
-    "spring": "Color coated"
-   },
-   "overview": "50g actuation, 65g bottom-out, 3.2mm total travel. POM stem, Nylon top / Proprietary INK blend bottom housing, Color coated spring, 5-pin. Factory lubed. Gateron Oil King Heavy Tactile Tactile Switch · Milktooth The heaviest tactile to join the Oil King lineup lands with unmistakable weight. You'll feel a pronounced bump followed by a firm, satisfying bottom-out that resonates with a deep and full-bodied tone.",
-   "videos": [
-    {
-     "id": "iRBUhGVPuMg",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T13",
-     "level": "out",
-     "qty": 0
-    },
-    {
-     "at": "2026-12-24T21",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:quinn",
-   "shop": "milktooth",
-   "name": "Gateron Quinn",
-   "title": "Gateron Quinn Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/quinn",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/quinn/quinn_1_m8h76x/w1600",
-   "price": 5.5,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "59g",
-    "bottomOutForce": "67g",
-    "totalTravel": "3.4mm",
-    "pins": "5 pins",
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "22mm double-stage gold-plated"
-   },
-   "overview": "59g actuation, 67g bottom-out, 3.4mm total travel. POM stem, Nylon housing, 22mm double-stage gold-plated spring, 5-pin. Factory lubed. These Quinn switches offer a unique combination of crisp, light switch-like tactility and a deep, resonant sound profile, thanks to their specially designed nylon housings. With each keystroke, users are greeted with a rich and immersive sound that adds a…",
-   "videos": [
-    {
-     "id": "1J7iLJ2pdao",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:type-r",
-   "shop": "milktooth",
-   "name": "Gateron Type R",
-   "title": "Gateron Type R Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/type-r",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/type-r/type_r_1_mfi3dw/w1600",
-   "price": 4.99,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "55g",
-    "bottomOutForce": "60g",
-    "totalTravel": "3mm",
-    "pins": "5 pins",
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "22mm double-staged Korean spring"
-   },
-   "overview": "55g actuation, 60g bottom-out, 3mm total travel. POM stem, Nylon housing, 22mm double-staged Korean spring spring, 5-pin. Factory lubed. Experience the revolutionary Gateron Type R tactile switch, featuring an unprecedented design that delivers pure tactility from the moment you press until bottom-out. Its unique short travel and distinctive clacky sound make it a game-changer for mechanical…",
-   "videos": [
-    {
-     "id": "jrHc9nv5a04",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:weightlessness",
-   "shop": "milktooth",
-   "name": "Gateron Weightlessness",
-   "title": "Gateron Weightlessness Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://milktooth.com/products/weightlessness",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/weightlessness/weightlessness_1_asxdg7/w1600",
-   "price": 5.5,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "50g",
-    "totalTravel": "3.4mm",
-    "pins": "5 pins",
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "22mm double-staged spring"
-   },
-   "overview": "50g actuation, 3.4mm total travel. POM stem, Nylon housing, 22mm double-staged spring spring, 5-pin. Factory lubed. These Weightlessness switches offer a subtle to moderate tactile feel. Their balanced sound profile complements their tactile characteristics. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
-   "videos": [
-    {
-     "id": "3wAbhS73sWk",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:u4t",
-   "shop": "milktooth",
-   "name": "Gazzew U4T",
-   "title": "Gazzew U4T Tactile Switch",
-   "vendor": "Gazzew",
-   "url": "https://milktooth.com/products/u4t",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/u4t/u4t_rgb_1_q3reus/w1600",
-   "price": 6.5,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "bottomOutForce": "65g",
-    "totalTravel": "4mm",
-    "pins": "5 pins",
-    "topHousing": "Proprietary Gazzew blend",
-    "bottomHousing": "Proprietary Gazzew blend",
-    "stem": "POM",
-    "spring": "Stainless steel 17.5mm Korean spring"
-   },
-   "overview": "65g bottom-out, 4mm total travel. POM stem, Proprietary Gazzew blend housing, Stainless steel 17.5mm Korean spring spring, 5-pin. Factory lubed. The Gazzew U4Ts embody a harmonious fusion of thockiness and sharp tactility. Its bassy 'thock' sound profile, paired with an assertive tactile feedback, makes every keystroke provide auditory and tactile satisfaction. NuPhy Air75 V3 Low Profile Wireless…",
-   "videos": [
-    {
-     "id": "PipalVxrHbM",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:u4t-black-62g",
-   "shop": "milktooth",
-   "name": "Gazzew U4T Black 62g",
-   "title": "Gazzew U4T Black 62g Tactile Switch",
-   "vendor": "Gazzew",
-   "url": "https://milktooth.com/products/u4t-black-62g",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/u4t-black/u4t_black_1_avui17/w1600",
-   "price": 6.5,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "bottomOutForce": "62g",
-    "totalTravel": "4mm",
-    "pins": "5 pins",
-    "topHousing": "Proprietary Gazzew blend",
-    "bottomHousing": "Proprietary Gazzew blend",
-    "stem": "POM",
-    "spring": "Stainless steel 17.5mm Korean spring"
-   },
-   "overview": "62g bottom-out, 4mm total travel. POM stem, Proprietary Gazzew blend housing, Stainless steel 17.5mm Korean spring spring, 5-pin. Factory lubed. The Gazzew U4Ts embody a harmonious fusion of thockiness and sharp tactility. Its bassy 'thock' sound profile, paired with an assertive tactile feedback, makes every keystroke provide auditory and tactile satisfaction. NuPhy Air75 V3 Low Profile Wireless…",
-   "videos": [
-    {
-     "id": "lCi4FPf3qgY",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    },
-    {
-     "at": "2026-12-23T07",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:u4tx",
-   "shop": "milktooth",
-   "name": "Gazzew U4Tx",
-   "title": "Gazzew U4Tx Tactile Switch",
-   "vendor": "Gazzew",
-   "url": "https://milktooth.com/products/u4tx",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/u4tx/u4tx_1_u87kny/w1600",
-   "price": 6.5,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "bottomOutForce": "62.5g",
-    "totalTravel": "3.6mm",
-    "pins": "5 pins",
-    "topHousing": "Proprietary Gazzew blend",
-    "bottomHousing": "Proprietary Gazzew blend",
-    "stem": "POM",
-    "spring": "Stainless steel Korean spring"
-   },
-   "overview": "62.5g bottom-out, 3.6mm total travel. POM stem, Proprietary Gazzew blend housing, Stainless steel Korean spring spring, 5-pin. Factory lubed. Marrying the best of both worlds, we're excited to introduce the Gazzew U4Tx switches. These switches are ingeniously designed for a cleaner, refined sound profile. When typing on them, we detect the deep, resonant \"thock\" of the U4T when bottoming out,…",
-   "videos": [
-    {
-     "id": "ho3yOAmeHPA",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:u4tx-rgb",
-   "shop": "milktooth",
-   "name": "Gazzew U4Tx RGB",
-   "title": "Gazzew U4Tx RGB Tactile Switch",
-   "vendor": "Gazzew",
-   "url": "https://milktooth.com/products/u4tx-rgb",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/u4tx-rgb/u4tx_rgb_1_b1b230/w1600",
-   "price": 6.5,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "bottomOutForce": "65g",
-    "totalTravel": "3.6mm",
-    "pins": "5 pins",
-    "topHousing": "Proprietary Gazzew blend",
-    "bottomHousing": "Proprietary Gazzew blend",
-    "stem": "POM",
-    "spring": "Stainless steel Korean spring"
-   },
-   "overview": "65g bottom-out, 3.6mm total travel. POM stem, Proprietary Gazzew blend housing, Stainless steel Korean spring spring, 5-pin. Factory lubed. The Gazzew U4Tx switches blend the deep \"thock\" of U4T bottoming out with the quiet stealth of U4 topping out, offering a refined sound profile and a sharp tactile bump for a luxurious typing experience. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical…",
-   "videos": [
-    {
-     "id": "ho3yOAmeHPA",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "milktooth:mulberry",
    "shop": "milktooth",
    "name": "Haimu Mulberry",
@@ -4005,7 +2883,7 @@
     "stem": "Ly",
     "spring": "20mm extended spring"
    },
-   "overview": "47g actuation, 55g bottom-out, 3.6mm total travel. Ly stem, POM housing, 20mm extended spring spring, 5-pin. Factory lubed. Premium tactile switch featuring a unique metal stem insert that enhances the tactile experience by delivering a bright, metallic sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "47g actuation, 55g bottom-out, 3.6mm total travel. Ly stem, POM housing, 20mm extended spring spring, 5-pin. Factory lubed. Premium tactile switch featuring a unique metal stem insert that enhances the tactile experience by delivering a bright, metallic sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "ratok_Aah8Q",
@@ -4376,7 +3254,7 @@
     "stem": "POM",
     "spring": "22mm single-stage Korean spring"
    },
-   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 High-Profile Wireless Mechanical Keyboard - Pink",
    "videos": [
     {
      "id": "SIjIUU_9f0k",
@@ -4474,7 +3352,7 @@
     "stem": "POM",
     "spring": "22mm single-stage Korean spring"
    },
-   "overview": "48g actuation, 55g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Ice Lotus features a large, satisfying tactile bump. The full-nylon housings offer a fuller clacky sound signature that is neither overly bright or muffled. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "48g actuation, 55g bottom-out, 3.5mm total travel. POM stem, Nylon housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Ice Lotus features a large, satisfying tactile bump. The full-nylon housings offer a fuller clacky sound signature that is neither overly bright or muffled. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "ybhosX67xRc",
@@ -4701,7 +3579,7 @@
     "stem": "POM+PTFE",
     "spring": "22mm single-stage"
    },
-   "overview": "37g actuation, 43g bottom-out, 3.5mm total travel. POM+PTFE stem, Nylon housing, 22mm single-stage spring, 5-pin. Factory lubed. HMX's deepest sounding tactile switch, featuring a POM+PTFE stem with a spherical tip and nylon housings engineered to minimize clacky tones for a rich, low-pitched sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "37g actuation, 43g bottom-out, 3.5mm total travel. POM+PTFE stem, Nylon housing, 22mm single-stage spring, 5-pin. Factory lubed. HMX's deepest sounding tactile switch, featuring a POM+PTFE stem with a spherical tip and nylon housings engineered to minimize clacky tones for a rich, low-pitched sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "6E-zsh0hhEQ",
@@ -4848,7 +3726,7 @@
     "stem": "POM",
     "spring": "18mm single-stage Korean spring"
    },
-   "overview": "50g actuation, 55g bottom-out, 3.2mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Sandstorm features a moderate tactile bump with no pre-travel and medium actuation weight. We find a bright and clacky sound signature when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "50g actuation, 55g bottom-out, 3.2mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Sandstorm features a moderate tactile bump with no pre-travel and medium actuation weight. We find a bright and clacky sound signature when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "_jlDDbi4gVA",
@@ -4897,7 +3775,7 @@
     "stem": "Modified POM",
     "spring": "20mm KOS single-stage"
    },
-   "overview": "48g actuation, 52g bottom-out, 2.9mm total travel. Modified POM stem, Nylon housing, 20mm KOS single-stage spring, 5-pin. Factory lubed. The Saru V2 is a full tactile, so its big bump starts the instant you press down and carries through most of the keystroke with almost no linear travel on either side. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "48g actuation, 52g bottom-out, 2.9mm total travel. Modified POM stem, Nylon housing, 20mm KOS single-stage spring, 5-pin. Factory lubed. The Saru V2 is a full tactile, so its big bump starts the instant you press down and carries through most of the keystroke with almost no linear travel on either side. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "gdXZsV5HfPc",
@@ -5133,7 +4011,7 @@
     "stem": "POM",
     "spring": "22mm single-stage Korean spring"
    },
-   "overview": "40g actuation, 52g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Yamatake delivers a refined tactile experience with its distinctive p-shaped bump and smooth long-pole stem. We find a bright yet not resonant sound signature with these switches. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "40g actuation, 52g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 22mm single-stage Korean spring spring, 5-pin. Factory lubed. The HMX Yamatake delivers a refined tactile experience with its distinctive p-shaped bump and smooth long-pole stem. We find a bright yet not resonant sound signature with these switches. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "EZ0AYTqh1Ao",
@@ -5353,54 +4231,6 @@
    "firstSeen": "2026-12-18"
   },
   {
-   "id": "milktooth:holy-panda",
-   "shop": "milktooth",
-   "name": "Invyr Holy Panda",
-   "title": "Invyr Holy Panda Tactile Switch",
-   "vendor": "Invyr",
-   "url": "https://milktooth.com/products/holy-panda",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/holy-panda/holy_panda_1_paovy6/w1600",
-   "price": 7.17,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "bottomOutForce": "67g",
-    "totalTravel": "4mm",
-    "pins": "5 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "67g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. Seizing a unique opportunity, we've sourced the revered Holy Pandas at an exceptional price. Known for their sharp tactility, these iconic switches provide a satisfyingly bright \"clack\" with each keystroke. Their blend of pronounced feedback and acoustic…",
-   "videos": [
-    {
-     "id": "PipalVxrHbM",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "milktooth:blueberry-mousse",
    "shop": "milktooth",
    "name": "Jerrzi Blueberry Mousse",
@@ -5425,7 +4255,7 @@
     "stem": "Ly",
     "spring": "Single-stage stainless steel"
    },
-   "overview": "40g actuation, 55g bottom-out, 3.4mm total travel. Ly stem, POM housing, Single-stage stainless steel spring, 5-pin. Factory lubed. A light tactile switch featuring a clacky, mahjong-inspired sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "40g actuation, 55g bottom-out, 3.4mm total travel. Ly stem, POM housing, Single-stage stainless steel spring, 5-pin. Factory lubed. A light tactile switch featuring a clacky, mahjong-inspired sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5686,7 +4516,7 @@
     "stem": "POM",
     "spring": "18mm spring"
    },
-   "overview": "38g actuation, 53g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm spring spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "38g actuation, 53g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 18mm spring spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 High-Profile Wireless Mechanical Keyboard - Pink",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5728,7 +4558,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 High-Profile Wireless Mechanical Keyboard - Pink",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5862,7 +4692,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "55g actuation, 3.6mm total travel. POM stem, POM housing, Stainless steel spring, 5-pin. Factory lubed. A smooth, all-POM construction delivers a gentle tactile experience that remains subtle yet satisfying. We find a restrained, refined sound signature when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "55g actuation, 3.6mm total travel. POM stem, POM housing, Stainless steel spring, 5-pin. Factory lubed. A smooth, all-POM construction delivers a gentle tactile experience that remains subtle yet satisfying. We find a restrained, refined sound signature when using these. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5905,7 +4735,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "48g actuation, 53g bottom-out, 3mm total travel. POM stem, POM top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. A tactile switch with a pronounced tactile bump and clacky sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "48g actuation, 53g bottom-out, 3mm total travel. POM stem, POM top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. A tactile switch with a pronounced tactile bump and clacky sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -5947,482 +4777,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "62g bottom-out, 3.1mm total travel. POM stem, POM top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. A tactile switch featuring a pronounced tactile bump with a clacky sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:outemu-brown",
-   "shop": "milktooth",
-   "name": "Outemu Brown",
-   "title": "Outemu Brown Tactile Switch",
-   "vendor": "Outemu",
-   "url": "https://milktooth.com/products/outemu-brown",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/brown/brown_1_knczrb/w1600",
-   "price": 3.1,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "53g",
-    "bottomOutForce": "65g",
-    "totalTravel": "4mm",
-    "pins": "3 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "53g actuation, 65g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:outemu-crystal-brown",
-   "shop": "milktooth",
-   "name": "Outemu Crystal Brown",
-   "title": "Outemu Crystal Brown Tactile Switch",
-   "vendor": "Outemu",
-   "url": "https://milktooth.com/products/outemu-crystal-brown",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/crystal-brown/crystal_brown_1_c1m4th/w1600",
-   "price": 3.1,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "45g",
-    "bottomOutForce": "55g",
-    "totalTravel": "4mm",
-    "pins": "3 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "45g actuation, 55g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:outemu-dustproof-brown",
-   "shop": "milktooth",
-   "name": "Outemu Dustproof Brown",
-   "title": "Outemu Dustproof Brown Tactile Switch",
-   "vendor": "Outemu",
-   "url": "https://milktooth.com/products/outemu-dustproof-brown",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/dustproof-brown/dustproof_brown_1_es3xmh/w1600",
-   "price": 3.1,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "45g",
-    "bottomOutForce": "65g",
-    "totalTravel": "4mm",
-    "pins": "5 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "pom",
-    "spring": "Stainless steel"
-   },
-   "overview": "45g actuation, 65g bottom-out, 4mm total travel. Pom stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:outemu-dustproof-purple",
-   "shop": "milktooth",
-   "name": "Outemu Dustproof Purple",
-   "title": "Outemu Dustproof Purple Tactile Switch",
-   "vendor": "Outemu",
-   "url": "https://milktooth.com/products/outemu-dustproof-purple",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/dustproof-purple/dustproof_purple_1_q2ttzq/w1600",
-   "price": 3.1,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "55g",
-    "bottomOutForce": "65g",
-    "totalTravel": "4mm",
-    "pins": "3 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "pom",
-    "spring": "Stainless steel"
-   },
-   "overview": "55g actuation, 65g bottom-out, 4mm total travel. Pom stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:outemu-maple-leaf",
-   "shop": "milktooth",
-   "name": "Outemu Maple Leaf",
-   "title": "Outemu Maple Leaf Tactile Switch",
-   "vendor": "Outemu",
-   "url": "https://milktooth.com/products/outemu-maple-leaf",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/maple-leaf/maple_leaf_1_genrgo/w1600",
-   "price": 3.1,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "55g",
-    "bottomOutForce": "65g",
-    "totalTravel": "3.3mm",
-    "pins": "3 pins",
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "pom",
-    "spring": "Stainless steel"
-   },
-   "overview": "55g actuation, 65g bottom-out, 3.3mm total travel. Pom stem, Nylon housing, Stainless steel spring, 3-pin. Factory lubed. Outemu Maple Leaf switches offer a snappy, slightly louder typing experience, perfect for those seeking pronounced feedback. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:outemu-milk-tea",
-   "shop": "milktooth",
-   "name": "Outemu Milk Tea",
-   "title": "Outemu Milk Tea Tactile Switch",
-   "vendor": "Outemu",
-   "url": "https://milktooth.com/products/outemu-milk-tea",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/outemu-milk-tea/milk_tea_1_log7ln/w1600",
-   "price": 3.1,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "45g",
-    "totalTravel": "4mm",
-    "pins": "5 pins",
-    "topHousing": "Ly",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "45g actuation, 4mm total travel. POM stem, Ly top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:outemu-ocean",
-   "shop": "milktooth",
-   "name": "Outemu Ocean",
-   "title": "Outemu Ocean Tactile Switch",
-   "vendor": "Outemu",
-   "url": "https://milktooth.com/products/outemu-ocean",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/outemu-ocean/ocean_1_mnkhyv/w1600",
-   "price": 3.1,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "55g",
-    "totalTravel": "4mm",
-    "pins": "5 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "55g actuation, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:pear",
-   "shop": "milktooth",
-   "name": "Outemu Pear",
-   "title": "Outemu Pear Tactile Switch",
-   "vendor": "Outemu",
-   "url": "https://milktooth.com/products/pear",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/pear/pear_1_sce2gi/w1600",
-   "price": 3.1,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "35g",
-    "bottomOutForce": "50g",
-    "totalTravel": "3.3mm",
-    "pins": "5 pins",
-    "topHousing": "POM",
-    "bottomHousing": "POM",
-    "stem": "Nylon",
-    "spring": "21.5mm single stage spring"
-   },
-   "overview": "35g actuation, 50g bottom-out, 3.3mm total travel. Nylon stem, POM housing, 21.5mm single stage spring spring, 5-pin. Factory lubed. A light tactile switch featuring a prominent tactile bump and POM housings. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
-   "videos": [
-    {
-     "id": "GhPpXCWT7OY",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:outemu-purple",
-   "shop": "milktooth",
-   "name": "Outemu Purple",
-   "title": "Outemu Purple Tactile Switch",
-   "vendor": "Outemu",
-   "url": "https://milktooth.com/products/outemu-purple",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/outemu-purple/purple_1_rrkjgo/w1600",
-   "price": 3.1,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "50g",
-    "totalTravel": "4mm",
-    "pins": "3 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "50g actuation, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:red-panda",
-   "shop": "milktooth",
-   "name": "Outemu Red Panda",
-   "title": "Outemu Red Panda Tactile Switch",
-   "vendor": "Outemu",
-   "url": "https://milktooth.com/products/red-panda",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/red-panda/red_panda_1_sqdkhd/w1600",
-   "price": 3.4,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "50g",
-    "bottomOutForce": "60g",
-    "totalTravel": "3.3mm",
-    "pins": "3 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "50g actuation, 60g bottom-out, 3.3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. When typing on these switches, we find a light-medium amount of tactility alongside a bassier, raindrop-like bottom-out sound and a clackier, higher-pitched top-out sound. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:outemu-tom",
-   "shop": "milktooth",
-   "name": "Outemu Tom",
-   "title": "Outemu Tom Tactile Switch",
-   "vendor": "Outemu",
-   "url": "https://milktooth.com/products/outemu-tom",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/tom/tom_1_wu3hzr/w1600",
-   "price": 3.1,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "55g",
-    "totalTravel": "3.3mm",
-    "pins": "3 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "55g actuation, 3.3mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "62g bottom-out, 3.1mm total travel. POM stem, POM top / Nylon bottom housing, Stainless steel spring, 5-pin. Factory lubed. A tactile switch featuring a pronounced tactile bump with a clacky sound signature. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -6507,7 +4862,7 @@
     "stem": "POM",
     "spring": "Gold plated"
    },
-   "overview": "58g bottom-out, 4mm total travel. POM stem, Polycarbonate housing, Gold plated spring, 5-pin. Factory lubed. If you're looking for a more subtle tactile typing experience, these Duck switches are perfect. We find a gentle tactility when typing on them; the sound profile is clean and crispy. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "58g bottom-out, 4mm total travel. POM stem, Polycarbonate housing, Gold plated spring, 5-pin. Factory lubed. If you're looking for a more subtle tactile typing experience, these Duck switches are perfect. We find a gentle tactility when typing on them; the sound profile is clean and crispy. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "DQKZLLeZ8rU",
@@ -6555,7 +4910,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "57g bottom-out, 4mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. These Meteor Orange switches are exquisitively gentle. We love their soft and seductive tactility and their neutral sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "57g bottom-out, 4mm total travel. POM stem, Nylon housing, Stainless steel spring, 5-pin. Factory lubed. These Meteor Orange switches are exquisitively gentle. We love their soft and seductive tactility and their neutral sound profile. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "PvwpN7nOyZw",
@@ -6603,7 +4958,7 @@
     "stem": "POM",
     "spring": "Gold plated"
    },
-   "overview": "67g bottom-out, 4mm total travel. POM stem, Polycarbonate housing, Gold plated spring, 5-pin. Factory lubed. The big tactile bump on these Polaris Purples provides a exhilarating tactile typing experience. We find the sound profile to be snappy. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "67g bottom-out, 4mm total travel. POM stem, Polycarbonate housing, Gold plated spring, 5-pin. Factory lubed. The big tactile bump on these Polaris Purples provides a exhilarating tactile typing experience. We find the sound profile to be snappy. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [
     {
      "id": "_KcMsDGHcjo",
@@ -6701,7 +5056,7 @@
     "stem": "POM",
     "spring": "Stainless steel"
    },
-   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black NuPhy Node75 Low-Profile Wireless Mechanical Keyboard - White",
+   "overview": "42g actuation, 50g bottom-out, 3.5mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, Stainless steel spring, 3-pin. Factory lubed. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White NuPhy Node75 High-Profile Wireless Mechanical Keyboard - Pink",
    "videos": [
     {
      "id": "2G7Zby7Tysg",
@@ -6980,7 +5335,7 @@
     "stem": "POM",
     "spring": "19mm single-stage spring"
    },
-   "overview": "37g actuation, 3.8mm total travel. POM stem, Nylon housing, 19mm single-stage spring spring, 5-pin. Factory lubed. When using the Wingtree Gardenside, we find a subtle grainy texture and light-medium bump. In terms of sound, we find a delicate clack that is not overwhelming. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - Black",
+   "overview": "37g actuation, 3.8mm total travel. POM stem, Nylon housing, 19mm single-stage spring spring, 5-pin. Factory lubed. When using the Wingtree Gardenside, we find a subtle grainy texture and light-medium bump. In terms of sound, we find a delicate clack that is not overwhelming. NuPhy Air75 V3 Low Profile Wireless Hotswap Mechanical Keyboard - White",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -7176,216 +5531,6 @@
    "stockLog": [
     {
      "at": "2026-12-18T13",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:biglucky-tactile",
-   "shop": "milktooth",
-   "name": "Wuque Studio BigLucky",
-   "title": "Wuque Studio BigLucky Tactile Tactile Switch",
-   "vendor": "Wuque Studio",
-   "url": "https://milktooth.com/products/biglucky-tactile",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/biglucky-tactile/biglucky_tactile_1_jmk1ft/w1600",
-   "price": 4.6,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "45g",
-    "bottomOutForce": "55g",
-    "totalTravel": "3.5mm",
-    "pins": "5 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Polycarbonate",
-    "stem": "POM",
-    "spring": "Stainless steel"
-   },
-   "overview": "45g actuation, 55g bottom-out, 3.5mm total travel. POM stem, Polycarbonate housing, Stainless steel spring, 5-pin. Factory lubed. Wuque Studio BigLucky Tactile Tactile Switch · Milktooth A 12-sided stem design eliminates stem wobble for enhanced stability and precision. Delivers a slight tactile bump that makes it perfect for a linear lover's first tactile.",
-   "videos": [
-    {
-     "id": "XD32Q4f4ofU",
-     "label": "Watch the typing demo video",
-     "kind": "sound"
-    }
-   ],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:ws-brown",
-   "shop": "milktooth",
-   "name": "Wuque Studio WS Brown",
-   "title": "Wuque Studio WS Brown Tactile Switch",
-   "vendor": "Wuque Studio",
-   "url": "https://milktooth.com/products/ws-brown",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/ws-brown/ws_brown_4_pdrsyu/w1600",
-   "price": 3.5,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "bottomOutForce": "55g",
-    "totalTravel": "3.8mm",
-    "pins": "5 pins",
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "22mm double-stage spring"
-   },
-   "overview": "55g bottom-out, 3.8mm total travel. POM stem, Nylon housing, 22mm double-stage spring spring, 5-pin. Factory lubed. Discover the elegance of the WS Brown switches—a harmonious blend of familiarity and innovation. With a medium-light actuation force, these switches strike a harmonious balance between responsiveness and comfort, ensuring fatigue-free typing during those…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:ws-heavy-tactile",
-   "shop": "milktooth",
-   "name": "Wuque Studio WS Heavy",
-   "title": "Wuque Studio WS Heavy Tactile Tactile Switch",
-   "vendor": "Wuque Studio",
-   "url": "https://milktooth.com/products/ws-heavy-tactile",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/ws-heavy-tactile/ws_heavy_tactile_4_w6kfhx/w1600",
-   "price": 3.5,
-   "currency": "USD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "45g",
-    "bottomOutForce": "70g",
-    "totalTravel": "3.2mm",
-    "pins": "5 pins",
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "22mm single-stage spring"
-   },
-   "overview": "45g actuation, 70g bottom-out, 3.2mm total travel. POM stem, Nylon housing, 22mm single-stage spring spring, 5-pin. Factory lubed. Wuque Studio WS Heavy Tactile Tactile Switch · Milktooth The Wuque Studio Heavy Tactile Switches deliver a profound tactile experience with a 70g bump, immersive resistance, and captivating clacky sound from nylon housings, making typing engaging and…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "milktooth:ws-light-tactile",
-   "shop": "milktooth",
-   "name": "Wuque Studio WS Light",
-   "title": "Wuque Studio WS Light Tactile Tactile Switch",
-   "vendor": "Wuque Studio",
-   "url": "https://milktooth.com/products/ws-light-tactile",
-   "image": "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/ws-light-tactile/ws_light_tactile_1_yjkf6i/w1600",
-   "price": 4.2,
-   "currency": "USD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": null,
-   "specs": {
-    "type": "Tactile",
-    "actuationForce": "45g",
-    "bottomOutForce": "50g",
-    "totalTravel": "4mm",
-    "pins": "5 pins",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "spring": "15.4mm single-staged spring"
-   },
-   "overview": "45g actuation, 50g bottom-out, 4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 15.4mm single-staged spring spring, 5-pin. Factory lubed. Wuque Studio WS Light Tactile Tactile Switch · Milktooth The WS Light Tactile switches not only maintain smoothness with a snappy and perceptible tactile bump but also feature a neutral sound signature.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "ktechs:15581394338022",
-   "shop": "ktechs",
-   "name": "Gateron Type R",
-   "title": "Gateron Type R Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://ktechs.store/products/gateron-type-r",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-Gateron-TypeR.webp?v=1797162041",
-   "price": 6.5,
-   "currency": "SGD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2026-12-13T19:40:46+08:00",
-   "specs": {},
-   "overview": "Gateron Type R Tactile Switches was developed in collaboration with Siliworks for enthusiasts who appreciate pronounced tactility, responsive keystrokes and a satisfying typing experience. Designed with an ultra-short 3.0mm total travel distance, the Type R…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
      "level": "in",
      "qty": null
     }
@@ -9157,72 +7302,6 @@
    "firstSeen": "2026-12-16"
   },
   {
-   "id": "ktechs:9767179845862",
-   "shop": "ktechs",
-   "name": "Gateron Chocolate Smoothie",
-   "title": "Gateron Chocolate Smoothie Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://ktechs.store/products/gateron-chocolate-smoothie",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/GateronChocolateSmoothie_c1919eee-805a-4f88-bf73-228f523cca52.webp?v=1783166967",
-   "price": 3.8,
-   "currency": "SGD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2026-07-04T20:10:35+08:00",
-   "specs": {},
-   "overview": "The Smoothie Switch series features a Full POM material Housing that effectively reduces friction, expanding its lifespan. With inherent oxidation resistance and corrosion resistance, this switch ensures consistent performance over time, maintaining its…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "ktechs:9767171621094",
-   "shop": "ktechs",
-   "name": "Gateron Grape Smoothie Silent",
-   "title": "Gateron Grape Smoothie Silent Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://ktechs.store/products/gateron-grape-smoothie",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/GateronGrapeSmoothie.jpg?v=1783165883",
-   "price": 5,
-   "currency": "SGD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2026-07-04T19:54:06+08:00",
-   "specs": {},
-   "overview": "The Smoothie Switch series features a Full POM material Housing that effectively reduces friction, expanding its lifespan. With inherent oxidation resistance and corrosion resistance, this switch ensures consistent performance over time, maintaining its…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "knc:10273019429173",
    "shop": "knc",
    "name": "HMX Firecracker",
@@ -9415,66 +7494,6 @@
    "firstSeen": "2026-12-18"
   },
   {
-   "id": "knc:10548893253941",
-   "shop": "knc",
-   "name": "Gateron x Siliworks Type R",
-   "title": "Gateron x Siliworks Type R Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://www.keebzncables.com/products/gateron-x-siliworks-type-r-tactile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/Type_R_1.jpg?v=1781166025",
-   "price": 7.5,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2026-06-11T16:29:32+08:00",
-   "specs": {
-    "type": "MX Mechanical Switch",
-    "actuationForce": "60±10gf",
-    "bottomOutForce": "55±5gf",
-    "totalTravel": "3.0±0.2mm",
-    "preTravel": "2.2±0.4/0.2mm",
-    "manufacturer": "Gateron"
-   },
-   "overview": "60±10gf actuation, 55±5gf bottom-out, 2.2±0.4/0.2mm pre-travel, 3.0±0.2mm total travel. Factory lubed. Ultra late to the party, but we finally stock one of the most popular tactiles of 2025/2026. Material: POM stem, PA66 top cover, and bottom cover",
-   "videos": [
-    {
-     "id": "LfMzO5N7IoQ",
-     "label": "Designed by Silliworks",
-     "kind": "review"
-    }
-   ],
-   "pageVideos": [
-    {
-     "id": "LfMzO5N7IoQ",
-     "label": "Designed by Silliworks",
-     "kind": "review"
-    }
-   ],
-   "rating": {
-    "value": 5,
-    "count": 6
-   },
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "backorder",
-     "qty": null
-    },
-    {
-     "at": "2026-12-18T20",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "unikeys:12454146375998",
    "shop": "unikeys",
    "name": "HMX Reze",
@@ -9651,39 +7670,6 @@
     }
    ],
    "firstSeen": "2026-12-16"
-  },
-  {
-   "id": "ktechs:9703038550246",
-   "shop": "ktechs",
-   "name": "Gateron Banana Smoothie",
-   "title": "Gateron Banana Smoothie Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://ktechs.store/products/gateron-banana-smoothie",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-GateronBananaTactileCover.webp?v=1784806487",
-   "price": 5,
-   "currency": "SGD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2026-04-29T17:40:07+08:00",
-   "specs": {},
-   "overview": "The Smoothie Switch series features a Full POM material Housing that effectively reduces friction, expanding its lifespan. With inherent oxidation resistance and corrosion resistance, this switch ensures consistent performance over time, maintaining its…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
   },
   {
    "id": "ktechs:9698140389606",
@@ -10090,155 +8076,6 @@
    "firstSeen": "2026-12-18"
   },
   {
-   "id": "knc:10408704540981",
-   "shop": "knc",
-   "name": "Gateron POM Banana Smoothie Heavy",
-   "title": "Gateron POM Banana Smoothie Heavy Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://www.keebzncables.com/products/gateron-pom-banana-smoothie-heavy-tactile-switches-1",
-   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/quality_q_100_6_76392de6-8f26-4987-96b8-b79109e53074.webp?v=1771570741",
-   "price": 6.5,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2026-02-20T15:01:32+08:00",
-   "specs": {
-    "preTravel": "2mm",
-    "totalTravel": "3.6mm",
-    "actuationForce": "60g",
-    "lube": "Yes",
-    "manufacturer": "Gateron"
-   },
-   "overview": "60g actuation, 2mm pre-travel, 3.6mm total travel. Factory lubed. The GATERON POM mechanical switch set offers smooth keystrokes and long-lasting performance across multiple tactile profiles. Made with full POM housing, each switch reduces internal friction and resists oxidation over time. The factory-lubed design lowers…",
-   "videos": [
-    {
-     "id": "NfkpP2D0qyY",
-     "label": "Manufacturer: Gateron",
-     "kind": "review"
-    }
-   ],
-   "pageVideos": [
-    {
-     "id": "NfkpP2D0qyY",
-     "label": "Manufacturer: Gateron",
-     "kind": "review"
-    }
-   ],
-   "rating": {
-    "value": 5,
-    "count": 1
-   },
-   "writeup": null,
-   "stock": {
-    "level": "low",
-    "qty": 3
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "backorder",
-     "qty": 3
-    },
-    {
-     "at": "2026-12-18T20",
-     "level": "low",
-     "qty": 3
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "knc:10408700608821",
-   "shop": "knc",
-   "name": "Gateron POM Grape Smoothie Heavy Silent",
-   "title": "Gateron POM Grape Smoothie Heavy Silent Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://www.keebzncables.com/products/gateron-pom-grape-smoothie-heavy-tactile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/quality_q_100_5.webp?v=1771570282",
-   "price": 7,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2026-02-20T14:50:16+08:00",
-   "specs": {
-    "preTravel": "1.5mm",
-    "totalTravel": "3.8mm",
-    "actuationForce": "60g",
-    "lube": "Yes",
-    "manufacturer": "Gateron"
-   },
-   "overview": "60g actuation, 1.5mm pre-travel, 3.8mm total travel. Factory lubed. The GATERON POM mechanical switch set offers smooth keystrokes and long-lasting performance across multiple tactile profiles. Made with full POM housing, each switch reduces internal friction and resists oxidation over time. The factory-lubed design lowers…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": {
-    "value": 5,
-    "count": 2
-   },
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "backorder",
-     "qty": null
-    },
-    {
-     "at": "2026-12-18T20",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "ktechs:9608728379622",
-   "shop": "ktechs",
-   "name": "Outemu Purple",
-   "title": "Outemu Purple Tactile Switches",
-   "vendor": "Outemu",
-   "url": "https://ktechs.store/products/outemu-purple-tactile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/Dustproof_Purple_1_q2ttzq_65e5be31-1304-485b-9dbb-da75e63e8040.webp?v=1768737463",
-   "price": 46.8,
-   "currency": "SGD",
-   "pack": 117,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2026-01-18T19:58:53+08:00",
-   "specs": {
-    "manufacturer": "Outemu",
-    "type": "Tactile",
-    "actuationForce": "55g",
-    "bottomOutForce": "65g",
-    "preTravel": "2.0mm",
-    "lube": "Yes!",
-    "stem": "POM",
-    "topHousing": "Polycarbonate",
-    "bottomHousing": "Nylon"
-   },
-   "overview": "55g actuation, 65g bottom-out, 2.0mm pre-travel. POM stem, Polycarbonate top / Nylon bottom housing. Factory lubed.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "ktechs:9608341291238",
    "shop": "ktechs",
    "name": "Akko POM Brown",
@@ -10499,39 +8336,6 @@
    "firstSeen": "2026-12-16"
   },
   {
-   "id": "ktechs:9588567343334",
-   "shop": "ktechs",
-   "name": "Cherry MX2A-V1NW New Purples",
-   "title": "Cherry MX2A-V1NW New Purples",
-   "vendor": "Cherry",
-   "url": "https://ktechs.store/products/cherry-mx2a-v1nw-new-purples",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/csm_e0adbc73b9da580c36388953c7d69ef4_d797809e4c.webp?v=1766055743",
-   "price": 5.8,
-   "currency": "SGD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2025-12-19T20:53:17+08:00",
-   "specs": {},
-   "overview": "MX2A-V1NW is the NEW Cherry Purple Switch. The characteristic of this tactile switch is characterized by a light feedback. The noiseless guidance of the CHERRY MX PURPLE trains the sure instinct and helps to act tactically and strategically. This time, no…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "knc:10358521397557",
    "shop": "knc",
    "name": "Huano Icey Ice Mango Berry",
@@ -10587,48 +8391,6 @@
      "at": "2026-12-18T20",
      "level": "in",
      "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "ktechs:9588216365286",
-   "shop": "ktechs",
-   "name": "MX2A Glarses Purple",
-   "title": "MX2A Glarses Purple Tactile Switches",
-   "vendor": "Cherry",
-   "url": "https://ktechs.store/products/mx2a-glarses-purple-tactile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/images.png?v=1766055743",
-   "price": 25,
-   "currency": "SGD",
-   "pack": 50,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2025-12-18T18:59:03+08:00",
-   "specs": {
-    "topHousing": "Cherry Nylon",
-    "stem": "POM",
-    "bottomHousing": "Cherry Nylon",
-    "spring": "Single Staged, 12.5mm",
-    "preTravel": "2.0mm",
-    "totalTravel": "4.0mm",
-    "actuationForce": "45g",
-    "bottomOutForce": "55g"
-   },
-   "overview": "45g actuation, 55g bottom-out, 2.0mm pre-travel, 4.0mm total travel. POM stem, Cherry Nylon housing, Single Staged, 12.5mm spring. A mid stroke, medium tactile switch. Some call it, the ‘goldilocks’ of the switch world. - Glarses",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
     }
    ],
    "firstSeen": "2026-12-18"
@@ -10779,62 +8541,6 @@
      "at": "2026-12-18T09",
      "level": "out",
      "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "knc:10294200795445",
-   "shop": "knc",
-   "name": "Gateron POM Chocolate Smoothie",
-   "title": "Gateron POM Chocolate Smoothie Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://www.keebzncables.com/products/gateron-full-pom-smoothie-chocolate-tactile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/Gateron_Pom_Chocolate_Smoothie_Product_WEB-1.jpg?v=1768547449",
-   "price": 5.5,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2025-11-11T19:32:45+08:00",
-   "specs": {
-    "preTravel": "2mm",
-    "totalTravel": "3.6mm",
-    "actuationForce": "55g",
-    "lube": "Yes",
-    "manufacturer": "Gateron"
-   },
-   "overview": "55g actuation, 2mm pre-travel, 3.6mm total travel. Factory lubed. A new addition to Gateron's full POM smoothie series, the Chocolate Smoothie, true to it's name is a clacky and poppy tactile that is also super smooth stock.",
-   "videos": [
-    {
-     "id": "dbY4fXt4SD8",
-     "label": "Manufacturer: Gateron",
-     "kind": "review"
-    }
-   ],
-   "pageVideos": [
-    {
-     "id": "dbY4fXt4SD8",
-     "label": "Manufacturer: Gateron",
-     "kind": "review"
-    }
-   ],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "backorder",
-     "qty": null
-    },
-    {
-     "at": "2026-12-18T20",
-     "level": "in",
-     "qty": null
     }
    ],
    "firstSeen": "2026-12-18"
@@ -11025,147 +8731,6 @@
    "firstSeen": "2026-12-16"
   },
   {
-   "id": "unikeys:12067660726590",
-   "shop": "unikeys",
-   "name": "CHERRY MX Petal Light",
-   "title": "CHERRY MX Petal Light Tactile Switch Factory Lubed (10PCS)",
-   "vendor": "CHERRY",
-   "url": "https://unikeyboards.com/products/cherry-mx-petal-light-tactile-switch-factory-lubed-10pcs",
-   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/e172ab2d93d092635e750532e923ca65.webp?v=1760550066",
-   "price": 9.38,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2025-10-21T23:23:11-04:00",
-   "specs": {},
-   "overview": "Factory lubed.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": {
-    "value": 5,
-    "count": 1
-   },
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-16"
-  },
-  {
-   "id": "unikeys:12067660693822",
-   "shop": "unikeys",
-   "name": "CHERRY MX Falcon",
-   "title": "CHERRY MX Falcon Tactile Switch Factory Lubed (10PCS）",
-   "vendor": "CHERRY",
-   "url": "https://unikeyboards.com/products/cherry-mx-falcon-tactile-switch-factory-lubed-10pcs",
-   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/9a12a71b61567165e4f5890ec8a2e1bd.webp?v=1760551399",
-   "price": 8.6,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2025-10-21T23:21:56-04:00",
-   "specs": {},
-   "overview": "Factory lubed.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": {
-    "value": 5,
-    "count": 2
-   },
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-16"
-  },
-  {
-   "id": "unikeys:12062363386174",
-   "shop": "unikeys",
-   "name": "Lubed, Filmed, And Spring Swapped CHERRY Falcon",
-   "title": "Lubed, Filmed, And Spring Swapped CHERRY Falcon Tactile Switch (10PCS)",
-   "vendor": "CHERRY",
-   "url": "https://unikeyboards.com/products/lubed-filmed-and-spring-swapped-cherry-falcon-tactile-switch-10pcs",
-   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/9a12a71b61567165e4f5890ec8a2e1bd.webp?v=1760551399",
-   "price": 16.42,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2025-10-15T14:03:28-04:00",
-   "specs": {},
-   "overview": "Unikeys team provides in-house hand lube switches. Our lubing team is very professional and offers consistent lubing and switch modding services. CHERRY MX FALCON. POWER YOU CAN FEEL. Born from a passion for keyboards and inspired by retro design and the…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-16"
-  },
-  {
-   "id": "unikeys:12062363287870",
-   "shop": "unikeys",
-   "name": "Lubed, Filmed, And Spring Swapped CHERRY Petal Light",
-   "title": "Lubed, Filmed, And Spring Swapped CHERRY Petal Light Tactile Switch (10PCS)",
-   "vendor": "CHERRY",
-   "url": "https://unikeyboards.com/products/lubed-filmed-and-spring-swapped-cherry-petal-light-tactile-switch-10pcs",
-   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/e172ab2d93d092635e750532e923ca65.webp?v=1760550066",
-   "price": 16.42,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2025-10-15T14:01:17-04:00",
-   "specs": {},
-   "overview": "Unikeys team provides in-house hand lube switches. Our lubing team is very professional and offers consistent lubing and switch modding services. CHERRY MX PETAL. A SMOOTHER TACTILE TYPING FEEL. MX Petal reimagines tactility as softer, more graceful, more…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": {
-    "value": 3,
-    "count": 1
-   },
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-16"
-  },
-  {
    "id": "ktechs:9438524997862",
    "shop": "ktechs",
    "name": "Goji Reserve",
@@ -11262,47 +8827,6 @@
    "firstSeen": "2026-12-18"
   },
   {
-   "id": "knc:7534348861625",
-   "shop": "knc",
-   "name": "Cherry Brown MX2A Unlubed",
-   "title": "Cherry Brown MX2A Unlubed Tactile Switches",
-   "vendor": "Cherry",
-   "url": "https://www.keebzncables.com/products/cherry-brown-mx2a-tactile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/cherry-keyboard-switches-default-title-cherry-hyperglide-mx-brown-tactile-switches-47015748075829.jpg?v=1745914609",
-   "price": 5,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2025-10-07T19:38:44+08:00",
-   "specs": {},
-   "overview": "Note: According to Cherry's definition of MX2A unlubed, a small amount of factory lube is still applied to the contact leaf to extend durability.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": {
-    "value": 5,
-    "count": 1
-   },
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "backorder",
-     "qty": null
-    },
-    {
-     "at": "2026-12-18T20",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "ktechs:9415459733734",
    "shop": "ktechs",
    "name": "Longan Silent",
@@ -11337,39 +8861,6 @@
      "at": "2026-12-18T09",
      "level": "out",
      "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "ktechs:9413564563686",
-   "shop": "ktechs",
-   "name": "MX2A-GUNW Unlubed Brown",
-   "title": "MX2A-GUNW Unlubed Brown Tactile Switches",
-   "vendor": "Cherry",
-   "url": "https://ktechs.store/products/mx2a-gunw-unlubed-brown-tactile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-MX2AUnlubedBrown-Cover.webp?v=1787685582",
-   "price": 5,
-   "currency": "SGD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2025-09-17T22:11:40+08:00",
-   "specs": {},
-   "overview": "The MX2A series introduces a new level typing experience, setting a new standard for mechanical key switches. A small amount of lubricant has been applied to the contact bumps. As a result, some lubricant is also present on the tactile bump that provides the…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
     }
    ],
    "firstSeen": "2026-12-18"
@@ -11621,42 +9112,6 @@
    "firstSeen": "2026-12-16"
   },
   {
-   "id": "ktechs:9380972364006",
-   "shop": "ktechs",
-   "name": "Outemu Lime V3 Pro Silent",
-   "title": "Outemu Lime V3 Pro Silent Mechanical Switches",
-   "vendor": "Outemu",
-   "url": "https://ktechs.store/products/outemu-lime-v3-silent-mechanical-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/LimeV33.webp?v=1758262604",
-   "price": 3.7,
-   "currency": "SGD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2025-08-08T19:02:47+08:00",
-   "specs": {},
-   "overview": "Outemu Silent Lime V3 switches are budget-friendly, tactile switches designed for quiet typing. They feature a muted tactile bump, making them suitable for office or shared environments. With a",
-   "videos": [],
-   "pageVideos": [],
-   "rating": {
-    "value": 4.67,
-    "count": 3
-   },
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "unikeys:11965376725310",
    "shop": "unikeys",
    "name": "HMX K01 Light",
@@ -11737,48 +9192,6 @@
    "firstSeen": "2026-12-16"
   },
   {
-   "id": "ktechs:9366831497446",
-   "shop": "ktechs",
-   "name": "Gateron 2.0/3.0",
-   "title": "Gateron 2.0/3.0 Switches",
-   "vendor": "Gateron",
-   "url": "https://ktechs.store/products/gateron-switches",
-   "image": null,
-   "price": 5.94,
-   "currency": "SGD",
-   "pack": 33,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2025-07-20T16:23:47+08:00",
-   "specs": {
-    "stem": "POM",
-    "topHousing": "PC",
-    "bottomHousing": "Nylon PA66",
-    "actuationForce": "45gf",
-    "preTravel": "2mm",
-    "totalTravel": "3.4mm",
-    "spring": "22mm double stage gold-plated",
-    "bottomOutForce": "60g"
-   },
-   "overview": "45gf actuation, 60g bottom-out, 2mm pre-travel, 3.4mm total travel. POM stem, PC top / Nylon PA66 bottom housing, 22mm double stage gold-plated spring. Last pieces of 2.0 and 3.0 Gateron switches up for grabs~",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "ktechs:9366566273254",
    "shop": "ktechs",
    "name": "Keychron K Pro",
@@ -11818,86 +9231,6 @@
    "firstSeen": "2026-12-18"
   },
   {
-   "id": "ktechs:9366428778726",
-   "shop": "ktechs",
-   "name": "Outemu",
-   "title": "Outemu Switches",
-   "vendor": "Outemu",
-   "url": "https://ktechs.store/products/outemu-switches",
-   "image": null,
-   "price": 1.5,
-   "currency": "SGD",
-   "pack": 86,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2025-07-19T18:46:04+08:00",
-   "specs": {
-    "preTravel": "2mm",
-    "totalTravel": "4mm",
-    "actuationForce": "39gf",
-    "bottomOutForce": "60gf"
-   },
-   "overview": "39gf actuation, 60gf bottom-out, 2mm pre-travel, 4mm total travel.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "ktechs:9366423830758",
-   "shop": "ktechs",
-   "name": "Gateron G Pro 3.0 Brown",
-   "title": "Gateron G Pro 3.0 Brown Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://ktechs.store/products/gateron-g-pro-3-0-brown-tactile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/51ccR8zwcRL.jpg?v=1752909708",
-   "price": 8,
-   "currency": "SGD",
-   "pack": 33,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2025-07-19T15:23:09+08:00",
-   "specs": {
-    "topHousing": "PC",
-    "stem": "POM",
-    "bottomHousing": "Nylon",
-    "actuationForce": "55gf",
-    "bottomOutForce": "50gf",
-    "spring": "20.5mm",
-    "preTravel": "2mm",
-    "totalTravel": "4mm"
-   },
-   "overview": "55gf actuation, 50gf bottom-out, 2mm pre-travel, 4mm total travel. POM stem, PC top / Nylon bottom housing, 20.5mm spring. Factory lubed. The new G Pro 3.0 retains its predecessor, the G Pro 2.0’s factory pre-lubed feature, and features a transparent upper housing, and white base. The G Pro 3.0 has the condenser light effection structure as well, but with a new frosted, light-guided surface to…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "ktechs:9366403383526",
    "shop": "ktechs",
    "name": "MMD Princess V2",
@@ -11919,44 +9252,6 @@
     "totalTravel": "3.6mm"
    },
    "overview": "48gf actuation, 2.0mm pre-travel, 3.6mm total travel.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "ktechs:9365977563366",
-   "shop": "ktechs",
-   "name": "Gateron Limbo",
-   "title": "Gateron Limbo Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://ktechs.store/products/gateron-limbo-tactile-switch",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/DSC02247.webp?v=1752832439",
-   "price": 24,
-   "currency": "SGD",
-   "pack": 60,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2025-07-18T17:54:20+08:00",
-   "specs": {
-    "topHousing": "PC",
-    "bottomHousing": "PA66",
-    "stem": "POM Kangaroo Stem",
-    "spring": "Gold Plated"
-   },
-   "overview": "POM Kangaroo Stem stem, PC top / PA66 bottom housing, Gold Plated spring.",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -12051,76 +9346,6 @@
     }
    ],
    "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "unikeys:11944427159870",
-   "shop": "unikeys",
-   "name": "GATERON Azure Dragon V4",
-   "title": "GATERON Azure Dragon V4 Tactile Switch Factory Lubed (10PCS)",
-   "vendor": "Gateron",
-   "url": "https://unikeyboards.com/products/gateron-azure-dragon-v4-tactile-switch-factory-lubed-10pcs",
-   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/ZT00350_00c9078b-d8f2-4362-9fcc-e09bb3c73ba4.jpg?v=1750917236",
-   "price": 7.8,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2025-06-26T01:56:29-04:00",
-   "specs": {
-    "type": "Tactile",
-    "manufacturer": "GATERON",
-    "stem": "POM",
-    "topHousing": "PC",
-    "bottomHousing": "PA66",
-    "actuationForce": "55",
-    "bottomOutForce": "60±2g",
-    "preTravel": "2.2mm",
-    "totalTravel": "3.0±0.2",
-    "spring": "22mm KOS double-stage extended",
-    "lube": "Yes! mixed GPL105&GPL205 on leaf spring, stem feet, and bottom housing rails."
-   },
-   "overview": "55 actuation, 60±2g bottom-out, 2.2mm pre-travel, 3.0±0.2 total travel. POM stem, PC top / PA66 bottom housing, 22mm KOS double-stage extended spring. Factory lubed. The Gateron Azure Dragon V4 tactile switch comes with a large tactile bump and a super short pre-travel. It uses the same stem as the Gateron Type R tactile switch. That being said, Azure Dragon V4 and Type R switches have a very similar tactile feeling. The…",
-   "videos": [
-    {
-     "id": "qBOLv_wCwJo",
-     "label": "Factory Lubed: Yes! mixed GPL105&GPL205 on leaf spring, stem feet, and bottom housing rail",
-     "kind": "review"
-    },
-    {
-     "id": "qITsK1zidGk",
-     "label": "Strong typing feedback",
-     "kind": "review"
-    }
-   ],
-   "pageVideos": [
-    {
-     "id": "qBOLv_wCwJo",
-     "label": "Factory Lubed: Yes! mixed GPL105&GPL205 on leaf spring, stem feet, and bottom housing rail",
-     "kind": "review"
-    },
-    {
-     "id": "qITsK1zidGk",
-     "label": "Strong typing feedback",
-     "kind": "review"
-    }
-   ],
-   "rating": {
-    "value": 5,
-    "count": 5
-   },
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-16"
   },
   {
    "id": "ktechs:9047253745894",
@@ -12237,121 +9462,6 @@
    "firstSeen": "2026-12-18"
   },
   {
-   "id": "unikeys:11732062699838",
-   "shop": "unikeys",
-   "name": "SILLYWORKS X GATERON Type R",
-   "title": "SILLYWORKS X GATERON Type R Tactile Switch Factory Lubed (10PCS)",
-   "vendor": "Gateron",
-   "url": "https://unikeyboards.com/products/sillyworks-x-gateron-type-r-tactile-switch-factory-lubed-10pcs",
-   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt000273.jpg?v=1733724860",
-   "price": 7.8,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2024-12-09T01:15:48-05:00",
-   "specs": {
-    "type": "Tactile",
-    "manufacturer": "GATERON",
-    "stem": "POM",
-    "topHousing": "PA66",
-    "bottomHousing": "PA66",
-    "actuationForce": "55",
-    "bottomOutForce": "60±2g",
-    "preTravel": "2.2mm",
-    "totalTravel": "3.0±0.2",
-    "spring": "22mm KOS double-stage extended",
-    "lube": "Yes! mixed GPL105&GPL205 on leaf spring, stem feet, and bottom housing rails."
-   },
-   "overview": "55 actuation, 60±2g bottom-out, 2.2mm pre-travel, 3.0±0.2 total travel. POM stem, PA66 housing, 22mm KOS double-stage extended spring. Factory lubed. The Gateron Type R tactile switch might be the craziest tactile switch you have ever seen. Sillyworks' goal was to create a tactile switch that doesn't come with any linear travel: A 100% pure tactile switch. Let's take a look at how they got that done Type R…",
-   "videos": [
-    {
-     "id": "LfMzO5N7IoQ",
-     "label": "Factory Lubed: Yes! mixed GPL105&GPL205 on leaf spring, stem feet, and bottom housing rail",
-     "kind": "review"
-    },
-    {
-     "id": "bJaYL2Rblxs",
-     "label": "",
-     "kind": "review"
-    }
-   ],
-   "pageVideos": [
-    {
-     "id": "LfMzO5N7IoQ",
-     "label": "Factory Lubed: Yes! mixed GPL105&GPL205 on leaf spring, stem feet, and bottom housing rail",
-     "kind": "review"
-    },
-    {
-     "id": "bJaYL2Rblxs",
-     "label": "",
-     "kind": "review"
-    }
-   ],
-   "rating": {
-    "value": 4.9,
-    "count": 109
-   },
-   "writeup": {
-    "title": "Gateron x Siliworks Type R Tactile: Review by Vere",
-    "url": "https://unikeyboards.com/blogs/unikeys-switch-reviews/gateron-x-siliworks-type-r-tactile-review-by-vere"
-   },
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-16"
-  },
-  {
-   "id": "ktechs:8396610437350",
-   "shop": "ktechs",
-   "name": "Everfree Greyish",
-   "title": "Everfree Greyish Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://ktechs.store/products/grayish-tactile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/EverfreeTactile.jpg?v=1734106702",
-   "price": 17.8,
-   "currency": "SGD",
-   "pack": 52,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2024-11-06T18:52:45+08:00",
-   "specs": {
-    "topHousing": "Polycarbonate",
-    "stem": "POM",
-    "bottomHousing": "Nylon",
-    "spring": "15mm 2-stage, 59g",
-    "preTravel": "2.0mm",
-    "totalTravel": "3.4mm",
-    "actuationForce": "59g",
-    "bottomOutForce": "-g"
-   },
-   "overview": "59g actuation, -g bottom-out, 2.0mm pre-travel, 3.4mm total travel. POM stem, Polycarbonate top / Nylon bottom housing, 15mm 2-stage, 59g spring. The EverFree Greyish from Gateron, a neat twist in the world of keyboard switches. Part of the EverFree sub-brand, this switch steps away from Gateron's usual path with its new design and mold. If you enjoy a good tactile response, the Grayish hits the sweet…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "ktechs:8876329369830",
    "shop": "ktechs",
    "name": "Akko Creamy Purple Pro V3",
@@ -12380,42 +9490,6 @@
      "at": "2026-12-18T09",
      "level": "out",
      "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "switchkeys:9640524284197",
-   "shop": "switchkeys",
-   "name": "Gateron Baby Kangaroo",
-   "title": "Gateron Baby Kangaroo Switches (X10)",
-   "vendor": "Gateron",
-   "url": "https://switchkeys.com.au/products/gateron-baby-kangaroo-switches-x10",
-   "image": "https://cdn.shopify.com/s/files/1/0265/3169/2649/files/Gateron-Baby-Kangaroo-2.0-Tactile-Switch-2.jpg?v=1728017477",
-   "price": 9,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2024-10-04T15:04:05+10:00",
-   "specs": {
-    "totalTravel": "3.4mm",
-    "bottomOutForce": "59g"
-   },
-   "overview": "59g bottom-out, 3.4mm total travel. Switches sold in packs of 10. You will need approximately 70 to cover a 60-65% board and around 110 for a full size keyboard. Following the successful launch of the Kangaroo Box Ink Switch, Gateron welcomes another new member, the \"Baby Kangaroo Switch\" to…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
     }
    ],
    "firstSeen": "2026-12-18"
@@ -12583,48 +9657,6 @@
    "firstSeen": "2026-12-16"
   },
   {
-   "id": "ktechs:8811438014694",
-   "shop": "ktechs",
-   "name": "Nuphy MossLow Profile",
-   "title": "Nuphy MossLow Profile Switches",
-   "vendor": "Gateron",
-   "url": "https://ktechs.store/products/nuphy-mosslow-profile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/Main28v2_1800x1800_38b2e95d-206a-41bc-a204-ddb140010737.webp?v=1734105937",
-   "price": 50,
-   "currency": "SGD",
-   "pack": 100,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2024-08-21T21:12:05+08:00",
-   "specs": {
-    "type": "Tactile",
-    "preTravel": "1.7±0.4mm",
-    "totalTravel": "3.2+0.2mm",
-    "actuationForce": "60±15gf",
-    "bottomOutForce": "55±5gf",
-    "stem": "pom",
-    "spring": "16.5mm two-stage spring",
-    "lube": "yes"
-   },
-   "overview": "60±15gf actuation, 55±5gf bottom-out, 1.7±0.4mm pre-travel, 3.2+0.2mm total travel. Pom stem, 16.5mm two-stage spring spring. Factory lubed. Nuphy's Moss Low Profile Switches offer a touch of greenery in your home, without taking up too much space.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "knc:8933740839221",
    "shop": "knc",
    "name": "KeebzNCables x clickpig Mountain King",
@@ -12744,39 +9776,6 @@
    "firstSeen": "2026-12-18"
   },
   {
-   "id": "switchkeys:9374396186917",
-   "shop": "switchkeys",
-   "name": "Gateron Melodic",
-   "title": "Gateron Melodic Switches (X10)",
-   "vendor": "Gateron",
-   "url": "https://switchkeys.com.au/products/gateron-melodic-switches-x10",
-   "image": "https://cdn.shopify.com/s/files/1/0265/3169/2649/files/gateron-melodic-clicky-switches_auzbgx.png?v=1715649783",
-   "price": 9.9,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2024-05-14T11:24:51+10:00",
-   "specs": {},
-   "overview": "Factory lubed. Switches sold in packs of 10. You will need approximately 70 to cover a 60-65% board and around 110 for a full size keyboard. Gateron's Melodic switches which have a unique, new clicky mechanism that gives them a soft, satisfying click. Compared to other…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "knc:8201913073973",
    "shop": "knc",
    "name": "Ice Kachang V2 Tactile Switches (Hand Lubed or Unlubed)",
@@ -12847,47 +9846,6 @@
     "totalTravel": "-"
    },
    "overview": "- bottom-out, - pre-travel, - total travel. - POM stem, - top / - PA12 bottom housing, - spring.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "ktechs:8479568167142",
-   "shop": "ktechs",
-   "name": "Gateron Root Beer Float",
-   "title": "Gateron Root Beer Float Tactile Switch",
-   "vendor": "Gateron",
-   "url": "https://ktechs.store/products/gateron-root-beer-float-tactile-switch",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/RootBeerFloat1.webp?v=1734106568",
-   "price": 11,
-   "currency": "SGD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2024-03-18T18:17:23+08:00",
-   "specs": {
-    "topHousing": "Milky",
-    "stem": "INK",
-    "bottomHousing": "INK",
-    "spring": "22mm Gold Plated Spring",
-    "totalTravel": "3.5mm",
-    "tactileForce": "62g",
-    "bottomOutForce": "58g"
-   },
-   "overview": "62g tactile peak, 58g bottom-out, 3.5mm total travel. INK stem, Milky top / INK bottom housing, 22mm Gold Plated Spring spring. Factory lubed. From Punkshoo, the switch designer behind the much-loved Gateron Cream Soda switches and the Aflion Melody and Runner Switches, comes his fourth release yet, the Gateron Root Beer Float. This is Punkshoo's second switch from Gateron, and it builds upon the…",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -13002,47 +9960,6 @@
     "bottomOutForce": "57.5g"
    },
    "overview": "46g actuation, 57.5g bottom-out, 2mm pre-travel, 4mm total travel. POM + PTFE stem, Polycarbonate top / Nylon bottom housing, 19.5mm, NAS Single Stage spring. LICHIX is an upcoming brand manufacturing top-notch Silent Switches. 's more about the switch itself than just changing the color of the switch",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "ktechs:8393162162406",
-   "shop": "ktechs",
-   "name": "MX2A Brown",
-   "title": "MX2A Brown Tactile Switches",
-   "vendor": "Cherry",
-   "url": "https://ktechs.store/products/cherry-mx2a-brown-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/MX2ABrown.webp?v=1734106706",
-   "price": 12.15,
-   "currency": "SGD",
-   "pack": 27,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2023-12-22T14:02:26+08:00",
-   "specs": {
-    "topHousing": "Cherry custom",
-    "stem": "Cherry custom",
-    "bottomHousing": "Cherry custom",
-    "spring": "-",
-    "actuationForce": "55cN",
-    "bottomOutForce": "Pre-travel: 2mm",
-    "totalTravel": "4mm"
-   },
-   "overview": "55cN actuation, Pre-travel: 2mm bottom-out, 4mm total travel. Cherry custom stem, Cherry custom housing, - spring. Dive into a world where mechanical brilliance meets innovation. CHERRY, synonymous with unparalleled precision and trust, presents the MX2A - our latest testament to evolving technology and engineering excellence. Rooted in the legacy of MX switches and…",
    "videos": [],
    "pageVideos": [],
    "rating": null,
@@ -13333,123 +10250,6 @@
    "firstSeen": "2026-12-18"
   },
   {
-   "id": "ktechs:8278478749926",
-   "shop": "ktechs",
-   "name": "Baby Kangaroo V2",
-   "title": "Baby Kangaroo V2 Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://ktechs.store/products/gateron-baby-kangaroo-v2-tactile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-BabyKangarooCover.jpg?v=1787575853",
-   "price": 6.9,
-   "currency": "SGD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2023-09-11T20:59:49+08:00",
-   "specs": {},
-   "overview": "The original Baby Kangaroo is made even better in its second revision. Improved light diffusers are being used for a more even and consistent light dispersion.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "ktechs:8278465773798",
-   "shop": "ktechs",
-   "name": "Gateron Beer",
-   "title": "Gateron Beer Tactile Switches",
-   "vendor": "Gateron",
-   "url": "https://ktechs.store/products/gateron-beer-tactile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/GateronBeer.webp?v=1734106932",
-   "price": 8,
-   "currency": "SGD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2023-09-11T20:54:06+08:00",
-   "specs": {
-    "topHousing": "Polycarbonate",
-    "stem": "POM",
-    "bottomHousing": "Polycarbonate",
-    "spring": "50g, 22mm, Double Stage",
-    "preTravel": "2mm",
-    "totalTravel": "3.4mm",
-    "actuationForce": "40g",
-    "bottomOutForce": "50g"
-   },
-   "overview": "40g actuation, 50g bottom-out, 2mm pre-travel, 3.4mm total travel. POM stem, Polycarbonate housing, 50g, 22mm, Double Stage spring. The Beer Switch is the newest tactile addition from Gateron! This switch features a transparent green top housing to go along with a yellow stem.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": {
-    "value": 5,
-    "count": 1
-   },
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "ktechs:8276726776038",
-   "shop": "ktechs",
-   "name": "WS Brown",
-   "title": "WS Brown Tactile Switches",
-   "vendor": "WS Studios",
-   "url": "https://ktechs.store/products/ws-brown-tactile-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/wsbrown.webp?v=1734106939",
-   "price": 19.8,
-   "currency": "SGD",
-   "pack": 33,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2023-09-06T22:58:02+08:00",
-   "specs": {
-    "topHousing": "Nylon",
-    "stem": "POM",
-    "bottomHousing": "Nylon",
-    "spring": "55g, 22mm, Double staged",
-    "totalTravel": "3.8mm"
-   },
-   "overview": "3.8mm total travel. POM stem, Nylon housing, 55g, 22mm, Double staged spring. Wuque WS Brown Switches are tactile switches of Wuque's WS series. By coming pre-applied with lube, these switches are a great option for a no fuss medium tactile switch.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
    "id": "ktechs:8226650259686",
    "shop": "ktechs",
    "name": "Blueberry Chiffon Tactile V2",
@@ -13491,47 +10291,6 @@
    "firstSeen": "2026-12-18"
   },
   {
-   "id": "unikeys:8299608703294",
-   "shop": "unikeys",
-   "name": "GATERON G Pro 3.0 Brown",
-   "title": "GATERON G Pro 3.0 Brown Tactile Switch Factory Lubed Edition (10PCS)",
-   "vendor": "Gateron",
-   "url": "https://unikeyboards.com/products/gateron-g-pro-3-0-brown-switch-factory-lubed-edition-10pcs",
-   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/1_4dadbe4a-27ca-4ab7-8452-cec213afe336.jpg?v=1684036266",
-   "price": 5.63,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2023-05-13T23:51:02-04:00",
-   "specs": {
-    "type": "Light tactile",
-    "manufacturer": "Gateron",
-    "actuationForce": "55g",
-    "bottomOutForce": "60g",
-    "spring": "20.5mm",
-    "preTravel": "2.0mm",
-    "totalTravel": "4.0mm"
-   },
-   "overview": "55g actuation, 60g bottom-out, 2.0mm pre-travel, 4.0mm total travel. 20.5mm spring. Factory lubed. Compared to the G Pro 2.0 version, the 3.0 version switches are upgraded in a few aspects. The first thing is that Gatron upgraded its metal pins to 3-layer strengthened pins. This solves the issue that exists on the 2,0 version which is that the pins are too…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-16"
-  },
-  {
    "id": "unikeys:8280787878206",
    "shop": "unikeys",
    "name": "MMD Princess Tactile V2",
@@ -13562,286 +10321,6 @@
    "rating": {
     "value": 4.7,
     "count": 7
-   },
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-16"
-  },
-  {
-   "id": "ktechs:8200962736358",
-   "shop": "ktechs",
-   "name": "Ergo Clear",
-   "title": "Ergo Clear Tactile Switches",
-   "vendor": "Cherry",
-   "url": "https://ktechs.store/products/cherry-ergo",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ErgoClear.jpg?v=1734107072",
-   "price": 75,
-   "currency": "SGD",
-   "pack": null,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2023-04-28T23:57:50+08:00",
-   "specs": {},
-   "overview": "MX Ergo Clear positions the model between the classic MX Clear and MX Brown. The MX Ergo Clear is the first special edition of a community switch from CHERRY MX. Especially enthusiasts should already know the Ergo Clear for years: In March 2011, the user",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "switchkeys:8235240620325",
-   "shop": "switchkeys",
-   "name": "Cherry Ergo Clear",
-   "title": "Cherry Ergo Clear Switches (x10)",
-   "vendor": "Cherry",
-   "url": "https://switchkeys.com.au/products/cherry-ergo-clear-switches",
-   "image": "https://cdn.shopify.com/s/files/1/0265/3169/2649/files/ergo.png?v=1682562745",
-   "price": 8.6,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2023-04-27T13:30:42+10:00",
-   "specs": {
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "POM",
-    "preTravel": "2.0mm"
-   },
-   "overview": "2.0mm pre-travel. POM stem, Nylon housing. Switches come bundled in 10. You will need around 70 for 60/65% keyboards, and around 100 for TKL. *You may have to shave down the stem of these switches as the tolerances to keycaps are a little tight and can cause cracking. Switchkeys is not liable for any…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "unikeys:8192225214782",
-   "shop": "unikeys",
-   "name": "OUTEMU Silent Lime V3 Pro",
-   "title": "OUTEMU Silent Lime V3 Pro Tactile Switch Factory Lubed (10PCS)",
-   "vendor": "Outemu",
-   "url": "https://unikeyboards.com/products/outemu-silent-lime-v3-pro-tactile-switch-factory-lubed-10pcs",
-   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/9.png?v=1784314835",
-   "price": 3.91,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2023-03-26T01:43:22-04:00",
-   "specs": {
-    "type": "Silent Tactile",
-    "topHousing": "Nylon",
-    "bottomHousing": "Nylon",
-    "stem": "Modified POM",
-    "actuationForce": "35g",
-    "preTravel": "1.8mm",
-    "totalTravel": "3.3mm"
-   },
-   "overview": "35g actuation, 1.8mm pre-travel, 3.3mm total travel. Modified POM stem, Nylon housing. Factory lubed. The Outemu Silent Honey Peach V3 Pro switches come with a new silencing silicone gel for an improved silent experience compared to the V2. With the new silencing get, Silent Honey Peach V3 has a smaller than 35db noise level which is super quiet. The new top…",
-   "videos": [
-    {
-     "id": "TBuzRBdE0r4",
-     "label": "Total Travel: 3.3mm",
-     "kind": "review"
-    }
-   ],
-   "pageVideos": [
-    {
-     "id": "TBuzRBdE0r4",
-     "label": "Total Travel: 3.3mm",
-     "kind": "review"
-    }
-   ],
-   "rating": {
-    "value": 4.7,
-    "count": 14
-   },
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-16"
-  },
-  {
-   "id": "cafege:8027224998133",
-   "shop": "cafege",
-   "name": "Cherry Ergo Clear",
-   "title": "Cherry Ergo Clear Tactiles",
-   "vendor": "",
-   "url": "https://cafege.com.au/products/cherry-ergo-clear-tactiles",
-   "image": "https://cdn.shopify.com/s/files/1/0651/6018/4053/products/ErgoClear2.png?v=1678621753",
-   "price": 8.6,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2023-03-12T22:52:51+11:00",
-   "specs": {},
-   "overview": "The Cherry Ergo Clear switch is a remake of the community frankenswitch of the same name. These are basically spring swapped Cherry Clear switches with a medium tactile bump. It is also recommended to shave down the stem of these switches as the tolerances to…",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "cafege:8027194392821",
-   "shop": "cafege",
-   "name": "Cherry MX Brown",
-   "title": "Cherry MX Brown Tactiles",
-   "vendor": "",
-   "url": "https://cafege.com.au/products/cherry-hyperglide-brown-tactiles",
-   "image": "https://cdn.shopify.com/s/files/1/0651/6018/4053/products/CherryBrown2.png?v=1678621262",
-   "price": 5,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2023-03-12T22:33:58+11:00",
-   "specs": {},
-   "overview": "The Cherry brown switch has a signature light tactile bump that has divided the the community. It is the entry switch for many users and provides familiarity to those entering the hobby.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "in",
-    "qty": null
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "in",
-     "qty": null
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "unikeys:8171355046206",
-   "shop": "unikeys",
-   "name": "GATERON Baby Kangaroo",
-   "title": "GATERON Baby Kangaroo Tactile Switch (10 PCS)",
-   "vendor": "Gateron",
-   "url": "https://unikeyboards.com/products/gateron-baby-kangaroo-switch-10-pcs",
-   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/products/3_8b1a1ecd-cd76-40db-8f3a-161f150d1dfe.jpg?v=1680201519",
-   "price": 9.38,
-   "currency": "AUD",
-   "pack": 10,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2023-03-10T21:14:00-05:00",
-   "specs": {
-    "type": "Tactile",
-    "topHousing": "PC",
-    "bottomHousing": "PA66",
-    "stem": "Modified POM",
-    "actuationForce": "59g",
-    "totalTravel": "3.4mm"
-   },
-   "overview": "59g actuation, 3.4mm total travel. Modified POM stem, PC top / PA66 bottom housing. The Gateron Baby Kangaroo switch is another member of the Gateron tactile switch series. Along with the Azure Dragon switch, it has become one of the most popular tactile switches.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": {
-    "value": 5,
-    "count": 2
-   },
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-16"
-  },
-  {
-   "id": "unikeys:8158876500286",
-   "shop": "unikeys",
-   "name": "CHERRY MX2A Brown",
-   "title": "CHERRY MX2A Brown Tactile Switch (10 PCS)",
-   "vendor": "CHERRY",
-   "url": "https://unikeyboards.com/products/cherry-mx2a-brown-tactile-switch-10-pcs",
-   "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC_0261.jpg?v=1787329880",
-   "price": 5.47,
-   "currency": "AUD",
-   "pack": 10,
-   "available": true,
-   "preorder": false,
-   "publishedAt": "2023-03-03T05:04:35-05:00",
-   "specs": {
-    "type": "Tactile",
-    "stem": "POM",
-    "actuationForce": "55g",
-    "preTravel": "2.0mm",
-    "totalTravel": "4.0mm",
-    "bottomHousing": "Nylon",
-    "topHousing": "Nylon"
-   },
-   "overview": "55g actuation, 2.0mm pre-travel, 4.0mm total travel. POM stem, Nylon housing. HG browns are a quite controversial switch. Some people accuse them of being too \"linear\" as a tactile switch and question their existence, but no one can say the hg browns are not unique in their own ways!",
-   "videos": [],
-   "pageVideos": [],
-   "rating": {
-    "value": 5,
-    "count": 4
    },
    "writeup": null,
    "stock": {
@@ -14542,48 +11021,6 @@
     "stem": "UHMPWE Long Pole Tactile Stem (Ultra High Molecular Weight"
    },
    "overview": "UHMPWE Long Pole Tactile Stem (Ultra High Molecular Weight stem, Mixed PC (Polycarbonate) housing. Factory lubed. Switches come bundled in 10. You will need around 70 for 60/65% keyboards, and around 100 for TKL. Tactile switch with 63.5g double stage extension spring and a tactile bump.",
-   "videos": [],
-   "pageVideos": [],
-   "rating": null,
-   "writeup": null,
-   "stock": {
-    "level": "out",
-    "qty": 0
-   },
-   "stockLog": [
-    {
-     "at": "2026-12-18T09",
-     "level": "out",
-     "qty": 0
-    }
-   ],
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "ktechs:7194636320998",
-   "shop": "ktechs",
-   "name": "MX1A Hyperglide Brown",
-   "title": "MX1A Hyperglide Brown",
-   "vendor": "Cherry",
-   "url": "https://ktechs.store/products/cherry-hyperglide-brown",
-   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/CherryBrown.webp?v=1734107388",
-   "price": 16,
-   "currency": "SGD",
-   "pack": 40,
-   "available": false,
-   "preorder": false,
-   "publishedAt": "2021-10-30T19:03:43+08:00",
-   "specs": {
-    "topHousing": "Nylon",
-    "stem": "POM",
-    "bottomHousing": "Nylon",
-    "spring": "60g",
-    "preTravel": "2.0mm",
-    "totalTravel": "4.0mm",
-    "actuationForce": "45g",
-    "bottomOutForce": "60g"
-   },
-   "overview": "45g actuation, 60g bottom-out, 2.0mm pre-travel, 4.0mm total travel. POM stem, Nylon housing, 60g spring. At CES 2020, Cherry announced their new Mold \"Hyperglide\". This new tooling increases smoothness, gives tighter tolerance, greatly reduces the bounce time, and gives longer life-time (more than 100 million actuation). More details could be found at the…",
    "videos": [],
    "pageVideos": [],
    "rating": null,
