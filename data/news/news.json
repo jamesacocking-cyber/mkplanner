@@ -1,9 +1,8 @@
 {
- "updatedAt": "2026-12-25T08:54:33.255Z",
+ "updatedAt": "2026-12-25T20:40:43.913Z",
  "sources": {
   "kbdnews": {
-   "ok": false,
-   "error": "HTTP 415"
+   "ok": true
   },
   "keebpedia": {
    "ok": true
@@ -58,6 +57,16 @@
   }
  },
  "items": [
+  {
+   "added": "2026-12-25T20:40:43.885Z",
+   "url": "https://www.keebtalk.com/t/is-it-still-worth-importing-topre-leopold-hhkb-from-japan-in-late-2026-actual-landed-cost-math/24912",
+   "title": "Is it still worth importing Topre/Leopold/HHKB from Japan in late 2026? Actual landed cost math",
+   "source": "keebtalk",
+   "at": "2026-12-25T14:37:17.000Z",
+   "summary": "Hey everyone, Been seeing the “should I import from Japan?” question come up a lot lately in various threads, and the answer has actually shifted quite a bit over the last 12 months. I live in…",
+   "author": "Japrix",
+   "section": "Learning and discussion"
+  },
   {
    "added": "2026-12-25T08:54:33.236Z",
    "url": "https://keebpedia.com/news/trmkcaps-ominous-key-lento",
@@ -1204,15 +1213,6 @@
    "at": "2026-08-28T12:00:00.000Z",
    "summary": "Omnitype announces the GMK Dualshot keycap set as the latest Firsty Thursday release.",
    "from": "Omnitype"
-  },
-  {
-   "added": "2026-12-24T09:29:58.278Z",
-   "url": "https://podcasters.spotify.com/pod/show/goodkeyboardfriends/episodes/GKFP-77-JordanDoesKeebs-Explains-the-Importance-of-Creating-Content-e3npoi4",
-   "title": "GKFP #77 JordanDoesKeebs Explains the Importance of Creating Content",
-   "source": "gkf",
-   "at": "2026-08-27T16:59:00.000Z",
-   "summary": "After 9 long months (Hubert's fault), JordanDoesKeebs makes his first of many appearances on the podcast! Jordan, Hubert, and Simon talked about their love of motorcycling, OSRS, music, and a little…",
-   "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
   }
  ]
 }
