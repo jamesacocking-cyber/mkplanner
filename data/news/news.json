@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T20:40:43.913Z",
+ "updatedAt": "2026-12-26T20:37:20.221Z",
  "sources": {
   "kbdnews": {
    "ok": true
@@ -57,6 +57,16 @@
   }
  },
  "items": [
+  {
+   "added": "2026-12-26T20:37:20.192Z",
+   "url": "https://keebpedia.com/news/gsk-scarletcorn-raffle",
+   "title": "GSK gives Scarlet Witch a tiny horn on its $100 Scarletcorn keycap",
+   "source": "keebpedia",
+   "at": "2026-12-26T20:03:40.000Z",
+   "summary": "Golden Star Keycap is offering up to ten hand-cast Scarletcorns. The red orbs recall an earlier cymbal-playing monkey, at the same price.",
+   "image": "https://keebpedia.com/news/scarletcorn.webp",
+   "section": "Product announcements"
+  },
   {
    "added": "2026-12-25T20:40:43.885Z",
    "url": "https://www.keebtalk.com/t/is-it-still-worth-importing-topre-leopold-hhkb-from-japan-in-late-2026-actual-landed-cost-math/24912",
@@ -1204,15 +1214,6 @@
    "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1788056443293-R8MMFPKUV1ZH1FJJH333/occver.JPG?format=750w",
    "author": "Benjamin Rudzinski",
    "section": "Tactile switch"
-  },
-  {
-   "added": "2026-12-24T09:29:58.278Z",
-   "url": "https://malpern.github.io/keyboard-wire/email/1a043b7adcfce713/",
-   "title": "Omnitype Firsty Thursday: GMK Dualshot",
-   "source": "newswire",
-   "at": "2026-08-28T12:00:00.000Z",
-   "summary": "Omnitype announces the GMK Dualshot keycap set as the latest Firsty Thursday release.",
-   "from": "Omnitype"
   }
  ]
 }
