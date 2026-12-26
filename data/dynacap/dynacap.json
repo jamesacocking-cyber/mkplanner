@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25T13:31:10.237Z",
+ "checkedAt": "2026-12-26T01:38:31.709Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93602,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2026-12-25T13:29:47.944Z",
+  "checkedAt": "2026-12-26T01:37:34.348Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -850,7 +850,7 @@
    "ok": true,
    "products": 283,
    "listings": 31,
-   "checkedAt": "2026-12-25T13:29:48.983Z"
+   "checkedAt": "2026-12-26T01:37:35.498Z"
   },
   {
    "id": "dailyclack",
@@ -861,7 +861,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2026-12-25T13:29:53.121Z"
+   "checkedAt": "2026-12-26T01:37:39.524Z"
   },
   {
    "id": "dynacap",
@@ -872,7 +872,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2026-12-25T13:29:53.612Z"
+   "checkedAt": "2026-12-26T01:37:39.934Z"
   },
   {
    "id": "cleverkeebs",
@@ -883,7 +883,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2026-12-25T13:29:53.955Z"
+   "checkedAt": "2026-12-26T01:37:40.248Z"
   },
   {
    "id": "cannonkeys",
@@ -894,7 +894,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2026-12-25T13:30:00.273Z"
+   "checkedAt": "2026-12-26T01:37:44.842Z"
   },
   {
    "id": "ktechs",
@@ -905,7 +905,7 @@
    "ok": true,
    "products": 1417,
    "listings": 202,
-   "checkedAt": "2026-12-25T13:30:09.787Z"
+   "checkedAt": "2026-12-26T01:37:50.280Z"
   },
   {
    "id": "prototypist",
@@ -916,7 +916,7 @@
    "ok": true,
    "products": 4325,
    "listings": 80,
-   "checkedAt": "2026-12-25T13:30:37.556Z"
+   "checkedAt": "2026-12-26T01:38:05.674Z"
   },
   {
    "id": "oblotzky",
@@ -927,7 +927,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2026-12-25T13:30:40.252Z"
+   "checkedAt": "2026-12-26T01:38:07.338Z"
   },
   {
    "id": "geon",
@@ -938,7 +938,7 @@
    "ok": true,
    "products": 143,
    "listings": 0,
-   "checkedAt": "2026-12-25T13:30:40.673Z"
+   "checkedAt": "2026-12-26T01:38:07.605Z"
   },
   {
    "id": "deskhero",
@@ -949,7 +949,7 @@
    "ok": true,
    "products": 1339,
    "listings": 35,
-   "checkedAt": "2026-12-25T13:30:50.594Z"
+   "checkedAt": "2026-12-26T01:38:15.262Z"
   },
   {
    "id": "kbdfans",
@@ -960,7 +960,7 @@
    "ok": true,
    "products": 438,
    "listings": 24,
-   "checkedAt": "2026-12-25T13:30:53.002Z"
+   "checkedAt": "2026-12-26T01:38:17.263Z"
   },
   {
    "id": "metakeebs",
@@ -971,7 +971,7 @@
    "ok": true,
    "products": 56,
    "listings": 197,
-   "checkedAt": "2026-12-25T13:30:54.148Z"
+   "checkedAt": "2026-12-26T01:38:18.168Z"
   },
   {
    "id": "divinikey",
@@ -982,7 +982,7 @@
    "ok": true,
    "products": 1550,
    "listings": 158,
-   "checkedAt": "2026-12-25T13:31:05.821Z"
+   "checkedAt": "2026-12-26T01:38:26.646Z"
   },
   {
    "id": "unikeys",
@@ -993,7 +993,7 @@
    "ok": true,
    "products": 581,
    "listings": 114,
-   "checkedAt": "2026-12-25T13:31:08.326Z"
+   "checkedAt": "2026-12-26T01:38:29.333Z"
   },
   {
    "id": "monacokeys",
@@ -1004,7 +1004,7 @@
    "ok": true,
    "products": 428,
    "listings": 31,
-   "checkedAt": "2026-12-25T13:31:10.237Z"
+   "checkedAt": "2026-12-26T01:38:31.709Z"
   }
  ],
  "items": [
@@ -15545,7 +15545,7 @@
    "product": "MetaPulse EC Parts Pre-Order",
    "variant": "EM60 EC PCB Only",
    "url": "https://unikeyboards.com/products/metapulse-ec-parts-pre-order?variant=53281375977790",
-   "price": 62.55,
+   "price": 62.56,
    "currency": "AUD",
    "available": true,
    "type": "pcb",
@@ -15559,7 +15559,7 @@
    "product": "MetaPulse EC Parts Pre-Order",
    "variant": "Toro60 EC PCB Only",
    "url": "https://unikeyboards.com/products/metapulse-ec-parts-pre-order?variant=53281376010558",
-   "price": 62.55,
+   "price": 62.56,
    "currency": "AUD",
    "available": false,
    "type": "pcb",
@@ -15573,7 +15573,7 @@
    "product": "MetaPulse EC Parts Pre-Order",
    "variant": "Snake60 EC PCB Only",
    "url": "https://unikeyboards.com/products/metapulse-ec-parts-pre-order?variant=53281376043326",
-   "price": 62.55,
+   "price": 62.56,
    "currency": "AUD",
    "available": false,
    "type": "pcb",
@@ -16649,7 +16649,7 @@
    "product": "Snake60 Ready-to-build EC Kit Pre-Order",
    "variant": "WK / RS-35G",
    "url": "https://unikeyboards.com/products/snake60-ready-to-build-ec-kit-pre-order?variant=53277229908286",
-   "price": 187.66,
+   "price": 187.67,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16666,7 +16666,7 @@
    "product": "Snake60 Ready-to-build EC Kit Pre-Order",
    "variant": "WK / BS-50G",
    "url": "https://unikeyboards.com/products/snake60-ready-to-build-ec-kit-pre-order?variant=53277229941054",
-   "price": 195.48,
+   "price": 195.49,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16683,7 +16683,7 @@
    "product": "Snake60 Ready-to-build EC Kit Pre-Order",
    "variant": "WKL / RS-35G",
    "url": "https://unikeyboards.com/products/snake60-ready-to-build-ec-kit-pre-order?variant=53277229973822",
-   "price": 187.66,
+   "price": 187.67,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16700,7 +16700,7 @@
    "product": "Snake60 Ready-to-build EC Kit Pre-Order",
    "variant": "WKL / BS-50G",
    "url": "https://unikeyboards.com/products/snake60-ready-to-build-ec-kit-pre-order?variant=53277230006590",
-   "price": 195.48,
+   "price": 195.49,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16717,7 +16717,7 @@
    "product": "Snake60 Ready-to-build EC Kit Pre-Order",
    "variant": "HHKB / RS-35G",
    "url": "https://unikeyboards.com/products/snake60-ready-to-build-ec-kit-pre-order?variant=53277230039358",
-   "price": 187.66,
+   "price": 187.67,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16734,7 +16734,7 @@
    "product": "Snake60 Ready-to-build EC Kit Pre-Order",
    "variant": "HHKB / BS-50G",
    "url": "https://unikeyboards.com/products/snake60-ready-to-build-ec-kit-pre-order?variant=53277230072126",
-   "price": 195.48,
+   "price": 195.49,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16751,7 +16751,7 @@
    "product": "GH60 Ready-to-build EC Kit Pre-Order",
    "variant": "ANSI full backspace  full right shift 6.25U / RS-35G",
    "url": "https://unikeyboards.com/products/gh60-ready-to-build-ec-kit-pre-order?variant=53277223518526",
-   "price": 195.48,
+   "price": 195.49,
    "currency": "AUD",
    "available": true,
    "brand": "metapulse",
@@ -16785,7 +16785,7 @@
    "product": "GH60 Ready-to-build EC Kit Pre-Order",
    "variant": "ANSI full backspace  split right shift 7U / RS-35G",
    "url": "https://unikeyboards.com/products/gh60-ready-to-build-ec-kit-pre-order?variant=53277223584062",
-   "price": 195.48,
+   "price": 195.49,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16819,7 +16819,7 @@
    "product": "GH60 Ready-to-build EC Kit Pre-Order",
    "variant": "ANSI Split backspace  split right shift 7U / RS-35G",
    "url": "https://unikeyboards.com/products/gh60-ready-to-build-ec-kit-pre-order?variant=53277223649598",
-   "price": 195.48,
+   "price": 195.49,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16853,7 +16853,7 @@
    "product": "GH60 Ready-to-build EC Kit Pre-Order",
    "variant": "ISO Full backspace 6.25U / RS-35G",
    "url": "https://unikeyboards.com/products/gh60-ready-to-build-ec-kit-pre-order?variant=53277223715134",
-   "price": 195.48,
+   "price": 195.49,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16887,7 +16887,7 @@
    "product": "GH60 Ready-to-build EC Kit Pre-Order",
    "variant": "ISO Full backspace 7U / RS-35G",
    "url": "https://unikeyboards.com/products/gh60-ready-to-build-ec-kit-pre-order?variant=53277223780670",
-   "price": 195.48,
+   "price": 195.49,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
