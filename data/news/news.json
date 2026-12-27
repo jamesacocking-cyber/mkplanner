@@ -1,16 +1,14 @@
 {
- "updatedAt": "2026-12-27T08:46:44.121Z",
+ "updatedAt": "2026-12-27T20:37:34.951Z",
  "sources": {
   "kbdnews": {
-   "ok": false,
-   "error": "HTTP 415"
+   "ok": true
   },
   "keebpedia": {
    "ok": true
   },
   "alexotos": {
-   "ok": false,
-   "error": "HTTP 202"
+   "ok": true
   },
   "theremingoat": {
    "ok": true
@@ -59,6 +57,27 @@
   }
  },
  "items": [
+  {
+   "added": "2026-12-27T20:37:34.921Z",
+   "url": "https://www.theremingoat.com/blog/f-row-hollow-tip-switch-review",
+   "title": "F-Row Hollow Tip Switch Review",
+   "source": "theremingoat",
+   "at": "2026-12-27T15:53:39.000Z",
+   "summary": "If you had told me a week, a month, or even an entire year ago that one of the switches that would blow past my expectations by the widest of margins was an aggressive tactile that was literally…",
+   "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1798348121323-BY9LJA4RS69VU8V0QLHK/xcovver.JPG?format=750w",
+   "author": "Benjamin Rudzinski",
+   "section": "Tactile switch"
+  },
+  {
+   "added": "2026-12-27T20:37:34.921Z",
+   "url": "https://www.pcgamer.com/hardware/gaming-keyboards/pc-gamer-hardware-awards-the-best-gaming-keyboard-of-2026-is-the-wooting-60he-v2/",
+   "title": "PC Gamer Hardware Awards: The best gaming keyboard of 2026 is... the Wooting 60HE v2",
+   "source": "pcgamer",
+   "at": "2026-12-27T12:00:00.000Z",
+   "summary": "Wooting pushed its gaming keyboard dominance to the next level this year.",
+   "image": "https://cdn.mos.cms.futurecdn.net/EJXxpSeJ4hKu6WX7rhxqeB-970-80.png",
+   "author": "Jacob Fox"
+  },
   {
    "added": "2026-12-26T20:37:20.192Z",
    "url": "https://keebpedia.com/news/gsk-scarletcorn-raffle",
