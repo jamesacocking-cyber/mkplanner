@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-27T09:53:14.214Z",
+ "checkedAt": "2026-12-27T13:03:31.457Z",
  "seededOn": "2026-12-16",
  "count": 214,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T09:53:14.214Z",
+   "checkedAt": "2026-12-27T13:03:31.457Z",
    "count": 41
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T09:53:14.214Z",
+   "checkedAt": "2026-12-27T13:03:31.457Z",
    "count": 13
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T09:53:14.214Z",
+   "checkedAt": "2026-12-27T13:03:31.457Z",
    "count": 3
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T09:53:14.214Z",
+   "checkedAt": "2026-12-27T13:03:31.457Z",
    "count": 8
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T09:53:14.214Z",
+   "checkedAt": "2026-12-27T13:03:31.457Z",
    "count": 49
   },
   "milktooth": {
@@ -8550,10 +8550,10 @@
    "vendor": "BSUN",
    "url": "https://ktechs.store/products/bsun-mozzarella-cheese",
    "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/preorder-mozzarella-cheese-switch-tactile-6673777.webp?v=1763112792",
-   "price": 5,
+   "price": 16,
    "currency": "SGD",
-   "pack": 10,
-   "available": false,
+   "pack": 32,
+   "available": true,
    "preorder": false,
    "publishedAt": "2025-11-14T17:33:44+08:00",
    "specs": {},
@@ -8563,14 +8563,19 @@
    "rating": null,
    "writeup": null,
    "stock": {
-    "level": "out",
-    "qty": 0
+    "level": "in",
+    "qty": null
    },
    "stockLog": [
     {
      "at": "2026-12-18T09",
      "level": "out",
      "qty": 0
+    },
+    {
+     "at": "2026-12-27T13",
+     "level": "in",
+     "qty": null
     }
    ],
    "firstSeen": "2026-12-18"
