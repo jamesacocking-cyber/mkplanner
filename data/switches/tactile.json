@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-27T04:01:38.071Z",
+ "checkedAt": "2026-12-27T07:12:35.368Z",
  "seededOn": "2026-12-16",
  "count": 214,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T04:01:38.071Z",
+   "checkedAt": "2026-12-27T07:12:35.368Z",
    "count": 41
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T04:01:38.071Z",
+   "checkedAt": "2026-12-27T07:12:35.368Z",
    "count": 13
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T04:01:38.071Z",
+   "checkedAt": "2026-12-27T07:12:35.368Z",
    "count": 3
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T04:01:38.071Z",
+   "checkedAt": "2026-12-27T07:12:35.368Z",
    "count": 8
   },
   "ktechs": {
@@ -63,8 +63,8 @@
    "country": "SG",
    "currency": "SGD",
    "seededOn": "2026-12-18",
-   "ok": true,
-   "error": null,
+   "ok": false,
+   "error": "fetch failed",
    "checkedAt": "2026-12-27T04:01:38.071Z",
    "count": 49
   },
