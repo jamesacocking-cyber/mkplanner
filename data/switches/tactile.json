@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-27T20:47:33.824Z",
+ "checkedAt": "2026-12-27T21:46:35.925Z",
  "seededOn": "2026-12-16",
  "count": 214,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T20:47:33.824Z",
+   "checkedAt": "2026-12-27T21:46:35.925Z",
    "count": 41
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T20:47:33.824Z",
+   "checkedAt": "2026-12-27T21:46:35.925Z",
    "count": 13
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T20:47:33.824Z",
+   "checkedAt": "2026-12-27T21:46:35.925Z",
    "count": 3
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T20:47:33.824Z",
+   "checkedAt": "2026-12-27T21:46:35.925Z",
    "count": 8
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-27T20:47:33.824Z",
+   "checkedAt": "2026-12-27T21:46:35.925Z",
    "count": 49
   },
   "milktooth": {
@@ -7003,7 +7003,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-x-lichicx-pumpkin-silent-hp-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/543-8.png?v=1786046403",
-   "price": 6.25,
+   "price": 6.26,
    "currency": "AUD",
    "pack": 10,
    "available": false,
@@ -7057,7 +7057,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-x-lichicx-orange-silent-light-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/542-8.png?v=1786046183",
-   "price": 6.25,
+   "price": 6.26,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -7737,7 +7737,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-golden-apple-v2-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt000497.jpg?v=1777013850",
-   "price": 6.25,
+   "price": 6.26,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -7946,7 +7946,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-waverider-v2-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt000000.jpg?v=1773036203",
-   "price": 6.25,
+   "price": 6.26,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -8016,7 +8016,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/lichicx-yamatake-silent-tactile-switch-factory-lubed-edition-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt000_80c9f455-1986-41a1-b1e8-d2b6602f92b7.jpg?v=1772957830",
-   "price": 6.25,
+   "price": 6.26,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -10196,7 +10196,7 @@
    "vendor": "MMD",
    "url": "https://unikeyboards.com/products/mmd-holy-panda-v3-tactile-switch-factory-lubed-edition-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/5_a8988db0-15c0-4448-acbc-f322e747397a.jpg?v=1698426301",
-   "price": 6.25,
+   "price": 6.26,
    "currency": "AUD",
    "pack": 10,
    "available": true,
