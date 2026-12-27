@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-26T13:25:24.741Z",
+ "checkedAt": "2026-12-27T07:35:12.928Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93602,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2026-12-26T13:24:02.212Z",
+  "checkedAt": "2026-12-27T07:34:14.777Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -850,7 +850,7 @@
    "ok": true,
    "products": 283,
    "listings": 31,
-   "checkedAt": "2026-12-26T13:24:03.743Z"
+   "checkedAt": "2026-12-27T07:34:16.071Z"
   },
   {
    "id": "dailyclack",
@@ -861,7 +861,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2026-12-26T13:24:08.954Z"
+   "checkedAt": "2026-12-27T07:34:20.361Z"
   },
   {
    "id": "dynacap",
@@ -872,7 +872,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2026-12-26T13:24:09.813Z"
+   "checkedAt": "2026-12-27T07:34:20.882Z"
   },
   {
    "id": "cleverkeebs",
@@ -883,7 +883,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2026-12-26T13:24:10.317Z"
+   "checkedAt": "2026-12-27T07:34:21.250Z"
   },
   {
    "id": "cannonkeys",
@@ -894,7 +894,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2026-12-26T13:24:17.016Z"
+   "checkedAt": "2026-12-27T07:34:26.035Z"
   },
   {
    "id": "ktechs",
@@ -905,7 +905,7 @@
    "ok": true,
    "products": 1426,
    "listings": 202,
-   "checkedAt": "2026-12-26T13:24:26.872Z"
+   "checkedAt": "2026-12-27T07:34:33.141Z"
   },
   {
    "id": "prototypist",
@@ -916,7 +916,7 @@
    "ok": true,
    "products": 4325,
    "listings": 80,
-   "checkedAt": "2026-12-26T13:24:45.693Z"
+   "checkedAt": "2026-12-27T07:34:49.306Z"
   },
   {
    "id": "oblotzky",
@@ -927,7 +927,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2026-12-26T13:24:48.482Z"
+   "checkedAt": "2026-12-27T07:34:51.235Z"
   },
   {
    "id": "geon",
@@ -938,7 +938,7 @@
    "ok": true,
    "products": 143,
    "listings": 0,
-   "checkedAt": "2026-12-26T13:24:49.300Z"
+   "checkedAt": "2026-12-27T07:34:51.772Z"
   },
   {
    "id": "deskhero",
@@ -949,7 +949,7 @@
    "ok": true,
    "products": 1339,
    "listings": 35,
-   "checkedAt": "2026-12-26T13:25:01.531Z"
+   "checkedAt": "2026-12-27T07:34:57.607Z"
   },
   {
    "id": "kbdfans",
@@ -960,7 +960,7 @@
    "ok": true,
    "products": 438,
    "listings": 24,
-   "checkedAt": "2026-12-26T13:25:03.732Z"
+   "checkedAt": "2026-12-27T07:34:59.687Z"
   },
   {
    "id": "metakeebs",
@@ -971,7 +971,7 @@
    "ok": true,
    "products": 56,
    "listings": 197,
-   "checkedAt": "2026-12-26T13:25:05.265Z"
+   "checkedAt": "2026-12-27T07:35:00.638Z"
   },
   {
    "id": "divinikey",
@@ -982,7 +982,7 @@
    "ok": true,
    "products": 1550,
    "listings": 158,
-   "checkedAt": "2026-12-26T13:25:17.828Z"
+   "checkedAt": "2026-12-27T07:35:08.358Z"
   },
   {
    "id": "unikeys",
@@ -993,7 +993,7 @@
    "ok": true,
    "products": 581,
    "listings": 114,
-   "checkedAt": "2026-12-26T13:25:21.974Z"
+   "checkedAt": "2026-12-27T07:35:10.489Z"
   },
   {
    "id": "monacokeys",
@@ -1004,7 +1004,7 @@
    "ok": true,
    "products": 428,
    "listings": 31,
-   "checkedAt": "2026-12-26T13:25:24.741Z"
+   "checkedAt": "2026-12-27T07:35:12.928Z"
   }
  ],
  "items": [
@@ -3306,7 +3306,7 @@
    "url": "https://dynacap.io/products/dynacap-1u-slider?variant=48664813011113",
    "price": 5,
    "currency": "USD",
-   "available": true,
+   "available": false,
    "type": "slider1u",
    "brand": "dynacap",
    "pack": 18,
