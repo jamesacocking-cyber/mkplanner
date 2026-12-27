@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-26T21:47:10.275Z",
+ "checkedAt": "2026-12-27T01:17:42.784Z",
  "seededOn": "2026-12-16",
  "count": 214,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-26T21:47:10.275Z",
+   "checkedAt": "2026-12-27T01:17:42.784Z",
    "count": 41
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-26T21:47:10.275Z",
+   "checkedAt": "2026-12-27T01:17:42.784Z",
    "count": 13
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-26T21:47:10.275Z",
+   "checkedAt": "2026-12-27T01:17:42.784Z",
    "count": 3
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-26T21:47:10.275Z",
+   "checkedAt": "2026-12-27T01:17:42.784Z",
    "count": 8
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-26T21:47:10.275Z",
+   "checkedAt": "2026-12-27T01:17:42.784Z",
    "count": 49
   },
   "milktooth": {
@@ -7767,7 +7767,7 @@
    "writeup": null,
    "stock": {
     "level": "low",
-    "qty": 50
+    "qty": 41
    },
    "stockLog": [
     {
@@ -7779,6 +7779,11 @@
      "at": "2026-12-24T20",
      "level": "low",
      "qty": 50
+    },
+    {
+     "at": "2026-12-27T01",
+     "level": "low",
+     "qty": 41
     }
    ],
    "firstSeen": "2026-12-16"
