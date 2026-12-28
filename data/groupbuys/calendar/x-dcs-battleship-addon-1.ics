@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-dcs-battleship-addon-1-opens@mkplanner
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:DCS Battleship Addon opens
+DESCRIPTION:Group buy 28 Dec 2026 to 31 Jan 2027\nWhere to buy: Swagkeys (K
+ R)\nhttps://swagkeys.com/products/group-buy-dcs-battleship-addon\nOn the t
+ racker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=D
+ CS%20Battleship%20Addon
+URL:https://swagkeys.com/products/group-buy-dcs-battleship-addon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCS Battleship Addon opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-dcs-battleship-addon-1-closes@mkplanner
+DTSTAMP:20261228T000000Z
+DTSTART:20270131T150000Z
+SUMMARY:DCS Battleship Addon closes (est.)
+DESCRIPTION:Group buy 28 Dec 2026 to 31 Jan 2027\nEstimated closing times i
+ n Sydney:\nSwagkeys (KR): 2 am Mon 1 Feb\nhttps://swagkeys.com/products/gr
+ oup-buy-dcs-battleship-addon\nOn the tracker: https://jamesacocking-cyber.
+ github.io/mkplanner/groupbuys.html?q=DCS%20Battleship%20Addon
+URL:https://swagkeys.com/products/group-buy-dcs-battleship-addon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCS Battleship Addon closes tomorrow\, about 2 am
+TRIGGER:-PT17H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

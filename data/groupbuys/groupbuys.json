@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-27T21:08:37.391Z",
+ "checkedAt": "2026-12-28T21:14:32.328Z",
  "fx": {
   "perAUD": {
    "BRL": 3.6717,
@@ -83,6 +83,204 @@
  ],
  "items": [
   {
+   "id": "x-gmk-king-of-the-skie-1",
+   "source": "alexotos",
+   "url": "https://prototypist.net/products/gmk-cyl-king-of-the-skies-keycap-set-group-buy",
+   "title": "GMK CYL King of the Skies",
+   "name": "GMK CYL King of the Skies",
+   "category": "keycaps",
+   "profile": "GMK",
+   "layout": null,
+   "kind": "GB",
+   "status": "live",
+   "start": "2026-12-28",
+   "end": "2027-02-02",
+   "kits": [
+    {
+     "name": "From",
+     "price": 106.67,
+     "currency": "GBP"
+    }
+   ],
+   "vendors": [],
+   "eta": "Sep 2027",
+   "designer": "MiKeyDigit",
+   "image": "https://cdn.shopify.com/s/files/1/1473/3902/files/GMKKingoftheSkies_Ascension_BaseKit.webp?v=1798444565&width=700",
+   "postedAt": "2026-12-28",
+   "firstSeen": "2026-12-22",
+   "listings": [
+    {
+     "shop": "Prototypist",
+     "region": "UK",
+     "url": "https://prototypist.net/products/gmk-cyl-king-of-the-skies-keycap-set-group-buy",
+     "price": 106.67,
+     "currency": "GBP",
+     "end": "2027-02-02",
+     "source": "alexotos",
+     "base": true,
+     "read": "page"
+    },
+    {
+     "shop": "Bowl Keyboards",
+     "region": "US",
+     "url": "https://bowlkeyboards.com/products/gb-gmk-king-of-the-skies",
+     "price": 139,
+     "currency": "USD",
+     "source": "keyatlas",
+     "base": true,
+     "available": true,
+     "read": "feed"
+    },
+    {
+     "shop": "Toro Studio",
+     "region": "AU",
+     "url": "https://torokeeb.store/products/gb-gmk-cyl-king-of-the-skies",
+     "price": 238,
+     "currency": "AUD",
+     "base": true,
+     "end": "2027-02-02",
+     "available": true,
+     "read": "feed",
+     "source": "shop:toro"
+    },
+    {
+     "shop": "KBDfans",
+     "region": "CN",
+     "url": "https://kbdfans.com/products/gmk-king-of-the-skies",
+     "price": 145,
+     "currency": "USD",
+     "base": true,
+     "end": "2027-02-02",
+     "available": true,
+     "read": "feed",
+     "source": "shop:kbdfans"
+    },
+    {
+     "shop": "GMK",
+     "region": "DE",
+     "url": "https://www.gmk.net/shop/en/gmk-cyl-king-of-the-skies-keycaps/gmk10161",
+     "price": null,
+     "currency": "EUR",
+     "available": false,
+     "end": null,
+     "source": "shop:gmk"
+    }
+   ],
+   "sources": [
+    "alexotos",
+    "keyatlas",
+    "shop:toro",
+    "shop:bowl",
+    "shop:kbdfans",
+    "shop:gmk"
+   ],
+   "viewerSet": null,
+   "ics": "calendar/x-gmk-king-of-the-skie-1.ics"
+  },
+  {
+   "id": "x-kb-keybay-w80-1",
+   "source": "alexotos",
+   "url": "https://keybay.tech/products/gb-w80-keyboard-kit",
+   "title": "Keybay W80 Keyboard Kit",
+   "name": "Keybay W80",
+   "category": "keyboards",
+   "profile": null,
+   "layout": "TKL",
+   "kind": "GB",
+   "status": "live",
+   "start": "2026-12-26",
+   "end": "2027-01-26",
+   "kits": [
+    {
+     "name": "From",
+     "price": 790,
+     "currency": "CAD"
+    }
+   ],
+   "vendors": [],
+   "eta": null,
+   "designer": null,
+   "image": "https://cdn.shopify.com/s/files/1/0715/3949/1091/files/w80banner.jpg?v=1798037542&width=700",
+   "postedAt": "2026-12-28",
+   "firstSeen": "2026-12-28",
+   "sources": [
+    "alexotos"
+   ],
+   "listings": [
+    {
+     "shop": "Keybay",
+     "region": "CA",
+     "url": "https://keybay.tech/products/gb-w80-keyboard-kit",
+     "price": 1000,
+     "currency": "AUD",
+     "end": "2027-01-26",
+     "source": "alexotos",
+     "read": "page"
+    }
+   ],
+   "parts": [
+    {
+     "type": "kit",
+     "name": "From",
+     "price": 790,
+     "currency": "CAD",
+     "source": "kits"
+    },
+    {
+     "type": "kit",
+     "name": "W80 Keyboard Kit",
+     "price": 1000,
+     "available": true,
+     "shop": "Keybay",
+     "region": "CA",
+     "url": "https://keybay.tech/products/gb-w80-keyboard-kit",
+     "currency": "AUD",
+     "source": "page"
+    }
+   ],
+   "viewerSet": null,
+   "ics": "calendar/x-kb-keybay-w80-1.ics"
+  },
+  {
+   "id": "x-dcs-battleship-addon-1",
+   "source": "shop:swagkeys",
+   "url": "https://swagkeys.com/products/group-buy-dcs-battleship-addon",
+   "title": "[Group-Buy] DCS Battleship Addon",
+   "name": "DCS Battleship Addon",
+   "category": "keycaps",
+   "profile": "DCS",
+   "layout": null,
+   "kind": "GB",
+   "status": "live",
+   "start": "2026-12-28",
+   "end": "2027-01-31",
+   "kits": [],
+   "vendors": [],
+   "eta": null,
+   "designer": null,
+   "image": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/DCS-Battleship-WoB.jpg?v=1798422324",
+   "postedAt": "2026-12-28",
+   "firstSeen": "2026-12-28",
+   "sources": [
+    "shop:swagkeys"
+   ],
+   "listings": [
+    {
+     "shop": "Swagkeys",
+     "region": "KR",
+     "url": "https://swagkeys.com/products/group-buy-dcs-battleship-addon",
+     "price": 35,
+     "currency": "USD",
+     "end": "2027-01-31",
+     "available": true,
+     "read": "feed",
+     "source": "shop:swagkeys"
+    }
+   ],
+   "viewerSet": null,
+   "ics": "calendar/x-dcs-battleship-addon-1.ics"
+  },
+  {
    "id": "gh-126958",
    "source": "geekhack",
    "url": "https://geekhack.org/index.php?topic=126958.0",
@@ -154,15 +352,6 @@
      "price": null,
      "currency": null,
      "end": "2026-09-06",
-     "source": "alexotos"
-    },
-    {
-     "shop": "Delta Key Co",
-     "region": "EU",
-     "url": "https://deltakeyco.com/products/gmk-arcade",
-     "price": null,
-     "currency": null,
-     "end": null,
      "source": "alexotos"
     },
     {
@@ -475,65 +664,6 @@
    ],
    "viewerSet": null,
    "ics": "calendar/x-gmk-materia-1.ics"
-  },
-  {
-   "id": "x-gmk-king-of-the-skie-1",
-   "source": "keyatlas",
-   "url": "https://keyatlas.io/projects/gmk-king-of-the-skies-28-dec-2026-2-feb-2027",
-   "title": "GMK King of the Skies | 28 Dec 2026 - 2 Feb 2027",
-   "name": "GMK King of the Skies",
-   "category": "keycaps",
-   "profile": "GMK",
-   "layout": null,
-   "kind": "GB",
-   "status": "live",
-   "start": "2026-12-28",
-   "end": "2027-02-02",
-   "kits": [],
-   "vendors": [],
-   "eta": null,
-   "designer": "MiKeyDigit",
-   "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/0bd5fe19-2eac-4915-c4f0-85c9da94ec00/public",
-   "postedAt": "2026-12-22",
-   "firstSeen": "2026-12-22",
-   "listings": [
-    {
-     "shop": "Bowl Keyboards",
-     "region": "US",
-     "url": null,
-     "price": null,
-     "currency": null,
-     "source": "keyatlas"
-    },
-    {
-     "shop": "Toro Studio",
-     "region": "AU",
-     "url": "https://torokeeb.store/products/gb-gmk-cyl-king-of-the-skies",
-     "price": null,
-     "currency": "AUD",
-     "end": "2027-02-02",
-     "available": false,
-     "read": "feed",
-     "source": "shop:toro"
-    },
-    {
-     "shop": "GMK",
-     "region": "DE",
-     "url": "https://www.gmk.net/shop/en/gmk-cyl-king-of-the-skies-keycaps/gmk10161",
-     "price": null,
-     "currency": "EUR",
-     "available": false,
-     "end": null,
-     "source": "shop:gmk"
-    }
-   ],
-   "sources": [
-    "keyatlas",
-    "shop:toro",
-    "shop:gmk"
-   ],
-   "viewerSet": null,
-   "ics": "calendar/x-gmk-king-of-the-skie-1.ics"
   },
   {
    "id": "gh-126849",
@@ -1365,7 +1495,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
-     "price": 414.4,
+     "price": 415.23,
      "currency": "AUD",
      "end": "2027-01-02",
      "source": "alexotos",
@@ -1407,7 +1537,7 @@
     {
      "type": "kit",
      "name": "Russ.Works Rin60 R2 Keyboard Kit – Group Buy",
-     "price": 414.4,
+     "price": 415.23,
      "available": true,
      "shop": "Unikeys",
      "region": "CA",
@@ -1860,7 +1990,7 @@
      "shop": "Divinikey",
      "region": "US",
      "url": "https://divinikey.com/products/mm-studio-class60-v2-keyboard",
-     "price": 490,
+     "price": 495,
      "currency": "AUD",
      "end": "2027-01-08",
      "source": "alexotos",
@@ -1889,7 +2019,7 @@
      "shop": "Basekeys",
      "region": "JP",
      "url": "https://basekeys.jp/products/class60v2",
-     "price": 457,
+     "price": 455,
      "currency": "AUD",
      "end": null,
      "source": "alexotos",
@@ -1950,7 +2080,7 @@
     {
      "type": "kit",
      "name": "Class60 v2 Keyboard Kit",
-     "price": 457,
+     "price": 455,
      "available": true,
      "shop": "Basekeys",
      "region": "JP",
@@ -1972,7 +2102,7 @@
     {
      "type": "kit",
      "name": "MM Studio Class60 V2 Keyboard",
-     "price": 490,
+     "price": 495,
      "available": true,
      "shop": "Divinikey",
      "region": "US",
@@ -3030,13 +3160,10 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-evil-dolch-r2",
-     "price": 91.6,
-     "currency": "EUR",
+     "price": null,
+     "currency": null,
      "end": null,
-     "source": "alexotos",
-     "base": true,
-     "available": true,
-     "read": "feed"
+     "source": "alexotos"
     },
     {
      "shop": "NovelKeys",
@@ -3058,8 +3185,7 @@
     }
    ],
    "sources": [
-    "alexotos",
-    "shop:oblotzky"
+    "alexotos"
    ],
    "viewerSet": "evil-dolch"
   },
@@ -3118,19 +3244,15 @@
      "shop": "Oblotzky Industries",
      "region": "EU",
      "url": "https://oblotzky.industries/products/gmk-cyl-analog-dreams-r3",
-     "price": 125.21,
-     "currency": "EUR",
+     "price": null,
+     "currency": null,
      "end": null,
-     "source": "alexotos",
-     "base": true,
-     "available": true,
-     "read": "feed"
+     "source": "alexotos"
     }
    ],
    "sources": [
     "alexotos",
     "shop:novelkeys",
-    "shop:oblotzky",
     "shop:ilumkb"
    ],
    "viewerSet": "analog-dreams-r2"
@@ -4324,13 +4446,10 @@
      "shop": "NovelKeys",
      "region": "US",
      "url": "https://novelkeys.com/collections/frontpage/products/gmk-cyl-draco",
-     "price": 129,
-     "currency": "USD",
+     "price": null,
+     "currency": null,
      "end": null,
-     "source": "alexotos",
-     "base": true,
-     "available": true,
-     "read": "feed"
+     "source": "alexotos"
     },
     {
      "shop": "KBDfans",
@@ -4341,7 +4460,7 @@
      "end": "2026-12-27",
      "source": "alexotos",
      "base": true,
-     "available": true,
+     "available": false,
      "read": "feed"
     },
     {
@@ -4378,18 +4497,6 @@
      "read": "feed"
     },
     {
-     "shop": "Geon Works",
-     "region": "KR",
-     "url": "https://geon.works/products/group-buy-gmk-cyl-draco",
-     "price": 129,
-     "currency": "USD",
-     "end": null,
-     "source": "alexotos",
-     "base": true,
-     "available": true,
-     "read": "feed"
-    },
-    {
      "shop": "Aiglatson Studio",
      "region": "TH",
      "url": "https://aiglatsonstudio.com/products/gmk-cyl-draco",
@@ -4413,10 +4520,8 @@
     "alexotos",
     "keyatlas",
     "shop:switchkeys",
-    "shop:novelkeys",
     "shop:oblotzky",
     "shop:kbdfans",
-    "shop:geon",
     "shop:gmk"
    ],
    "viewerSet": null
@@ -4710,18 +4815,6 @@
      "source": "alexotos"
     },
     {
-     "shop": "Geon Works",
-     "region": "KR",
-     "url": "https://geon.works/products/group-buy-gmk-cyl-denim-r2",
-     "price": 130,
-     "currency": "USD",
-     "end": null,
-     "source": "alexotos",
-     "base": true,
-     "available": true,
-     "read": "feed"
-    },
-    {
      "shop": "iLumKB",
      "region": "SG",
      "url": "https://ilumkb.com/products/group-buy-gmk-cyl-denim-r2",
@@ -4782,7 +4875,6 @@
     "keyatlas",
     "shop:knc",
     "shop:oblotzky",
-    "shop:geon",
     "shop:ilumkb",
     "shop:gmk"
    ],
@@ -5806,22 +5898,10 @@
      "source": "alexotos",
      "available": true,
      "read": "feed"
-    },
-    {
-     "shop": "Omnitype",
-     "region": "US",
-     "url": "https://omnitype.com/products/gmk-spacekeys-ec",
-     "price": 14.99,
-     "currency": "USD",
-     "end": null,
-     "available": true,
-     "read": "feed",
-     "source": "shop:omnitype"
     }
    ],
    "sources": [
     "alexotos",
-    "shop:omnitype",
     "shop:oblotzky",
     "shop:ilumkb"
    ],
@@ -9038,45 +9118,6 @@
     "shop:knc"
    ],
    "viewerSet": null
-  },
-  {
-   "id": "x-mtnu-analog-dream-1",
-   "source": "shop:oblotzky",
-   "url": "https://oblotzky.industries/products/gmk-mtnu-analog-dreams",
-   "title": "GMK MTNU Analog Dreams",
-   "name": "GMK MTNU Analog Dreams",
-   "category": "keycaps",
-   "profile": "MTNU",
-   "layout": null,
-   "kind": "Pre-order",
-   "status": "live",
-   "start": null,
-   "end": null,
-   "kits": [],
-   "vendors": [],
-   "eta": null,
-   "designer": null,
-   "image": "https://cdn.shopify.com/s/files/1/0335/2087/7700/files/gmk_mtnu_analog_dreams_thumbnail.jpg?v=1783110507",
-   "postedAt": "2026-07-03",
-   "firstSeen": "2026-12-19",
-   "listings": [
-    {
-     "shop": "Oblotzky Industries",
-     "region": "EU",
-     "url": "https://oblotzky.industries/products/gmk-mtnu-analog-dreams",
-     "price": 138.66,
-     "currency": "EUR",
-     "base": true,
-     "end": null,
-     "available": true,
-     "read": "feed",
-     "source": "shop:oblotzky"
-    }
-   ],
-   "sources": [
-    "shop:oblotzky"
-   ],
-   "viewerSet": "analog-dreams"
   },
   {
    "id": "x-gmk-selene-novelty-kits-1",

@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-kb-keybay-w80-1-opens@mkplanner
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Keybay W80 opens
+DESCRIPTION:Group buy 26 Dec 2026 to 26 Jan 2027\nFrom A$1000 at Keybay\, m
+ ay leave out parts\nWhere to buy: Keybay (CA)\nhttps://keybay.tech/product
+ s/gb-w80-keyboard-kit\nOn the tracker: https://jamesacocking-cyber.github.
+ io/mkplanner/groupbuys.html?q=Keybay%20W80
+URL:https://keybay.tech/products/gb-w80-keyboard-kit
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Keybay W80 opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-keybay-w80-1-closes@mkplanner
+DTSTAMP:20261228T000000Z
+DTSTART:20270127T050000Z
+SUMMARY:Keybay W80 closes (est.)
+DESCRIPTION:Group buy 26 Dec 2026 to 26 Jan 2027\nFrom A$1000 at Keybay\, m
+ ay leave out parts\nEstimated closing times in Sydney:\nKeybay (CA): 4 pm 
+ Wed 27 Jan\nhttps://keybay.tech/products/gb-w80-keyboard-kit\nOn the track
+ er: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=Keyba
+ y%20W80
+URL:https://keybay.tech/products/gb-w80-keyboard-kit
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Keybay W80 closes tomorrow\, about 4 pm
+TRIGGER:-PT31H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
