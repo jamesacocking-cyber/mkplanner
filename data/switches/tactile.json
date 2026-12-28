@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-12-28T04:13:27.142Z",
+ "checkedAt": "2026-12-28T07:44:03.245Z",
  "seededOn": "2026-12-16",
- "count": 214,
+ "count": 213,
  "fx": {
   "AUD": 1.5345,
   "rates": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-28T04:13:27.142Z",
+   "checkedAt": "2026-12-28T07:44:03.245Z",
    "count": 41
   },
   "knc": {
@@ -32,8 +32,8 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-28T04:13:27.142Z",
-   "count": 13
+   "checkedAt": "2026-12-28T07:44:03.245Z",
+   "count": 12
   },
   "cafege": {
    "name": "Cafege",
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-28T04:13:27.142Z",
+   "checkedAt": "2026-12-28T07:44:03.245Z",
    "count": 3
   },
   "switchkeys": {
@@ -52,8 +52,8 @@
    "country": "AU",
    "currency": "AUD",
    "seededOn": "2026-12-18",
-   "ok": true,
-   "error": null,
+   "ok": false,
+   "error": "fetch failed",
    "checkedAt": "2026-12-28T04:13:27.142Z",
    "count": 8
   },
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-28T04:13:27.142Z",
+   "checkedAt": "2026-12-28T07:44:03.245Z",
    "count": 49
   },
   "milktooth": {
@@ -6728,7 +6728,7 @@
    "writeup": null,
    "stock": {
     "level": "low",
-    "qty": 20
+    "qty": 15
    },
    "stockLog": [
     {
@@ -6755,6 +6755,11 @@
      "at": "2026-12-27T15",
      "level": "low",
      "qty": 20
+    },
+    {
+     "at": "2026-12-28T07",
+     "level": "low",
+     "qty": 15
     }
    ],
    "firstSeen": "2026-12-16"
@@ -8108,7 +8113,9 @@
      "qty": 0
     }
    ],
-   "firstSeen": "2026-12-18"
+   "firstSeen": "2026-12-18",
+   "gone": true,
+   "goneSince": "2026-12-28"
   },
   {
    "id": "ktechs:9608341291238",
@@ -8918,7 +8925,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-volume-0-t-silent-tactile-switch-factory-lubed-35pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/1_6426a341-7172-479c-b079-18a62e5ce6c2.png?v=1757958308",
-   "price": 23.4,
+   "price": 23.41,
    "currency": "AUD",
    "pack": 35,
    "available": true,
