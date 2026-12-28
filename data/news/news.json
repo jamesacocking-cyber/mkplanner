@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T09:01:58.880Z",
+ "updatedAt": "2026-12-28T20:43:17.821Z",
  "sources": {
   "kbdnews": {
    "ok": true
@@ -57,6 +57,16 @@
   }
  },
  "items": [
+  {
+   "added": "2026-12-28T20:43:17.794Z",
+   "url": "https://keebpedia.com/news/swagkeys-keyreative-keycap-factory-sw-originals",
+   "title": "Swagkeys follows a doubleshot keycap through Keyreative’s factory",
+   "source": "keebpedia",
+   "at": "2026-12-28T17:01:47.000Z",
+   "summary": "The first SW Originals episode visits Qingdao and follows SWG keycaps from color matching and mold making through molding and finishing.",
+   "image": "https://keebpedia.com/news/swagkeys-keyreative-factory-cover.webp",
+   "section": "Project updates"
+  },
   {
    "added": "2026-12-28T09:01:58.864Z",
    "url": "https://keebpedia.com/news/epomaker-aula-f75-v2-global",
@@ -1234,17 +1244,6 @@
    "summary": "How well does this retro-looking mechanical keyboard perform by modern standards?",
    "image": "https://cdn.mos.cms.futurecdn.net/s52omdsz54X9Coa43bVrCi-970-80.jpg",
    "author": "Lewis Maddison"
-  },
-  {
-   "added": "2026-12-22T08:00:40.721Z",
-   "url": "https://www.theremingoat.com/blog/kailh-xuan-switch-review",
-   "title": "Kailh Xuan Switch Review",
-   "source": "theremingoat",
-   "at": "2026-08-30T14:11:04.000Z",
-   "summary": "Melamine formaldehyde, a liquid crystal polymer, and a tactile bump walk into a bar. The punchline? A unique combination of never-before-seen materials in a switch combining to make the Kailh Xuans…",
-   "image": "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/1788056443293-R8MMFPKUV1ZH1FJJH333/occver.JPG?format=750w",
-   "author": "Benjamin Rudzinski",
-   "section": "Tactile switch"
   }
  ]
 }
