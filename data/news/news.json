@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T20:37:34.951Z",
+ "updatedAt": "2026-12-28T09:01:58.880Z",
  "sources": {
   "kbdnews": {
    "ok": true
@@ -57,6 +57,16 @@
   }
  },
  "items": [
+  {
+   "added": "2026-12-28T09:01:58.864Z",
+   "url": "https://keebpedia.com/news/epomaker-aula-f75-v2-global",
+   "title": "Epomaker previews the AULA F75 V2 with 8,000 Hz over USB and 2.4 GHz",
+   "source": "keebpedia",
+   "at": "2026-12-27T23:11:44.000Z",
+   "summary": "The global F75 V2 keeps the original’s 75% mechanical layout and adds a color display, two 5,000 mAh batteries and 8,000 Hz reporting in two modes. Epomaker has opened email sign-ups.",
+   "image": "https://keebpedia.com/news/epomaker-aula-f75-v2-cover-v1.webp",
+   "section": "Product announcements"
+  },
   {
    "added": "2026-12-27T20:37:34.921Z",
    "url": "https://www.theremingoat.com/blog/f-row-hollow-tip-switch-review",
