@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Typing test – mkplanner</title>
-  <meta name="claude:search" content="A typing test in the style of Monkeytype and keybr: timed tests, a set number of words, passages from books, letter practice that adds letters as you get faster, and a no-mistakes run. Scores speed in words per minute, accuracy and consistency, keeps personal bests and history on this device, compares my keyboards, and shows slow and missed keys on a picture of the Pangea, Neo65 or Constellation.">
+  <meta name="claude:search" content="A typing test in the style of Monkeytype and keybr: timed tests, a set number of words, passages of everyday writing or from old books, letter practice that adds letters as you get faster, and a no-mistakes run. Scores speed in words per minute, accuracy and consistency, keeps personal bests and every score on this device, shows how speed and accuracy change by day, week and month in charts and on a calendar, and shows slow and missed keys on a picture of the Pangea, Neo65 or Constellation, and which ones are harder on one keyboard than another.">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/hub.css">
   <link rel="stylesheet" href="src/skin.css">
@@ -26,7 +26,7 @@
       <div class="seg" id="modes" role="group" aria-label="Kind of test">
         <button type="button" data-mode="time">Time</button>
         <button type="button" data-mode="words">Words</button>
-        <button type="button" data-mode="quote">Quote</button>
+        <button type="button" data-mode="quote">Passage</button>
         <button type="button" data-mode="practice">Letters</button>
         <button type="button" data-mode="flawless">No mistakes</button>
       </div>
@@ -65,7 +65,8 @@
         <div class="pg-bar">
           <div class="seg" id="tabs" role="tablist" aria-label="Your scores">
             <button type="button" role="tab" id="tab-progress" aria-controls="progress">Progress</button>
-            <button type="button" role="tab" id="tab-keys" aria-controls="keys">Your keys</button>
+            <button type="button" role="tab" id="tab-calendar" aria-controls="calendar">Calendar</button>
+            <button type="button" role="tab" id="tab-keys" aria-controls="keys"><span class="pg-wide">Your keys</span><span class="pg-phone">Keys</span></button>
             <button type="button" role="tab" id="tab-keyboards" aria-controls="keyboards">Keyboards</button>
             <button type="button" role="tab" id="tab-recent" aria-controls="recent">Recent</button>
           </div>
@@ -74,11 +75,20 @@
             <select class="pg-chip line ty-pick" id="fBoard" aria-label="Keyboard"></select>
             <select class="pg-chip line ty-pick" id="fSince" aria-label="Period">
               <option value="0">All time</option>
+              <option value="365">Last 12 months</option>
+              <option value="182">Last 6 months</option>
+              <option value="91">Last 3 months</option>
               <option value="30">Last 30 days</option>
               <option value="7">Last 7 days</option>
             </select>
+            <select class="pg-chip line ty-pick" id="fBy" aria-label="Averages">
+              <option value="day">By day</option>
+              <option value="week">By week</option>
+              <option value="month">By month</option>
+            </select>
           </div>
           <div class="ty-tools" id="keyTools" hidden>
+            <select class="pg-chip line ty-pick" id="keysOf" aria-label="Whose keys"></select>
             <div class="seg" id="measure" role="group" aria-label="What the colours show">
               <button type="button" data-measure="wpm">Speed</button>
               <button type="button" data-measure="acc">Accuracy</button>
@@ -89,8 +99,20 @@
 
         <section role="tabpanel" id="progress" aria-labelledby="tab-progress" hidden>
           <div class="ty-tiles" id="tiles"></div>
-          <div class="ty-charts" id="trends"></div>
+          <div class="ty-long">
+            <div class="ty-card" id="changes"></div>
+            <div class="ty-charts" id="trends"></div>
+          </div>
+          <div id="periods"></div>
           <div id="bests"></div>
+        </section>
+
+        <section role="tabpanel" id="calendar" aria-labelledby="tab-calendar" hidden>
+          <div class="pg-bar ty-cal" id="calBar"></div>
+          <div class="pg-split">
+            <div id="days" role="group" aria-label="Days with tests"></div>
+            <aside id="daySide" aria-label="The day's tests"></aside>
+          </div>
         </section>
 
         <section role="tabpanel" id="keys" aria-labelledby="tab-keys" hidden>
@@ -105,6 +127,7 @@
               </div>
             </div>
             <details class="pg-more ty-details"><summary>Every key as a table</summary><div id="keyTable"></div></details>
+            <div class="ty-card ty-versus" id="versus"></div>
           </div>
         </section>
 
@@ -130,7 +153,9 @@
       <details>
         <summary>How the scores work</summary>
         <p>Speed is words per minute, counting five characters as a word and only words typed correctly. Raw speed counts the wrong words too, but not letters you deleted. Accuracy is the share of key presses that were right, even if you fixed the wrong ones. Consistency is how even your pace was, out of 100.</p>
-        <p>Scores are kept in this browser only. Longer words come from <a href="data/typing/SCOWL-LICENSE.txt">SCOWL</a>; the passages are from books out of copyright.</p>
+        <p>In an average every test counts the same, long or short. No mistakes runs are left out, because they always end on a slip. Weeks start on Monday, and a change of a point is one more right key in every hundred.</p>
+        <p>Every key is counted twice: all keyboards together, over about your last 50 presses of it, and on the keyboard you picked, over about the last 1,000 so that keyboards can be compared.</p>
+        <p>Every score is kept, in this browser only. Longer words come from <a href="data/typing/SCOWL-LICENSE.txt">SCOWL</a>. The modern writing was made up for this page, and the classic books are out of copyright.</p>
       </details>
     </footer>
   </div>

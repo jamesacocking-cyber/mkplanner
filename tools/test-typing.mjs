@@ -1,13 +1,17 @@
-// Checks for the typing test: word making, scoring, records and per-key figures.
+// Checks for the typing test: word making, scoring, records, per-key figures and sums over time.
 import assert from 'node:assert/strict';
 import { LISTS, COMMON, WIDE } from '../data/typing/words.js';
 import { QUOTES, QUOTE_SIZES } from '../data/typing/quotes.js';
+import { WRITING } from '../data/typing/writing.js';
 import { boards } from '../data/boards/index.js';
 import { resolveKeys } from '../data/lib/layout.js';
 import {
-  LETTER_ORDER, START_LETTERS, byKey, compare, consistency, duration, keyFor, lesson, letterModel, makeBackup, perSecond, practiceWords,
-  readBackup, recordKeys, records, rolling, score, takeWords, testKey, testName, toCsv, whyNotKept, wordStream,
+  LETTER_ORDER, LONGER, START_LETTERS, boardGaps, byKey, compare, consistency, duration, keyFor, lesson, letterModel, makeBackup, perSecond, practiceWords,
+  readBackup, recordKeys, records, score, takeWords, testKey, testName, textStream, toCsv, whyNotKept, wordStream,
 } from '../src/typing-lib.js';
+import { dayOf, daysSince, fromSaved, gather, lately, midnight, natural, pack, period, scaleEnds, sinceStart, summary, toSave, unpack } from '../src/typing-history.js';
+
+process.env.TZ = 'Australia/Sydney'; // where the clocks change, on 5 April and 4 October 2026
 
 /** Repeatable random numbers, so a failure can be reproduced. */
 function rng(seed) {
@@ -28,16 +32,21 @@ for (const [id, [name, words]] of Object.entries(LISTS)) {
   for (const w of words) assert.match(w, /^[A-Za-z]+$/, `${id}: ${w}`);
 }
 const ids = new Set(resolveKeys(boards[0]).map((k) => k.id));
-for (const q of QUOTES) {
-  assert.ok(q.work && q.by);
+assert.ok(QUOTES.every((q) => q.by), 'the books have authors');
+for (const q of [...QUOTES, ...WRITING]) {
+  assert.ok(q.work);
   assert.match(q.text, /^[\x20-\x7e]+$/, `typeable: ${q.text}`);
   assert.ok(!/ {2}|^ | $/.test(q.text), `single spaces: ${q.text}`);
   for (const c of q.text) assert.ok(ids.has(keyFor(c)), `there is a key for ${c}`);
   assert.equal(Object.values(QUOTE_SIZES).filter(([, a, b]) => q.text.length >= a && q.text.length <= b).length, 1, 'fits one size');
 }
-for (const [id, [, a, b]] of Object.entries(QUOTE_SIZES)) {
-  assert.ok(QUOTES.filter((q) => q.text.length >= a && q.text.length <= b).length >= 10, `enough ${id} quotes`);
+for (const texts of [QUOTES, WRITING]) {
+  assert.equal(new Set(texts.map((q) => q.text)).size, texts.length, 'no passage twice');
+  for (const [id, [, a, b]] of Object.entries(QUOTE_SIZES)) {
+    assert.ok(texts.filter((q) => q.text.length >= a && q.text.length <= b).length >= 10, `enough ${id} passages`);
+  }
 }
+assert.ok(WRITING.filter((q) => /\d/.test(q.text)).length > WRITING.length * 0.7, 'most everyday passages have numbers in them');
 
 // ---- words
 {
@@ -52,6 +61,10 @@ for (const [id, [, a, b]] of Object.entries(QUOTE_SIZES)) {
   assert.match(punct.at(-1), /[.?!]$/, 'ends the sentence');
   punct.forEach((w, i) => { if (i && /[.?!]$/.test(punct[i - 1])) assert.match(w, /^["(]?[A-Z]/, `capital after ${punct[i - 1]}`); });
   assert.ok(punct.every((w) => !/\s/.test(w)));
+  const all = WRITING.reduce((n, q) => n + q.text.split(' ').length, 0);
+  const text = takeWords(textStream(WRITING, rng(4)), all + 5);
+  assert.deepEqual(text.slice(0, all).sort(), WRITING.flatMap((q) => q.text.split(' ')).sort(), 'every passage comes once before any comes again');
+  assert.ok(` ${text.join(' ')} `.includes(` ${WRITING[7].text} `), 'and in one piece');
   for (let s = 0; s < 40; s++) assert.match(takeWords(wordStream(COMMON, { punct: true, nums: true, random: rng(s) }), 10, { punct: true }).at(-1), /[.?!]$/);
 }
 
@@ -143,6 +156,12 @@ for (const [id, [, a, b]] of Object.entries(QUOTE_SIZES)) {
   let c = compare({ ...base, wpm: 81, acc: 99 }, results);
   assert.ok(c.fastest && !c.cleanest && c.before === 3);
   near(c.avgWpm, 70);
+  assert.ok(c.since, 'the average is of the last 30 days');
+  const later = (days, o) => ({ ...base, at: midnight(base.at, days) + 5000, ...o });
+  c = compare(later(40, { wpm: 90 }), [base, later(5, { wpm: 60 }), later(11, { wpm: 82 }), later(39, { wpm: 88 })]);
+  assert.deepEqual([c.avgWpm, c.since, c.before], [85, true, 4], 'the day 29 days before counts, and nothing earlier');
+  c = compare(later(400), [base, later(5, { wpm: 60 })]);
+  assert.deepEqual([c.avgWpm, c.since], [65, false], 'after a long break it’s the average of all of them');
   c = compare({ ...base, wpm: 65, acc: 100 }, results);
   assert.ok(!c.fastest && c.cleanest, '100% again, but faster');
   c = compare({ ...base, size: 60, wpm: 500 }, results);
@@ -153,7 +172,12 @@ for (const [id, [, a, b]] of Object.entries(QUOTE_SIZES)) {
   assert.equal(testKey({ ...base, mode: 'practice' }), testKey({ ...base, mode: 'practice', list: 'wide' }));
   assert.equal(testName(base), '30 seconds');
   assert.equal(testName({ ...base, mode: 'words', size: 25, list: 'everyday', punct: true, nums: true }), '25 words, everyday words, punctuation, numbers');
-  assert.equal(testName({ mode: 'quote', size: 'medium' }), 'Medium quote');
+  // passages from books were called quotes at first, and their scores must stay together
+  assert.equal(testKey({ mode: 'quote', size: 'medium' }), testKey({ mode: 'quote', size: 'medium', text: 'books' }));
+  assert.notEqual(testKey({ mode: 'quote', size: 'medium', text: 'modern' }), testKey({ mode: 'quote', size: 'medium', text: 'books' }));
+  assert.equal(testName({ mode: 'quote', size: 'medium' }), 'Medium passage, classic books');
+  assert.equal(testName({ mode: 'quote', size: 'short', text: 'modern' }), 'Short passage, modern writing');
+  assert.equal(testName({ ...base, list: 'modern' }), '30 seconds, modern writing');
 
   assert.equal(whyNotKept(base), null);
   assert.match(whyNotKept(base, { repeat: true }), /before/);
@@ -162,7 +186,6 @@ for (const [id, [, a, b]] of Object.entries(QUOTE_SIZES)) {
   assert.match(whyNotKept({ ...base, keys: 3 }), /short/);
   assert.equal(whyNotKept({ ...base, mode: 'flawless', streak: 4, acc: 80, keys: 5 }), null);
 
-  assert.deepEqual(rolling([10, 20, 30], 2), [10, 15, 25]);
   assert.equal(duration(42000), '42 sec');
   assert.equal(duration(3900000), '1 h 5 min');
   const csv = toCsv([{ ...base, punct: true }], () => 'Neo65').split('\r\n');
@@ -196,6 +219,90 @@ for (const [id, [, a, b]] of Object.entries(QUOTE_SIZES)) {
   assert.equal(keys.get('t').instead, 'r', 'forgetting Shift isn’t hitting another key');
   near(keys.get('t').wpm, 60); near(keys.get('t').acc, 60);
   assert.deepEqual(JSON.parse(JSON.stringify(stats)), stats, 'survives being saved');
+
+  // one keyboard's figures go back further than the ones that show how a key is going lately
+  const slowing = [...Array(300).fill(100), ...Array(100).fill(200)].map((ms) => ({ want: 'e', got: 'e', ms }));
+  near(recordKeys({}, slowing, LONGER).e.ms, 125);
+  assert.ok(recordKeys({}, slowing).e.ms > 190);
+}
+
+// ---- one keyboard against another: real differences are found, and luck isn't taken for one
+{
+  const random = rng(5);
+  const typed = (n, { miss = {}, slow = {} } = {}) => byKey(recordKeys({}, Array.from({ length: n }, () => {
+    const want = 'etaoinshrdlucmfwbp'[Math.floor(random() * 18)];
+    return { want, got: random() < 0.03 + (miss[want] ?? 0) ? '#' : want, ms: 170 * (slow[want] ?? 1) * (0.4 + 1.2 * random()) };
+  }), LONGER));
+  const boards = new Map([['pangea', typed(12000)], ['neo65', typed(12000, { miss: { b: 0.08 }, slow: { p: 1.4 } })], ['constellation', typed(12000)]]);
+  const missed = boardGaps(boards, 'acc'), slower = boardGaps(boards, 'wpm');
+  assert.deepEqual(missed.map((g) => [g.id, g.worst.board]), [['b', 'neo65']]);
+  assert.deepEqual(slower.map((g) => [g.id, g.worst.board]), [['p', 'neo65']]);
+  assert.ok(missed[0].worst.acc < missed[0].best.acc && slower[0].worst.wpm < slower[0].best.wpm);
+  assert.deepEqual(boardGaps(new Map([['pangea', typed(300)], ['neo65', typed(300, { miss: { b: 0.08 } })]]), 'acc'), [], 'too few presses to say');
+  assert.deepEqual(boardGaps(new Map([['pangea', typed(12000)]]), 'acc'), [], 'nothing to compare with');
+}
+
+// ---- sums over time
+{
+  const run = (at, wpm = 60, more = {}) => ({ at: new Date(...at).getTime(), mode: 'time', size: 30, list: 'common', punct: false, nums: false, wpm, raw: wpm, acc: 95, cons: 80, ms: 30000, keys: 150, slips: 7, board: 'neo65', ...more });
+  const days = (by, at) => period(by, new Date(...at).getTime()).map(dayOf);
+  assert.deepEqual(days('day', [2026, 11, 29, 23, 59]), ['2026-12-29', '2026-12-30']);
+  assert.deepEqual(days('week', [2026, 11, 28]), ['2026-12-28', '2027-01-04'], 'weeks start on a Monday');
+  assert.deepEqual(days('week', [2027, 0, 3, 23]), ['2026-12-28', '2027-01-04'], 'and end on a Sunday, whatever the year');
+  assert.deepEqual(days('month', [2027, 1, 14]), ['2027-02-01', '2027-03-01']);
+  const [from, to] = period('week', new Date(2026, 3, 2).getTime());
+  assert.deepEqual([(to - from) / 3600000, new Date(to).getHours()], [169, 0], 'the week the clocks go back is an hour longer');
+  assert.equal((midnight(new Date(2026, 9, 5)) - midnight(new Date(2026, 9, 5), -1)) / 3600000, 23);
+
+  const list = [run([2026, 10, 30, 9], 50), run([2026, 11, 1, 0], 60, { acc: 97 }), run([2026, 11, 1, 23, 59], 70, { acc: 99 }), run([2026, 11, 1, 12], 200, { mode: 'flawless', streak: 40, acc: 50 }), run([2026, 11, 9], 80)];
+  const byDay = gather(list, 'day');
+  assert.deepEqual(byDay.map((d) => [dayOf(d.at), d.n, d.runs, d.wpm, d.acc, d.best]), [['2026-11-30', 1, 1, 50, 95, 50], ['2026-12-01', 3, 2, 65, 98, 70], ['2026-12-09', 1, 1, 80, 95, 80]]);
+  assert.deepEqual(gather(list, 'week').map((d) => [dayOf(d.at), d.runs, d.wpm]), [['2026-11-30', 3, 60], ['2026-12-07', 1, 80]]);
+  assert.deepEqual(gather([...list].reverse(), 'month').map((d) => [dayOf(d.at), dayOf(d.end), d.runs, d.wpm]), [['2026-11-01', '2026-12-01', 1, 50], ['2026-12-01', '2027-01-01', 3, 70]]);
+  const lone = summary(list.filter((r) => r.mode === 'flawless'));
+  assert.deepEqual([lone.n, lone.runs, lone.wpm, lone.best], [1, 0, null, null], 'a No mistakes run has no speed to average with others');
+  assert.deepEqual([summary(list, true).streak, summary(list, true).wpm, summary(list, true).acc], [40, 200, null], 'unless it’s asked for');
+
+  // the latest stretch against the one before: today is the last of its days
+  const now = new Date(2026, 11, 29, 18).getTime();
+  const daily = Array.from({ length: 100 }, (_, i) => run([2026, 11, 29 - i, 8], 100 - i));
+  const [week, before] = lately(daily, 7, false, now);
+  assert.deepEqual([week.n, week.wpm, before.n, before.wpm], [7, 97, 7, 90]);
+  assert.equal(lately(daily.slice(0, 7), 7, false, now)[1].runs, 0);
+  assert.equal(daysSince(daily, now), 100);
+  assert.deepEqual([natural(7), natural(31), natural(32), natural(200), natural(365)], ['day', 'day', 'week', 'week', 'month']);
+
+  // the start against the end, over 30 days, a week or a day
+  const since = sinceStart(daily);
+  assert.deepEqual([since.days, since.start.n, since.start.wpm, since.end.wpm], [30, 30, 15.5, 85.5]);
+  assert.equal(sinceStart(daily.slice(0, 20)).days, 7);
+  assert.deepEqual([sinceStart(daily.slice(0, 8)).days, sinceStart(daily.slice(0, 8)).start.wpm, sinceStart(daily.slice(0, 8)).end.wpm], [1, 93, 100]);
+  assert.equal(sinceStart(daily.slice(0, 1)), null);
+  assert.equal(sinceStart([]), null);
+
+  // colours: one odd day doesn't stretch the scale, and a narrow range isn't blown up
+  const usual = Array.from({ length: 60 }, (_, i) => 60 + i / 2);
+  assert.deepEqual(scaleEnds([...usual, 5], 10), scaleEnds([...usual, 60], 10));
+  assert.deepEqual(scaleEnds([70, 72], 10), [66, 76]);
+  assert.deepEqual(scaleEnds([99, 100], 4, 100), [96, 100]);
+  assert.deepEqual(scaleEnds([70], 10), [65, 75]);
+}
+
+// ---- saving every score: the newest in full, older ones packed, and all of them back again
+{
+  const kinds = [{ mode: 'time', size: 30, list: 'common', punct: false, nums: false }, { mode: 'quote', size: 'long', text: 'modern' }, { mode: 'quote', size: 'long' }, { mode: 'practice' }, { mode: 'flawless', list: 'wide', punct: true, nums: true }];
+  const many = Array.from({ length: 3702 }, (_, i) => ({
+    at: 1.7e12 + i * 60000, ...kinds[i % 5], wpm: 60 + i / 100, raw: 61 + i / 100, acc: 95.25, cons: 80.5, ms: 30000 + i, keys: 150, slips: i % 9, board: ['neo65', ''][i % 2], ...(i % 5 === 4 && { streak: i }),
+  }));
+  const { older, newest } = toSave(many);
+  assert.deepEqual([older.rows.length, newest.length], [1000, 2702], 'older ones move over 500 at a time');
+  assert.ok(JSON.stringify(older).length / older.rows.length < 65, 'and take a third of the room');
+  assert.deepEqual(fromSaved(JSON.parse(JSON.stringify({ older, newest }))), many);
+  assert.deepEqual(many.map(testKey), fromSaved({ older, newest }).map(testKey));
+  assert.deepEqual(toSave(many.slice(0, 3000)).older.rows, [], 'nothing is packed before it has to be');
+  assert.deepEqual(fromSaved({ older: pack(many.slice(0, 600)), newest: many.slice(500) }), many, 'a score saved in both places counts once');
+  assert.deepEqual(fromSaved({ older: null, newest: many }), many);
+  assert.deepEqual(unpack({ kinds: [{ mode: 'practice' }], rows: [[0, 1, 2], [9, 1, 2, 3, 4, 5, 6], 'x', [0, 1, 2, 3, 4, 5, 6]] }), [{ mode: 'practice', at: 1, wpm: 2, raw: 3, acc: 4, cons: 5, ms: 6 }], 'odd rows are left out');
 }
 
 // ---- the backup file: comes back the same, takes the old games page's backups, refuses anything else
@@ -203,9 +310,12 @@ for (const [id, [, a, b]] of Object.entries(QUOTE_SIZES)) {
   const keys = recordKeys({}, [{ want: 'a', got: 'a', ms: 200 }, { want: 'b', got: 'v', ms: 0 }]);
   const run = { at: 1, mode: 'time', size: 30, wpm: 60, raw: 61, acc: 98, cons: 70, ms: 30000 };
   const now = new Date('2026-12-29T00:00:00Z');
-  assert.deepEqual(readBackup(makeBackup({ results: [run], keys, unlocked: 9 }, now)), { at: now, results: [run], keys, unlocked: 9 });
+  const boardKeys = { neo65: keys };
+  assert.deepEqual(readBackup(makeBackup({ results: [run], keys, boardKeys, unlocked: 9 }, now)), { at: now, results: [run], keys, boardKeys, unlocked: 9 });
+  assert.deepEqual(readBackup(makeBackup({ results: [run], keys, unlocked: 9 }, now)).boardKeys, {}, 'the first backups had no figures for each keyboard');
+  assert.deepEqual(readBackup(makeBackup({ results: [run], keys, boardKeys: { neo65: { ...keys, c: 1 }, x: null }, unlocked: 9 }, now)).boardKeys, { neo65: keys, x: {} });
   const old = (saves) => JSON.stringify({ app: 'mkplanner', kind: 'games', v: 1, at: now.toISOString(), saves });
-  assert.deepEqual(readBackup(old({ 'mkplanner-racer': {}, 'mkplanner-typing': { unlocked: 9 }, 'mkplanner-typing-results': [run], 'mkplanner-typing-keys': keys })), { at: now, results: [run], keys, unlocked: 9 });
+  assert.deepEqual(readBackup(old({ 'mkplanner-racer': {}, 'mkplanner-typing': { unlocked: 9 }, 'mkplanner-typing-results': [run], 'mkplanner-typing-keys': keys })), { at: now, results: [run], keys, boardKeys: {}, unlocked: 9 });
   assert.throws(() => readBackup(old({ 'mkplanner-racer': { a: 1 } })), /no typing scores/);
   assert.deepEqual(readBackup(makeBackup({ results: [run, null, { at: 2 }], keys: { a: 1, ...keys }, unlocked: 99 })).results, [run], 'odd scores are left out');
   for (const bad of ['', 'null', '[]', '{}']) assert.throws(() => readBackup(bad), /isn’t a backup/, bad);
