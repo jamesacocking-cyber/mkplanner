@@ -13,33 +13,7 @@
     ['ec.html', 'EC builder'],
     ['wallpaper.html', 'Wallpapers'],
     ['typing.html', 'Typing test'],
-    ['games.html', 'Typing games'],
   ];
-  // The typing games. One with ready: true gets a link under Typing games here and a card on
-  // games.html (src/games.js), which shows its 16:9 picture src/img/games/<id>.png.
-  const GAMES = [
-    {
-      id: 'racer', href: 'typing-racer.html', name: 'Racer',
-      blurb: 'Your typing drives the car. Slip up and you skid.',
-      ready: true,
-    },
-    {
-      id: 'shooter', href: 'typing-shooter.html', name: 'Shooter',
-      blurb: 'Type the word on each enemy before it reaches you.',
-      ready: true,
-    },
-    {
-      id: 'rpg', href: 'typing-rpg.html', name: 'RPG',
-      blurb: 'Words are your attacks, and accuracy lands critical hits.',
-      ready: true,
-    },
-    {
-      id: 'monsters', href: 'typing-monsters.html', name: 'Monsters',
-      blurb: 'Catch wild monsters, train a team and battle, all by typing.',
-      ready: true,
-    },
-  ];
-  window.TYPING_GAMES = GAMES.filter((g) => g.ready);
   const root = document.documentElement;
   // The claude.ai copy of the 3D viewer is the viewer on its own, with no other pages to go to.
   if (window.claude) return;
@@ -82,20 +56,6 @@
       a.append(n, document.createTextNode(name));
       if (href === here) a.setAttribute('aria-current', 'page');
       li.append(a);
-      if (href === 'games.html' && window.TYPING_GAMES.length) {
-        const games = document.createElement('ul');
-        games.className = 'sitenav-sub';
-        for (const game of window.TYPING_GAMES) {
-          const item = document.createElement('li');
-          const link = document.createElement('a');
-          link.href = game.href;
-          link.textContent = game.name;
-          if (game.href === here) link.setAttribute('aria-current', 'page');
-          item.append(link);
-          games.append(item);
-        }
-        li.append(games);
-      }
       ul.append(li);
     });
     menu.append(ul);

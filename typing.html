@@ -115,9 +115,13 @@
           <div class="ty-acts" id="keep">
             <button class="pg-chip" id="more" type="button">Show more</button>
             <button class="pg-chip" id="csv" type="button">Download as a spreadsheet</button>
+            <button class="pg-chip" id="backup" type="button">Back up scores</button>
+            <button class="pg-chip" id="restore" type="button">Restore a backup</button>
             <button class="pg-chip" id="wipe" type="button">Delete all scores</button>
-            <span class="pg-note">Kept in this browser only. The <a href="games.html#backup">games’ backup</a> has them too.</span>
+            <span class="pg-note">Kept in this browser only. A backup moves them to another one.</span>
+            <input id="backupFile" type="file" accept=".json,application/json" hidden>
           </div>
+          <div class="ty-acts ty-restore" id="restoring" role="status"></div>
         </section>
       </section>
     </main>

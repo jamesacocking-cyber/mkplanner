@@ -276,6 +276,35 @@ export function toCsv(results, boardName = (id) => id) {
     .map((row) => row.map(cell).join(',')).join('\r\n');
 }
 
+// ---------------------------------------------------------------- backup file
+
+const isObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/** The text of a backup: the scores, the per-key figures and how many letters are unlocked. */
+export function makeBackup({ results, keys, unlocked }, now = new Date()) {
+  return JSON.stringify({ app: 'mkplanner', kind: 'typing', v: 1, at: now.toISOString(), results, keys, unlocked });
+}
+
+/**
+ * What a backup holds: { at, results, keys, unlocked }. Backups from the old typing games page (kind
+ * "games") work too, less the games. Throws an Error whose message can be shown.
+ */
+export function readBackup(text) {
+  let file;
+  try { file = JSON.parse(text); } catch { /* told below */ }
+  if (file?.app !== 'mkplanner' || !['typing', 'games'].includes(file.kind)) throw new Error('That isn’t a backup of typing scores.');
+  if (file.v !== 1) throw new Error('That backup was made by a newer version of this page. Reload the page and try again.');
+  const old = file.kind === 'games' ? file.saves ?? {} : null;
+  const from = old ? { results: old['mkplanner-typing-results'], keys: old['mkplanner-typing-keys'], unlocked: old['mkplanner-typing']?.unlocked } : file;
+  const numbers = (o, names) => isObject(o) && names.every((name) => Number.isFinite(o[name]));
+  const results = (Array.isArray(from.results) ? from.results : []).filter((r) => numbers(r, ['at', 'wpm', 'raw', 'acc', 'cons', 'ms']));
+  const keys = Object.fromEntries(Object.entries(isObject(from.keys) ? from.keys : {}).filter(([, k]) => numbers(k, ['n', 'miss', 'er', 'ms', 'tn'])));
+  if (!results.length && !Object.keys(keys).length) throw new Error('There are no typing scores in that backup.');
+  const at = new Date(file.at);
+  const unlocked = Number.isInteger(from.unlocked) ? Math.min(Math.max(from.unlocked, START_LETTERS), LETTER_ORDER.length) : START_LETTERS;
+  return { at: Number.isNaN(at.getTime()) ? null : at, results, keys, unlocked };
+}
+
 // ---------------------------------------------------------------- per-key statistics
 
 /**

@@ -5,8 +5,8 @@ import { QUOTES, QUOTE_SIZES } from '../data/typing/quotes.js';
 import { boards } from '../data/boards/index.js';
 import { resolveKeys } from '../data/lib/layout.js';
 import {
-  LETTER_ORDER, START_LETTERS, byKey, compare, consistency, duration, keyFor, lesson, letterModel, perSecond, practiceWords,
-  recordKeys, records, rolling, score, takeWords, testKey, testName, toCsv, whyNotKept, wordStream,
+  LETTER_ORDER, START_LETTERS, byKey, compare, consistency, duration, keyFor, lesson, letterModel, makeBackup, perSecond, practiceWords,
+  readBackup, recordKeys, records, rolling, score, takeWords, testKey, testName, toCsv, whyNotKept, wordStream,
 } from '../src/typing-lib.js';
 
 /** Repeatable random numbers, so a failure can be reproduced. */
@@ -196,6 +196,20 @@ for (const [id, [, a, b]] of Object.entries(QUOTE_SIZES)) {
   assert.equal(keys.get('t').instead, 'r', 'forgetting Shift isn’t hitting another key');
   near(keys.get('t').wpm, 60); near(keys.get('t').acc, 60);
   assert.deepEqual(JSON.parse(JSON.stringify(stats)), stats, 'survives being saved');
+}
+
+// ---- the backup file: comes back the same, takes the old games page's backups, refuses anything else
+{
+  const keys = recordKeys({}, [{ want: 'a', got: 'a', ms: 200 }, { want: 'b', got: 'v', ms: 0 }]);
+  const run = { at: 1, mode: 'time', size: 30, wpm: 60, raw: 61, acc: 98, cons: 70, ms: 30000 };
+  const now = new Date('2026-12-29T00:00:00Z');
+  assert.deepEqual(readBackup(makeBackup({ results: [run], keys, unlocked: 9 }, now)), { at: now, results: [run], keys, unlocked: 9 });
+  const old = (saves) => JSON.stringify({ app: 'mkplanner', kind: 'games', v: 1, at: now.toISOString(), saves });
+  assert.deepEqual(readBackup(old({ 'mkplanner-racer': {}, 'mkplanner-typing': { unlocked: 9 }, 'mkplanner-typing-results': [run], 'mkplanner-typing-keys': keys })), { at: now, results: [run], keys, unlocked: 9 });
+  assert.throws(() => readBackup(old({ 'mkplanner-racer': { a: 1 } })), /no typing scores/);
+  assert.deepEqual(readBackup(makeBackup({ results: [run, null, { at: 2 }], keys: { a: 1, ...keys }, unlocked: 99 })).results, [run], 'odd scores are left out');
+  for (const bad of ['', 'null', '[]', '{}']) assert.throws(() => readBackup(bad), /isn’t a backup/, bad);
+  assert.throws(() => readBackup(JSON.stringify({ app: 'mkplanner', kind: 'typing', v: 2 })), /newer/);
 }
 
 console.log('Typing test checks passed.');

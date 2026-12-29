@@ -9,11 +9,6 @@ Personal keyboard tools. `index.html` is the hub that links them:
 - **Keyboard news** (`news.html`): news, reviews and commentary outside of group buys, with what's relevant to me first. See [Keyboard news](#keyboard-news).
 - **Group buy tracker** (`groupbuys.html`): open and upcoming group buys (and interest checks) for GMK CYL, GMK MTNU and DCS keycap sets and TKL and 60% keyboards from Geekhack, Communikeys, Alexotos, KeyAtlas, GMK and vendor stores, with estimated closing times in Sydney, prices in AUD, where to buy, the organiser's latest update and a calendar of opening and closing days you can subscribe to on your phone. See [Group buy tracker](#group-buy-tracker).
 - **Typing test** (`typing.html`): timed, word-count, quote, letter-practice and no-mistakes tests with scores for speed and accuracy, personal bests, a comparison of my keyboards and a map of slow and missed keys. See [Typing test](#typing-test).
-- **Typing games** (`games.html`): a page with a card for each of the games below.
-- **Typing racer** (`typing-racer.html`): a retro arcade racing game driven by typing, with a pace car and a ghost of the best run on each of my keyboards. See [Typing racer](#typing-racer).
-- **Typing shooter** (`typing-shooter.html`): Bottom Out, a retro first-person shooter played by typing, with three floors, a boss on each and an endless night shift. See [Typing shooter](#typing-shooter).
-- **Typing RPG** (`typing-rpg.html`): an old school role-playing game where typing is your weapon, with extra practice on my weakest keys. See [Typing RPG](#typing-rpg).
-- **Typing monsters** (`typing-monsters.html`): Wildcaps, a monster-catching game in the same pixel style, with 25 monsters of six elements to catch, train and battle by typing. See [Typing monsters](#typing-monsters).
 
 **Boards:** Bowl Keyboards Pangea full size (Glacier), Qwertykeys Neo65 (black), AEBoards Constellation (polycarbonate).
 **Profiles:** GMK (Cherry), MTNU, Keykobo (Cherry), PBS (Penguin Belly Slide), Signature Plastics DCS.
@@ -107,7 +102,7 @@ ES modules need a web server: from the repo folder run e.g. `python3 -m http.ser
 
 ## Page layout
 
-The list and builder pages and the typing test share one layout, in `src/page.css` and `src/page.js` (the 3D viewer has its own of the same kind, and the home page and the games theirs):
+The list and builder pages and the typing test share one layout, in `src/page.css` and `src/page.js` (the 3D viewer has its own of the same kind, and the home page its own):
 
 - A title row (`.pg-head`) with the counts and when the data was last checked, then search, filters and views on one line (`.pg-bar`). Phones keep the filters behind a **Filter** button that says how many are on.
 - Lists are compact rows (`.pg-row`) whose name is the button, and the whole row is its click area. The arrow keys move through them.
@@ -291,60 +286,8 @@ The picture fills the window, with its screen size, file type, Download and Fix 
 
 **Scoring.** *Speed* is the characters in correctly typed words, with their spaces, divided by five, per minute. *Raw* counts everything left standing. *Accuracy* is right key presses out of all of them, corrected or not. *Consistency* maps how much the speed varies from second to second onto 0 to 100. A run isn't kept when its words had been seen before, when typing stopped for more than 10 seconds, or when more than half the keys were wrong.
 
-**Scores and keys.** Each score carries the keyboard picked above the test, so speeds on the Pangea, Neo65 and Constellation can be compared. The key map draws that board from `data/boards` and colours each key by its recent speed (about its last 30 timed presses) or accuracy (about its last 50). Everything is in this browser's localStorage: `mkplanner-typing` (settings), `mkplanner-typing-results` (the last 3,000 scores) and `mkplanner-typing-keys`.
+**Scores and keys.** Each score carries the keyboard picked above the test, so speeds on the Pangea, Neo65 and Constellation can be compared. The key map draws that board from `data/boards` and colours each key by its recent speed (about its last 30 timed presses) or accuracy (about its last 50). Everything is in this browser's localStorage: `mkplanner-typing` (settings), `mkplanner-typing-results` (the last 3,000 scores) and `mkplanner-typing-keys`. **Back up scores**, on the Recent tab, downloads the scores and key figures as one file, and **Restore a backup** puts them back in this browser or another. Restoring replaces what's there and can be undone until the page is closed. It reads the backups that the old typing games page made too, leaving the games' progress out.
 
 **Words.** `data/typing/words.js` has two hand-made lists, a wider one from [SCOWL](http://wordlist.aspell.net/) (licence in `data/typing/SCOWL-LICENSE.txt`) and one of keyboard terms, all in Australian spelling. `data/typing/quotes.js` has passages from Austen, Carroll, Melville, Milton and Shakespeare, cut from Project Gutenberg texts.
 
 `node tools/test-typing.mjs` (part of `npm test`) checks the word making, scoring, records and per-key figures.
-
-## Typing racer
-
-`typing-racer.html` is the first of the typing games. The games are listed once, in `GAMES` in `src/nav.js`: one with `ready: true` gets a link under "Typing games" in the site menu and a card on `games.html` (`src/games.js`), with its picture from `src/img/games/<id>.png`. The card also says how far you've got, from what the game has saved: that line is the `about` of its entry in `PARTS` in `src/games-backup-lib.js`. Every game has a *Full screen* button (`src/fullscreen.js`), which stays hidden in a browser that can't do it.
-
-- **Driving.** One right key is one key's length of road. The first slip in a word skids the car, and the next three right keys only steady it. Thirty clean keys in a row fire the nitro, worth three more. Going back to fix a slip is optional, and letters typed again don't pay twice.
-- **Tracks.** Sunset Coast (200 keys, common words), Neon City (260, keyboard talk), Keycap Canyon (300, capitals and punctuation) and Snow Pass (360, harder words). The words change every race; the road doesn't.
-- **Rivals.** A pace car at a set speed, or at the average of the last ten typing tests, and a ghost of the best run on each keyboard, so the Pangea can race the Neo65. Up to four at once.
-- **Code.** `src/racer-lib.js` has the rules, times and ghosts (checked by `tools/test-typing-racer.mjs`, part of `npm test`), `src/racer.js` the page, `src/racer-scene.js` the road, `src/racer-sprites.js` the pixel art and `src/racer-sound.js` the sounds. Everything is drawn and played in code: the cars are small voxel models rendered from 64 sides, so there are no image or sound files.
-- **Saved** in this browser's localStorage: `mkplanner-racer` (settings) and `mkplanner-racer-ghosts` (the best run on each track with each keyboard). Key presses also go into `mkplanner-typing-keys`, the typing test's key map; race times don't mix with the typing test's scores.
-
-### Backing up progress
-
-The bottom of `games.html` downloads the games' progress as one file and restores it, in this browser or another (`src/games-backup.js`, with the file's rules in `src/games-backup-lib.js`). A backup holds every localStorage key that starts with `mkplanner-racer`, `mkplanner-shooter` or `mkplanner-typing`, so it takes in the typing test's scores and key map too, and a new game is covered if its keys start with `mkplanner-typing-<id>`. Give the game a line in `PARTS` there to say how far along it is. Restoring replaces what's there, a part at a time, and can be undone until the page is closed. `tools/test-typing-backup.mjs` checks it.
-
-## Typing shooter
-
-`typing-shooter.html` is Bottom Out, one of the typing games listed in `GAMES` in `src/nav.js`. Creatures made of keyboard parts come at you carrying words, and typing a word shoots its creature.
-
-- **Pace.** The one difficulty setting is a typing speed, 10 to 120 wpm. Every creature gets long enough to type everything on the screen at that speed, plus a moment to spot it. It starts at about three quarters of the average of the last ten typing tests, or at 30 wpm without any.
-- **Typing.** The first letter picks the creature whose word starts with it, and no two on the screen start alike. A letter in a yellow box is a shot coming at you, and can be hit halfway through a word. Backspace lets go of a word. The word on a mug of coffee heals, and the one on a drum blows up everything but a boss.
-- **Floors.** Stores, Moulding hall and Test lab are plans in `src/shooter/levels.js`: rooms, doors, a path you're walked along, and stops with a list of who turns up. The Night shift is one room that never ends, and each wave adds 12% of the starting pace.
-- **Points.** Ten a letter and 15 a shot knocked down, times a multiplier that grows every 20 right letters in a row, up to 8. A finished floor adds up to 1,000 for accuracy and 500 for health.
-- **Code.** `src/shooter/game.js` is the game itself and knows nothing of the page, with its rules in `rules.js`. `engine.js` draws the rooms a column at a time into a small 256-colour picture, without WebGL. `textures.js` and `sprites.js` work out all the art in code (the creatures are little 3D models, lit and turned into pixels by `sculpt.js`), and `sound.js` makes the noises and tunes, so there are no image or sound files. `src/typing-shooter.js` is the page.
-- **Saved** in this browser's localStorage: `mkplanner-shooter` (settings), `mkplanner-shooter-runs` (scores) and `mkplanner-shooter-checkpoint` (a three-floor run, saved each time a floor is cleared so it can be carried on later, and removed when the run ends). Letters typed inside words also go into `mkplanner-typing-keys`, the typing test's key map.
-
-`node tools/test-typing-shooter.mjs` (part of `npm test`) walks every floor and has a pretend typist play them all: it must win at the pace that's set and lose at 40% of it. Add `-v` to see how each game went.
-
-## Typing RPG
-
-`typing-rpg.html`, *Legends of Thockmoor*: an old school role-playing game played by typing. You are an Escape keycap winning back the letters stolen from the Great Board, over five maps with a boss at the end of each but the first.
-
-- **Code.** `src/typing-rpg-lib.js` has the rules (typing, damage, levels, words) and touches no page, `src/typing-rpg-world.js` the maps (as text, with a key at the top), people, foes and lines, `src/typing-rpg-art.js` all the pixel art, drawn by code on the little grid in `src/pixel-pad.js`, `src/typing-rpg-sound.js` the sounds, and `src/typing-rpg.js` the game itself.
-- **Fights.** Each move shows words; typing them does the move. There is no clock on your turn. Speed is judged against the player's own running average (it starts from their latest typing test scores), so fights are as hard at 25 wpm as at 110. No slips is a critical hit. A foe's words must be typed before the bar runs out, and a clean block takes no damage.
-- **Focus** uses words full of the player's weakest letters, from the typing test's key figures (`mkplanner-typing-keys`). Keys typed in fights are added to those figures, but nothing is added to the typing test's scores.
-- **Keyboards.** The Pangea hits harder, the Neo65 gives more MP and time to block, the Constellation lands bigger criticals.
-- **Saving.** One game, in localStorage under `mkplanner-typing-rpg`, saved after every fight, conversation and change of map.
-
-`tools/test-typing-rpg.mjs` (part of `npm test`) checks that every map can be walked and is guarded by its boss, then has pretend typists of four kinds fight every foe and boss; add `--fights` to print how each boss went when changing the balance.
-
-## Typing monsters
-
-`typing-monsters.html`, *Wildcaps*: catch wild monsters in blank keycaps, train a team of four, and win the legends of six keepers to challenge the champion, over seven maps. It takes about an hour at 55 wpm. The monsters, their names and their art are all original.
-
-- **Elements.** Six in a ring: fire, frost, leaf, spark, water, stone. Each does 40% more to the next two and about 30% less to the two before it, so none is best. Every monster also has a move of a second element, which reaches something its own can't.
-- **Monsters.** Twelve families of two, and the Qwertyrant. Health, attack, guard and speed multiply to the same number for every one of them, so a monster that's better at one thing is worse at another. Grown ones get 7% more health, attack and guard.
-- **Battles.** Turns go by speed. A quick move earns a charge and the others spend them; the heavy one does something extra (burns, slows, drains and so on) if it's typed without a slip. Typing is judged against the player's own running pace, as in the RPG. The other side's words are typed against a bar, to take up to 40% off a hit.
-- **Catching.** Three words, each against its own bar. The more worn out the monster, the longer the bars last. There is no luck in it.
-- **Code.** `src/typing-monsters-lib.js` has the rules and the monsters and touches no page, `src/typing-monsters-world.js` the maps, people and what lives where, `src/typing-monsters-art.js` the monsters' art, and `src/typing-monsters.js` the game itself. Typing rules, maps' and people's art and the sounds come from the RPG's files.
-- **Saving.** One game, in localStorage under `mkplanner-typing-monsters`, saved after every battle, conversation and change of map, and when the page is closed on the map (`mkplanner-typing-monsters-sound` is the sound switch). A save is checked as it's read, since it can come from a backup file. Keys typed in battles go into `mkplanner-typing-keys`, the typing test's key map.
-
-`node tools/test-typing-monsters.mjs` (part of `npm test`) checks the elements, monsters and maps, has every monster fight every other to see that none wins too often, and has pretend typists of four kinds play the whole game with each starter. Add `--battles` to print the win rates and how each keeper went; look at them before changing any numbers.
