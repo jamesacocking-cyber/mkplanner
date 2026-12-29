@@ -56,7 +56,7 @@ function drawChanges(matching, covers, streaks) {
   const all = sinceStart(matching, streaks);
   if (all) {
     const { days, start, end } = all;
-    rows.push([['Since you started', small(days > 1 ? `first to latest ${days} days` : 'first to latest day')],
+    rows.push([['Since you started', small(`first and last ${days > 1 ? `${days} days` : 'day'}`)],
       ...keys.map((k) => [change(end, start, k), small(`${start[k].toFixed(1)} to ${end[k].toFixed(1)}`)])]);
   }
   const box = $('changes');
