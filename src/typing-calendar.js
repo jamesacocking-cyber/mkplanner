@@ -32,6 +32,8 @@ export function makeCalendar({ settings, saveSettings, boardName }) {
     const now = monthNo(Date.now()), end = isYear() ? now - 12 * Math.floor((now - at) / 12) : at;
     return [isYear() ? end - 11 : at, end];
   };
+  /** The tests from one time until another. */
+  const during = (from, to) => list.filter((r) => r.at >= from && r.at < to);
   /** The last month up to `n` that has tests whose speeds compare, or null. */
   const monthBy = (n) => [...months].reduce((best, [k, m]) => (k <= n && m.runs && (best === null || k > best) ? k : best), null);
 
@@ -63,18 +65,18 @@ export function makeCalendar({ settings, saveSettings, boardName }) {
       el('h2', {}, year ? `${monthName(start, short)} to ${monthName(end, short)}` : fullMonth(monthDate(at))),
       el('div', { class: 'seg', role: 'group', 'aria-label': 'How much to show' }, choice('year', year, '', () => update({ view: 'year' }), 'Year'), choice('month', !year, '', () => update({ view: 'month' }), 'Month')),
       el('div', { class: 'seg', role: 'group', 'aria-label': 'What the colours show' }, ['wpm', 'acc'].map((show, i) => choice(show, settings.show === show, '', () => update({ show }), MEASURES[measures()[i]].name))),
-      el('span', { class: 'ty-scale' }, `≤ ${m.bare(lo)}`, el('span', { class: 'ty-ramp' }), `≥ ${m.text(hi)}`),
+      el('span', { class: 'ty-scale' }, `≤ ${m.tick(lo)}`, el('span', { class: 'ty-ramp' }), `≥ ${m.tick(hi)}${m.after}`),
       el('p', { class: 'pg-note' }, inShort(year, start, end)),
     );
   }
 
   /** The time in view added up, and against the 12 months or the month before it. */
   function inShort(year, start, end) {
-    const between = (a, b) => summary(list.filter((r) => monthNo(r.at) >= a && monthNo(r.at) <= b), streaks);
+    const between = (a, b) => summary(during(monthDate(a), monthDate(b + 1)), streaks);
     const now = between(start, end);
     if (!now.n) return 'No tests in this time.';
-    const typed = [...days.values()].filter((d) => monthNo(d.at) >= start && monthNo(d.at) <= end).length;
-    const last = monthBy(start - 1), before = year ? between(start - 12, end - 12) : between(last, last);
+    const typed = [...days.values()].filter((d) => d.at >= monthDate(start) && d.at < monthDate(end + 1)).length;
+    const last = monthBy(start - 1), before = year ? between(start - 12, end - 12) : last === null ? { runs: 0 } : between(last, last);
     const than = year ? 'the 12 months before' : last && monthName(last, { month: 'long', ...(Math.floor(last / 12) !== Math.floor(start / 12) && { year: 'numeric' }) });
     return [
       `${plural(now.n, 'test')} on ${plural(typed, 'day')}`, now.runs > 0 && [', averaging ', measures().map((k, i) => [i > 0 && ' and ', el('b', {}, MEASURES[k].exact(now[k]))])],
@@ -100,24 +102,25 @@ export function makeCalendar({ settings, saveSettings, boardName }) {
       return el('section', { class: 'ty-mini', 'aria-label': fullMonth(monthDate(n)) },
         el('h3', {},
           el('button', { type: 'button', class: 'ty-open', 'data-pick': `month-${n}`, onclick: () => update({ view: 'month', month: n }) }, monthName(n, { month: 'short' }), n % 12 === 0 && ` ${n / 12}`),
-          s?.runs > 0 && el('b', {}, m.exact(s[key])), s?.runs > 0 && was && change(s[key], was[key])),
+          s?.runs > 0 && el('b', {}, m.exact(s[key]).split(' ')[0], el('span', {}, m.after)), s?.runs > 0 && was && change(s, was, key)),
         el('div', { class: 'ty-week' }, WEEKDAYS.map((w) => el('i', { 'aria-hidden': 'true' }, w[0])), monthWeeks(Math.floor(n / 12), n % 12).flat().map((d) => (!d ? el('i')
-          : !days.has(d) ? el('span', { class: 'ty-day' }) : dayButton(d, key, heat, days.get(d).runs ? m.bare(days.get(d)[key]) : '·')))));
+          : !days.has(d) ? el('span', { class: 'ty-day' }) : dayButton(d, key, heat, days.get(d).runs ? whole(days.get(d)[key]) : '·')))));
     }));
   }
 
   /** One month with room for the figures, and each week added up at its end. */
   function drawMonth(key, heat) {
     const other = measures().find((k) => k !== key);
+    const split = (text) => { const [, figure, unit] = /^([\d.,]+)(.*)$/.exec(text); return [figure, el('span', { class: unit === '%' ? '' : 'word' }, unit)]; }; // the unit is left out where there's no room
     const figures = (s) => [
-      s.runs > 0 && [el('b', {}, key === 'acc' ? percent(s[key]) : whole(s[key]), key !== 'acc' && el('small', {}, ` ${MEASURES[key].unit}`)), el('span', { class: 'also' }, MEASURES[other].text(s[other]))],
-      el('span', { class: 'also count' }, plural(s.n, 'test')),
+      s.runs > 0 && [el('b', {}, split(MEASURES[key].text(s[key]))), el('span', { class: 'also' }, split(MEASURES[other].text(s[other])))],
+      el('span', { class: 'also count' }, split(plural(s.n, 'test'))),
     ];
-    $('days').className = 'ty-month';
+    $('days').className = `ty-month${key === 'acc' ? ' fine' : ''}`;
     $('days').replaceChildren(
       ...[...WEEKDAYS, 'Week'].map((w) => el('i', { 'aria-hidden': 'true' }, w)),
       ...monthWeeks(Math.floor(at / 12), at % 12).flatMap((week) => {
-        const s = summary(list.filter((r) => week.includes(dayOf(r.at))), streaks);
+        const typed = week.filter(Boolean), s = summary(during(midnight(dateOf(typed[0])), midnight(dateOf(typed.at(-1)), 1)), streaks);
         return [...week.map((d) => {
           if (!d) return el('i');
           const no = el('span', { class: 'no' }, String(Number(d.slice(8))));
@@ -142,14 +145,14 @@ export function makeCalendar({ settings, saveSettings, boardName }) {
 
   function drawDay(d) {
     const s = days.get(d), start = midnight(dateOf(d));
-    const before = summary(list.filter((r) => r.at >= midnight(start, -30) && r.at < start), streaks);
+    const before = summary(during(midnight(start, -30), start), streaks);
     const compared = changeInWords(s, before, streaks);
     details.content.replaceChildren(el('div', { class: 'pg-in' },
       el('h2', {}, fullDay(start)),
       s.runs > 0 && el('div', { class: 'ty-bigs' }, measures().map((k) => el('div', { class: 'ty-big' }, el('b', {}, k === 'acc' ? percent(s[k]) : whole(s[k])), el('span', {}, { wpm: 'wpm', acc: 'accuracy', streak: 'keys' }[k])))),
       el('p', { class: 'pg-note' }, s.runs > 0 && `The average of ${plural(s.runs, 'test')}, the fastest at ${whole(s.best)} wpm. `, `${duration(s.ms)} of typing.`,
         s.runs > 0 && before.runs > 0 && ` ${compared[0].toUpperCase()}${compared.slice(1)} your average over the 30 days before.`),
-      el('table', { class: 'pg-table' }, el('tbody', {}, list.filter((r) => dayOf(r.at) === d).map((r) => el('tr', {},
+      el('table', { class: 'pg-table' }, el('tbody', {}, during(start, midnight(start, 1)).map((r) => el('tr', {},
         el('td', {}, testName(r), el('div', { class: 't' }, [clock(r.at), r.board && boardName(r.board)].filter(Boolean).join(', '))),
         el('td', {}, `${whole(r.wpm)} wpm`, el('div', { class: 't' }, r.mode === 'flawless' ? plural(r.streak, 'key') : percent(r.acc)))))))));
   }
@@ -177,6 +180,8 @@ export function makeCalendar({ settings, saveSettings, boardName }) {
     if (!days.size) return $('days').replaceChildren(el('p', { class: 'ty-empty' }, any ? 'No scores match. Try another test or keyboard.' : 'Finish a test and its day fills in here.'));
     if (atEnd || !days.has(picked)) picked = [...days.keys()].at(-1);
     at ??= Math.max(...months.keys());
+    const [from, to] = inView();
+    if (![...months.keys()].some((n) => n >= from && n <= to)) at = Math.max(...months.keys()); // not a blank page, when the filters change
     redraw(draw);
   };
 }

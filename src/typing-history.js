@@ -21,26 +21,45 @@ export function period(by, at) {
 /**
  * Some tests added up. `n` and `ms` count them all. `runs`, the averages (wpm, acc, streak) and `best`
  * are about the ones whose speeds compare: No mistakes runs always end on a slip, so they stay out
- * unless `streaks` says that they're all there is to look at.
+ * unless `streaks` says that they're all there is to look at. `off` is how far the runs are from
+ * those averages, squared and added up, for clearly().
  */
 export function summary(results, streaks = false) {
   const runs = results.filter((r) => (r.mode === 'flawless') === streaks);
-  const sum = (list, k) => list.reduce((n, r) => n + r[k], 0);
-  const mean = (k) => (runs.length ? sum(runs, k) / runs.length : null);
+  const sum = (list, value) => list.reduce((n, r) => n + value(r), 0);
+  const mean = (k) => (runs.length ? sum(runs, (r) => r[k]) / runs.length : null);
+  const means = { wpm: mean('wpm'), acc: streaks ? null : mean('acc'), streak: streaks ? mean('streak') : null };
+  const off = (k) => (means[k] === null ? null : sum(runs, (r) => (r[k] - means[k]) ** 2));
   return {
-    n: results.length, ms: sum(results, 'ms'), runs: runs.length, wpm: mean('wpm'), acc: streaks ? null : mean('acc'), streak: streaks ? mean('streak') : null,
+    n: results.length, ms: sum(results, (r) => r.ms), runs: runs.length, ...means, off: { wpm: off('wpm'), acc: off('acc'), streak: off('streak') },
     best: runs.length ? runs.reduce((m, r) => Math.max(m, r.wpm), 0) : null,
   };
+}
+
+/**
+ * Whether two summaries' averages of `k` differ by more than the usual ups and downs from test to
+ * test. When nothing has really changed this still says yes about one time in 20.
+ */
+export function clearly(now, before, k) {
+  const free = now.runs + before.runs - 2;
+  if (free < 2) return false;
+  const luck = Math.sqrt(((now.off[k] + before.off[k]) / free) * (1 / now.runs + 1 / before.runs));
+  return Math.abs(now[k] - before[k]) > (1.96 + 2.4 / (free - 1)) * luck; // close to Student's t
 }
 
 /** Tests gathered by 'day', 'week' or 'month', oldest first: [{ at, end, ...summary }], from `at` until `end`. */
 export function gather(results, by, streaks = false) {
   const groups = new Map();
+  let group = null;
   for (const r of results) {
-    const [at] = period(by, r.at);
-    if (groups.has(at)) groups.get(at).push(r); else groups.set(at, [r]);
+    if (!group || r.at < group.at || r.at >= group.end) { // most tests are in the same one as the test before
+      const [at, end] = period(by, r.at);
+      group = groups.get(at) ?? { at, end, list: [] };
+      groups.set(at, group);
+    }
+    group.list.push(r);
   }
-  return [...groups].sort((a, b) => a[0] - b[0]).map(([at, rs]) => ({ at, end: period(by, at)[1], ...summary(rs, streaks) }));
+  return [...groups.values()].sort((a, b) => a.at - b.at).map(({ at, end, list }) => ({ at, end, ...summary(list, streaks) }));
 }
 
 const first = (results) => results.reduce((m, r) => Math.min(m, r.at), Infinity);

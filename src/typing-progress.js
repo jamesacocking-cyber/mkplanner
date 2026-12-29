@@ -3,14 +3,14 @@
 import { lineChart } from './line-chart.js';
 import { daysSince, gather, lately, midnight, natural, period, sinceStart } from './typing-history.js';
 import { duration, records, testKey, testName } from './typing-lib.js';
-import { $, MEASURES, NO_MATCH, change, day, el, fullMonth, makeTable, measuresOf, nothing, percent, plural, tile, whole } from './typing-parts.js';
+import { $, MEASURES, NO_MATCH, button, change, date, day, el, fullMonth, makeTable, measuresOf, nothing, percent, plural, tile, whole } from './typing-parts.js';
 
 const PERIODS = [[7, 'Last 7 days'], [30, 'Last 30 days'], [90, 'Last 90 days'], [365, 'Last 12 months']];
-const date = { day: 'numeric', month: 'short', year: 'numeric' };
-const dates = new Intl.DateTimeFormat('en-AU', date);
+const short = { day: 'numeric', month: 'short', year: 'numeric' };
+const dates = new Intl.DateTimeFormat('en-AU', short), withWeekday = date({ weekday: 'short', ...short });
 /** What to call each stretch that the averages are taken over; `rest` is how long a break in them is nothing out of the ordinary. */
 const NAMES = {
-  day: { title: 'Day by day', head: 'Day', one: 'day', of: (d) => new Date(d.at).toLocaleDateString('en-AU', { weekday: 'short', ...date }), rest: 3 * 86400000 },
+  day: { title: 'Day by day', head: 'Day', one: 'day', of: (d) => withWeekday(d.at), rest: 3 * 86400000 },
   week: { title: 'Week by week', head: 'Week', one: 'week', of: (d) => dates.formatRange(d.at, midnight(d.end, -1)), rest: 0 },
   month: { title: 'Month by month', head: 'Month', one: 'month', of: (d) => fullMonth(d.at), rest: 0 },
 };
@@ -51,13 +51,13 @@ function drawChanges(matching, covers, streaks) {
   const keys = measuresOf(streaks);
   const rows = PERIODS.filter((_, i) => !i || covers > PERIODS[i - 1][0]).map(([days, name]) => {
     const [now, before] = lately(matching, days, streaks);
-    return now.runs && [[name, small(plural(now.runs, 'test'))], ...keys.map((k) => [MEASURES[k].exact(now[k]), before.runs ? change(now[k], before[k]) : ''])];
+    return now.runs && [[name, small(plural(now.runs, 'test'))], ...keys.map((k) => [MEASURES[k].exact(now[k]), before.runs ? change(now, before, k) : ''])];
   }).filter(Boolean);
   const all = sinceStart(matching, streaks);
   if (all) {
     const { days, start, end } = all;
     rows.push([['Since you started', small(days > 1 ? `first to latest ${days} days` : 'first to latest day')],
-      ...keys.map((k) => [change(end[k], start[k]), small(`${start[k].toFixed(1)} to ${end[k].toFixed(1)}`)])]);
+      ...keys.map((k) => [change(end, start, k), small(`${start[k].toFixed(1)} to ${end[k].toFixed(1)}`)])]);
   }
   const box = $('changes');
   box.hidden = !rows.length;
@@ -65,7 +65,7 @@ function drawChanges(matching, covers, streaks) {
   const mixed = new Set(matching.filter((r) => streaks || r.mode !== 'flawless').map(testKey)).size > 1;
   box.replaceChildren(
     makeTable(['On average', ...keys.map((k) => MEASURES[k].name)], rows, 'How you’re changing'),
-    el('p', 'pg-note', `Each is compared with the same length of time before it.${mixed ? ' This mixes all your tests: pick one above to compare like with like.' : ''}`),
+    el('p', 'pg-note', `Each is compared with the same length of time before it. The ones in green or red are bigger than your usual ups and downs.${mixed ? ' This mixes all your tests: pick one above to compare like with like.' : ''}`),
   );
 }
 
@@ -93,19 +93,30 @@ function drawTrends(matching, days, by, streaks) {
     lineChart(box.children[i].firstChild, {
       title: m.title, label: `${m.title}, averaged ${name.title.toLowerCase()}, from ${m.exact(groups[0][k])} to ${m.exact(groups.at(-1)[k])}. The table called ${name.title} has each one.`,
       points, span: [from, to], dots, dotName: by === 'day' ? 'Each test' : 'Each day', series: [{ name: `Average of the ${name.one}`, values: groups.map((g) => g[k]), tone: 'main' }],
-      format: k === 'acc' ? percent : whole, unit: k === 'acc' ? '' : ` ${m.unit}`, ...(k === 'acc' && { max: 100, min: Math.min(95, Math.floor(lowest / 5) * 5) }), ...(k === 'streak' && { min: 0 }),
+      format: m.tick, unit: m.after, ...(k === 'acc' && { max: 100, min: Math.min(95, Math.floor(lowest / 5) * 5) }), ...(k === 'streak' && { min: 0 }),
     });
   });
 
-  table.replaceChildren(makeTable([name.head, ...measuresOf(streaks).map((k) => MEASURES[k].name), 'Fastest*', 'Tests', 'Time typing*'], groups.map((g, i) => [
-    name.of(g), ...measuresOf(streaks).map((k) => [MEASURES[k].exact(g[k]), i ? change(g[k], groups[i - 1][k]) : '']), `${whole(g.best)} wpm`, g.n.toLocaleString('en-AU'), duration(g.ms),
-  ]).reverse(), name.title));
+  const every = makeTable([name.head, ...measuresOf(streaks).map((k) => MEASURES[k].name), 'Fastest*', 'Tests', 'Time typing*'], groups.map((g, i) => [
+    name.of(g), ...measuresOf(streaks).map((k) => [MEASURES[k].exact(g[k]), i ? change(g, groups[i - 1], k) : '']), `${whole(g.best)} wpm`, g.n.toLocaleString('en-AU'), duration(g.ms),
+  ]).reverse(), name.title);
+  if (groups.length > 14) { // the latest 12 to begin with
+    const all = button('', () => cut(!every.classList.contains('cut')));
+    const cut = (on) => {
+      every.classList.toggle('cut', on);
+      all.setAttribute('aria-expanded', String(!on));
+      all.textContent = on ? `Show all ${plural(groups.length, name.one)}` : 'Show the latest 12';
+    };
+    cut(true);
+    every.append(all);
+  }
+  table.replaceChildren(every);
 }
 
 /** Each kind of test's records, once there's more than one kind. */
 function drawBests(list) {
   const kinds = new Map();
-  for (const r of list) kinds.set(testKey(r), [...(kinds.get(testKey(r)) ?? []), r]);
+  for (const r of list) { const key = testKey(r); if (kinds.has(key)) kinds.get(key).push(r); else kinds.set(key, [r]); }
   const average = (rs, k) => rs.reduce((n, r) => n + r[k], 0) / rs.length;
   $('bests').replaceChildren(...(kinds.size < 2 ? [] : [makeTable(['Test', 'Fastest', 'Most accurate', 'Average*', 'Done'], [...kinds.values()].sort((a, b) => b.length - a.length).map((rs) => {
     const r = records(rs);

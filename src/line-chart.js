@@ -110,7 +110,8 @@ function render(box, { title, label, points, series, slips, unit = '', format = 
     });
   }
 
-  for (const d of dots) root.append(svg('circle', { cx: across(d.at), cy: y(d.value), r: dots.length > 90 ? 2.2 : 3.4, class: 'spot' }));
+  // one path for all the dots, each a line too short to see but for its round ends, as there can be thousands
+  if (dots.length) root.append(svg('path', { d: dots.map((d) => `M${across(d.at).toFixed(1)} ${y(d.value).toFixed(1)}h.01`).join(''), class: `spots${dots.length > 90 ? ' many' : ''}` }));
   for (const s of series) {
     const to = (i) => `${x(i).toFixed(1)} ${y(s.values[i]).toFixed(1)}`;
     const path = (d, cls) => { if (d) root.append(svg('path', { d, class: `line ${s.tone}${cls}` })); };

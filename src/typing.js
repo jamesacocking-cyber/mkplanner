@@ -14,7 +14,7 @@ import {
   LETTER_ORDER, LONGER, START_LETTERS, boardGaps, byKey, compare, lesson, letterModel, makeBackup, perSecond, practiceWords, recordKeys,
   readBackup, records, score, takeWords, testKey, testName, textStream, toCsv, whyNotKept, wordStream,
 } from './typing-lib.js';
-import { $, NO_MATCH, button, el, hideTip, makeTable, nothing, percent, plural, showTip, tile, when, whole } from './typing-parts.js';
+import { $, MEASURES, NO_MATCH, button, el, hideTip, makeTable, nothing, percent, plural, showTip, tile, when, whole } from './typing-parts.js';
 import { drawProgress } from './typing-progress.js';
 
 const touch = matchMedia('(pointer: coarse)');
@@ -59,6 +59,7 @@ const BOARDS = [
   ['other', 'Another keyboard'],
 ];
 const boardName = (id) => BOARDS.find(([b]) => b === id)?.[1] ?? 'Not set';
+const theBoard = (id) => (id === 'other' ? 'another keyboard' : `the ${boardName(id)}`);
 const TABS = ['progress', 'calendar', 'keys', 'keyboards', 'recent'];
 
 const settings = {
@@ -883,7 +884,7 @@ function drawKeys() {
   const heat = (k) => (measure === 'wpm' ? (to > from ? Math.min(1, (k.ms - from) / (to - from)) : 0) : k.er / worst);
   const scale = el('span', 'ty-ramp');
   const slowEnd = `${whole(12000 / to)} ${whole(12000 / slow.at(-1)) < whole(12000 / to) ? 'or slower' : 'wpm'}`;
-  $('scale').replaceChildren(measure === 'wpm' ? `${whole(12000 / from)} wpm` : '100%', scale, measure === 'wpm' ? slowEnd : percent(100 - 100 * worst));
+  $('scale').replaceChildren(measure === 'wpm' ? `${whole(12000 / from)} wpm` : '100%', scale, measure === 'wpm' ? slowEnd : MEASURES.acc.tick(100 - 100 * worst));
 
   const map = $('map');
   const board = boards.find((b) => b.id === (one || settings.board)) ?? boards.find((b) => b.id === 'neo65');
@@ -946,7 +947,7 @@ function drawKeys() {
     slowest.length > 3 && toFix('Slowest', slowest, (k) => `${whole(k.wpm)} wpm`),
     missed.length && toFix('Most missed', missed, (k) => `${percent(100 * k.er)}${k.instead ? `, often ${keyLabel(k.instead)}` : ''}`),
   ].filter(Boolean));
-  $('drawn').textContent = one ? `${known.length ? 'Only' : 'Not enough yet of'} what you’ve typed on the ${boardName(one)}.`
+  $('drawn').textContent = one ? `${known.length ? 'Only' : 'Not enough yet of'} what you’ve typed on ${theBoard(one)}.`
     : settings.board === board.id ? `All your typing, shown on your ${boardName(board.id)}.` : `All your typing, shown on a ${boardName(board.id)}. Pick your keyboard above the test to see it on that.`;
 
   $('keyTable').replaceChildren(makeTable(['Key', 'Speed', 'Accuracy', 'Presses', 'Often hit instead'], [...stats.values()].sort((a, b) => b.n - a.n)
@@ -960,8 +961,10 @@ function drawVersus(figures) {
   const box = $('versus');
   const title = el('h3', '', 'One keyboard against another');
   if (typedOn.length < 2) {
-    return box.replaceChildren(title, el('p', 'pg-note', `Each keyboard’s keys are counted on their own from now on. After a few tests on two of them, with the right keyboard picked above the test, this shows the keys you miss more or reach more slowly on one than on the other.${
-      typedOn.length ? ` There’s enough from the ${boardName(typedOn[0][0])} already.` : ''}`));
+    const counted = [...figures.values()].reduce((n, keys) => n + presses(keys), 0);
+    return box.replaceChildren(title, el('p', 'pg-note', `After a few tests on two keyboards, with the right one picked above the test, this shows the keys you miss more or reach more slowly on one than on the other.${
+      typedOn.length ? ` There’s enough from ${theBoard(typedOn[0][0])} already.` : ''}${
+      presses(byKey(keyStats)) > counted ? ' Your older tests didn’t count each keyboard’s keys on their own, so they’re not in it.' : ''}`));
   }
   const list = (name, measure, says) => {
     const part = el('div');
@@ -969,7 +972,7 @@ function drawVersus(figures) {
     const rows = el('ul');
     for (const { id, worst, best } of gaps) {
       const row = el('li'), text = el('span');
-      text.append(el('b', '', says(worst)), ` on the ${boardName(worst.board)}, ${says(best)} on the ${boardName(best.board)}`);
+      text.append(el('b', '', says(worst)), ` on ${theBoard(worst.board)}, ${says(best)} on ${theBoard(best.board)}`);
       row.append(el('kbd', '', keyLabel(id)), text);
       rows.append(row);
     }
@@ -983,7 +986,7 @@ function drawVersus(figures) {
   every.append(el('summary', '', 'Every key on each keyboard'), makeTable(['Key', ...typedOn.map(([id]) => boardName(id))],
     ids.map((id) => [keyLabel(id), ...typedOn.map(([, keys]) => { const k = keys.get(id); return k ? [k.tn ? `${whole(k.wpm)} wpm` : '', el('small', '', `${percent(k.acc)} right`)] : ''; })])));
   box.replaceChildren(title, lists, el('p', 'pg-note', `Only differences too big to be luck are listed, so small ones take more typing to show up. Key presses so far: ${
-    typedOn.map(([id, keys]) => `${presses(keys).toLocaleString('en-AU')} on the ${boardName(id)}`).join(', ')}.`), every);
+    typedOn.map(([id, keys]) => `${presses(keys).toLocaleString('en-AU')} on ${theBoard(id)}`).join(', ')}.`), every);
 }
 
 $('keysOf').addEventListener('change', (e) => { settings.keysOf = e.target.value; saveSettings(); drawKeys(); backToWords(); });

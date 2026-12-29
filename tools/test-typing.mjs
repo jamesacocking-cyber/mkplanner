@@ -9,7 +9,7 @@ import {
   LETTER_ORDER, LONGER, START_LETTERS, boardGaps, byKey, compare, consistency, duration, keyFor, lesson, letterModel, makeBackup, perSecond, practiceWords,
   readBackup, recordKeys, records, score, takeWords, testKey, testName, textStream, toCsv, whyNotKept, wordStream,
 } from '../src/typing-lib.js';
-import { dayOf, daysSince, fromSaved, gather, lately, midnight, natural, pack, period, scaleEnds, sinceStart, summary, toSave, unpack } from '../src/typing-history.js';
+import { clearly, dayOf, daysSince, fromSaved, gather, lately, midnight, natural, pack, period, scaleEnds, sinceStart, summary, toSave, unpack } from '../src/typing-history.js';
 
 process.env.TZ = 'Australia/Sydney'; // where the clocks change, on 5 April and 4 October 2026
 
@@ -279,6 +279,16 @@ assert.ok(WRITING.filter((q) => /\d/.test(q.text)).length > WRITING.length * 0.7
   assert.deepEqual([sinceStart(daily.slice(0, 8)).days, sinceStart(daily.slice(0, 8)).start.wpm, sinceStart(daily.slice(0, 8)).end.wpm], [1, 93, 100]);
   assert.equal(sinceStart(daily.slice(0, 1)), null);
   assert.equal(sinceStart([]), null);
+
+  // a change is only clear when it's bigger than luck: with nothing changed, about one look in 20 says it is
+  const random = rng(7);
+  const bell = () => Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+  const typed = (n, wpm) => summary(Array.from({ length: n }, () => run([2026, 11, 1], wpm + 7 * bell())));
+  const share = (n, m, by) => Array.from({ length: 4000 }, () => clearly(typed(n, 80 + by), typed(m, 80), 'wpm')).filter(Boolean).length / 4000;
+  for (const [n, m] of [[2, 2], [3, 8], [60, 60]]) assert.ok(Math.abs(share(n, m, 0) - 0.05) < 0.02, `${n} tests against ${m}`);
+  assert.ok(share(60, 60, 6) > 0.95 && share(3, 3, 6) < 0.3, 'it takes tests to tell');
+  assert.equal(clearly(summary([run([2026, 11, 2], 200), run([2026, 11, 2], 200)]), summary([run([2026, 11, 1], 20)]), 'wpm'), false, 'three tests can’t say');
+  assert.equal(clearly(summary([]), typed(9, 80), 'wpm'), false);
 
   // colours: one odd day doesn't stretch the scale, and a narrow range isn't blown up
   const usual = Array.from({ length: 60 }, (_, i) => 60 + i / 2);
