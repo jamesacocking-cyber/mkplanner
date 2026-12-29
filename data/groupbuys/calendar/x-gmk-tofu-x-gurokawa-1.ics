@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-gmk-tofu-x-gurokawa-1-opens@mkplanner
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Tofu TKL x GMK Gurokawa opens
+DESCRIPTION:Group buy 29 Dec 2026 to 29 Jan 2027\nWhere to buy: KBDfans (CN
+ )\nhttps://kbdfans.com/products/tofu-tkl-x-gmk-gurokawa\nOn the tracker: h
+ ttps://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=Tofu%20TKL
+ %20x%20GMK%20Gurokawa
+URL:https://kbdfans.com/products/tofu-tkl-x-gmk-gurokawa
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tofu TKL x GMK Gurokawa opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-tofu-x-gurokawa-1-closes@mkplanner
+DTSTAMP:20261224T000000Z
+DTSTART:20270129T160000Z
+SUMMARY:Tofu TKL x GMK Gurokawa closes (est.)
+DESCRIPTION:Group buy 29 Dec 2026 to 29 Jan 2027\nEstimated closing times i
+ n Sydney:\nKBDfans (CN): 3 am Sat 30 Jan\nhttps://kbdfans.com/products/tof
+ u-tkl-x-gmk-gurokawa\nOn the tracker: https://jamesacocking-cyber.github.i
+ o/mkplanner/groupbuys.html?q=Tofu%20TKL%20x%20GMK%20Gurokawa
+URL:https://kbdfans.com/products/tofu-tkl-x-gmk-gurokawa
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tofu TKL x GMK Gurokawa closes tomorrow\, about 3 am
+TRIGGER:-PT18H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
