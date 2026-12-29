@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T20:43:17.821Z",
+ "updatedAt": "2026-12-29T08:57:03.814Z",
  "sources": {
   "kbdnews": {
    "ok": true
@@ -57,6 +57,36 @@
   }
  },
  "items": [
+  {
+   "added": "2026-12-29T08:57:03.790Z",
+   "url": "https://keebpedia.com/news/akko-linx-68-codex-display-ces-2027",
+   "title": "Akko’s Linx 68 teaser shows Codex usage on the keyboard itself",
+   "source": "keebpedia",
+   "at": "2026-12-29T00:04:15.000Z",
+   "summary": "Akko’s CES 2027 preview shows five-hour and weekly usage indicators. A separate China announcement describes an image API for custom widgets and leaves the Codex setup open.",
+   "image": "https://keebpedia.com/news/akko-linx-68-cover.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2026-12-29T08:57:03.790Z",
+   "url": "https://keebpedia.com/news/mchose-gt75-hall-effect-keyboard-launch",
+   "title": "MCHOSE GT 75 puts 16K polling in a wired aluminum 75% keyboard",
+   "source": "keebpedia",
+   "at": "2026-12-28T23:21:16.000Z",
+   "summary": "MCHOSE schedules the GT 75 for December 29 at US$199. The US$169 VIP price requires a separate US$2 payment. Here is what changes from the 8K Ace 75.",
+   "image": "https://keebpedia.com/news/mchose-gt75-cover.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2026-12-29T08:57:03.790Z",
+   "url": "https://green-keys.info/en/realforce-gx1-plus-pikachu-edition/",
+   "title": "REALFORCE GX1 Plus Pikachu Edition to open for reservations in 2027; includes 7 replacement “PIKACHU” keycaps",
+   "source": "greenkeys",
+   "at": "2026-12-28T22:14:47.000Z",
+   "summary": "Topre plans to begin accepting reservations in 2027 for the Realforce GX1 Plus Keyboard Pikachu Edition (X1PCP1), a Japanese-layout keyboard featuring Pikachu. As of December 29, the specific…",
+   "image": "https://green-keys.info/wp-content/uploads/2026/12/cover-8.png",
+   "author": "GreenkeysOffice"
+  },
   {
    "added": "2026-12-28T20:43:17.794Z",
    "url": "https://keebpedia.com/news/swagkeys-keyreative-keycap-factory-sw-originals",
@@ -1234,16 +1264,6 @@
    "at": "2026-09-03T16:59:00.000Z",
    "summary": "Bowl, Arfan, Simon, and Hubert recap the 2026 Minnesota meetup! Good Keyboard Friends Links hugemeatbox.com",
    "author": "Blacksimon, Hugh, Jomes, Tanghus (in alphabetical order)"
-  },
-  {
-   "added": "2026-12-22T08:00:40.721Z",
-   "url": "https://www.techradar.com/computing/keyboards/mechlands-vibe99-review",
-   "title": "MechLands Vibe99 review: a budget keyboard with premium performance",
-   "source": "techradar",
-   "at": "2026-08-31T00:00:00.000Z",
-   "summary": "How well does this retro-looking mechanical keyboard perform by modern standards?",
-   "image": "https://cdn.mos.cms.futurecdn.net/s52omdsz54X9Coa43bVrCi-970-80.jpg",
-   "author": "Lewis Maddison"
   }
  ]
 }
