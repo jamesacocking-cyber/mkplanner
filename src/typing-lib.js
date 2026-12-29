@@ -1,5 +1,6 @@
 // Word making, scoring and per-key statistics for the typing test (typing.html).
 // Nothing here touches the page, so tools/test-typing.mjs can check it.
+import { midnight } from './typing-history.js';
 
 // ---------------------------------------------------------------- what to type
 
@@ -45,6 +46,18 @@ export function takeWords(stream, count, { punct = false } = {}) {
   const out = Array.from({ length: count }, () => stream());
   if (punct && count) out[count - 1] = out[count - 1].replace(/[,;:]$/, '').replace(/([^.?!])$/, '$1.');
   return out;
+}
+
+/** Endless words from whole passages, one after the other, none twice until all have been used. */
+export function textStream(passages, random = Math.random) {
+  let queue = [], words = [];
+  return () => {
+    if (!words.length) {
+      if (!queue.length) queue = passages.map((p) => [random(), p]).sort((a, b) => a[0] - b[0]).map(([, p]) => p);
+      words = queue.pop().text.split(' ');
+    }
+    return words.shift();
+  };
 }
 
 // ---------------------------------------------------------------- letter practice
@@ -207,17 +220,17 @@ export function whyNotKept(result, { repeat = false, idleMs = 0 } = {}) {
 const num = (n) => n.toLocaleString('en-AU');
 
 /** Tests with the same key are the same kind of test, so their scores can be compared. */
-export function testKey({ mode, size, list, punct, nums }) {
+export function testKey({ mode, size, list, punct, nums, text }) {
   if (mode === 'practice') return 'practice';
-  if (mode === 'quote') return `quote-${size}`;
+  if (mode === 'quote') return `quote-${size}${text === 'modern' ? '-modern' : ''}`; // the first ones, all from books, had no `text`
   return [mode, mode === 'flawless' ? null : size, list, punct ? 'punct' : null, nums ? 'nums' : null].filter((x) => x != null).join('-');
 }
 
-const LIST_NAMES = { everyday: 'everyday words', wide: 'harder words', keyboard: 'keyboard talk' };
+const LIST_NAMES = { everyday: 'everyday words', wide: 'harder words', keyboard: 'keyboard talk', modern: 'modern writing' };
 
-export function testName({ mode, size, list, punct, nums }) {
+export function testName({ mode, size, list, punct, nums, text }) {
   if (mode === 'practice') return 'Letter practice';
-  if (mode === 'quote') return `${size[0].toUpperCase()}${size.slice(1)} quote`;
+  if (mode === 'quote') return `${size[0].toUpperCase()}${size.slice(1)} passage, ${text === 'modern' ? 'modern writing' : 'classic books'}`;
   const base = mode === 'time' ? `${size} seconds` : mode === 'words' ? `${size} words` : 'No mistakes';
   return [base, LIST_NAMES[list], punct && 'punctuation', nums && 'numbers'].filter(Boolean).join(', ');
 }
@@ -235,13 +248,18 @@ export function records(results) {
   return { fastest: top(runs, faster), cleanest: top(runs, cleaner), longest: top(results.filter((r) => r.mode === 'flawless'), further) };
 }
 
-/** What a new result means next to earlier runs of the same test. */
+/**
+ * What a new result means next to earlier runs of the same test. The averages are over the 30 days up
+ * to it, or over all of them (`since` is false) when there were none in that time.
+ */
 export function compare(result, earlier) {
   const same = earlier.filter((r) => testKey(r) === testKey(result));
-  const recent = same.slice(-10);
+  const month = same.filter((r) => r.at >= midnight(result.at, -29));
+  const recent = month.length ? month : same;
   const mean = (k) => (recent.length ? recent.reduce((n, r) => n + r[k], 0) / recent.length : null);
   return {
     before: same.length,
+    since: month.length > 0,
     avgWpm: mean('wpm'),
     avgAcc: mean('acc'),
     fastest: same.length > 0 && result.mode !== 'flawless' && same.every((r) => faster(result, r)),
@@ -249,14 +267,6 @@ export function compare(result, earlier) {
     longest: same.length > 0 && result.mode === 'flawless' && same.every((r) => further(result, r)),
     best: top(same, result.mode === 'flawless' ? further : faster),
   };
-}
-
-/** Each value averaged with up to n - 1 before it. */
-export function rolling(values, n = 10) {
-  return values.map((_, i) => {
-    const part = values.slice(Math.max(0, i - n + 1), i + 1);
-    return part.reduce((a, b) => a + b, 0) / part.length;
-  });
 }
 
 export function duration(ms) {
@@ -280,14 +290,15 @@ export function toCsv(results, boardName = (id) => id) {
 
 const isObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
 
-/** The text of a backup: the scores, the per-key figures and how many letters are unlocked. */
-export function makeBackup({ results, keys, unlocked }, now = new Date()) {
-  return JSON.stringify({ app: 'mkplanner', kind: 'typing', v: 1, at: now.toISOString(), results, keys, unlocked });
+/** The text of a backup: the scores, the per-key figures (all together and by keyboard) and how many letters are unlocked. */
+export function makeBackup({ results, keys, boardKeys, unlocked }, now = new Date()) {
+  return JSON.stringify({ app: 'mkplanner', kind: 'typing', v: 1, at: now.toISOString(), results, keys, boardKeys, unlocked });
 }
 
 /**
- * What a backup holds: { at, results, keys, unlocked }. Backups from the old typing games page (kind
- * "games") work too, less the games. Throws an Error whose message can be shown.
+ * What a backup holds: { at, results, keys, boardKeys, unlocked }. Earlier backups had no `boardKeys`,
+ * and the ones from the old typing games page (kind "games") work too, less the games. Throws an
+ * Error whose message can be shown.
  */
 export function readBackup(text) {
   let file;
@@ -298,35 +309,41 @@ export function readBackup(text) {
   const from = old ? { results: old['mkplanner-typing-results'], keys: old['mkplanner-typing-keys'], unlocked: old['mkplanner-typing']?.unlocked } : file;
   const numbers = (o, names) => isObject(o) && names.every((name) => Number.isFinite(o[name]));
   const results = (Array.isArray(from.results) ? from.results : []).filter((r) => numbers(r, ['at', 'wpm', 'raw', 'acc', 'cons', 'ms']));
-  const keys = Object.fromEntries(Object.entries(isObject(from.keys) ? from.keys : {}).filter(([, k]) => numbers(k, ['n', 'miss', 'er', 'ms', 'tn'])));
+  const figures = (o) => Object.fromEntries(Object.entries(isObject(o) ? o : {}).filter(([, k]) => numbers(k, ['n', 'miss', 'er', 'ms', 'tn'])));
+  const keys = figures(from.keys);
+  const boardKeys = Object.fromEntries(Object.entries(isObject(from.boardKeys) ? from.boardKeys : {}).map(([board, k]) => [board, figures(k)]));
   if (!results.length && !Object.keys(keys).length) throw new Error('There are no typing scores in that backup.');
   const at = new Date(file.at);
   const unlocked = Number.isInteger(from.unlocked) ? Math.min(Math.max(from.unlocked, START_LETTERS), LETTER_ORDER.length) : START_LETTERS;
-  return { at: Number.isNaN(at.getTime()) ? null : at, results, keys, unlocked };
+  return { at: Number.isNaN(at.getTime()) ? null : at, results, keys, boardKeys, unlocked };
 }
 
 // ---------------------------------------------------------------- per-key statistics
 
+/** How many presses back the figures go: all together, to show how a key is going lately, and for one keyboard, to compare it with another. */
+export const LATELY = { er: 50, ms: 30 };
+export const LONGER = { er: 1000, ms: 1000 };
+
 /**
  * Add a run's key presses to the running figures, kept per character:
  *   n, miss   presses, and how many were wrong
- *   er        recent share wrong (about the last 50 presses)
- *   ms, tn    recent time to reach the key (about the last 30 timed presses), and how many were timed
+ *   er        recent share wrong
+ *   ms, tn    recent time to reach the key, and how many presses were timed
  *   as        what was pressed instead, and how often
  * strokes: [{ want, got, ms }], ms being the time since the key before (0 when it can't be told).
  */
-export function recordKeys(stats, strokes) {
+export function recordKeys(stats, strokes, back = LATELY) {
   for (const { want, got, ms } of strokes) {
     const k = (stats[want] ??= { n: 0, miss: 0, er: 0, ms: 0, tn: 0 });
     k.n++;
-    k.er += ((got === want ? 0 : 1) - k.er) / Math.min(k.n, 50);
+    k.er += ((got === want ? 0 : 1) - k.er) / Math.min(k.n, back.er);
     if (got !== want) {
       k.miss++;
       k.as ??= {};
       k.as[got] = (k.as[got] ?? 0) + 1;
     } else if (ms > 0 && ms < 1500) {
       k.tn++;
-      k.ms += (ms - k.ms) / Math.min(k.tn, 30);
+      k.ms += (ms - k.ms) / Math.min(k.tn, back.ms);
     }
   }
   return stats;
@@ -369,4 +386,29 @@ export function byKey(stats) {
     k.instead = Object.entries(k.as).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
   }
   return keys;
+}
+
+/**
+ * Keys that are clearly harder on one keyboard than on another, the biggest differences first:
+ * [{ id, worst, best }], worst and best being { board, wpm, acc }. `boards` is Map of board to byKey()
+ * figures, measure 'acc' or 'wpm'. A difference counts once it's too big to be luck for the number
+ * of presses, and big enough to matter.
+ */
+export function boardGaps(boards, measure) {
+  const missed = measure === 'acc';
+  const presses = (k) => Math.min(missed ? k.n : k.tn, LONGER[missed ? 'er' : 'ms']);
+  const out = [];
+  for (const id of new Set([...boards.values()].flatMap((keys) => [...keys.keys()]))) {
+    const on = [...boards].map(([board, keys]) => ({ board, ...keys.get(id) })).filter((k) => k.id && presses(k) >= 40);
+    if (on.length < 2) continue;
+    on.sort((a, b) => (missed ? b.er - a.er : b.ms - a.ms));
+    const worst = on[0], best = on.at(-1);
+    const spread = Math.sqrt(1 / presses(worst) + 1 / presses(best));
+    const share = (worst.er + best.er) / 2;
+    const size = missed ? worst.er - best.er : worst.ms / best.ms - 1;
+    // the time a key takes varies by about half from press to press
+    const luck = missed ? Math.sqrt(share * (1 - share)) * spread : 0.5 * spread;
+    if (size >= Math.max(missed ? 0.02 : 0.1, 3.3 * luck)) out.push({ id, worst, best, size });
+  }
+  return out.sort((a, b) => b.size - a.size);
 }

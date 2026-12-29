@@ -1,45 +1,56 @@
 // Typing test page (typing.html): runs the tests, then shows scores and per-key figures.
-// Word making and scoring are in typing-lib.js; everything is kept in this browser's localStorage.
+// Word making and scoring are in typing-lib.js, sums over time in typing-history.js, and the Progress
+// and Calendar tabs in files of their own. Everything is kept in this browser's localStorage.
 import { LISTS, WIDE } from '../data/typing/words.js';
 import { QUOTES, QUOTE_SIZES } from '../data/typing/quotes.js';
+import { WRITING } from '../data/typing/writing.js';
 import { boards } from '../data/boards/index.js';
 import { resolveKeys } from '../data/lib/layout.js';
 import { lineChart } from './line-chart.js';
 import { choice, menu, redraw, stats as counts, tabs } from './page.js';
+import { makeCalendar } from './typing-calendar.js';
+import { fromSaved, lately, midnight, toSave } from './typing-history.js';
 import {
-  LETTER_ORDER, START_LETTERS, byKey, compare, duration, lesson, letterModel, makeBackup, perSecond, practiceWords, recordKeys,
-  readBackup, records, rolling, score, takeWords, testKey, testName, toCsv, whyNotKept, wordStream,
+  LETTER_ORDER, LONGER, START_LETTERS, boardGaps, byKey, compare, lesson, letterModel, makeBackup, perSecond, practiceWords, recordKeys,
+  readBackup, records, score, takeWords, testKey, testName, textStream, toCsv, whyNotKept, wordStream,
 } from './typing-lib.js';
+import { $, MEASURES, NO_MATCH, button, el, hideTip, makeTable, nothing, percent, plural, showTip, tile, when, whole } from './typing-parts.js';
+import { drawProgress } from './typing-progress.js';
 
-const $ = (id) => document.getElementById(id);
-const el = (tag, cls, text) => {
-  const node = document.createElement(tag);
-  if (cls) node.className = cls;
-  if (text != null) node.textContent = text;
-  return node;
-};
-const button = (text, onClick, cls = 'pg-chip') => {
-  const b = el('button', cls, text);
-  b.type = 'button';
-  b.addEventListener('click', onClick);
-  return b;
-};
-const whole = (n) => String(Math.round(n));
-const percent = (n) => `${n >= 99.95 ? 100 : n.toFixed(1).replace(/\.0$/, '')}%`;
-const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
 const touch = matchMedia('(pointer: coarse)');
 
 // ---------------------------------------------------------------- saved things
 
-const STORE = { settings: 'mkplanner-typing', results: 'mkplanner-typing-results', keys: 'mkplanner-typing-keys' };
-const KEEP = 3000; // scores; the oldest go first
-const load = (key, fallback) => {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+const STORE = {
+  settings: 'mkplanner-typing', results: 'mkplanner-typing-results', older: 'mkplanner-typing-older', // see toSave()
+  keys: 'mkplanner-typing-keys', boardKeys: 'mkplanner-typing-board-keys',
 };
-const save = (key, value) => {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or unavailable */ }
+const load = (name, fallback) => {
+  try { return JSON.parse(localStorage.getItem(STORE[name])) ?? fallback; } catch { return fallback; }
 };
+/** Save some things: all of them or, when the browser is out of room, none. Says whether it worked. */
+function save(things) {
+  const written = []; // [key, what it held before]
+  try {
+    for (const [name, value] of Object.entries(things)) {
+      const before = localStorage.getItem(STORE[name]);
+      const text = JSON.stringify(value);
+      if (text === before) continue;
+      localStorage.setItem(STORE[name], text);
+      written.push([STORE[name], before]);
+    }
+    return true;
+  } catch {
+    for (const [key] of written) localStorage.removeItem(key); // so there's room to put them back
+    for (const [key, before] of written) if (before !== null) localStorage.setItem(key, before);
+    return false;
+  }
+}
 
+// what the words button calls each source; a phone has room for the first part
+const LIST_LABELS = { common: ['Common', ' words'], everyday: ['Everyday', ' words'], wide: ['Harder', ' words'], keyboard: ['Keyboard', ' talk'], modern: ['Modern', ' writing'] };
+const TEXTS = { modern: WRITING, books: QUOTES };
+const TEXT_LABELS = { modern: ['Modern', ' writing'], books: ['Classic', ' books'] };
 const SIZES = { time: [15, 30, 60, 120], words: [10, 25, 50, 100], quote: Object.keys(QUOTE_SIZES) };
 const TARGETS = [25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120];
 const PRACTICE_WORDS = 30;
@@ -48,31 +59,47 @@ const BOARDS = [
   ['other', 'Another keyboard'],
 ];
 const boardName = (id) => BOARDS.find(([b]) => b === id)?.[1] ?? 'Not set';
-const TABS = ['progress', 'keys', 'keyboards', 'recent'];
+const theBoard = (id) => (id === 'other' ? 'another keyboard' : `the ${boardName(id)}`);
+const TABS = ['progress', 'calendar', 'keys', 'keyboards', 'recent'];
 
-const settings = { mode: 'time', time: 30, words: 25, quote: 'medium', list: 'common', punct: false, nums: false, board: '', target: 40, unlocked: START_LETTERS, measure: 'wpm', tab: 'progress' };
+const settings = {
+  mode: 'time', time: 30, words: 25, quote: 'medium', text: 'modern', list: 'common', punct: false, nums: false, board: '', target: 40, unlocked: START_LETTERS,
+  tab: 'progress', view: '', show: 'wpm', keysOf: '', measure: 'wpm', // the calendar's view and colours, and the key map's keyboard and colours
+};
 {
-  const saved = load(STORE.settings, {});
+  const saved = load('settings', {});
   const ok = {
     mode: (v) => ['time', 'words', 'quote', 'practice', 'flawless'].includes(v), time: (v) => SIZES.time.includes(v),
-    words: (v) => SIZES.words.includes(v), quote: (v) => SIZES.quote.includes(v), list: (v) => v in LISTS,
+    words: (v) => SIZES.words.includes(v), quote: (v) => SIZES.quote.includes(v), text: (v) => v in TEXTS, list: (v) => v in LIST_LABELS,
     punct: (v) => typeof v === 'boolean', nums: (v) => typeof v === 'boolean', board: (v) => v === '' || BOARDS.some(([b]) => b === v),
-    target: (v) => TARGETS.includes(v), unlocked: Number.isInteger, measure: (v) => v === 'wpm' || v === 'acc', tab: (v) => TABS.includes(v),
+    target: (v) => TARGETS.includes(v), unlocked: Number.isInteger, tab: (v) => TABS.includes(v), view: (v) => ['year', 'month'].includes(v),
+    show: (v) => v === 'wpm' || v === 'acc', keysOf: (v) => BOARDS.some(([b]) => b === v), measure: (v) => v === 'wpm' || v === 'acc',
   };
   for (const [k, fits] of Object.entries(ok)) if (fits(saved[k])) settings[k] = saved[k];
 }
-const saveSettings = () => save(STORE.settings, settings);
+const saveSettings = () => save({ settings });
 
-let results = load(STORE.results, []);
-let keyStats = load(STORE.keys, {});
+let results = []; // every score, oldest first
+let keyStats = {}; // figures for each character, all keyboards together
+let boardKeys = {}; // and for each keyboard by its id
+/** Read what's saved, which another tab may have added to. */
+function readSaved() {
+  const newest = load('results', null);
+  if (newest) results = fromSaved({ newest, older: load('older', null) });
+  keyStats = load('keys', keyStats);
+  boardKeys = load('boardKeys', boardKeys);
+}
+readSaved();
+const scores = (list) => { const { older, newest } = toSave(list); return { older, results: newest }; };
 
 // ---------------------------------------------------------------- choosing a test
 
 const config = () => {
-  const { mode, list, punct, nums } = settings;
+  const { mode, list } = settings;
   if (mode === 'practice') return { mode };
-  if (mode === 'quote') return { mode, size: settings.quote };
-  return { mode, ...(mode === 'flawless' ? {} : { size: settings[mode] }), list, punct, nums };
+  if (mode === 'quote') return { mode, size: settings.quote, text: settings.text };
+  const own = list === 'modern'; // whole sentences come with their own punctuation and numbers
+  return { mode, ...(mode === 'flawless' ? {} : { size: settings[mode] }), list, punct: !own && settings.punct, nums: !own && settings.nums };
 };
 
 /** The mouse was used last, so focus may move to the words; from the keyboard it stays put. */
@@ -92,9 +119,6 @@ function choose(change) {
   newTest();
 }
 
-// what the words button calls each list; a phone has room for the first part
-const LIST_LABELS = { common: ['Common', ' words'], everyday: ['Everyday', ' words'], wide: ['Harder', ' words'], keyboard: ['Keyboard', ' talk'] };
-
 function drawSetup() {
   const { mode } = settings;
   for (const b of $('modes').children) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
@@ -109,20 +133,22 @@ function drawSetup() {
     return b;
   }));
 
-  $('wordMenu').hidden = mode === 'quote' || mode === 'practice';
-  const [short, rest] = LIST_LABELS[settings.list];
-  const added = [settings.punct && 'punctuation', settings.nums && 'numbers'].filter(Boolean);
+  $('wordMenu').hidden = mode === 'practice';
+  const what = mode === 'quote' ? 'text' : 'list';
+  const labels = mode === 'quote' ? TEXT_LABELS : LIST_LABELS;
+  const [short, rest] = labels[settings[what]];
+  const plain = mode !== 'quote' && settings.list !== 'modern'; // single words, that punctuation and numbers can go with
+  const added = plain ? [settings.punct && 'punctuation', settings.nums && 'numbers'].filter(Boolean) : [];
   $('wordButton').replaceChildren(short, el('span', 'pg-wide', [rest, ...added].join(' + ')), el('span', 'pg-phone', added.length ? ` +${added.length}` : ''));
   $('wordButton').setAttribute('aria-label', `Words: ${[short + rest, ...added].join(', ')}`);
   $('wordChoices').replaceChildren(
-    el('span', 'pg-lab', 'Words'),
-    ...Object.entries(LISTS).map(([id, [name]]) => choice(`list-${id}`, settings.list === id, 'pg-chip', () => {
-      choose({ list: id });
+    el('span', 'pg-lab', mode === 'quote' ? 'Passages from' : 'Words'),
+    ...Object.entries(labels).map(([id, label]) => choice(`${what}-${id}`, settings[what] === id, 'pg-chip', () => {
+      choose({ [what]: id });
       openWords(false);
       if (byPointer) backToWords(); else $('wordButton').focus();
-    }, name)),
-    el('span', 'pg-lab', 'Add'),
-    ...[['punct', 'Punctuation'], ['nums', 'Numbers']].map(([key, name]) => choice(key, settings[key], 'pg-chip', () => choose({ [key]: !settings[key] }), name)),
+    }, LISTS[id]?.[0] ?? label.join(''))),
+    ...(plain ? [el('span', 'pg-lab', 'Add'), ...[['punct', 'Punctuation'], ['nums', 'Numbers']].map(([key, name]) => choice(key, settings[key], 'pg-chip', () => choose({ [key]: !settings[key] }), name))] : []),
   );
   $('target').hidden = mode !== 'practice';
   $('target').value = settings.target;
@@ -156,9 +182,9 @@ let model = null; // letterModel(WIDE), made when letter practice first needs it
 let lastQuotes = [];
 let nowPractising = null;
 
-function pickQuote(size) {
+function pickQuote({ size, text }) {
   const [, min, max] = QUOTE_SIZES[size];
-  const fits = QUOTES.filter((q) => q.text.length >= min && q.text.length <= max);
+  const fits = TEXTS[text].filter((q) => q.text.length >= min && q.text.length <= max);
   const fresh = fits.filter((q) => !lastQuotes.includes(q));
   const quote = fresh[Math.floor(Math.random() * fresh.length)];
   lastQuotes = [...lastQuotes, quote].slice(-Math.floor(fits.length / 2));
@@ -176,8 +202,8 @@ function newTest({ words = null, source = null } = {}) {
   nowPractising = cfg.mode === 'practice' ? lesson(keyStats, settings.target, settings.unlocked) : null;
   if (!words) {
     if (cfg.mode === 'quote') {
-      const quote = pickQuote(cfg.size);
-      test.source = `${quote.by}, ${quote.work}`;
+      const quote = pickQuote(cfg);
+      test.source = [quote.by, quote.work].filter(Boolean).join(', ');
       words = quote.text.split(' ');
     } else if (cfg.mode === 'practice') {
       settings.unlocked = nowPractising.count;
@@ -185,7 +211,7 @@ function newTest({ words = null, source = null } = {}) {
       model ??= letterModel(WIDE);
       words = practiceWords(WIDE, model, { letters: LETTER_ORDER.slice(0, nowPractising.count), focus: nowPractising.focus, count: PRACTICE_WORDS });
     } else {
-      const stream = wordStream(LISTS[cfg.list][1], cfg);
+      const stream = cfg.list === 'modern' ? textStream(WRITING) : wordStream(LISTS[cfg.list][1], cfg);
       if (cfg.mode === 'words') words = takeWords(stream, cfg.size, cfg);
       else {
         words = takeWords(stream, 80);
@@ -197,7 +223,7 @@ function newTest({ words = null, source = null } = {}) {
   addWords(words);
   $('prompt').textContent = `Type: ${words.slice(0, 80).join(' ')}`;
   $('source').textContent = test.source ?? '';
-  $('restart').textContent = cfg.mode === 'quote' ? 'New quote' : 'New words';
+  $('restart').textContent = cfg.mode === 'quote' ? 'New passage' : 'New words';
   $('run').hidden = false;
   $('result').hidden = true;
   document.body.classList.remove('ty-running');
@@ -433,6 +459,7 @@ let finishedAt = -Infinity;
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const on = e.target;
+  if (on.closest?.('dialog')) return; // a day's tests are open over the page
   const field = on !== typed && on.closest?.('select, textarea, input:not([type=checkbox])');
   if (test.over && performance.now() - finishedAt < 1200 && (e.key.length === 1 || e.key === 'Enter' || e.key === 'Backspace')) {
     e.preventDefault(); // still typing when the time ran out
@@ -478,18 +505,18 @@ function finish(now = performance.now()) {
 
   const times = [0, ...test.presses.map((p) => p.t), ms];
   const idleMs = Math.max(...times.slice(1).map((t, i) => t - times[i]));
-  const notKept = whyNotKept(result, { repeat: test.repeat, idleMs });
-  results = load(STORE.results, results); // another tab may have added some
-  keyStats = load(STORE.keys, keyStats);
+  let notKept = whyNotKept(result, { repeat: test.repeat, idleMs });
+  readSaved();
   const compared = compare(result, results);
   if (!notKept) {
-    results = [...results, result].slice(-KEEP);
-    save(STORE.results, results);
+    if (save(scores([...results, result]))) results = [...results, result];
+    else notKept = 'This browser wouldn’t save it, so it isn’t in your scores.';
   }
   let joined = [];
   if (cfg.mode === 'flawless' || result.acc >= 50) {
     recordKeys(keyStats, test.strokes);
-    save(STORE.keys, keyStats);
+    if (result.board) recordKeys((boardKeys[result.board] ??= {}), test.strokes, LONGER);
+    save({ keys: keyStats, boardKeys });
     if (cfg.mode === 'practice') {
       const next = lesson(keyStats, settings.target, settings.unlocked);
       joined = LETTER_ORDER.slice(settings.unlocked, next.count);
@@ -512,7 +539,7 @@ function verdict({ result, notKept, compared, joined }) {
   const out = [];
   if (joined.length) out.push(`${joined.map((l) => l.toUpperCase()).join(', ')} ${joined.length === 1 ? 'joins' : 'join'} your letters.`);
   if (notKept) return [...out, notKept];
-  const { before, best, avgWpm, avgAcc } = compared;
+  const { before, best, since, avgWpm, avgAcc } = compared;
   if (result.mode === 'flawless') {
     if (compared.longest) out.push(`Your longest run yet. The best before was ${best.streak}.`);
     else if (before) out.push(`Your best is ${plural(best.streak, 'key')}.`);
@@ -523,7 +550,7 @@ function verdict({ result, notKept, compared, joined }) {
   if (compared.cleanest) out.push('Your most accurate yet.');
   if (!compared.fastest) {
     const d = Math.round(result.wpm) - Math.round(avgWpm); // so it adds up with the numbers shown
-    out.push(`${d ? `${Math.abs(d)} wpm ${d > 0 ? 'faster' : 'slower'} than` : 'Level with'} your recent average of ${whole(avgWpm)} wpm and ${percent(avgAcc)}.`);
+    out.push(`${d ? `${Math.abs(d)} wpm ${d > 0 ? 'faster' : 'slower'} than` : 'Level with'} your ${since ? '30-day ' : ''}average of ${whole(avgWpm)} wpm and ${percent(avgAcc)}.`);
   }
   return out;
 }
@@ -630,38 +657,10 @@ function drawResult({ result, chars, words, ms, notKept, compared, joined }) {
 
 // ---------------------------------------------------------------- scores
 
-/** Rows of text (or nodes) under headings; the first column names the row. A phone skips headings ending in *. */
-function makeTable(heads, rows, caption) {
-  const extra = heads.map((h) => h.endsWith('*'));
-  const wrap = el('div', 'ty-table');
-  const table = el('table');
-  if (caption) table.append(el('caption', '', caption));
-  const tr = el('tr');
-  tr.append(...heads.map((h, i) => { const th = el('th', extra[i] ? 'extra' : '', h.replace('*', '')); th.scope = 'col'; return th; }));
-  const thead = el('thead');
-  thead.append(tr);
-  const body = el('tbody');
-  for (const row of rows) {
-    const line = el('tr');
-    row.forEach((cell, i) => {
-      const td = el(i ? 'td' : 'th', extra[i] ? 'extra' : '');
-      if (!i) td.scope = 'row';
-      td.append(typeof cell === 'string' ? cell.replace(/ (wpm|keys?)$/, '\u00a0$1') : cell);
-      line.append(td);
-    });
-    body.append(line);
-  }
-  table.append(thead, body);
-  wrap.append(table);
-  return wrap;
-}
-
-const when = (at) => new Date(at).toLocaleString('en-AU', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-const day = (at) => new Date(at).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
 const average = (list, k) => list.reduce((n, r) => n + r[k], 0) / list.length;
 let shown = 10; // rows of history
 
-// ---- the four tabs
+// ---- the tabs
 
 const showTab = tabs($('tabs'), openTab);
 
@@ -673,10 +672,13 @@ function openTab(id) {
   backToWords();
 }
 
-/** What sits beside the tabs: which scores to show, or how to colour the keys. */
+/** What sits beside the tabs: which scores to show, or which keyboard's keys and how to colour them. */
 function drawTools() {
-  $('filters').hidden = settings.tab === 'keys' || !results.length;
-  $('keyTools').hidden = settings.tab !== 'keys' || $('keyBody').hidden;
+  const { tab } = settings;
+  $('filters').hidden = tab === 'keys' || !results.length;
+  $('fSince').hidden = tab === 'calendar';
+  $('fBy').hidden = tab !== 'progress';
+  $('keyTools').hidden = tab !== 'keys' || $('keyBody').hidden;
 }
 
 /** A link such as typing.html#keys opens that tab. */
@@ -694,31 +696,23 @@ function fillFilter(select, first, options) {
   select.value = options.some(([v]) => v === was) ? was : 'all';
 }
 
-const nothing = (text) => el('p', 'ty-empty', text);
-const NO_MATCH = 'No scores match. Try a longer time or another test.';
-
-function tile(name, value, unit, ...notes) {
-  const t = el('div', 'ty-tile');
-  const v = el('div', 'ty-value', value);
-  if (unit) v.append(el('span', '', unit));
-  t.append(el('div', 'ty-name', name), v, ...notes.map((note) => el('div', 'ty-note', note)));
-  return t;
-}
+const drawCalendar = makeCalendar({ settings, saveSettings, boardName });
+let averagesBy = null; // 'day', 'week' or 'month' once picked, null for what suits the period
 
 function drawScores() {
   drawTools();
-  const all = records(results);
-  const lately = results.filter((r) => r.mode !== 'flawless').slice(-10);
+  const { fastest } = records(results), [month] = lately(results, 30);
   $('summary').replaceChildren(...counts([
     results.length && [results.length.toLocaleString('en-AU'), results.length === 1 ? 'test' : 'tests'],
-    all.fastest && [whole(all.fastest.wpm), 'wpm best'],
-    lately.length > 1 && [whole(average(lately, 'wpm')), `wpm last ${lately.length}`],
+    fastest && [whole(fastest.wpm), 'wpm best'],
+    month.runs && [whole(month.wpm), 'wpm last 30 days'],
   ].filter(Boolean)));
   for (const id of ['csv', 'wipe']) $(id).hidden = !results.length;
   $('backup').hidden = !results.length && !Object.keys(keyStats).length;
   if (!results.length) {
+    drawCalendar([], false);
     $('tiles').replaceChildren(nothing('Finish a test and your speed, accuracy and personal bests show up here.'));
-    $('trends').hidden = true;
+    for (const id of ['trends', 'changes', 'periods']) $(id).hidden = true;
     $('bests').replaceChildren();
     $('keyboards').replaceChildren(nothing('Pick the keyboard you’re typing on, above the test, and its scores show up here to compare with your others.'));
     $('history').replaceChildren(nothing('Every test you finish is listed here.'));
@@ -738,70 +732,15 @@ function drawScores() {
   fillFilter($('fBoard'), 'All keyboards', used.map((id) => [id || 'none', boardName(id)]));
   $('fBoard').hidden = used.length < 2;
 
+  const matching = results.filter((r) => ($('fTest').value === 'all' || testKey(r) === $('fTest').value)
+    && ($('fBoard').value === 'all' || (r.board || 'none') === $('fBoard').value));
   const days = Number($('fSince').value);
-  const list = results.filter((r) => ($('fTest').value === 'all' || testKey(r) === $('fTest').value)
-    && ($('fBoard').value === 'all' || (r.board || 'none') === $('fBoard').value)
-    && (!days || Date.now() - r.at < days * 86400000));
+  const list = days ? matching.filter((r) => r.at >= midnight(Date.now(), 1 - days)) : matching;
 
-  const best = records(list);
-  const runs = list.filter((r) => r.mode !== 'flawless');
-  const tiles = [];
-  if (runs.length) {
-    const last = runs.slice(-10);
-    tiles.push(
-      tile('Fastest', whole(best.fastest.wpm), 'wpm', `${testName(best.fastest)}, ${day(best.fastest.at)}`),
-      tile('Most accurate', percent(best.cleanest.acc), '', `at ${whole(best.cleanest.wpm)} wpm, ${testName(best.cleanest)}`),
-      tile(last.length === 1 ? 'Last test' : `Last ${last.length} tests`, whole(average(last, 'wpm')), 'wpm', `${percent(average(last, 'acc'))} accuracy on average`),
-    );
-  }
-  if (best.longest) tiles.push(tile('Longest without a mistake', whole(best.longest.streak), best.longest.streak === 1 ? 'key' : 'keys', `at ${whole(best.longest.wpm)} wpm, ${day(best.longest.at)}`));
-  if (list.length) tiles.push(tile('Tests', list.length.toLocaleString('en-AU'), '', `${duration(list.reduce((n, r) => n + r.ms, 0))} of typing`));
-  $('tiles').replaceChildren(...(tiles.length ? tiles : [nothing(NO_MATCH)]));
-
-  drawTrends(list, runs);
-  drawBests(list, kinds);
-  drawBoards(runs);
+  $('fBy').value = drawProgress({ matching, list, days, by: averagesBy });
+  drawCalendar(matching, true);
+  drawBoards(list.filter((r) => r.mode !== 'flawless'));
   drawRecent(list);
-}
-
-function drawTrends(list, runs) {
-  const box = $('trends');
-  const streaks = !runs.length;
-  const data = streaks ? list : runs;
-  box.hidden = data.length < 3;
-  if (box.hidden) return;
-  if (!box.children.length) {
-    for (let i = 0; i < 2; i++) { const card = el('div', 'ty-card'); card.append(el('div')); box.append(card); }
-  }
-  const [left, right] = [...box.children].map((card) => card.firstChild);
-  const points = data.map((r, i) => ({ name: `${testName(r)}, ${when(r.at)}`, short: String(i + 1) }));
-  const chart = (holder, title, key, more) => {
-    const values = data.map((r) => r[key]);
-    const mean = rolling(values);
-    lineChart(holder, {
-      title, label: `${title}, test by test. The average of the last ten is ${(more.format ?? whole)(mean.at(-1))}. The table of recent tests has each one.`,
-      points, room: 10,
-      series: [{ name: 'Each test', values, as: 'dots', tone: 'quiet' }, { name: 'Average of 10', values: mean, as: 'line', tone: 'main' }], ...more,
-    });
-  };
-  if (streaks) chart(left, 'Keys without a mistake', 'streak', { min: 0 });
-  else chart(left, 'Speed, in words per minute', 'wpm', { unit: ' wpm' });
-  if (streaks) chart(right, 'Speed, in words per minute', 'wpm', { unit: ' wpm' });
-  else {
-    const lowest = Math.min(...data.map((r) => r.acc));
-    chart(right, 'Accuracy', 'acc', { max: 100, min: Math.floor(Math.min(90, lowest) / 5) * 5, format: percent });
-  }
-}
-
-/** Each kind of test's records, once there's more than one kind. */
-function drawBests(list, kinds) {
-  const byTest = new Map();
-  for (const r of list) byTest.set(testKey(r), [...(byTest.get(testKey(r)) ?? []), r]);
-  $('bests').replaceChildren(...(byTest.size < 2 ? [] : [makeTable(['Test', 'Fastest', 'Most accurate', 'Average*', 'Done'], [...byTest].sort((a, b) => b[1].length - a[1].length).map(([key, rs]) => {
-    const r = records(rs);
-    return [kinds.get(key).name, ...(rs[0].mode === 'flawless' ? [`${whole(r.longest.wpm)} wpm`, plural(r.longest.streak, 'key'), `${whole(average(rs, 'streak'))} keys`]
-      : [`${whole(r.fastest.wpm)} wpm`, percent(r.cleanest.acc), `${whole(average(rs, 'wpm'))} wpm, ${percent(average(rs, 'acc'))}`]), String(rs.length)];
-  }), 'Personal bests')]));
 }
 
 /** My keyboards side by side, the fastest on average first. */
@@ -820,8 +759,9 @@ function drawBoards(runs) {
 function drawRecent(list) {
   $('history').replaceChildren(!list.length ? nothing(NO_MATCH) : makeTable(['When', 'Test', 'Speed', 'Accuracy', 'Consistency*', 'Keyboard*', ''], list.slice(-shown).reverse().map((r) => {
     const drop = button('×', () => {
-      results = load(STORE.results, results).filter((x) => x.at !== r.at);
-      save(STORE.results, results);
+      readSaved();
+      results = results.filter((x) => x.at !== r.at);
+      save(scores(results));
       drawScores();
     }, 'x');
     drop.setAttribute('aria-label', `Delete the score from ${when(r.at)}`);
@@ -833,7 +773,15 @@ function drawRecent(list) {
 }
 
 $('more').addEventListener('click', () => { shown += 20; drawScores(); });
-for (const id of ['fTest', 'fBoard', 'fSince']) $(id).addEventListener('change', () => { shown = 10; drawScores(); backToWords(); });
+for (const id of ['fTest', 'fBoard', 'fSince', 'fBy']) {
+  $(id).addEventListener('change', () => {
+    shown = 10;
+    if (id === 'fBy') averagesBy = $(id).value;
+    if (id === 'fSince') averagesBy = null;
+    drawScores();
+    backToWords();
+  });
+}
 
 $('csv').addEventListener('click', () => {
   const a = el('a');
@@ -846,7 +794,7 @@ $('csv').addEventListener('click', () => {
 $('backup').addEventListener('click', () => {
   const now = new Date(), two = (n) => String(n).padStart(2, '0');
   const a = el('a');
-  a.href = URL.createObjectURL(new Blob([makeBackup({ results, keys: keyStats, unlocked: settings.unlocked }, now)], { type: 'application/json' }));
+  a.href = URL.createObjectURL(new Blob([makeBackup({ results, keys: keyStats, boardKeys, unlocked: settings.unlocked }, now)], { type: 'application/json' }));
   a.download = `typing-backup-${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -869,31 +817,19 @@ $('backupFile').addEventListener('change', async (e) => {
   e.target.value = ''; // so the same file can be picked again
 });
 
-/** Put scores and key figures in place of the ones here. All or nothing, in case the browser is out of room. */
-function putBack({ results: runs, keys, unlocked }) {
-  const names = [STORE.results, STORE.keys], before = names.map((name) => localStorage.getItem(name));
-  try {
-    localStorage.setItem(STORE.results, JSON.stringify(runs));
-    localStorage.setItem(STORE.keys, JSON.stringify(keys));
-  } catch (error) {
-    names.forEach((name) => localStorage.removeItem(name));
-    names.forEach((name, i) => { if (before[i] !== null) localStorage.setItem(name, before[i]); });
-    throw error;
-  }
-  results = runs;
-  keyStats = keys;
-  settings.unlocked = unlocked;
-  saveSettings();
+/** Put scores and key figures in place of the ones here. Says whether the browser had room. */
+function putBack(back) {
+  if (!save({ ...scores(back.results), keys: back.keys, boardKeys: back.boardKeys, settings: { ...settings, unlocked: back.unlocked } })) return false;
+  ({ results, keys: keyStats, boardKeys, unlocked: settings.unlocked } = back);
   drawScores();
   drawKeys();
+  return true;
 }
 
 function restore(back) {
-  const was = { results, keys: keyStats, unlocked: settings.unlocked };
-  try { putBack(back); } catch { tell('This browser wouldn’t save the backup, so nothing has changed.'); return; }
-  const undo = button('Undo', () => {
-    try { putBack(was); tell('Undone. Your scores are back as they were.'); } catch { tell('This browser wouldn’t undo it.'); }
-  }, 'pg-chip');
+  const was = { results, keys: keyStats, boardKeys, unlocked: settings.unlocked };
+  if (!putBack(back)) return tell('This browser wouldn’t save the backup, so nothing has changed.');
+  const undo = button('Undo', () => tell(putBack(was) ? 'Undone. Your scores are back as they were.' : 'This browser wouldn’t undo it.'), 'pg-chip');
   tell('Restored.', undo);
   undo.focus();
 }
@@ -909,14 +845,7 @@ $('wipe').addEventListener('click', (e) => {
   }
   delete e.target.dataset.sure;
   e.target.textContent = 'Delete all scores';
-  results = [];
-  keyStats = {};
-  settings.unlocked = START_LETTERS;
-  save(STORE.results, results);
-  save(STORE.keys, keyStats);
-  saveSettings();
-  drawScores();
-  drawKeys();
+  putBack({ results: [], keys: {}, boardKeys: {}, unlocked: START_LETTERS });
 });
 
 // ---------------------------------------------------------------- keys
@@ -924,18 +853,25 @@ $('wipe').addEventListener('click', (e) => {
 const LABELS = { space: 'space', semicolon: ';', quote: "'", comma: ',', period: '.', slash: '/', minus: '-', equal: '=', lbracket: '[', rbracket: ']', backslash: '\\', grave: '`' };
 const keyLabel = (id) => LABELS[id] ?? id.toUpperCase();
 const ENOUGH = { wpm: 5, acc: 10 }; // presses before a key gets a colour
-const tip = $('tip');
 const small = matchMedia('(max-width: 1023px)'); // room for just the main block of keys
 small.addEventListener('change', () => drawKeys());
 
 function drawKeys() {
-  const stats = byKey(keyStats);
+  const started = Object.values(keyStats).some((k) => k.tn >= ENOUGH.wpm);
+  $('noKeys').hidden = started;
+  $('keyBody').hidden = !started;
+  drawTools();
+  if (!started) return;
+  const own = BOARDS.filter(([id]) => Object.keys(boardKeys[id] ?? {}).length); // the keyboards with figures of their own
+  const one = own.some(([id]) => id === settings.keysOf) ? settings.keysOf : ''; // or all of them together
+  $('keysOf').replaceChildren(new Option('All keyboards', ''), ...own.map(([id, name]) => new Option(name, id)));
+  $('keysOf').value = one;
+  $('keysOf').hidden = !own.length;
+  drawVersus(new Map(own.map(([id]) => [id, byKey(boardKeys[id])])));
+
+  const stats = byKey(one ? boardKeys[one] : keyStats);
   const measure = settings.measure;
   const known = [...stats.values()].filter((k) => (measure === 'wpm' ? k.tn : k.n) >= ENOUGH[measure]);
-  $('noKeys').hidden = known.length > 0;
-  $('keyBody').hidden = !known.length;
-  drawTools();
-  if (!known.length) return;
   for (const b of $('measure').children) b.setAttribute('aria-pressed', String(b.dataset.measure === measure));
 
   // 0 (best) to 1 (worst). Speed is spread over your own range, on the time each key takes, less
@@ -943,14 +879,15 @@ function drawKeys() {
   // to 10% missed, or worse if there is worse.
   const slow = known.map((k) => k.ms).sort((a, b) => a - b);
   const from = slow[0], to = slow[Math.max(0, Math.ceil(slow.length * 0.95) - 1)];
+  $('scale').hidden = !known.length;
   const worst = Math.max(0.1, ...known.map((k) => k.er));
   const heat = (k) => (measure === 'wpm' ? (to > from ? Math.min(1, (k.ms - from) / (to - from)) : 0) : k.er / worst);
   const scale = el('span', 'ty-ramp');
   const slowEnd = `${whole(12000 / to)} ${whole(12000 / slow.at(-1)) < whole(12000 / to) ? 'or slower' : 'wpm'}`;
-  $('scale').replaceChildren(measure === 'wpm' ? `${whole(12000 / from)} wpm` : '100%', scale, measure === 'wpm' ? slowEnd : percent(100 - 100 * worst));
+  $('scale').replaceChildren(measure === 'wpm' ? `${whole(12000 / from)} wpm` : '100%', scale, measure === 'wpm' ? slowEnd : MEASURES.acc.tick(100 - 100 * worst));
 
   const map = $('map');
-  const board = boards.find((b) => b.id === settings.board) ?? boards.find((b) => b.id === 'neo65');
+  const board = boards.find((b) => b.id === (one || settings.board)) ?? boards.find((b) => b.id === 'neo65');
   const keys = resolveKeys(board).filter((k) => !small.matches || k.cluster === 'main');
   const x0 = Math.min(...keys.map((k) => k.x)), y0 = Math.min(...keys.map((k) => k.y));
   const w = Math.max(...keys.map((k) => k.x + k.w)) - x0, h = Math.max(...keys.map((k) => k.y + k.h)) - y0;
@@ -962,7 +899,8 @@ function drawKeys() {
   plate.setAttribute('aria-label', `${boardName(board.id)} with each key coloured by ${measure === 'wpm' ? 'speed' : 'accuracy'}. The table below has the figures.`);
   const live = [];
   let on = null; // the key picked with the arrow keys or a tap, whose figures stay up
-  const pick = (next) => { on?.node.classList.remove('on'); on = next; if (on) { on.node.classList.add('on'); showTip(on.node, on.s); } else hideTip(); };
+  const figures = (key) => showTip(key.node, `${keyLabel(key.s.id)}  ${key.s.tn ? `${whole(key.s.wpm)} wpm` : ''}`, `${percent(key.s.acc)} right lately, ${plural(key.s.n, 'press', 'presses')}`, key.s.instead && `Often ${keyLabel(key.s.instead)} instead`);
+  const pick = (next) => { on?.node.classList.remove('on'); on = next; if (on) { on.node.classList.add('on'); figures(on); } else hideTip(); };
   for (const k of keys) {
     const node = el('div', 'ty-key', k.id === 'space' ? '' : k.label);
     Object.assign(node.style, { left: `${(100 * (k.x - x0)) / w}%`, top: `${(100 * (k.y - y0)) / h}%`, width: `${(100 * k.w) / w}%`, height: `${(100 * k.h) / h}%` });
@@ -974,8 +912,8 @@ function drawKeys() {
       if (t > 0.7) node.classList.add('hot');
       const key = { node, s, cx: k.x + k.w / 2, cy: k.y };
       live.push(key);
-      node.addEventListener('pointerenter', () => showTip(node, s));
-      node.addEventListener('pointerleave', () => { if (on) showTip(on.node, on.s); else hideTip(); });
+      node.addEventListener('pointerenter', () => figures(key));
+      node.addEventListener('pointerleave', () => { if (on) figures(on); else hideTip(); });
       node.addEventListener('click', () => pick(key));
     } else if (k.label.length > 1 || k.cluster !== 'main') node.classList.add('dull');
     plate.append(node);
@@ -1009,23 +947,49 @@ function drawKeys() {
     slowest.length > 3 && toFix('Slowest', slowest, (k) => `${whole(k.wpm)} wpm`),
     missed.length && toFix('Most missed', missed, (k) => `${percent(100 * k.er)}${k.instead ? `, often ${keyLabel(k.instead)}` : ''}`),
   ].filter(Boolean));
-  $('drawn').textContent = settings.board === board.id ? `Shown on your ${boardName(board.id)}.` : `Shown on a ${boardName(board.id)}. Pick your keyboard above the test to see it on that.`;
+  $('drawn').textContent = one ? `${known.length ? 'Only' : 'Not enough yet of'} what you’ve typed on ${theBoard(one)}.`
+    : settings.board === board.id ? `All your typing, shown on your ${boardName(board.id)}.` : `All your typing, shown on a ${boardName(board.id)}. Pick your keyboard above the test to see it on that.`;
 
   $('keyTable').replaceChildren(makeTable(['Key', 'Speed', 'Accuracy', 'Presses', 'Often hit instead'], [...stats.values()].sort((a, b) => b.n - a.n)
     .map((k) => [keyLabel(k.id), k.tn ? `${whole(k.wpm)} wpm` : '', percent(k.acc), k.n.toLocaleString('en-AU'), k.instead ? keyLabel(k.instead) : ''])));
 }
 
-function showTip(node, s) {
-  tip.replaceChildren(el('b', '', `${keyLabel(s.id)}  ${s.tn ? `${whole(s.wpm)} wpm` : ''}`), el('div', '', `${percent(s.acc)} right lately, ${plural(s.n, 'press', 'presses')}`));
-  if (s.instead) tip.append(el('div', '', `Often ${keyLabel(s.instead)} instead`));
-  tip.hidden = false;
-  const r = node.getBoundingClientRect();
-  tip.style.left = `${Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, r.left + r.width / 2 - tip.offsetWidth / 2))}px`;
-  tip.style.top = `${r.top - tip.offsetHeight - 6 < 8 ? r.bottom + 6 : r.top - tip.offsetHeight - 6}px`;
+/** Which keys are harder on one keyboard than another. `figures` is Map of keyboard to its byKey(). */
+function drawVersus(figures) {
+  const presses = (keys) => [...keys.values()].reduce((n, k) => n + k.n, 0);
+  const typedOn = [...figures].filter(([, keys]) => presses(keys) >= 1000);
+  const box = $('versus');
+  const title = el('h3', '', 'One keyboard against another');
+  if (typedOn.length < 2) {
+    const counted = [...figures.values()].reduce((n, keys) => n + presses(keys), 0);
+    return box.replaceChildren(title, el('p', 'pg-note', `After a few tests on two keyboards, with the right one picked above the test, this shows the keys you miss more or reach more slowly on one than on the other.${
+      typedOn.length ? ` There’s enough from ${theBoard(typedOn[0][0])} already.` : ''}${
+      presses(byKey(keyStats)) > counted ? ' Your older tests didn’t count each keyboard’s keys on their own, so they’re not in it.' : ''}`));
+  }
+  const list = (name, measure, says) => {
+    const part = el('div');
+    const gaps = boardGaps(new Map(typedOn), measure).slice(0, 6);
+    const rows = el('ul');
+    for (const { id, worst, best } of gaps) {
+      const row = el('li'), text = el('span');
+      text.append(el('b', '', says(worst)), ` on ${theBoard(worst.board)}, ${says(best)} on ${theBoard(best.board)}`);
+      row.append(el('kbd', '', keyLabel(id)), text);
+      rows.append(row);
+    }
+    part.append(el('h4', 'pg-lab', name), gaps.length ? rows : el('p', 'pg-note', 'No key stands out so far.'));
+    return part;
+  };
+  const lists = el('div', 'ty-worst');
+  lists.append(list('Missed more', 'acc', (k) => percent(100 * k.er)), list('Slower', 'wpm', (k) => `${whole(k.wpm)} wpm`));
+  const every = el('details', 'pg-more ty-details');
+  const ids = [...new Set(typedOn.flatMap(([, keys]) => [...keys.values()].sort((a, b) => b.n - a.n).map((k) => k.id)))];
+  every.append(el('summary', '', 'Every key on each keyboard'), makeTable(['Key', ...typedOn.map(([id]) => boardName(id))],
+    ids.map((id) => [keyLabel(id), ...typedOn.map(([, keys]) => { const k = keys.get(id); return k ? [k.tn ? `${whole(k.wpm)} wpm` : '', el('small', '', `${percent(k.acc)} right`)] : ''; })])));
+  box.replaceChildren(title, lists, el('p', 'pg-note', `Only differences too big to be luck are listed, so small ones take more typing to show up. Key presses so far: ${
+    typedOn.map(([id, keys]) => `${presses(keys).toLocaleString('en-AU')} on ${theBoard(id)}`).join(', ')}.`), every);
 }
-function hideTip() { tip.hidden = true; }
-addEventListener('scroll', hideTip, { passive: true });
 
+$('keysOf').addEventListener('change', (e) => { settings.keysOf = e.target.value; saveSettings(); drawKeys(); backToWords(); });
 for (const b of $('measure').children) b.addEventListener('click', () => { settings.measure = b.dataset.measure; saveSettings(); drawKeys(); backToWords(); });
 $('drill').addEventListener('click', () => {
   settings.mode = 'practice';
@@ -1034,10 +998,12 @@ $('drill').addEventListener('click', () => {
   restart();
 });
 
-// scores added in another tab
+// scores added in another tab, a few saves at a time
+let rereading = 0;
 addEventListener('storage', (e) => {
-  if (e.key === STORE.results) { results = load(STORE.results, []); drawScores(); }
-  if (e.key === STORE.keys) { keyStats = load(STORE.keys, {}); drawKeys(); }
+  if (e.key === STORE.settings || !Object.values(STORE).includes(e.key)) return;
+  clearTimeout(rereading);
+  rereading = setTimeout(() => { readSaved(); drawScores(); drawKeys(); }, 50);
 });
 
 // ---------------------------------------------------------------- start

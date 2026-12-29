@@ -5,6 +5,8 @@
 // Closing entries are at the estimated closing time in Sydney (see closing() in groupbuys-lib.js).
 import { priceOf, audText, money, isOceania, shopsOf, closingShops, closing, clockTime, sydneyTime } from './groupbuys-lib.js';
 
+export { monthWeeks } from './month-weeks.js';
+
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const pad = (n) => String(n).padStart(2, '0');
@@ -23,15 +25,6 @@ export function calendarEvents(items, now = new Date()) {
     }
   }
   return out.sort((a, b) => a.date.localeCompare(b.date) || a.type.localeCompare(b.type) || (a.at ?? Infinity) - (b.at ?? Infinity) || a.item.name.localeCompare(b.item.name));
-}
-
-// A month as weeks of seven days, Monday first; days outside the month are null.
-export function monthWeeks(year, month) { // month: 0 = January
-  const lead = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
-  const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  const cells = [...Array(lead).fill(null), ...Array.from({ length: days }, (_, d) => `${year}-${pad(month + 1)}-${pad(d + 1)}`)];
-  while (cells.length % 7) cells.push(null);
-  return Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
 }
 
 // The months to show: from today's month to the last month with an event, at most a year.

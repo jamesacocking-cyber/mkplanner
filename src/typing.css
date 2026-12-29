@@ -1,12 +1,14 @@
-/* Typing test (typing.html): the test, and the scores in four tabs under it. The slim title, the
+/* Typing test (typing.html): the test, and the scores in tabs under it. The slim title, the
    settings on one line, chips and menus come from page.css. The charts are drawn by line-chart.js. */
 :root {
   --todo: #746e65; --slip: #c3261f; --slip-bg: rgb(195 38 31 / .1);
   --chart-main: #f26b1d; --chart-quiet: #a39b8f; --chart-grid: #e9e4dc; --chart-axis: #c4bdb1; --chart-bad: #c3261f;
+  --on-warm: var(--text); --on-hot: var(--accent-ink); /* what's written on the shades of a day or a key */
 }
 :root[data-theme="dark"] {
   --todo: #8f8f8c; --slip: #ff7a70; --slip-bg: rgb(255 122 112 / .14);
   --chart-main: #f26b1d; --chart-quiet: #6f6f6b; --chart-grid: #2c2c2c; --chart-axis: #474747; --chart-bad: #ff7a70;
+  --on-warm: #fff; --on-hot: #000;
 }
 
 /* which test */
@@ -114,14 +116,17 @@
 .chart-plot svg { display: block; touch-action: pan-y; }
 .chart-plot svg:focus-visible, .ty-plate:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 .chart-plot text { font: 11px var(--mono); fill: var(--muted); font-variant-numeric: tabular-nums; }
-.chart-plot text.end { font-size: 12px; font-weight: 600; fill: var(--text); }
+.chart-plot text.end { font-size: 12px; font-weight: 600; fill: var(--text); stroke: var(--card); stroke-width: 4; stroke-linejoin: round; paint-order: stroke; }
 .chart-plot .grid { stroke: var(--chart-grid); }
 .chart-plot .axis { stroke: var(--chart-axis); }
 .chart-plot .hair { stroke: var(--muted); }
 .chart-plot .line { fill: none; stroke: var(--chart-main); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .chart-plot .line.quiet { stroke: var(--chart-quiet); }
+.chart-plot .line.gap { stroke-dasharray: 1 6; }
 .chart-plot .dot { fill: var(--chart-main); stroke: var(--card); stroke-width: 2; paint-order: stroke; }
 .chart-plot .dot.quiet { fill: var(--chart-quiet); }
+.chart-plot .spots { stroke: var(--chart-quiet); stroke-width: 6.8; stroke-linecap: round; opacity: .75; }
+.chart-plot .spots.many { stroke-width: 4.4; }
 .chart-plot .slip { stroke: var(--chart-bad); stroke-width: 2; stroke-linecap: round; }
 .chart-read, .ty-tip {
   background: var(--card); color: var(--muted); border-radius: 8px; padding: 8px 11px; font-size: 12.5px; line-height: 1.5; pointer-events: none;
@@ -145,20 +150,76 @@
 .ty-value { margin: 3px 0; font: 400 34px/1.15 var(--pixel); }
 .ty-value span { margin-left: 7px; font: 500 13px/1 var(--mono); color: var(--muted); }
 .ty-note { font-size: 13px; color: var(--muted); }
-.ty-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.ty-charts { display: grid; align-content: start; gap: 12px; min-width: 0; }
+/* the charts, with how the averages have changed beside them where there's room */
+.ty-long { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 12px 0; }
+.ty-long:not(:has(> :not([hidden]))) { display: none; }
+#changes td { width: 29%; }
+#changes caption { padding-top: 0; }
+#changes .ty-change { display: block; font-size: 13px; }
+#changes .ty-change:first-child { margin: 0; font-size: inherit; font-weight: 600; }
+#changes .pg-note { margin: 8px 0 2px; }
+.ty-change { margin-left: 8px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.ty-change.up { color: var(--in); font-weight: 600; }
+.ty-change.down { color: var(--slip); font-weight: 600; }
 
 .ty-table { overflow-x: auto; }
-:is(#bests, #history) .ty-table { padding: 8px 18px 6px; border-radius: var(--radius); background: var(--card); box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
-#bests { margin-top: 12px; }
+:is(#periods, #bests, #history) .ty-table { padding: 10px 22px 8px; border-radius: var(--radius); background: var(--card); box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
+#periods .cut tr:nth-child(n + 13) { display: none; }
+#periods .pg-chip { margin: 6px 0; }
+#periods:not([hidden]) + #bests { margin-top: 12px; }
 .ty-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .ty-table caption { padding: 6px 0 2px; font-weight: 600; font-size: 14px; text-align: left; }
 .ty-table th, .ty-table td { text-align: left; font-weight: 400; padding: 7px 14px 7px 0; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); font-variant-numeric: tabular-nums; }
 .ty-table thead th { border-top: 0; font: 600 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.ty-table small { display: block; font-size: 12.5px; color: var(--muted); }
 .ty-table .x { border: 0; background: none; font-size: 18px; line-height: 1; color: var(--muted); cursor: pointer; padding: 2px 8px; border-radius: 6px; }
 .ty-table .x:hover { color: var(--slip); }
 #keep { margin-top: 12px; }
 #keep .pg-note { margin-left: 4px; }
 .ty-restore:not(:empty) { margin-top: 12px; }
+
+/* the calendar: days coloured by the average speed or accuracy on them */
+.ty-cal h2 { margin: 0 8px 0 4px; font: 400 22px/1 var(--pixel); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+.ty-cal > .pg-chip { width: 36px; font-size: 17px; }
+.ty-cal > .pg-chip[aria-disabled=true] { opacity: .35; cursor: default; }
+.ty-cal .ty-scale { margin-left: auto; }
+.ty-cal .pg-note { flex: 1 0 100%; margin: 0; }
+.ty-cal .pg-note b { color: var(--text); }
+.ty-day { display: grid; place-items: center; min-width: 0; padding: 0; border: 0; border-radius: 5px; background: color-mix(in srgb, var(--chip) 45%, transparent); color: var(--text); font: 500 11px/1 var(--mono); }
+button.ty-day { cursor: pointer; background: var(--chip); }
+button.ty-day.known { color: var(--on-warm); background: color-mix(in oklab, var(--accent) calc(10% + var(--t) * 90%), var(--chip)); }
+button.ty-day.hot { color: var(--on-hot); }
+button.ty-day:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(--text) 45%, transparent); }
+body:has(.pg-sheet[open]) .ty-day[aria-pressed=true] { box-shadow: 0 0 0 2px var(--text); }
+#days i { font-style: normal; font-family: var(--mono); font-weight: 600; color: var(--muted); }
+/* twelve months */
+.ty-year { display: grid; grid-template-columns: repeat(var(--across, 3), minmax(0, 1fr)); gap: 12px; }
+.ty-mini { position: relative; container-type: inline-size; padding: 11px 13px 13px; border-radius: var(--radius); background: var(--card); box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
+.ty-mini h3 { display: flex; align-items: baseline; margin: 0 0 8px; font-size: 14px; font-weight: 400; white-space: nowrap; }
+.ty-mini h3 b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ty-mini .ty-change { margin-left: 6px; font-size: 12.5px; }
+@container (max-width: 168px) { .ty-mini h3 b span { display: none; } }
+.ty-open { all: unset; font-weight: 600; cursor: pointer; }
+.ty-open:hover { text-decoration: underline var(--accent) 2px; text-underline-offset: 3px; }
+.ty-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.ty-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.ty-week > i { font-size: 9.5px; line-height: 1.2; text-align: center; }
+.ty-week .ty-day { aspect-ratio: 1; }
+/* one month, with each week added up at its end */
+.ty-month { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; container-type: inline-size; }
+.ty-month > i { padding: 0 4px; font-size: 11px; line-height: 1; letter-spacing: .06em; text-transform: uppercase; }
+.ty-month .ty-day, .ty-sum { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; min-height: 98px; padding: 8px clamp(5px, 1.1cqw, 9px); border-radius: 8px; text-align: left; white-space: nowrap; }
+.ty-month .no { font: 500 12px/1 var(--mono); }
+.ty-month span.ty-day .no { opacity: .75; }
+.ty-month .today.ty-day .no { font-weight: 800; text-decoration: underline 2px; text-underline-offset: 3px; opacity: 1; }
+.ty-month :is(.ty-day, .ty-sum) b { margin-top: auto; font: 400 min(25px, 3.9cqw)/1 var(--pixel); }
+.ty-month.fine :is(.ty-day, .ty-sum) b { font-size: min(25px, 3.1cqw); }
+.ty-month b span { font: 500 11px/1 var(--mono); }
+@container (max-width: 740px) { .ty-month b .word { display: none; } }
+.ty-month .also { max-width: 100%; overflow: hidden; font: 500 11.5px/1.25 var(--mono); }
+.ty-sum { box-shadow: inset 0 0 0 1px var(--field-border); }
+#daySide .ty-big b, .pg-sheet .ty-big b { font-size: 44px; }
 
 /* the keys, and the ones to work on */
 .ty-scale { display: inline-flex; align-items: center; gap: 8px; font: 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
@@ -170,9 +231,9 @@
 .ty-key::before { content: ""; position: absolute; inset: calc(100cqw / var(--u) * .04); border-radius: calc(100cqw / var(--u) * .12); background: var(--chip); z-index: -1; }
 .ty-plate { z-index: 0; }
 .ty-key.dull { font-weight: 400; font-size: calc(100cqw / var(--u) * .2); opacity: .75; }
-.ty-key.known { color: var(--text); }
+.ty-key.known { color: var(--on-warm); }
 .ty-key.known::before { background: color-mix(in oklab, var(--accent) calc(10% + var(--t) * 90%), var(--chip)); }
-.ty-key.hot { color: var(--accent-ink); }
+.ty-key.hot { color: var(--on-hot); }
 .ty-key.known:hover::before, .ty-key.on::before { box-shadow: 0 0 0 2px var(--text); }
 .ty-weak { display: flex; flex-direction: column; gap: 14px; padding: 16px; }
 .ty-worst { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 14px 32px; }
@@ -184,17 +245,33 @@
 .ty-weak p { margin: 0; }
 .ty-tip { position: fixed; z-index: 30; left: 0; top: 0; }
 .ty-tip b { color: var(--text); }
+.ty-versus { margin-top: 12px; }
+.ty-versus h3 { margin: 0 0 10px; font-size: 14px; }
+.ty-versus h4 { margin: 0; }
+.ty-versus .ty-worst { gap: 18px 56px; margin-bottom: 12px; }
+.ty-versus li { white-space: normal; }
+.ty-versus li kbd { flex: none; }
+.ty-versus .pg-note { margin: 0; }
+.ty-worst > div > .pg-note { margin-top: 10px; }
 @media (min-width: 1280px) {
   .ty-split { grid-template-columns: minmax(0, 1fr) 320px; }
   .ty-weak .pg-chip { margin-top: auto; }
+  .ty-long:has(> #trends:not([hidden])) { grid-template-columns: minmax(0, 1fr) 380px; }
+  .ty-long > #changes { order: 1; }
+  .ty-day[aria-pressed=true], .ty-day[aria-pressed=true]:hover { box-shadow: 0 0 0 2px var(--text); }
 }
 
-@media (min-width: 1800px) { .ty-type { --size: 34px; } }
+@media (min-width: 1800px) {
+  .ty-type { --size: 34px; }
+  .ty-year { --across: 4; }
+}
+@media (min-width: 2500px) { .ty-year { --across: 6; } }
+@media (max-width: 760px) { .ty-year { --across: 2; } }
 @media (max-width: 899px) {
   .pg-stats { order: 0; width: auto; margin-left: auto; padding-bottom: 2px; }
   .pg-stats > :nth-child(n + 2), .pg-when { display: none; }
-  #modes { flex: 1 0 100%; }
-  #modes button { flex: 1 1 auto; padding: 0 4px; }
+  #modes, #tabs { flex: 1 0 100%; }
+  :is(#modes, #tabs) button { flex: 1 1 auto; padding: 0 4px; }
   /* the menu takes the width of the settings, wherever its button is */
   .ty-setup .pg-menu { position: static; }
   .ty-setup .pg-pop { left: 0; right: 0; width: auto; max-width: none; }
@@ -203,8 +280,13 @@
   .ty-type { --size: 23px; }
   .ty-hint { display: none; }
   .ty-source { flex: 1 0 100%; margin: 0; }
-  .ty-charts { grid-template-columns: minmax(0, 1fr); }
-  .ty-tools { flex: 1 0 100%; margin-left: 0; }
+  .ty-tools { flex: 1 0 100%; flex-wrap: wrap; margin-left: 0; }
+  .ty-tools:has(#fBy:not([hidden])):not(:has(#fBoard[hidden])) { display: grid; grid-template-columns: 1fr 1fr; }
+  .ty-cal > .pg-chip { width: 44px; }
+  .ty-cal h2 { flex: 1; margin: 0 4px; font-size: 20px; }
+  .ty-cal .seg { flex: 1 1 auto; }
+  .ty-cal .seg button { flex: 1 1 auto; }
+  .ty-cal .ty-scale { margin: 0; }
   .ty-ramp { flex: 0 1 60px; }
   #drill { width: 100%; }
 }
@@ -223,10 +305,28 @@
   .ty-map { padding: 8px; }
   .ty-key { font-size: calc(100cqw / var(--u) * .46); }
   .ty-key.dull { font-size: 0; }
+  .ty-versus .ty-worst { grid-template-columns: minmax(0, 1fr); }
+  .ty-table .ty-change { display: block; margin: 0; font-size: 12px; }
+  /* the year in two columns: colours without figures, and the whole month opens it */
+  .ty-year { gap: 8px; }
+  .ty-mini { padding: 9px 9px 10px; }
+  .ty-mini h3 { font-size: 13px; }
+  .ty-mini .ty-change { margin-left: 5px; font-size: 11.5px; }
+  .ty-week { gap: 2px; }
+  .ty-week .ty-day { border-radius: 3px; font-size: 0; pointer-events: none; }
+  .ty-open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+  .ty-month { gap: 3px; }
+  .ty-month > i { padding: 0; font-size: 10px; letter-spacing: 0; text-align: center; }
+  .ty-month .ty-day, .ty-sum { min-height: 62px; padding: 5px 3px 5px 4px; border-radius: 6px; }
+  .ty-month .no { font-size: 10.5px; }
+  .ty-month :is(.ty-day, .ty-sum) b { font-size: min(17px, 5.2cqw); letter-spacing: -.02em; }
+  .ty-month.fine :is(.ty-day, .ty-sum) b { font-size: min(17px, 4.1cqw); }
+  .ty-month :is(b span, .word, .count) { display: none; }
+  .ty-month .also { font-size: 10px; letter-spacing: -.04em; }
   .ty-table .extra { display: none; }
   .ty-table table { font-size: 13px; }
   .ty-table th, .ty-table td { padding-right: 9px; }
-  :is(#bests, #history) .ty-table { padding-inline: 12px; }
+  :is(#periods, #bests, #history) .ty-table { padding-inline: 14px; }
 }
 @media (max-width: 389px) {
   .ty-tools { gap: 6px; }
