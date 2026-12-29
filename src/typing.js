@@ -7,8 +7,8 @@ import { resolveKeys } from '../data/lib/layout.js';
 import { lineChart } from './line-chart.js';
 import { choice, menu, redraw, stats as counts, tabs } from './page.js';
 import {
-  LETTER_ORDER, START_LETTERS, byKey, compare, duration, lesson, letterModel, perSecond, practiceWords, recordKeys,
-  records, rolling, score, takeWords, testKey, testName, toCsv, whyNotKept, wordStream,
+  LETTER_ORDER, START_LETTERS, byKey, compare, duration, lesson, letterModel, makeBackup, perSecond, practiceWords, recordKeys,
+  readBackup, records, rolling, score, takeWords, testKey, testName, toCsv, whyNotKept, wordStream,
 } from './typing-lib.js';
 
 const $ = (id) => document.getElementById(id);
@@ -714,13 +714,15 @@ function drawScores() {
     all.fastest && [whole(all.fastest.wpm), 'wpm best'],
     lately.length > 1 && [whole(average(lately, 'wpm')), `wpm last ${lately.length}`],
   ].filter(Boolean)));
-  $('keep').hidden = !results.length;
+  for (const id of ['csv', 'wipe']) $(id).hidden = !results.length;
+  $('backup').hidden = !results.length && !Object.keys(keyStats).length;
   if (!results.length) {
     $('tiles').replaceChildren(nothing('Finish a test and your speed, accuracy and personal bests show up here.'));
     $('trends').hidden = true;
     $('bests').replaceChildren();
     $('keyboards').replaceChildren(nothing('Pick the keyboard you’re typing on, above the test, and its scores show up here to compare with your others.'));
     $('history').replaceChildren(nothing('Every test you finish is listed here.'));
+    $('more').hidden = true;
     return;
   }
 
@@ -840,6 +842,61 @@ $('csv').addEventListener('click', () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
+
+$('backup').addEventListener('click', () => {
+  const now = new Date(), two = (n) => String(n).padStart(2, '0');
+  const a = el('a');
+  a.href = URL.createObjectURL(new Blob([makeBackup({ results, keys: keyStats, unlocked: settings.unlocked }, now)], { type: 'application/json' }));
+  a.download = `typing-backup-${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+const tell = (text, ...buttons) => $('restoring').replaceChildren(...(text ? [el('span', '', text)] : []), ...buttons);
+$('restore').addEventListener('click', () => $('backupFile').click());
+$('backupFile').addEventListener('change', async (e) => {
+  const [file] = e.target.files;
+  if (!file) return;
+  tell();
+  try {
+    const back = readBackup(await file.text());
+    const from = back.at ? ` from ${back.at.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}` : '';
+    const go = button('Replace my scores', () => restore(back), 'pg-chip dark');
+    tell(`This backup${from} has ${plural(back.results.length, 'test')} and ${plural(Object.keys(back.keys).length, 'key')}. It replaces the ${plural(results.length, 'test')} here now.`,
+      go, button('Cancel', () => { tell(); $('restore').focus(); }, 'pg-chip'));
+    go.focus();
+  } catch (error) { tell(error.message); }
+  e.target.value = ''; // so the same file can be picked again
+});
+
+/** Put scores and key figures in place of the ones here. All or nothing, in case the browser is out of room. */
+function putBack({ results: runs, keys, unlocked }) {
+  const names = [STORE.results, STORE.keys], before = names.map((name) => localStorage.getItem(name));
+  try {
+    localStorage.setItem(STORE.results, JSON.stringify(runs));
+    localStorage.setItem(STORE.keys, JSON.stringify(keys));
+  } catch (error) {
+    names.forEach((name) => localStorage.removeItem(name));
+    names.forEach((name, i) => { if (before[i] !== null) localStorage.setItem(name, before[i]); });
+    throw error;
+  }
+  results = runs;
+  keyStats = keys;
+  settings.unlocked = unlocked;
+  saveSettings();
+  drawScores();
+  drawKeys();
+}
+
+function restore(back) {
+  const was = { results, keys: keyStats, unlocked: settings.unlocked };
+  try { putBack(back); } catch { tell('This browser wouldn’t save the backup, so nothing has changed.'); return; }
+  const undo = button('Undo', () => {
+    try { putBack(was); tell('Undone. Your scores are back as they were.'); } catch { tell('This browser wouldn’t undo it.'); }
+  }, 'pg-chip');
+  tell('Restored.', undo);
+  undo.focus();
+}
 
 let sure = 0;
 $('wipe').addEventListener('click', (e) => {
