@@ -87,7 +87,11 @@ function newBuild() {
 // Builds from the first planner (owned boards, keycaps, US$ prices) keep their name, spares
 // and extras; everything else starts again.
 function migrate(b) {
-  if (b?.v === 2) return b;
+  if (b?.v === 2) {
+    // only the stabilisers in parts.js are offered: older builds' other or typed-in stabs fall back to the first
+    if (!stabById[b.stab?.id]) b.stab = { id: stabs[0].id, amt: null, name: '' };
+    return b;
+  }
   const n = newBuild();
   n.id = b?.id ?? n.id;
   n.name = b?.name ?? n.name;
@@ -437,8 +441,7 @@ function renderSwitch(b) {
 function renderStab(b) {
   const n = needs(b);
   $('stab').replaceChildren(
-    ...stabs.map((s) => el('option', { value: s.id, selected: s.id === b.stab.id }, s.name)),
-    el('option', { value: 'custom', selected: !stabById[b.stab.id] }, 'Other stabilisers (enter price)'));
+    ...stabs.map((s) => el('option', { value: s.id, selected: s.id === b.stab.id }, s.name)));
   $('twoU').value = n.twoU;
   const st = stabById[b.stab.id];
   const box = $('stabCustom');
