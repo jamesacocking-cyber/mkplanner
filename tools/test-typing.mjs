@@ -272,22 +272,27 @@ assert.ok(WRITING.filter((q) => /\d/.test(q.text)).length > WRITING.length * 0.7
   assert.equal(daysSince(daily, now), 100);
   assert.deepEqual([natural(7), natural(31), natural(32), natural(200), natural(365)], ['day', 'day', 'week', 'week', 'month']);
 
-  // the start against the end, over 30 days, a week or a day
+  // the start against the end, over 30 days, a week, three days or a day
   const since = sinceStart(daily);
   assert.deepEqual([since.days, since.start.n, since.start.wpm, since.end.wpm], [30, 30, 15.5, 85.5]);
   assert.equal(sinceStart(daily.slice(0, 20)).days, 7);
-  assert.deepEqual([sinceStart(daily.slice(0, 8)).days, sinceStart(daily.slice(0, 8)).start.wpm, sinceStart(daily.slice(0, 8)).end.wpm], [1, 93, 100]);
+  const ends = (n) => { const { days, start, end } = sinceStart(daily.slice(0, n)); return [days, start.wpm, end.wpm]; };
+  assert.deepEqual([ends(6), ends(5)], [[3, 96, 99], [1, 96, 100]]);
   assert.equal(sinceStart(daily.slice(0, 1)), null);
   assert.equal(sinceStart([]), null);
 
-  // a change is only clear when it's bigger than luck: with nothing changed, about one look in 20 says it is
+  // a change is only clear when it's bigger than luck, counting good and bad days: with nothing changed, about one look in 20 says it is
   const random = rng(7);
   const bell = () => Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
-  const typed = (n, wpm) => summary(Array.from({ length: n }, () => run([2026, 11, 1], wpm + 7 * bell())));
+  const typed = (days, wpm) => summary(Array.from({ length: days }, (_, d) => {
+    const form = wpm + 3 * bell();
+    return Array.from({ length: 1 + Math.floor(random() * 6) }, () => run([2026, 11, 1 + d], form + 6 * bell()));
+  }).flat());
   const share = (n, m, by) => Array.from({ length: 4000 }, () => clearly(typed(n, 80 + by), typed(m, 80), 'wpm')).filter(Boolean).length / 4000;
-  for (const [n, m] of [[2, 2], [3, 8], [60, 60]]) assert.ok(Math.abs(share(n, m, 0) - 0.05) < 0.02, `${n} tests against ${m}`);
-  assert.ok(share(60, 60, 6) > 0.95 && share(3, 3, 6) < 0.3, 'it takes tests to tell');
-  assert.equal(clearly(summary([run([2026, 11, 2], 200), run([2026, 11, 2], 200)]), summary([run([2026, 11, 1], 20)]), 'wpm'), false, 'three tests can’t say');
+  for (const [n, m] of [[2, 2], [3, 6], [25, 25]]) assert.ok(Math.abs(share(n, m, 0) - 0.06) < 0.025, `${n} days against ${m}`);
+  assert.ok(share(25, 25, 6) > 0.95 && share(2, 2, 6) < 0.3, 'it takes days to tell');
+  const evening = (day, wpm) => summary([wpm - 1, wpm, wpm, wpm + 1].map((w) => run([2026, 11, day], w)));
+  assert.equal(clearly(evening(2, 120), evening(1, 60), 'wpm'), false, 'one evening against another can’t say');
   assert.equal(clearly(summary([]), typed(9, 80), 'wpm'), false);
 
   // colours: one odd day doesn't stretch the scale, and a narrow range isn't blown up

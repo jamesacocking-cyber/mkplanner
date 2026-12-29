@@ -18,37 +18,10 @@ export function period(by, at) {
   return [midnight(at, -back), midnight(at, by === 'week' ? 7 - back : 1)];
 }
 
-/**
- * Some tests added up. `n` and `ms` count them all. `runs`, the averages (wpm, acc, streak) and `best`
- * are about the ones whose speeds compare: No mistakes runs always end on a slip, so they stay out
- * unless `streaks` says that they're all there is to look at. `off` is how far the runs are from
- * those averages, squared and added up, for clearly().
- */
-export function summary(results, streaks = false) {
-  const runs = results.filter((r) => (r.mode === 'flawless') === streaks);
-  const sum = (list, value) => list.reduce((n, r) => n + value(r), 0);
-  const mean = (k) => (runs.length ? sum(runs, (r) => r[k]) / runs.length : null);
-  const means = { wpm: mean('wpm'), acc: streaks ? null : mean('acc'), streak: streaks ? mean('streak') : null };
-  const off = (k) => (means[k] === null ? null : sum(runs, (r) => (r[k] - means[k]) ** 2));
-  return {
-    n: results.length, ms: sum(results, (r) => r.ms), runs: runs.length, ...means, off: { wpm: off('wpm'), acc: off('acc'), streak: off('streak') },
-    best: runs.length ? runs.reduce((m, r) => Math.max(m, r.wpm), 0) : null,
-  };
-}
+const sum = (list, value) => list.reduce((n, x) => n + value(x), 0);
 
-/**
- * Whether two summaries' averages of `k` differ by more than the usual ups and downs from test to
- * test. When nothing has really changed this still says yes about one time in 20.
- */
-export function clearly(now, before, k) {
-  const free = now.runs + before.runs - 2;
-  if (free < 2) return false;
-  const luck = Math.sqrt(((now.off[k] + before.off[k]) / free) * (1 / now.runs + 1 / before.runs));
-  return Math.abs(now[k] - before[k]) > (1.96 + 2.4 / (free - 1)) * luck; // close to Student's t
-}
-
-/** Tests gathered by 'day', 'week' or 'month', oldest first: [{ at, end, ...summary }], from `at` until `end`. */
-export function gather(results, by, streaks = false) {
+/** Tests split into the 'day', 'week' or 'month' they were on, oldest first: [{ at, end, list }], from `at` until `end`. */
+function split(results, by) {
   const groups = new Map();
   let group = null;
   for (const r of results) {
@@ -59,8 +32,42 @@ export function gather(results, by, streaks = false) {
     }
     group.list.push(r);
   }
-  return [...groups.values()].sort((a, b) => a.at - b.at).map(({ at, end, list }) => ({ at, end, ...summary(list, streaks) }));
+  return [...groups.values()].sort((a, b) => a.at - b.at);
 }
+
+/**
+ * Some tests added up. `n` and `ms` count them all. `runs`, the averages (wpm, acc, streak) and `best`
+ * are about the ones whose speeds compare: No mistakes runs always end on a slip, so they stay out
+ * unless `streaks` says that they're all there is to look at. For clearly(), `days` is how many days
+ * the runs were on, and `off` how far each day was from those averages, squared, and counted once
+ * for each of its runs.
+ */
+export function summary(results, streaks = false) {
+  const runs = results.filter((r) => (r.mode === 'flawless') === streaks);
+  const mean = (k) => (runs.length ? sum(runs, (r) => r[k]) / runs.length : null);
+  const means = { wpm: mean('wpm'), acc: streaks ? null : mean('acc'), streak: streaks ? mean('streak') : null };
+  const days = split(runs, 'day');
+  const off = (k) => (means[k] === null ? null : sum(days, ({ list }) => sum(list, (r) => r[k] - means[k]) ** 2 / list.length));
+  return {
+    n: results.length, ms: sum(results, (r) => r.ms), runs: runs.length, ...means, days: days.length, off: { wpm: off('wpm'), acc: off('acc'), streak: off('streak') },
+    best: runs.length ? runs.reduce((m, r) => Math.max(m, r.wpm), 0) : null,
+  };
+}
+
+/**
+ * Whether two summaries' averages of `k` differ by more than the usual ups and downs from day to
+ * day, which takes a few days to know. When nothing has really changed this still says yes about
+ * one time in 20. Going by single tests instead, one good evening would often pass for progress.
+ */
+export function clearly(now, before, k) {
+  const free = now.days + before.days - 2;
+  if (free < 2) return false;
+  const luck = Math.sqrt(((now.off[k] + before.off[k]) / free) * (1 / now.runs + 1 / before.runs));
+  return Math.abs(now[k] - before[k]) > (1.96 + 2.4 / (free - 1)) * luck; // close to Student's t
+}
+
+/** Tests added up by 'day', 'week' or 'month', oldest first: [{ at, end, ...summary }]. */
+export const gather = (results, by, streaks = false) => split(results, by).map(({ at, end, list }) => ({ at, end, ...summary(list, streaks) }));
 
 const first = (results) => results.reduce((m, r) => Math.min(m, r.at), Infinity);
 const last = (results) => results.reduce((m, r) => Math.max(m, r.at), -Infinity);
@@ -79,13 +86,13 @@ export function lately(results, days, streaks = false, now = Date.now()) {
 
 /**
  * The start of a history against the end of it: { days, start, end }, each being `days` long, up to
- * 30 once there's enough. null until there are tests on two days.
+ * 30 once there's enough, as one day can be far from the usual. null until there are tests on two days.
  */
 export function sinceStart(results, streaks = false) {
   const runs = results.filter((r) => (r.mode === 'flawless') === streaks);
   const covers = daysSince(runs, last(runs));
   if (covers < 2) return null;
-  const days = covers >= 60 ? 30 : covers >= 14 ? 7 : 1;
+  const days = covers >= 60 ? 30 : covers >= 14 ? 7 : covers >= 6 ? 3 : 1;
   const early = midnight(first(runs), days), late = midnight(last(runs), 1 - days);
   return { days, start: summary(runs.filter((r) => r.at < early), streaks), end: summary(runs.filter((r) => r.at >= late), streaks) };
 }
