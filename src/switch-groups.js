@@ -29,14 +29,38 @@ const tokens = (s) => String(s ?? '').toLowerCase()
   .replace(/v\s?(\d)(\.0)?\b/g, 'v$1') // "V 2.0" → v2
   .replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
 
-// The identity of a switch: the distinctive words of its name, in any order.
-export function groupKey(item) {
+// A plural is the same word ("Hollow Tips" at one shop, "Hollow Tip" at another); "Lotus", "Glass" and makers stay.
+const stem = (w) => w.length > 3 && w.endsWith('s') && !/(ss|us|is|os)$/.test(w) && !MAKERS.has(w) ? w.slice(0, -1) : w;
+
+function nameKey(item) {
   const all = tokens(item.name).filter((w) => !NOISE.has(w) && !NUMWORD.test(w));
   const maker = new Set([...MAKERS, ...tokens(item.vendor)]);
   const own = all.filter((w) => !maker.has(w));
   // "Durock Medium" → keep the maker, or every maker's "Medium" would merge
   const words = own.some((w) => !PLAIN.has(w)) ? own : all;
-  return [...new Set(words)].sort().join(' ') || String(item.id);
+  return [...new Set(words.map(stem))].sort().join(' ') || String(item.id);
+}
+
+// Switches a shop names its own way, checked by hand against the listings' specs and text:
+// [that shop's name, the name the other shops use].
+const SAME_SWITCH = [
+  ['WingTree Golden Apple V2 PEI', 'Wingtree Golden Apple V2'], // Keebz N Cables adds the housing material
+  ['Akko Lavender Pro V3', 'Akko V3 Lavender Purple Pro'], // Ktechs leaves out "Purple"
+];
+const ALIAS = new Map(SAME_SWITCH.map(([a, b]) => [nameKey({ name: a }), nameKey({ name: b })]));
+
+// The identity of a switch: the distinctive words of its name, in any order.
+export function groupKey(item) {
+  const key = nameKey(item);
+  return ALIAS.get(key) ?? key;
+}
+
+// A switch by its id, also for an id saved before a naming rule changed ("hollow tips" → "hollow tip").
+export function findGroup(list, id) {
+  if (id == null) return undefined;
+  const loose = (k) => String(k).split(' ').map(stem).sort().join(' ');
+  const want = loose(id);
+  return list.find((g) => g.id === id) ?? list.find((g) => loose(g.id) === want || g.id === ALIAS.get(want));
 }
 
 // AUD for an amount in a shop's currency, with the rates from the data file.
@@ -67,7 +91,8 @@ export function listedAt(item, shops) {
 
 // The makers a listing names ("Haimu Sea Salt" → haimu), so "Haimu Sea Salt" and "MMD Sea Salt"
 // stay apart while "Durock T1" and a bare "T1" still meet.
-const SHOP_WORDS = new Set(['keebzncables', 'knc', 'cafege', 'switchkeys', 'ktechs', 'milktooth', 'unikeys', 'keebz', 'cables', 'n']);
+// F-ROW is Keebz N Cables' own label: its Hollow Tips is the BSUN Hollow Tip other shops sell.
+const SHOP_WORDS = new Set(['keebzncables', 'knc', 'cafege', 'switchkeys', 'ktechs', 'milktooth', 'unikeys', 'keebz', 'cables', 'n', 'f', 'row', 'frow']);
 // Only the name counts: shops fill the vendor field loosely (Ktechs lists Emogogo under "Durock/JWK").
 function makersOf(item) {
   return new Set(tokens(item.name).filter((w) => MAKERS.has(w) && !SHOP_WORDS.has(w)));

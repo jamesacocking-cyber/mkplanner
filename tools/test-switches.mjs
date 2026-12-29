@@ -2,7 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { merge, isTactileSwitch, parseVideos, parseRating, parseBlogFeed, matchWriteup, fromShopify, fromMilktooth, parseStock, packOf, pagePack, cleanName, fromOldFile, SHOPS } from './update-tactile-switches.mjs';
-import { groupSwitches, groupKey, toAud, perSwitchAud, isNewGroup, isExcludedBrand } from '../src/switch-groups.js';
+import { groupSwitches, groupKey, toAud, perSwitchAud, isNewGroup, isExcludedBrand, findGroup } from '../src/switch-groups.js';
 import { tiersFor, forces } from '../src/weights.js';
 
 const { products } = JSON.parse(await readFile(new URL('./fixtures/unikeys-products.json', import.meta.url), 'utf8'));
@@ -238,6 +238,20 @@ assert.equal(groupKey({ name: 'Wingtree x Yowzers Bluebell', vendor: 'Wingtree' 
 assert.equal(groupKey({ name: 'WingTree Golden Apple V2', vendor: 'Wingtree' }), groupKey({ name: 'Wingtree Golden Apple V2.0', vendor: '' }));
 assert.equal(groupKey({ name: 'Gateron Type R', vendor: 'Gateron' }), groupKey({ name: 'SILLYWORKS X GATERON Type R', vendor: 'Gateron' }));
 assert.equal(groupKey({ name: 'HMX Snowfall', vendor: 'HMX' }), groupKey({ name: 'Snowfall', vendor: '' }));
+// names shops word differently
+assert.equal(groupKey({ name: 'BSUN Hollow Tip', vendor: 'BSUN' }), groupKey({ name: 'Bsun Hollow Tips', vendor: 'Bsun' }), 'a plural is the same word');
+assert.equal(groupKey({ name: 'Haimu Lotus' }), 'lotus', '"Lotus" keeps its s');
+assert.equal(groupKey({ name: 'WingTree Golden Apple V2 PEI', vendor: 'Wingtree' }), groupKey({ name: 'WINGTREE Golden Apple V2', vendor: 'WingTree' }));
+assert.equal(groupKey({ name: 'Akko Lavender Pro V3', vendor: 'Akko' }), groupKey({ name: 'Akko V3 Lavender Purple Pro', vendor: 'Akko' }));
+const hollow = groupSwitches({ fx: { AUD: 1.5, rates: { AUD: 1, USD: 1.5 } }, shops: {}, items: [
+  { id: 'unikeys:1', shop: 'unikeys', name: 'BSUN Hollow Tip', vendor: 'BSUN', price: 29, currency: 'AUD', pack: 35, available: false, specs: {}, videos: [] },
+  { id: 'knc:2', shop: 'knc', name: 'F-ROW Hollow Tips', vendor: 'F-ROW', price: 25, currency: 'AUD', pack: 35, available: true, specs: {}, videos: [] },
+  { id: 'milktooth:3', shop: 'milktooth', name: 'Bsun Hollow Tips', vendor: 'Bsun', price: 5.29, currency: 'USD', pack: 10, available: true, specs: {}, videos: [] },
+] });
+assert.equal(hollow.length, 1, "F-ROW is Keebz N Cables' own label, not a different maker");
+assert.equal(hollow[0].offers.length, 3);
+assert.equal(findGroup(hollow, 'hollow tips')?.id, 'hollow tip', 'an id saved before plurals matched still finds its switch');
+assert.equal(findGroup(hollow, 'something else'), undefined);
 assert.notEqual(groupKey({ name: 'Durock Medium Tactile', vendor: 'Durock' }), groupKey({ name: 'Kailh Medium', vendor: 'Kailh' }), "plain words keep their maker");
 assert.notEqual(groupKey({ name: 'Cherry MX Brown', vendor: '' }), groupKey({ name: 'Kailh Box Brown', vendor: '' }));
 
