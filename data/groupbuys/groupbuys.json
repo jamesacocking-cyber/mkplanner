@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-28T21:14:32.328Z",
+ "checkedAt": "2026-12-29T06:25:40.786Z",
  "fx": {
   "perAUD": {
    "BRL": 3.6717,
@@ -159,7 +159,7 @@
      "shop": "GMK",
      "region": "DE",
      "url": "https://www.gmk.net/shop/en/gmk-cyl-king-of-the-skies-keycaps/gmk10161",
-     "price": null,
+     "price": 49.58,
      "currency": "EUR",
      "available": false,
      "end": null,
@@ -203,9 +203,6 @@
    "image": "https://cdn.shopify.com/s/files/1/0715/3949/1091/files/w80banner.jpg?v=1798037542&width=700",
    "postedAt": "2026-12-28",
    "firstSeen": "2026-12-28",
-   "sources": [
-    "alexotos"
-   ],
    "listings": [
     {
      "shop": "Keybay",
@@ -217,6 +214,9 @@
      "source": "alexotos",
      "read": "page"
     }
+   ],
+   "sources": [
+    "alexotos"
    ],
    "parts": [
     {
@@ -261,9 +261,6 @@
    "image": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/DCS-Battleship-WoB.jpg?v=1798422324",
    "postedAt": "2026-12-28",
    "firstSeen": "2026-12-28",
-   "sources": [
-    "shop:swagkeys"
-   ],
    "listings": [
     {
      "shop": "Swagkeys",
@@ -276,6 +273,9 @@
      "read": "feed",
      "source": "shop:swagkeys"
     }
+   ],
+   "sources": [
+    "shop:swagkeys"
    ],
    "viewerSet": null,
    "ics": "calendar/x-dcs-battleship-addon-1.ics"
@@ -829,7 +829,7 @@
      "shop": "GMK",
      "region": "DE",
      "url": "https://www.gmk.net/shop/en/gmk-cyl-rubrehose-r2-murdered-out-keycaps/gmk10159",
-     "price": null,
+     "price": 41.18,
      "currency": "EUR",
      "available": false,
      "end": null,
@@ -1495,7 +1495,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
-     "price": 415.23,
+     "price": 415.12,
      "currency": "AUD",
      "end": "2027-01-02",
      "source": "alexotos",
@@ -1537,7 +1537,7 @@
     {
      "type": "kit",
      "name": "Russ.Works Rin60 R2 Keyboard Kit – Group Buy",
-     "price": 415.23,
+     "price": 415.12,
      "available": true,
      "shop": "Unikeys",
      "region": "CA",
@@ -3070,11 +3070,11 @@
    "layout": null,
    "kind": "IC",
    "status": "ic",
-   "start": null,
-   "end": null,
+   "start": "2027-01-08",
+   "end": "2027-01-29",
    "kits": [],
    "vendors": [],
-   "eta": null,
+   "eta": "Q2 2027",
    "designer": null,
    "image": "https://cdn.shopify.com/s/files/1/1473/3902/files/GMK_CYL_Shellshocked_GrandBase_square.png?v=1796796547&width=700",
    "postedAt": "2026-12-09",
@@ -3085,15 +3085,19 @@
      "region": "CN",
      "url": "https://kbdfans.com/products/gmk-cyl-shellshocked",
      "price": null,
-     "currency": null,
-     "end": null,
-     "source": "alexotos"
+     "currency": "USD",
+     "end": "2027-01-29",
+     "source": "alexotos",
+     "available": false,
+     "read": "feed"
     }
    ],
    "sources": [
-    "alexotos"
+    "alexotos",
+    "shop:kbdfans"
    ],
-   "viewerSet": null
+   "viewerSet": null,
+   "ics": "calendar/x-gmk-shellshocked-1.ics"
   },
   {
    "id": "x-gmk-miami-and-tokyo-night-1",
@@ -3427,7 +3431,7 @@
      "shop": "GMK",
      "region": "DE",
      "url": "https://www.gmk.net/shop/en/gmk-cyl-skidolcha-keycaps/gmk10156",
-     "price": null,
+     "price": 32.77,
      "currency": "EUR",
      "available": false,
      "end": null,
@@ -3903,7 +3907,7 @@
      "shop": "GMK",
      "region": "DE",
      "url": "https://www.gmk.net/shop/en/gmk-mtnu-1976-keycaps/gmk10158",
-     "price": null,
+     "price": 37.82,
      "currency": "EUR",
      "available": false,
      "end": null,
@@ -4298,7 +4302,7 @@
      "shop": "GMK",
      "region": "DE",
      "url": "https://www.gmk.net/shop/en/gmk-cyl-pilot-keycaps/gmk10155",
-     "price": null,
+     "price": 10.92,
      "currency": "EUR",
      "available": false,
      "end": null,
@@ -4401,7 +4405,7 @@
      "shop": "GMK",
      "region": "DE",
      "url": "https://www.gmk.net/shop/en/gmk-cyl-liminal-keycaps/gmk10151",
-     "price": null,
+     "price": 21.01,
      "currency": "EUR",
      "available": false,
      "end": null,
@@ -4509,7 +4513,7 @@
      "shop": "GMK",
      "region": "DE",
      "url": "https://www.gmk.net/shop/en/gmk-cyl-draco-keycaps/gmk10154",
-     "price": null,
+     "price": 19.33,
      "currency": "EUR",
      "available": false,
      "end": null,
@@ -4863,7 +4867,7 @@
      "shop": "GMK",
      "region": "DE",
      "url": "https://www.gmk.net/shop/en/gmk-cyl-denim-r2-keycaps/gmk10157",
-     "price": null,
+     "price": 116.81,
      "currency": "EUR",
      "available": false,
      "end": null,
@@ -5050,7 +5054,7 @@
      "shop": "GMK",
      "region": "DE",
      "url": "https://www.gmk.net/shop/en/gmk-cyl-ghostship-keycaps/gmk10153",
-     "price": null,
+     "price": 32.77,
      "currency": "EUR",
      "available": false,
      "end": null,
@@ -5694,7 +5698,7 @@
      "shop": "GMK",
      "region": "DE",
      "url": "https://www.gmk.net/shop/en/gmk-cyl-3077-keycaps/gmk10152",
-     "price": null,
+     "price": 11.76,
      "currency": "EUR",
      "available": false,
      "end": null,
@@ -9240,18 +9244,18 @@
    "id": "x-mtnu-a-history-of-violet-1",
    "source": "keyatlas",
    "url": "https://keyatlas.io/projects/mtnu-a-history-of-violets-a-history-of-violets-r2",
-   "title": "MTNU A History of Violets | GB starts January 2027",
+   "title": "MTNU A History of Violets | GB starts 8 Jan 2027",
    "name": "MTNU A History of Violets",
    "category": "keycaps",
    "profile": "MTNU",
    "layout": null,
    "kind": "GB",
    "status": "live",
-   "start": "2027-01-15",
-   "end": null,
+   "start": "2027-01-08",
+   "end": "2027-01-29",
    "kits": [],
    "vendors": [],
-   "eta": null,
+   "eta": "Q2 2027",
    "designer": "Piperaceae",
    "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/78382204-8d1a-41a3-7170-321bbf146100/public",
    "postedAt": "2026-04-23",
@@ -9264,10 +9268,22 @@
      "price": null,
      "currency": null,
      "source": "keyatlas"
+    },
+    {
+     "shop": "KBDfans",
+     "region": "CN",
+     "url": "https://kbdfans.com/products/gmk-mtnu-a-history-of-violets",
+     "price": null,
+     "currency": "USD",
+     "end": "2027-01-29",
+     "available": false,
+     "read": "feed",
+     "source": "shop:kbdfans"
     }
    ],
    "sources": [
-    "keyatlas"
+    "keyatlas",
+    "shop:kbdfans"
    ],
    "viewerSet": null,
    "ics": "calendar/x-mtnu-a-history-of-violet-1.ics"
@@ -9360,7 +9376,7 @@
    "profile": "GMK",
    "layout": null,
    "kind": "GB",
-   "status": "closed",
+   "status": "live",
    "start": "2026-12-29",
    "end": "2027-01-29",
    "kits": [],
@@ -9378,7 +9394,7 @@
      "price": 349,
      "currency": "USD",
      "end": "2027-01-29",
-     "available": false,
+     "available": true,
      "read": "feed",
      "source": "shop:kbdfans"
     }
@@ -9386,7 +9402,8 @@
    "sources": [
     "shop:kbdfans"
    ],
-   "viewerSet": null
+   "viewerSet": null,
+   "ics": "calendar/x-gmk-tofu-x-gurokawa-1.ics"
   },
   {
    "id": "x-gmk-gonzale-1",

@@ -20,7 +20,7 @@ export const stabs = [
     id: 'typeplus-yikb', name: 'Typeplus x YIKB screw-in', cur: 'AUD', shop: 'Keebz N Cables',
     set: { amt: 25, twoU: 4, label: 'set (4 × 2u, 6.25u and 7u wires)' },
     url: 'https://www.keebzncables.com/products/typeplus-x-yikb-screw-in-stabilisers',
-    stock: 'In stock at Keebz N Cables (Sydney); also in stock at Divinikey for A$29.',
+    stock: 'In stock at Keebz N Cables, an Australian shop; also in stock at Divinikey for A$29.',
   },
 ];
 

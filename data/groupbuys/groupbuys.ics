@@ -164,6 +164,24 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:x-gmk-tofu-x-gurokawa-1-opens@mkplanner
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Tofu TKL x GMK Gurokawa opens
+DESCRIPTION:Group buy 29 Dec 2026 to 29 Jan 2027\nWhere to buy: KBDfans (CN
+ )\nhttps://kbdfans.com/products/tofu-tkl-x-gmk-gurokawa\nOn the tracker: h
+ ttps://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=Tofu%20TKL
+ %20x%20GMK%20Gurokawa
+URL:https://kbdfans.com/products/tofu-tkl-x-gmk-gurokawa
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tofu TKL x GMK Gurokawa opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:x-gmk-materia-1-opens@mkplanner
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -220,6 +238,43 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Class60 V2 closes tomorrow
 TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-shellshocked-1-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:GMK CYL Shellshocked opens
+DESCRIPTION:Group buy 8 Jan 2027 to 29 Jan 2027\nWhere to buy: KBDfans (CN)
+ \nhttps://kbdfans.com/products/gmk-cyl-shellshocked\nOn the tracker: https
+ ://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL%20Sh
+ ellshocked
+URL:https://kbdfans.com/products/gmk-cyl-shellshocked
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK CYL Shellshocked opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-mtnu-a-history-of-violet-1-opens@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:MTNU A History of Violets opens
+DESCRIPTION:Group buy 8 Jan 2027 to 29 Jan 2027\nWhere to buy: GMK (DE)\, K
+ BDfans (CN)\nhttps://keyatlas.io/projects/mtnu-a-history-of-violets-a-hist
+ ory-of-violets-r2\nOn the tracker: https://jamesacocking-cyber.github.io/m
+ kplanner/groupbuys.html?q=MTNU%20A%20History%20of%20Violets
+URL:https://keyatlas.io/projects/mtnu-a-history-of-violets-a-history-of-vio
+ lets-r2
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:MTNU A History of Violets opens today
+TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -296,25 +351,6 @@ TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:x-mtnu-a-history-of-violet-1-opens@mkplanner
-DTSTAMP:20261219T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:MTNU A History of Violets opens
-DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: GMK (DE)\nhttps://ke
- yatlas.io/projects/mtnu-a-history-of-violets-a-history-of-violets-r2\nOn t
- he tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html
- ?q=MTNU%20A%20History%20of%20Violets
-URL:https://keyatlas.io/projects/mtnu-a-history-of-violets-a-history-of-vio
- lets-r2
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:MTNU A History of Violets opens today
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:x-kb-kbdfan-ko-onibi60-1-closes@mkplanner
 DTSTAMP:20261219T000000Z
 DTSTART:20270115T160000Z
@@ -372,6 +408,59 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Keybay W80 closes tomorrow\, about 4 pm
 TRIGGER:-PT31H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-shellshocked-1-closes@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART:20270129T160000Z
+SUMMARY:GMK CYL Shellshocked closes (est.)
+DESCRIPTION:Group buy 8 Jan 2027 to 29 Jan 2027\nEstimated closing times in
+  Sydney:\nKBDfans (CN): 3 am Sat 30 Jan\nhttps://kbdfans.com/products/gmk-
+ cyl-shellshocked\nOn the tracker: https://jamesacocking-cyber.github.io/mk
+ planner/groupbuys.html?q=GMK%20CYL%20Shellshocked
+URL:https://kbdfans.com/products/gmk-cyl-shellshocked
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK CYL Shellshocked closes tomorrow\, about 3 am
+TRIGGER:-PT18H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-tofu-x-gurokawa-1-closes@mkplanner
+DTSTAMP:20261224T000000Z
+DTSTART:20270129T160000Z
+SUMMARY:Tofu TKL x GMK Gurokawa closes (est.)
+DESCRIPTION:Group buy 29 Dec 2026 to 29 Jan 2027\nEstimated closing times i
+ n Sydney:\nKBDfans (CN): 3 am Sat 30 Jan\nhttps://kbdfans.com/products/tof
+ u-tkl-x-gmk-gurokawa\nOn the tracker: https://jamesacocking-cyber.github.i
+ o/mkplanner/groupbuys.html?q=Tofu%20TKL%20x%20GMK%20Gurokawa
+URL:https://kbdfans.com/products/tofu-tkl-x-gmk-gurokawa
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tofu TKL x GMK Gurokawa closes tomorrow\, about 3 am
+TRIGGER:-PT18H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-mtnu-a-history-of-violet-1-closes@mkplanner
+DTSTAMP:20261219T000000Z
+DTSTART:20270129T230000Z
+SUMMARY:MTNU A History of Violets closes (est.)
+DESCRIPTION:Group buy 8 Jan 2027 to 29 Jan 2027\nEstimated closing times in
+  Sydney:\nGMK (DE): 10 am Sat 30 Jan\nhttps://keyatlas.io/projects/mtnu-a-
+ history-of-violets-a-history-of-violets-r2\nOn the tracker: https://jamesa
+ cocking-cyber.github.io/mkplanner/groupbuys.html?q=MTNU%20A%20History%20of
+ %20Violets
+URL:https://keyatlas.io/projects/mtnu-a-history-of-violets-a-history-of-vio
+ lets-r2
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:MTNU A History of Violets closes tomorrow\, about 10 am
+TRIGGER:-PT25H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
