@@ -3,7 +3,7 @@
 // Builds are kept in localStorage.
 import { stabs, sizes, extraPresets } from '../data/planner/parts.js';
 import { TIERS, PREFERRED, forces, tiersFor } from './weights.js';
-import { DATA_URL, groupSwitches, toAud } from './switch-groups.js';
+import { DATA_URL, findGroup, groupSwitches, toAud } from './switch-groups.js';
 import { audText, closesOn, isOceania, onTracker, priceOf, statusNow, toAUD as gbToAud } from './groupbuys-lib.js';
 import { choice, copy, el, menu, panel, picture, redraw } from './page.js';
 
@@ -90,6 +90,8 @@ function migrate(b) {
   if (b?.v === 2) {
     // only the stabilisers in parts.js are offered: older builds' other or typed-in stabs fall back to the first
     if (!stabById[b.stab?.id]) b.stab = { id: stabs[0].id, amt: null, name: '' };
+    // a switch saved before the tracker matched names differently keeps its place
+    if (b.sw?.id && b.sw.id !== 'custom') b.sw.id = findGroup(switches, b.sw.id)?.id ?? b.sw.id;
     return b;
   }
   const n = newBuild();
