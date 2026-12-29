@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-29T19:10:09.603Z",
+ "checkedAt": "2026-12-29T21:54:21.573Z",
  "seededOn": "2026-12-16",
  "count": 213,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-29T19:10:09.603Z",
+   "checkedAt": "2026-12-29T21:54:21.573Z",
    "count": 41
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-29T19:10:09.603Z",
+   "checkedAt": "2026-12-29T21:54:21.573Z",
    "count": 12
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-29T19:10:09.603Z",
+   "checkedAt": "2026-12-29T21:54:21.573Z",
    "count": 3
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-29T19:10:09.603Z",
+   "checkedAt": "2026-12-29T21:54:21.573Z",
    "count": 8
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-29T19:10:09.603Z",
+   "checkedAt": "2026-12-29T21:54:21.573Z",
    "count": 49
   },
   "milktooth": {
@@ -907,7 +907,7 @@
    "vendor": "BSUN",
    "url": "https://unikeyboards.com/products/bsun-bunny-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/bsun-bunny-tactile-white-background.jpg?v=1797908777",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -5583,7 +5583,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-nezuko-light-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/wingtree-nezuko-light-tactile-single-switch.jpg?v=1796417149",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -5640,7 +5640,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-amiya-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/wingtree-amiya-light-background.jpg?v=1796245547",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -5811,7 +5811,7 @@
    "vendor": "BSUN",
    "url": "https://unikeyboards.com/products/bsun-hollow-tip-tactile-switch-factory-lubed-35pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/bsun-hollow-tip-single.jpg?v=1794856335",
-   "price": 29.03,
+   "price": 29.05,
    "currency": "AUD",
    "pack": 35,
    "available": false,
@@ -5904,7 +5904,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-white-meteor-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/hmx-white-meteor-dsc_1020.jpg?v=1794254959",
-   "price": 6.59,
+   "price": 6.6,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -6035,7 +6035,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-yowzers-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/wingtree-yowzers-tactile-switch-1.jpg?v=1793047246",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -6114,7 +6114,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-watermelon-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/wingtree-watermelon-tactile-switch-1.jpg?v=1793046462",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -6422,7 +6422,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-camellia-light-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/wingtree-camellia-light-tactile-switch-single.jpg?v=1789497493",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -6500,7 +6500,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-saru-v2-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC_0539.jpg?v=1789410976",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": false,
@@ -6622,7 +6622,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-puppy-tactile-switch-factory-lubed-edition-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/hmx-puppy-tactile-1.jpg?v=1786991918",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -6692,7 +6692,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-cream-tea-light-tactile-switch-factory-lubed-edition-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/hmx-cream-tea-light-tactile-1.jpg?v=1786991179",
-   "price": 6.59,
+   "price": 6.6,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -6733,7 +6733,7 @@
    "writeup": null,
    "stock": {
     "level": "low",
-    "qty": 15
+    "qty": 6
    },
    "stockLog": [
     {
@@ -6765,6 +6765,11 @@
      "at": "2026-12-28T07",
      "level": "low",
      "qty": 15
+    },
+    {
+     "at": "2026-12-29T21",
+     "level": "low",
+     "qty": 6
     }
    ],
    "firstSeen": "2026-12-16"
@@ -6777,7 +6782,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-k2-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/12563501187390-small_cfd8ea4b-c6de-46bb-adb9-5031e6f8ba51.jpg?v=1786395060",
-   "price": 3.92,
+   "price": 3.93,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -6845,7 +6850,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-matcha-cream-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/12563453477182-small_2c38604a-c6d6-457c-8f13-63d75c14c866.jpg?v=1786395065",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -6934,7 +6939,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-tt-red-s-light-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/12563403473214-small_853f30e4-0dbe-4e9d-9a02-b6a331e2e030.jpg?v=1786395062",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": false,
@@ -7226,7 +7231,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-x-lichicx-taro-silent-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/539-7.png?v=1783922600",
-   "price": 6.59,
+   "price": 6.6,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -7274,7 +7279,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-torrero-light-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/12515615605054-normalized_f26c2a85-4dc2-4706-a256-482339f935cd.jpg?v=1786394245",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -7401,7 +7406,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-yuying-v2-light-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/531_..png?v=1782151379",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -7536,7 +7541,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-reze-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/519_..png?v=1781115613",
-   "price": 6.59,
+   "price": 6.6,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -7596,7 +7601,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-moonlight-silent-tactile-switch-factory-lubed-35pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/515-516.png?v=1780860408",
-   "price": 6.59,
+   "price": 6.6,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -7644,7 +7649,7 @@
    "vendor": "Kailh",
    "url": "https://unikeyboards.com/products/kailh-xuan-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/511_1.png?v=1778521236",
-   "price": 7.06,
+   "price": 7.07,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -7787,7 +7792,7 @@
    "writeup": null,
    "stock": {
     "level": "low",
-    "qty": 40
+    "qty": 31
    },
    "stockLog": [
     {
@@ -7809,6 +7814,11 @@
      "at": "2026-12-27T15",
      "level": "low",
      "qty": 40
+    },
+    {
+     "at": "2026-12-29T21",
+     "level": "low",
+     "qty": 31
     }
    ],
    "firstSeen": "2026-12-16"
@@ -8216,7 +8226,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-black-cat-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt000_bf1d8649-e0f5-4483-bc56-17f5b34c8cae.jpg?v=1768161918",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -8301,7 +8311,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-puer-tea-light-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt000_6cc60709-02e9-44e9-b442-d49084a4ff5b.jpg?v=1768007141",
-   "price": 4.94,
+   "price": 4.95,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -8460,7 +8470,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-moksae-silent-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt00000_8d49019b-d7e6-44ab-b102-75558f945d6f.jpg?v=1765096366",
-   "price": 6.59,
+   "price": 6.6,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -8651,7 +8661,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-hydra-tactile-switch-factory-lubed-edition-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt000_cec0dc25-bebd-4011-a8ea-44dc68a20d02.jpg?v=1762581221",
-   "price": 6.59,
+   "price": 6.6,
    "currency": "AUD",
    "pack": 10,
    "available": false,
@@ -8935,7 +8945,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-volume-0-t-silent-tactile-switch-factory-lubed-35pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/1_6426a341-7172-479c-b079-18a62e5ce6c2.png?v=1757958308",
-   "price": 23.38,
+   "price": 23.4,
    "currency": "AUD",
    "pack": 35,
    "available": true,
@@ -8993,7 +9003,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-yuying-light-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt00379.jpg?v=1755844451",
-   "price": 5.49,
+   "price": 5.5,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -9062,7 +9072,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-retro-j-tactile-switch-factory-lubed-edition-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt00372.jpg?v=1755325137",
-   "price": 6.59,
+   "price": 6.6,
    "currency": "AUD",
    "pack": 10,
    "available": false,
@@ -9646,7 +9656,7 @@
    "vendor": "MMD",
    "url": "https://unikeyboards.com/products/mmd-princess-tactile-v3-switch-factory-lubed-edition-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC_2366.jpg?v=1724659775",
-   "price": 4.39,
+   "price": 4.4,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -9691,7 +9701,7 @@
    "vendor": "MMD",
    "url": "https://unikeyboards.com/products/mmd-princess-tactile-v4-switch-factory-lubed-edition-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/DSC_2340.jpg?v=1724658495",
-   "price": 4.39,
+   "price": 4.4,
    "currency": "AUD",
    "pack": 10,
    "available": false,
