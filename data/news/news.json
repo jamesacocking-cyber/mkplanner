@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T20:47:12.237Z",
+ "updatedAt": "2026-12-30T08:55:47.373Z",
  "sources": {
   "kbdnews": {
    "ok": false,
@@ -60,6 +60,66 @@
  },
  "items": [
   {
+   "added": "2026-12-30T08:55:47.349Z",
+   "url": "https://keebpedia.com/news/tex-ergo-split-trackpoint-prototype",
+   "title": "TEX shows its Ergo split keyboard with a right-hand TrackPoint",
+   "source": "keebpedia",
+   "at": "2026-12-30T01:40:36.000Z",
+   "summary": "TEX’s official prototype photos show a pointing stick by H, a lever for USB and three Bluetooth hosts, and tenting legs. Pricing and the release date are still open.",
+   "image": "https://keebpedia.com/news/tex-ergo-cover.webp",
+   "section": "Project updates"
+  },
+  {
+   "added": "2026-12-30T08:55:47.349Z",
+   "url": "https://keebpedia.com/news/aula-neos75-kickstarter-pledges-shipping",
+   "title": "AULA takes the aluminum-keycap NÉOS75 to Kickstarter",
+   "source": "keebpedia",
+   "at": "2026-12-29T23:07:36.000Z",
+   "summary": "Tokyo Game Show prototype photos show an earlier take on the controls. The Kickstarter version puts a 2.3-inch display at the right and starts at about US$249 before shipping.",
+   "image": "https://keebpedia.com/news/aula-neos75-cover.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2026-12-30T08:55:47.349Z",
+   "url": "https://keebpedia.com/news/gmk-cyl-orange-alert-divinikey-extras",
+   "title": "Divinikey announces extras for GMK CYL Orange Alert",
+   "source": "keebpedia",
+   "at": "2026-12-29T23:07:36.000Z",
+   "summary": "The U.S. retailer named five kits. The Base has the orange number row, while Alertless supplies a beige alternative and a full-size build needs the separate Numpad kit.",
+   "image": "https://keebpedia.com/news/gmk-orange-alert-cover.webp",
+   "section": "Project updates"
+  },
+  {
+   "added": "2026-12-30T08:55:47.349Z",
+   "url": "https://keebpedia.com/news/meletrix-zoom80-flux80-wooting-compatibility",
+   "title": "Meletrix’s Zoom80 fits Wooting 80HE PCBs and Wuque’s Flux80",
+   "source": "keebpedia",
+   "at": "2026-12-29T23:07:36.000Z",
+   "summary": "The case uses ball-catch latches and a gasket-mounted plate. The separate Flux80 module pairs magnetic switches with a rigid 2 mm aluminum-core PCB.",
+   "image": "https://keebpedia.com/news/zoom80-flux80-cover.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2026-12-30T08:55:47.349Z",
+   "url": "https://keebpedia.com/news/wooting-100he-two-he-successor",
+   "title": "Wooting announces the 100HE as its next full-size keyboard",
+   "source": "keebpedia",
+   "at": "2026-12-29T23:07:36.000Z",
+   "summary": "The Two HE successor is in design validation. Wooting plans 25 early-access testers and is targeting a Founders’ campaign and shipping in Q3 2027.",
+   "image": "https://keebpedia.com/news/wooting-100he-cover.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2026-12-30T08:55:47.349Z",
+   "url": "https://green-keys.info/en/keyreative-keyboard-manufacturing-integration/",
+   "title": "From Horizontal Division of Labor to Vertical Integration | Keyreative Expands from Keycap Manufacturing into Keyboard Production",
+   "source": "greenkeys",
+   "at": "2026-12-29T22:29:49.000Z",
+   "summary": "On December 24, 2026, Korean keyboard vendor Swagkeys published a factory tour video of Keyreative on its official YouTube channel. In the second half of the video, Keyreative representative Zhao…",
+   "image": "https://green-keys.info/wp-content/uploads/2026/12/keyreative-factory-cover.jpg",
+   "author": "河村 亮介"
+  },
+  {
    "added": "2026-12-29T08:57:03.790Z",
    "url": "https://keebpedia.com/news/akko-linx-68-codex-display-ces-2027",
    "title": "Akko’s Linx 68 teaser shows Codex usage on the keyboard itself",
@@ -68,6 +128,15 @@
    "summary": "Akko’s CES 2027 preview shows five-hour and weekly usage indicators. A separate China announcement describes an image API for custom widgets and leaves the Codex setup open.",
    "image": "https://keebpedia.com/news/akko-linx-68-cover.webp",
    "section": "Product announcements"
+  },
+  {
+   "added": "2026-12-30T08:55:47.349Z",
+   "url": "https://github.com/jjba23/anansi",
+   "title": "Anansi: Infinitely extensible web browser, keyboard+mouse-driven, hackable Lisp",
+   "source": "hackernews",
+   "at": "2026-12-28T23:45:55.000Z",
+   "summary": "50 points and 6 comments on Hacker News.",
+   "from": "github.com"
   },
   {
    "added": "2026-12-29T08:57:03.790Z",
