@@ -1,15 +1,15 @@
 {
- "checkedAt": "2026-12-30T13:12:21.799Z",
+ "checkedAt": "2026-12-30T16:00:18.954Z",
  "seededOn": "2026-12-16",
  "count": 213,
  "fx": {
-  "AUD": 1.5345,
+  "AUD": 1.5448,
   "rates": {
    "AUD": 1,
-   "USD": 1.5345,
-   "SGD": 1.1812
+   "USD": 1.5448,
+   "SGD": 1.1862
   },
-  "date": "2026-12-24",
+  "date": "2026-12-30",
   "source": "European Central Bank via frankfurter.dev"
  },
  "shops": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-30T13:12:21.799Z",
+   "checkedAt": "2026-12-30T16:00:18.954Z",
    "count": 41
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-30T13:12:21.799Z",
+   "checkedAt": "2026-12-30T16:00:18.954Z",
    "count": 12
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-30T13:12:21.799Z",
+   "checkedAt": "2026-12-30T16:00:18.954Z",
    "count": 3
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-30T13:12:21.799Z",
+   "checkedAt": "2026-12-30T16:00:18.954Z",
    "count": 8
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2026-12-30T13:12:21.799Z",
+   "checkedAt": "2026-12-30T16:00:18.954Z",
    "count": 49
   },
   "milktooth": {
@@ -5811,7 +5811,7 @@
    "vendor": "BSUN",
    "url": "https://unikeyboards.com/products/bsun-hollow-tip-tactile-switch-factory-lubed-35pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/bsun-hollow-tip-single.jpg?v=1794856335",
-   "price": 29.13,
+   "price": 29.12,
    "currency": "AUD",
    "pack": 35,
    "available": false,
@@ -6787,7 +6787,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-k2-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/12563501187390-small_cfd8ea4b-c6de-46bb-adb9-5031e6f8ba51.jpg?v=1786395060",
-   "price": 3.94,
+   "price": 3.93,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -7654,7 +7654,7 @@
    "vendor": "Kailh",
    "url": "https://unikeyboards.com/products/kailh-xuan-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/511_1.png?v=1778521236",
-   "price": 7.09,
+   "price": 7.08,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -8950,7 +8950,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-volume-0-t-silent-tactile-switch-factory-lubed-35pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/1_6426a341-7172-479c-b079-18a62e5ce6c2.png?v=1757958308",
-   "price": 23.47,
+   "price": 23.45,
    "currency": "AUD",
    "pack": 35,
    "available": true,
