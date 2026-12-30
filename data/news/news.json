@@ -1,16 +1,14 @@
 {
- "updatedAt": "2026-12-30T08:55:47.373Z",
+ "updatedAt": "2026-12-30T20:45:21.331Z",
  "sources": {
   "kbdnews": {
-   "ok": false,
-   "error": "HTTP 415"
+   "ok": true
   },
   "keebpedia": {
    "ok": true
   },
   "alexotos": {
-   "ok": false,
-   "error": "HTTP 202"
+   "ok": true
   },
   "theremingoat": {
    "ok": true
@@ -135,7 +133,7 @@
    "title": "Anansi: Infinitely extensible web browser, keyboard+mouse-driven, hackable Lisp",
    "source": "hackernews",
    "at": "2026-12-28T23:45:55.000Z",
-   "summary": "50 points and 6 comments on Hacker News.",
+   "summary": "80 points and 11 comments on Hacker News.",
    "from": "github.com"
   },
   {
