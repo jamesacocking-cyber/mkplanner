@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-dcs-battleship-1-opens@mkplanner
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:DCS Battleship opens
+DESCRIPTION:Group buy 28 Dec 2026 to 31 Jan 2027\nWhere to buy: Delta Key C
+ o (EU)\, Swagkeys (KR)\, Pantheon Keys (SG)\nhttps://deltakeyco.com/produc
+ ts/dcs-battleship-kit\nOn the tracker: https://jamesacocking-cyber.github.
+ io/mkplanner/groupbuys.html?q=DCS%20Battleship
+URL:https://deltakeyco.com/products/dcs-battleship-kit
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCS Battleship opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-dcs-battleship-1-closes@mkplanner
+DTSTAMP:20261230T000000Z
+DTSTART:20270131T230000Z
+SUMMARY:DCS Battleship closes (est.)
+DESCRIPTION:Group buy 28 Dec 2026 to 31 Jan 2027\nEstimated closing times i
+ n Sydney:\nSwagkeys (KR): 2 am Mon 1 Feb\nDelta Key Co (EU): 10 am Mon 1 F
+ eb\nPantheon Keys (SG): 3 am Tue 2 Feb\nhttps://deltakeyco.com/products/dc
+ s-battleship-kit\nOn the tracker: https://jamesacocking-cyber.github.io/mk
+ planner/groupbuys.html?q=DCS%20Battleship
+URL:https://deltakeyco.com/products/dcs-battleship-kit
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DCS Battleship closes tomorrow\, about 10 am
+TRIGGER:-PT25H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

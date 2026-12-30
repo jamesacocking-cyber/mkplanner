@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-29T21:18:42.599Z",
+ "checkedAt": "2026-12-30T21:17:42.540Z",
  "fx": {
   "perAUD": {
    "BRL": 3.6717,
@@ -83,6 +83,430 @@
  ],
  "items": [
   {
+   "id": "x-kb-tofu-x-gurokawa-1",
+   "source": "alexotos",
+   "url": "https://prototypist.net/products/tofu-tkl-x-gmk-gurokawa-keyboard-kit-group-buy",
+   "title": "Tofu TKL x GMK Gurokawa",
+   "name": "Tofu TKL x GMK Gurokawa",
+   "category": "keyboards",
+   "profile": null,
+   "layout": "TKL",
+   "kind": "GB",
+   "status": "live",
+   "start": "2026-12-29",
+   "end": "2027-01-29",
+   "kits": [
+    {
+     "name": "From",
+     "price": 275.83,
+     "currency": "GBP"
+    }
+   ],
+   "vendors": [],
+   "eta": "Q2–Q3 2027",
+   "designer": null,
+   "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/1_745bf651-2a7b-4788-abf9-ed0b1943a3da.jpg?v=1798541875&width=700",
+   "postedAt": "2026-12-30",
+   "firstSeen": "2026-12-30",
+   "sources": [
+    "alexotos"
+   ],
+   "listings": [
+    {
+     "shop": "Prototypist",
+     "region": "UK",
+     "url": "https://prototypist.net/products/tofu-tkl-x-gmk-gurokawa-keyboard-kit-group-buy",
+     "price": 275.83,
+     "currency": "GBP",
+     "end": "2027-01-29",
+     "source": "alexotos",
+     "read": "page"
+    },
+    {
+     "shop": "iLumKB",
+     "region": "SG",
+     "url": "https://ilumkb.com/products/group-buy-tofu-tkl-x-gmk-gurokawa",
+     "price": 495,
+     "currency": "SGD",
+     "end": "2027-01-29",
+     "source": "alexotos",
+     "read": "page"
+    },
+    {
+     "shop": "NovelKeys",
+     "region": "US",
+     "url": "https://novelkeys.com/products/tofu-tkl-x-gmk-gurokawa",
+     "price": 378,
+     "currency": "USD",
+     "end": "2027-01-29",
+     "source": "alexotos",
+     "read": "page"
+    }
+   ],
+   "parts": [
+    {
+     "type": "kit",
+     "name": "From",
+     "price": 275.83,
+     "currency": "GBP",
+     "source": "kits"
+    },
+    {
+     "type": "kit",
+     "name": "Tofu TKL x GMK Gurokawa",
+     "price": 495,
+     "available": true,
+     "shop": "iLumKB",
+     "region": "SG",
+     "url": "https://ilumkb.com/products/group-buy-tofu-tkl-x-gmk-gurokawa",
+     "currency": "SGD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
+     "name": "Tofu TKL x GMK Gurokawa",
+     "price": 378,
+     "available": true,
+     "shop": "NovelKeys",
+     "region": "US",
+     "url": "https://novelkeys.com/products/tofu-tkl-x-gmk-gurokawa",
+     "currency": "USD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
+     "name": "Tofu TKL x GMK Gurokawa Keyboard Kit",
+     "price": 275.83,
+     "available": true,
+     "shop": "Prototypist",
+     "region": "UK",
+     "url": "https://prototypist.net/products/tofu-tkl-x-gmk-gurokawa-keyboard-kit-group-buy",
+     "currency": "GBP",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "Wired Solder PCB",
+     "price": 0,
+     "inKit": true,
+     "shop": "NovelKeys",
+     "region": "US",
+     "url": "https://novelkeys.com/products/tofu-tkl-x-gmk-gurokawa",
+     "currency": "USD",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "Wired Hotswap ANSI PCB",
+     "price": 6,
+     "inKit": true,
+     "shop": "NovelKeys",
+     "region": "US",
+     "url": "https://novelkeys.com/products/tofu-tkl-x-gmk-gurokawa",
+     "currency": "USD",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "Wired Hotswap ISO PCB",
+     "price": 6,
+     "inKit": true,
+     "shop": "NovelKeys",
+     "region": "US",
+     "url": "https://novelkeys.com/products/tofu-tkl-x-gmk-gurokawa",
+     "currency": "USD",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "Dual-Mode Hotswap ANSI PCB",
+     "price": 14,
+     "inKit": true,
+     "shop": "NovelKeys",
+     "region": "US",
+     "url": "https://novelkeys.com/products/tofu-tkl-x-gmk-gurokawa",
+     "currency": "USD",
+     "source": "page"
+    },
+    {
+     "type": "pcb",
+     "name": "Dual-Mode Hotswap ISO PCB",
+     "price": 14,
+     "inKit": true,
+     "shop": "NovelKeys",
+     "region": "US",
+     "url": "https://novelkeys.com/products/tofu-tkl-x-gmk-gurokawa",
+     "currency": "USD",
+     "source": "page"
+    }
+   ],
+   "viewerSet": null,
+   "ics": "calendar/x-kb-tofu-x-gurokawa-1.ics"
+  },
+  {
+   "id": "x-dcs-battleship-1",
+   "source": "alexotos",
+   "url": "https://deltakeyco.com/products/dcs-battleship-kit",
+   "title": "DCS Battleship",
+   "name": "DCS Battleship",
+   "category": "keycaps",
+   "profile": "DCS",
+   "layout": null,
+   "kind": "GB",
+   "status": "live",
+   "start": "2026-12-28",
+   "end": "2027-01-31",
+   "kits": [],
+   "vendors": [],
+   "eta": "Q3–Q4 2027",
+   "designer": null,
+   "image": "https://cdn.shopify.com/s/files/1/0606/9233/2776/files/GrassValley_Battleship_d0fb2ed5-2988-4470-bd72-2711b681b9d3.jpg?v=1797670536&width=700",
+   "postedAt": "2026-12-30",
+   "firstSeen": "2026-12-30",
+   "sources": [
+    "alexotos"
+   ],
+   "listings": [
+    {
+     "shop": "Delta Key Co",
+     "region": "EU",
+     "url": "https://deltakeyco.com/products/dcs-battleship-kit",
+     "price": 59,
+     "currency": "AUD",
+     "end": null,
+     "source": "alexotos",
+     "read": "page"
+    },
+    {
+     "shop": "Swagkeys",
+     "region": "KR",
+     "url": "https://swagkeys.com/products/group-buy-dcs-battleship-addon",
+     "price": 35,
+     "currency": "USD",
+     "end": "2027-01-31",
+     "source": "alexotos",
+     "read": "page"
+    },
+    {
+     "shop": "Pantheon Keys",
+     "region": "SG",
+     "url": "https://pantheonkeys.com/products/gb-dcs-battleship-abs-keycap-kit",
+     "price": 48,
+     "currency": "SGD",
+     "end": "2027-02-01",
+     "source": "alexotos",
+     "read": "page"
+    }
+   ],
+   "viewerSet": null,
+   "ics": "calendar/x-dcs-battleship-1.ics"
+  },
+  {
+   "id": "x-mtnu-a-history-of-violet-1",
+   "source": "alexotos",
+   "url": "https://kbdfans.com/products/gmk-mtnu-a-history-of-violets",
+   "title": "GMK MTNU A History of Violets",
+   "name": "GMK MTNU A History of Violets",
+   "category": "keycaps",
+   "profile": "MTNU",
+   "layout": null,
+   "kind": "GB",
+   "status": "upcoming",
+   "start": "2027-01-08",
+   "end": "2027-01-29",
+   "kits": [],
+   "vendors": [],
+   "eta": "Q2 2027",
+   "designer": "Piperaceae",
+   "image": "https://cdn.shopify.com/s/files/1/1473/3902/files/GMK_MTNU_AHOV_GBase_square.webp?v=1798518991&width=700",
+   "postedAt": "2026-12-30",
+   "firstSeen": "2026-12-19",
+   "listings": [
+    {
+     "shop": "KBDfans",
+     "region": "CN",
+     "url": "https://kbdfans.com/products/gmk-mtnu-a-history-of-violets",
+     "price": null,
+     "currency": "USD",
+     "end": "2027-01-29",
+     "source": "alexotos",
+     "available": false,
+     "read": "feed"
+    },
+    {
+     "shop": "Prototypist",
+     "region": "UK",
+     "url": "https://prototypist.net/products/gmk-mtnu-a-history-of-violets-keycap-set-coming-soon",
+     "price": null,
+     "currency": null,
+     "end": null,
+     "source": "alexotos",
+     "read": "page"
+    },
+    {
+     "shop": "GMK",
+     "region": "DE",
+     "url": null,
+     "price": null,
+     "currency": null,
+     "source": "keyatlas"
+    }
+   ],
+   "sources": [
+    "alexotos",
+    "keyatlas",
+    "shop:kbdfans"
+   ],
+   "viewerSet": null,
+   "ics": "calendar/x-mtnu-a-history-of-violet-1.ics"
+  },
+  {
+   "id": "x-gmk-nusignal-1",
+   "source": "alexotos",
+   "url": "https://kbdfans.com/products/gmk-cyl-nusignal",
+   "title": "GMK CYL nuSignal",
+   "name": "GMK CYL nuSignal",
+   "category": "keycaps",
+   "profile": "GMK",
+   "layout": null,
+   "kind": "IC",
+   "status": "ic",
+   "start": "2027-01-15",
+   "end": null,
+   "kits": [],
+   "vendors": [],
+   "eta": null,
+   "designer": "baucts",
+   "image": "https://cdn.shopify.com/s/files/1/1473/3902/files/nusignalbasesquare.webp?v=1798448265&width=700",
+   "postedAt": "2026-12-30",
+   "firstSeen": "2026-12-19",
+   "listings": [
+    {
+     "shop": "KBDfans",
+     "region": "CN",
+     "url": "https://kbdfans.com/products/gmk-cyl-nusignal",
+     "price": null,
+     "currency": null,
+     "end": null,
+     "source": "alexotos",
+     "read": "page"
+    },
+    {
+     "shop": "Divinikey",
+     "region": "US",
+     "url": null,
+     "price": null,
+     "currency": null,
+     "source": "keyatlas"
+    }
+   ],
+   "sources": [
+    "alexotos",
+    "keyatlas"
+   ],
+   "viewerSet": null,
+   "ics": "calendar/x-gmk-nusignal-1.ics"
+  },
+  {
+   "id": "x-dcs-at-1",
+   "source": "alexotos",
+   "url": "https://deltakeyco.com/products/dcs-at",
+   "title": "DCS AT",
+   "name": "DCS AT",
+   "category": "keycaps",
+   "profile": "DCS",
+   "layout": null,
+   "kind": "GB",
+   "status": "upcoming",
+   "start": "2027-01-14",
+   "end": "2027-02-15",
+   "kits": [],
+   "vendors": [],
+   "eta": "ETA Q3 2027",
+   "designer": "Bowl + Brick + Manny + Egypt",
+   "image": "https://cdn.shopify.com/s/files/1/0606/9233/2776/files/Silver_Top_View_Bowlttleship_Render_MiKeyDigit.jpg?v=1798487166&width=700",
+   "postedAt": "2026-12-30",
+   "firstSeen": "2026-12-22",
+   "listings": [
+    {
+     "shop": "Delta Key Co",
+     "region": "EU",
+     "url": "https://deltakeyco.com/products/dcs-at",
+     "price": 204,
+     "currency": "AUD",
+     "end": "2027-02-15",
+     "source": "alexotos",
+     "base": true,
+     "read": "page"
+    },
+    {
+     "shop": "Bowl Keyboards",
+     "region": "US",
+     "url": null,
+     "price": null,
+     "currency": null,
+     "source": "keyatlas"
+    }
+   ],
+   "sources": [
+    "alexotos",
+    "keyatlas"
+   ],
+   "viewerSet": null,
+   "ics": "calendar/x-dcs-at-1.ics"
+  },
+  {
+   "id": "x-kb-matrix-lab-solo60-1",
+   "source": "alexotos",
+   "url": "https://torontokeyboardman.ca/products/matrix-lab-solo-60-keyboard-case-kit",
+   "title": "Matrix Lab SOLO60",
+   "name": "Matrix Lab SOLO60",
+   "category": "keyboards",
+   "profile": null,
+   "layout": "60%",
+   "kind": "Pre-order",
+   "status": "live",
+   "start": null,
+   "end": "2027-01-03",
+   "kits": [
+    {
+     "name": "From",
+     "price": 479,
+     "currency": "CAD"
+    }
+   ],
+   "vendors": [],
+   "eta": "Late January 2027",
+   "designer": null,
+   "image": "https://cdn.shopify.com/s/files/1/0633/6151/5715/files/2-_-LightBlue.webp?v=1798093518&width=700",
+   "postedAt": "2026-12-30",
+   "firstSeen": "2026-12-30",
+   "sources": [
+    "alexotos"
+   ],
+   "listings": [
+    {
+     "shop": "Toronto Keyboard Man",
+     "region": "CA",
+     "url": "https://torontokeyboardman.ca/products/matrix-lab-solo-60-keyboard-case-kit",
+     "price": null,
+     "currency": null,
+     "end": "2027-01-03",
+     "source": "alexotos"
+    }
+   ],
+   "viewerSet": null,
+   "parts": [
+    {
+     "type": "kit",
+     "name": "From",
+     "price": 479,
+     "currency": "CAD",
+     "source": "kits"
+    }
+   ]
+  },
+  {
    "id": "x-gmk-king-of-the-skie-1",
    "source": "alexotos",
    "url": "https://prototypist.net/products/gmk-cyl-king-of-the-skies-keycap-set-group-buy",
@@ -121,15 +545,61 @@
      "read": "page"
     },
     {
+     "shop": "KBDfans",
+     "region": "CN",
+     "url": "https://kbdfans.com/products/gmk-king-of-the-skies",
+     "price": 145,
+     "currency": "USD",
+     "end": "2027-02-02",
+     "source": "alexotos",
+     "base": true,
+     "available": true,
+     "read": "feed"
+    },
+    {
+     "shop": "Delta Key Co",
+     "region": "EU",
+     "url": "https://deltakeyco.com/products/gmk-cyl-king-of-the-skies",
+     "price": 215,
+     "currency": "AUD",
+     "end": null,
+     "source": "alexotos",
+     "base": true,
+     "read": "page"
+    },
+    {
      "shop": "Bowl Keyboards",
      "region": "US",
      "url": "https://bowlkeyboards.com/products/gb-gmk-king-of-the-skies",
      "price": 139,
      "currency": "USD",
-     "source": "keyatlas",
+     "end": null,
+     "source": "alexotos",
      "base": true,
      "available": true,
      "read": "feed"
+    },
+    {
+     "shop": "Unikeys",
+     "region": "CA",
+     "url": "https://unikeyboards.com/products/gmk-king-of-the-skies-keycap-set",
+     "price": 228.6,
+     "currency": "AUD",
+     "end": "2027-02-02",
+     "source": "alexotos",
+     "base": true,
+     "read": "page"
+    },
+    {
+     "shop": "Ktechs",
+     "region": "SG",
+     "url": "https://ktechs.store/products/gmk-cyl-king-of-the-skies",
+     "price": 180,
+     "currency": "SGD",
+     "end": null,
+     "source": "alexotos",
+     "base": true,
+     "read": "page"
     },
     {
      "shop": "Toro Studio",
@@ -142,18 +612,6 @@
      "available": true,
      "read": "feed",
      "source": "shop:toro"
-    },
-    {
-     "shop": "KBDfans",
-     "region": "CN",
-     "url": "https://kbdfans.com/products/gmk-king-of-the-skies",
-     "price": 145,
-     "currency": "USD",
-     "base": true,
-     "end": "2027-02-02",
-     "available": true,
-     "read": "feed",
-     "source": "shop:kbdfans"
     },
     {
      "shop": "GMK",
@@ -387,108 +845,6 @@
    ]
   },
   {
-   "id": "x-kb-qk60-he-60-hall-effect-gaming-fully-assembled-1",
-   "source": "shop:qwertyqop",
-   "url": "https://qwertyqop.com/products/qk60-he-hall-effect-gaming-keyboard-fully-assembled",
-   "title": "[Preorder] QK60 HE 60% Hall Effect Gaming Keyboard Fully Assembled",
-   "name": "QK60 HE 60% Hall Effect Gaming Keyboard Fully Assembled",
-   "category": "keyboards",
-   "profile": null,
-   "layout": "60%",
-   "kind": "Pre-order",
-   "status": "live",
-   "start": null,
-   "end": null,
-   "kits": [],
-   "vendors": [],
-   "eta": null,
-   "designer": null,
-   "image": "https://cdn.shopify.com/s/files/1/0557/7673/9497/files/1_5631526b-f019-429c-a2aa-6b92a6560780.jpg?v=1797969517",
-   "postedAt": "2026-12-24",
-   "firstSeen": "2026-12-24",
-   "listings": [
-    {
-     "shop": "qwertyqop",
-     "region": "SG",
-     "url": "https://qwertyqop.com/products/qk60-he-hall-effect-gaming-keyboard-fully-assembled",
-     "price": 210,
-     "currency": "SGD",
-     "end": null,
-     "available": true,
-     "read": "feed",
-     "source": "shop:qwertyqop"
-    }
-   ],
-   "parts": [
-    {
-     "type": "kit",
-     "name": "QK60 HE 60% Hall Effect Gaming Keyboard Fully Assembled",
-     "price": 210,
-     "available": true,
-     "shop": "qwertyqop",
-     "region": "SG",
-     "url": "https://qwertyqop.com/products/qk60-he-hall-effect-gaming-keyboard-fully-assembled",
-     "currency": "SGD",
-     "source": "shop:qwertyqop"
-    }
-   ],
-   "sources": [
-    "shop:qwertyqop"
-   ],
-   "viewerSet": null
-  },
-  {
-   "id": "x-kb-qk60-case-1",
-   "source": "shop:qwertyqop",
-   "url": "https://qwertyqop.com/products/qk60-he-case-kit",
-   "title": "[Preorder] QK60 Case Kit",
-   "name": "QK60 Case",
-   "category": "keyboards",
-   "profile": null,
-   "layout": "60%",
-   "kind": "Pre-order",
-   "status": "live",
-   "start": null,
-   "end": null,
-   "kits": [],
-   "vendors": [],
-   "eta": null,
-   "designer": null,
-   "image": "https://cdn.shopify.com/s/files/1/0557/7673/9497/files/Case_Kit_Meteorite_Grey.jpg?v=1797969832",
-   "postedAt": "2026-12-24",
-   "firstSeen": "2026-12-24",
-   "listings": [
-    {
-     "shop": "qwertyqop",
-     "region": "SG",
-     "url": "https://qwertyqop.com/products/qk60-he-case-kit",
-     "price": 115,
-     "currency": "SGD",
-     "end": null,
-     "available": true,
-     "read": "feed",
-     "source": "shop:qwertyqop"
-    }
-   ],
-   "parts": [
-    {
-     "type": "kit",
-     "name": "QK60 Case Kit",
-     "price": 115,
-     "available": true,
-     "shop": "qwertyqop",
-     "region": "SG",
-     "url": "https://qwertyqop.com/products/qk60-he-case-kit",
-     "currency": "SGD",
-     "source": "shop:qwertyqop"
-    }
-   ],
-   "sources": [
-    "shop:qwertyqop"
-   ],
-   "viewerSet": null
-  },
-  {
    "id": "gh-127331",
    "source": "geekhack",
    "url": "https://geekhack.org/index.php?topic=127331.0",
@@ -592,42 +948,6 @@
      "source": "alexotos"
     }
    ]
-  },
-  {
-   "id": "x-dcs-at-1",
-   "source": "keyatlas",
-   "url": "https://keyatlas.io/projects/dcs-at-14-jan-15-feb-2027",
-   "title": "DCS AT | 14 Jan - 15 Feb 2027 ",
-   "name": "DCS AT",
-   "category": "keycaps",
-   "profile": "DCS",
-   "layout": null,
-   "kind": "GB",
-   "status": "live",
-   "start": "2027-01-14",
-   "end": "2027-02-15",
-   "kits": [],
-   "vendors": [],
-   "eta": "ETA Q3 2027",
-   "designer": "Bowl + Brick + Manny + Egypt",
-   "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/d78819ab-9f53-4fe7-a842-e1f1906e9600/public",
-   "postedAt": "2026-12-22",
-   "firstSeen": "2026-12-22",
-   "listings": [
-    {
-     "shop": "Bowl Keyboards",
-     "region": "US",
-     "url": null,
-     "price": null,
-     "currency": null,
-     "source": "keyatlas"
-    }
-   ],
-   "sources": [
-    "keyatlas"
-   ],
-   "viewerSet": null,
-   "ics": "calendar/x-dcs-at-1.ics"
   },
   {
    "id": "x-gmk-materia-1",
@@ -812,6 +1132,17 @@
      "base": true,
      "available": true,
      "read": "feed"
+    },
+    {
+     "shop": "Cafege",
+     "region": "AU",
+     "url": "https://cafege.com.au/products/group-buy-gmk-rubrehose-r2",
+     "price": 275,
+     "currency": "AUD",
+     "end": "2027-01-18",
+     "source": "alexotos",
+     "base": true,
+     "read": "page"
     },
     {
      "shop": "KLC",
@@ -1347,18 +1678,30 @@
      "read": "page"
     },
     {
-     "shop": "Thocc Exchange",
-     "region": "UK",
-     "url": "https://thoccexchange.com/products/kbd-dealer-10465516978315",
-     "price": 431,
-     "currency": "AUD",
-     "source": "checked"
-    },
-    {
      "shop": "Divinikey",
      "region": "US",
      "url": "https://divinikey.com/products/ko-onibi",
      "price": 530,
+     "currency": "AUD",
+     "end": null,
+     "source": "alexotos",
+     "read": "page"
+    },
+    {
+     "shop": "MonacoKeys",
+     "region": "EU",
+     "url": "https://monacokeys.de/products/kbdfans-ko-onibi",
+     "price": null,
+     "currency": "EUR",
+     "end": null,
+     "source": "alexotos",
+     "read": "page"
+    },
+    {
+     "shop": "Thocc Exchange",
+     "region": "UK",
+     "url": "https://thoccexchange.com/products/kbd-dealer-10465516978315",
+     "price": 431,
      "currency": "AUD",
      "source": "checked"
     }
@@ -1377,6 +1720,17 @@
     },
     {
      "type": "kit",
+     "name": "KBDfans Ko-Onibi 60% Keyboard kit",
+     "price": 530,
+     "available": true,
+     "shop": "Divinikey",
+     "region": "US",
+     "url": "https://divinikey.com/products/ko-onibi",
+     "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
      "name": "KO Onibi 60%",
      "price": 325,
      "available": true,
@@ -1384,6 +1738,17 @@
      "region": "CA",
      "url": "https://keybay.tech/products/gb-ko-onibi-60",
      "currency": "AUD",
+     "source": "page"
+    },
+    {
+     "type": "kit",
+     "name": "KBDFans KO-Onibi – 60% Custom Tastatur-Kit",
+     "price": 15.13,
+     "available": true,
+     "shop": "MonacoKeys",
+     "region": "EU",
+     "url": "https://monacokeys.de/products/kbdfans-ko-onibi",
+     "currency": "EUR",
      "source": "page"
     },
     {
@@ -1495,7 +1860,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
-     "price": 416.11,
+     "price": 417.79,
      "currency": "AUD",
      "end": "2027-01-02",
      "source": "alexotos",
@@ -1537,7 +1902,7 @@
     {
      "type": "kit",
      "name": "Russ.Works Rin60 R2 Keyboard Kit – Group Buy",
-     "price": 416.11,
+     "price": 417.79,
      "available": true,
      "shop": "Unikeys",
      "region": "CA",
@@ -1625,6 +1990,15 @@
      "source": "alexotos",
      "available": true,
      "read": "feed"
+    },
+    {
+     "shop": "MonacoKeys",
+     "region": "EU",
+     "url": "https://monacokeys.de/products/neo80v2",
+     "price": null,
+     "currency": null,
+     "end": null,
+     "source": "alexotos"
     }
    ],
    "parts": [
@@ -1669,6 +2043,28 @@
      "source": "shop:switchkeys"
     },
     {
+     "type": "plate",
+     "name": "ALU Plate",
+     "price": 20,
+     "currency": "USD",
+     "shop": "Qwertykeys",
+     "region": "HK",
+     "url": "https://qwertykeys.com/products/neo80v2-plate",
+     "available": false,
+     "source": "shop:qwertykeys"
+    },
+    {
+     "type": "plate",
+     "name": "PP Plate",
+     "price": 20,
+     "currency": "USD",
+     "shop": "Qwertykeys",
+     "region": "HK",
+     "url": "https://qwertykeys.com/products/neo80v2-plate",
+     "available": false,
+     "source": "shop:qwertykeys"
+    },
+    {
      "type": "pcb",
      "name": "Wired hot-swap PCB",
      "price": 95,
@@ -1689,6 +2085,28 @@
      "url": "https://switchkeys.com.au/products/neo80v2-spare-parts-pre-order",
      "available": true,
      "source": "shop:switchkeys"
+    },
+    {
+     "type": "pcb",
+     "name": "1.6mm Wired Hot-swappable PCB",
+     "price": 55,
+     "currency": "USD",
+     "shop": "Qwertykeys",
+     "region": "HK",
+     "url": "https://qwertykeys.com/products/neo80v2-pcb",
+     "available": false,
+     "source": "shop:qwertykeys"
+    },
+    {
+     "type": "pcb",
+     "name": "1.6mm Tri-mode Hot-swappable PCB",
+     "price": 55,
+     "currency": "USD",
+     "shop": "Qwertykeys",
+     "region": "HK",
+     "url": "https://qwertykeys.com/products/neo80v2-pcb",
+     "available": false,
+     "source": "shop:qwertykeys"
     },
     {
      "type": "other",
@@ -1864,7 +2282,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "price": 665,
+     "price": 666,
      "currency": "AUD",
      "end": "2026-12-20",
      "source": "alexotos",
@@ -1892,7 +2310,7 @@
     {
      "type": "kit",
      "name": "BEACON 80% - WK F13 Mechanical Keyboard Kit Pre-Order",
-     "price": 665,
+     "price": 666,
      "available": true,
      "shop": "Thocc Exchange",
      "region": "UK",
@@ -2019,7 +2437,7 @@
      "shop": "Basekeys",
      "region": "JP",
      "url": "https://basekeys.jp/products/class60v2",
-     "price": 456,
+     "price": 459,
      "currency": "AUD",
      "end": null,
      "source": "alexotos",
@@ -2029,7 +2447,7 @@
      "shop": "Delta Key Co",
      "region": "EU",
      "url": "https://deltakeyco.com/products/class60-v2",
-     "price": 403,
+     "price": 401,
      "currency": "AUD",
      "end": "2027-01-08",
      "source": "alexotos",
@@ -2080,7 +2498,7 @@
     {
      "type": "kit",
      "name": "Class60 v2 Keyboard Kit",
-     "price": 456,
+     "price": 459,
      "available": true,
      "shop": "Basekeys",
      "region": "JP",
@@ -2091,7 +2509,7 @@
     {
      "type": "kit",
      "name": "Class60 V2 Barebone Kit",
-     "price": 403,
+     "price": 401,
      "available": true,
      "shop": "Delta Key Co",
      "region": "EU",
@@ -2999,7 +3417,7 @@
     }
    ],
    "vendors": [],
-   "eta": null,
+   "eta": "Q1 2027",
    "designer": null,
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/DCS_Mudbeam_Desk_910_Wide.png?v=1781605775&width=700",
    "postedAt": "2026-12-09",
@@ -3090,6 +3508,16 @@
      "source": "alexotos",
      "available": false,
      "read": "feed"
+    },
+    {
+     "shop": "Prototypist",
+     "region": "UK",
+     "url": "https://prototypist.net/products/gmk-cyl-shellshocked-keycap-set-coming-soon",
+     "price": null,
+     "currency": null,
+     "end": null,
+     "source": "alexotos",
+     "read": "page"
     }
    ],
    "sources": [
@@ -3809,19 +4237,16 @@
      "shop": "KeebzNCables",
      "region": "AU",
      "url": "https://www.keebzncables.com/products/gmk-cyl-salamander",
-     "price": 230,
-     "currency": "AUD",
+     "price": null,
+     "currency": null,
      "end": "2026-11-24",
-     "source": "alexotos",
-     "base": true,
-     "available": true,
-     "read": "feed"
+     "source": "alexotos"
     },
     {
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/gmk-cyl-salamander-group-buy",
-     "price": 205,
+     "price": 206,
      "currency": "AUD",
      "end": "2026-11-09",
      "source": "alexotos",
@@ -5091,7 +5516,7 @@
     }
    ],
    "vendors": [],
-   "eta": null,
+   "eta": "Q1 2027",
    "designer": null,
    "image": "https://deltakeyco.com/cdn/shop/files/frog-wide.webp?v=1788488048&width=700",
    "postedAt": "2026-12-04",
@@ -5263,7 +5688,7 @@
     }
    ],
    "vendors": [],
-   "eta": "ETA Q2 2027",
+   "eta": "Q2 2027",
    "designer": "Alexotos & Nephlock",
    "image": "https://cdn.shopify.com/s/files/1/3099/8088/files/05-gmk-beige-boogaloo-manta-gallery.jpg?v=1793918397&width=700",
    "postedAt": "2026-12-04",
@@ -6626,6 +7051,15 @@
      "base": true,
      "available": true,
      "read": "feed"
+    },
+    {
+     "shop": "KBDfans",
+     "region": "CN",
+     "url": "https://kbdfans.com/products/gmk-cyl-zombie",
+     "price": null,
+     "currency": null,
+     "end": null,
+     "source": "alexotos"
     }
    ]
   },
@@ -7413,42 +7847,6 @@
     "shop:klc"
    ],
    "viewerSet": null
-  },
-  {
-   "id": "x-gmk-nusignal-1",
-   "source": "keyatlas",
-   "url": "https://keyatlas.io/projects/gmk-cyl-nusignal",
-   "title": "GMK CYL nuSignal | GB starts January 2027",
-   "name": "GMK CYL nuSignal",
-   "category": "keycaps",
-   "profile": "GMK",
-   "layout": null,
-   "kind": "GB",
-   "status": "live",
-   "start": "2027-01-15",
-   "end": null,
-   "kits": [],
-   "vendors": [],
-   "eta": null,
-   "designer": "baucts",
-   "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/7212225b-e79a-450b-f842-3c122066ce00/public",
-   "postedAt": "2026-11-01",
-   "firstSeen": "2026-12-19",
-   "listings": [
-    {
-     "shop": "Divinikey",
-     "region": "US",
-     "url": null,
-     "price": null,
-     "currency": null,
-     "source": "keyatlas"
-    }
-   ],
-   "sources": [
-    "keyatlas"
-   ],
-   "viewerSet": null,
-   "ics": "calendar/x-gmk-nusignal-1.ics"
   },
   {
    "id": "gh-127042",
@@ -9124,45 +9522,6 @@
    "viewerSet": null
   },
   {
-   "id": "x-gmk-selene-novelty-kits-1",
-   "source": "shop:knc",
-   "url": "https://keebzncables.com/products/gmk-cyl-selene",
-   "title": "[Pre-order] GMK CYL Selene Novelty Kits",
-   "name": "GMK CYL Selene Novelty Kits",
-   "category": "keycaps",
-   "profile": "GMK",
-   "layout": null,
-   "kind": "Pre-order",
-   "status": "live",
-   "start": null,
-   "end": null,
-   "kits": [],
-   "vendors": [],
-   "eta": null,
-   "designer": null,
-   "image": "https://cdn.shopify.com/s/files/1/0602/3639/8777/files/Selene_Renders_Ecliptica.jpg?v=1778674438",
-   "postedAt": "2026-06-28",
-   "firstSeen": "2026-12-24",
-   "listings": [
-    {
-     "shop": "Keebz N Cables",
-     "region": "AU",
-     "url": "https://keebzncables.com/products/gmk-cyl-selene",
-     "price": 60,
-     "currency": "AUD",
-     "base": true,
-     "end": null,
-     "available": true,
-     "read": "feed",
-     "source": "shop:knc"
-    }
-   ],
-   "sources": [
-    "shop:knc"
-   ],
-   "viewerSet": null
-  },
-  {
    "id": "x-dcs-handarbeit-1",
    "source": "shop:oblotzky",
    "url": "https://oblotzky.industries/products/dcs-handarbeit",
@@ -9239,54 +9598,6 @@
     "shop:kbdfans"
    ],
    "viewerSet": null
-  },
-  {
-   "id": "x-mtnu-a-history-of-violet-1",
-   "source": "keyatlas",
-   "url": "https://keyatlas.io/projects/mtnu-a-history-of-violets-a-history-of-violets-r2",
-   "title": "MTNU A History of Violets | GB starts 8 Jan 2027",
-   "name": "MTNU A History of Violets",
-   "category": "keycaps",
-   "profile": "MTNU",
-   "layout": null,
-   "kind": "GB",
-   "status": "live",
-   "start": "2027-01-08",
-   "end": "2027-01-29",
-   "kits": [],
-   "vendors": [],
-   "eta": "Q2 2027",
-   "designer": "Piperaceae",
-   "image": "https://imagedelivery.net/m0p8rUUdkqTB71WSkwM2sg/78382204-8d1a-41a3-7170-321bbf146100/public",
-   "postedAt": "2026-04-23",
-   "firstSeen": "2026-12-19",
-   "listings": [
-    {
-     "shop": "GMK",
-     "region": "DE",
-     "url": null,
-     "price": null,
-     "currency": null,
-     "source": "keyatlas"
-    },
-    {
-     "shop": "KBDfans",
-     "region": "CN",
-     "url": "https://kbdfans.com/products/gmk-mtnu-a-history-of-violets",
-     "price": null,
-     "currency": "USD",
-     "end": "2027-01-29",
-     "available": false,
-     "read": "feed",
-     "source": "shop:kbdfans"
-    }
-   ],
-   "sources": [
-    "keyatlas",
-    "shop:kbdfans"
-   ],
-   "viewerSet": null,
-   "ics": "calendar/x-mtnu-a-history-of-violet-1.ics"
   },
   {
    "id": "x-gmk-zooted-2",
@@ -9397,10 +9708,22 @@
      "available": true,
      "read": "feed",
      "source": "shop:kbdfans"
+    },
+    {
+     "shop": "iLumkb",
+     "region": "SG",
+     "url": "https://ilumkb.com/products/group-buy-tofu-tkl-x-gmk-gurokawa",
+     "price": 495,
+     "currency": "SGD",
+     "end": null,
+     "available": true,
+     "read": "feed",
+     "source": "shop:ilumkb"
     }
    ],
    "sources": [
-    "shop:kbdfans"
+    "shop:kbdfans",
+    "shop:ilumkb"
    ],
    "viewerSet": null,
    "ics": "calendar/x-gmk-tofu-x-gurokawa-1.ics"

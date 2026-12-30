@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mkplanner//Group buy tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:x-kb-tofu-x-gurokawa-1-opens@mkplanner
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Tofu TKL x GMK Gurokawa opens
+DESCRIPTION:Group buy 29 Dec 2026 to 29 Jan 2027\nFrom A$542 at Prototypist
+ \, may leave out parts (£275.83)\nWhere to buy: Prototypist (UK)\, iLumKB
+  (SG)\, NovelKeys (US)\nhttps://prototypist.net/products/tofu-tkl-x-gmk-gu
+ rokawa-keyboard-kit-group-buy\nOn the tracker: https://jamesacocking-cyber
+ .github.io/mkplanner/groupbuys.html?q=Tofu%20TKL%20x%20GMK%20Gurokawa
+URL:https://prototypist.net/products/tofu-tkl-x-gmk-gurokawa-keyboard-kit-g
+ roup-buy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tofu TKL x GMK Gurokawa opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-kb-tofu-x-gurokawa-1-closes@mkplanner
+DTSTAMP:20261230T000000Z
+DTSTART:20270130T000000Z
+SUMMARY:Tofu TKL x GMK Gurokawa closes (est.)
+DESCRIPTION:Group buy 29 Dec 2026 to 29 Jan 2027\nFrom A$542 at Prototypist
+ \, may leave out parts (£275.83)\nEstimated closing times in Sydney:\niLu
+ mKB (SG): 3 am Sat 30 Jan\nPrototypist (UK): 11 am Sat 30 Jan\nNovelKeys (
+ US): 4 pm Sat 30 Jan\nhttps://prototypist.net/products/tofu-tkl-x-gmk-guro
+ kawa-keyboard-kit-group-buy\nOn the tracker: https://jamesacocking-cyber.g
+ ithub.io/mkplanner/groupbuys.html?q=Tofu%20TKL%20x%20GMK%20Gurokawa
+URL:https://prototypist.net/products/tofu-tkl-x-gmk-gurokawa-keyboard-kit-g
+ roup-buy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tofu TKL x GMK Gurokawa closes tomorrow\, about 11 am
+TRIGGER:-PT26H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

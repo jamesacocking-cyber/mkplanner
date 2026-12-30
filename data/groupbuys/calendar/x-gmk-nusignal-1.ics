@@ -9,10 +9,11 @@ DTSTAMP:20261219T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:GMK CYL nuSignal opens
-DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: Divinikey (US)\nhttp
- s://keyatlas.io/projects/gmk-cyl-nusignal\nOn the tracker: https://jamesac
- ocking-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL%20nuSignal
-URL:https://keyatlas.io/projects/gmk-cyl-nusignal
+DESCRIPTION:Group buy opens 15 Jan 2027\nWhere to buy: KBDfans (CN)\, Divin
+ ikey (US)\nhttps://kbdfans.com/products/gmk-cyl-nusignal\nOn the tracker: 
+ https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20CYL
+ %20nuSignal
+URL:https://kbdfans.com/products/gmk-cyl-nusignal
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
