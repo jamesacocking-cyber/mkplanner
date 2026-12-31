@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-31T07:24:18.690Z",
+ "checkedAt": "2026-12-31T21:14:19.743Z",
  "fx": {
   "perAUD": {
    "BRL": 3.6717,
@@ -146,39 +146,55 @@
   },
   {
    "id": "x-gmk-darkskel-1",
-   "source": "shop:geon",
-   "url": "https://geon.works/products/group-buy-gmk-cyl-darkskel",
-   "title": "[Group Buy] GMK CYL Darkskel",
+   "source": "alexotos",
+   "url": "https://ktechs.store/products/gmk-cyl-darkskel",
+   "title": "GMK CYL Darkskel",
    "name": "GMK CYL Darkskel",
    "category": "keycaps",
    "profile": "GMK",
    "layout": null,
-   "kind": "GB",
+   "kind": "Pre-order",
    "status": "live",
    "start": null,
-   "end": null,
-   "kits": [],
+   "end": "2027-01-17",
+   "kits": [
+    {
+     "name": "From",
+     "price": 129,
+     "currency": "SGD"
+    }
+   ],
    "vendors": [],
-   "eta": null,
+   "eta": "Q3 2027",
    "designer": null,
-   "image": "https://cdn.shopify.com/s/files/1/0477/8210/1155/files/Base_31bd402b-fc19-4dd5-927f-dae4ccc3d48b.png?v=1798693440",
+   "image": "https://cdn.shopify.com/s/files/1/0477/8210/1155/files/Base_31bd402b-fc19-4dd5-927f-dae4ccc3d48b.png?v=1798693440&width=700",
    "postedAt": "2026-12-31",
    "firstSeen": "2026-12-31",
    "listings": [
+    {
+     "shop": "Ktechs",
+     "region": "SG",
+     "url": "https://ktechs.store/products/gmk-cyl-darkskel",
+     "price": 129,
+     "currency": "SGD",
+     "end": "2027-01-17",
+     "source": "alexotos"
+    },
     {
      "shop": "Geon Works",
      "region": "KR",
      "url": "https://geon.works/products/group-buy-gmk-cyl-darkskel",
      "price": 99,
      "currency": "USD",
-     "base": true,
      "end": null,
+     "source": "alexotos",
+     "base": true,
      "available": true,
-     "read": "feed",
-     "source": "shop:geon"
+     "read": "feed"
     }
    ],
    "sources": [
+    "alexotos",
     "shop:geon"
    ],
    "viewerSet": null
@@ -707,7 +723,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/gmk-king-of-the-skies-keycap-set",
-     "price": 227.76,
+     "price": 228.41,
      "currency": "AUD",
      "end": "2027-02-02",
      "source": "alexotos",
@@ -1254,8 +1270,7 @@
      "end": null,
      "source": "alexotos",
      "base": true,
-     "available": true,
-     "read": "feed"
+     "read": "page"
     },
     {
      "shop": "Cafege",
@@ -1293,7 +1308,6 @@
    ],
    "sources": [
     "alexotos",
-    "shop:oblotzky",
     "shop:klc",
     "shop:gmk"
    ],
@@ -1984,7 +1998,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
-     "price": 416.25,
+     "price": 417.44,
      "currency": "AUD",
      "end": "2027-01-02",
      "source": "alexotos",
@@ -2026,7 +2040,7 @@
     {
      "type": "kit",
      "name": "Russ.Works Rin60 R2 Keyboard Kit – Group Buy",
-     "price": 416.25,
+     "price": 417.44,
      "available": true,
      "shop": "Unikeys",
      "region": "CA",
@@ -4370,13 +4384,10 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/gmk-cyl-salamander-group-buy",
-     "price": 205,
-     "currency": "AUD",
+     "price": null,
+     "currency": null,
      "end": "2026-11-09",
-     "source": "alexotos",
-     "base": true,
-     "available": true,
-     "read": "feed"
+     "source": "alexotos"
     }
    ]
   },
