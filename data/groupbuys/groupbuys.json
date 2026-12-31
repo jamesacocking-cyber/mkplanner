@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-31T06:39:14.014Z",
+ "checkedAt": "2026-12-31T07:24:18.690Z",
  "fx": {
   "perAUD": {
    "BRL": 3.6717,
@@ -164,9 +164,6 @@
    "image": "https://cdn.shopify.com/s/files/1/0477/8210/1155/files/Base_31bd402b-fc19-4dd5-927f-dae4ccc3d48b.png?v=1798693440",
    "postedAt": "2026-12-31",
    "firstSeen": "2026-12-31",
-   "sources": [
-    "shop:geon"
-   ],
    "listings": [
     {
      "shop": "Geon Works",
@@ -180,6 +177,9 @@
      "read": "feed",
      "source": "shop:geon"
     }
+   ],
+   "sources": [
+    "shop:geon"
    ],
    "viewerSet": null
   },
@@ -707,7 +707,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/gmk-king-of-the-skies-keycap-set",
-     "price": 227.7,
+     "price": 227.76,
      "currency": "AUD",
      "end": "2027-02-02",
      "source": "alexotos",
@@ -1984,7 +1984,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
-     "price": 416.13,
+     "price": 416.25,
      "currency": "AUD",
      "end": "2027-01-02",
      "source": "alexotos",
@@ -2026,7 +2026,7 @@
     {
      "type": "kit",
      "name": "Russ.Works Rin60 R2 Keyboard Kit – Group Buy",
-     "price": 416.13,
+     "price": 416.25,
      "available": true,
      "shop": "Unikeys",
      "region": "CA",
@@ -2406,7 +2406,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "price": 663,
+     "price": 664,
      "currency": "AUD",
      "end": "2026-12-20",
      "source": "alexotos",
@@ -2434,7 +2434,7 @@
     {
      "type": "kit",
      "name": "BEACON 80% - WK F13 Mechanical Keyboard Kit Pre-Order",
-     "price": 663,
+     "price": 664,
      "available": true,
      "shop": "Thocc Exchange",
      "region": "UK",
