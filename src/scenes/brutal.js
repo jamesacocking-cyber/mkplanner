@@ -239,8 +239,59 @@ const tape = {
   },
 };
 
+// 6. Centre court: a tennis court from above, a chunky scoreboard and a ball on its way.
+const court = {
+  name: 'Centre court', blurb: 'A flat tennis court from above with thick lines, a chunky scoreboard, a bouncing ball and a shouted call.',
+  defaults: { bg: '#8fe0c4', court: '#2f6bff', line: '#ffffff', ball: '#d9ff3f', colours: ['#ffde3b', '#ff7ab8', '#ff7a2f'], ink: '#111111', call: 'ACE!', headline: ['Game,', 'set,', 'thock.'], event: 'CENTRE COURT · DAY 1', players: [['THOCK', '6', '7', '40'], ['CLACK', '4', '6', '15']] },
+  frame(a) {
+    const { W, H, u } = a;
+    if (a.wide) { const c = { x: 90 * u, y: 70 * u, w: W - 180 * u, h: H - 140 * u }; return { c, board: { x: W * 0.27, y: H * 0.14, w: W * 0.46, h: H * 0.46 } }; }
+    const y = clockLine(a) + 20 * u, c = { x: 60 * u, y, w: W - 120 * u, h: H * 0.935 - y }; return { c, board: { x: W * 0.1, y: H * 0.46, w: W * 0.8, h: H * 0.19 } };
+  },
+  draw(a) {
+    const { ctx, W, H, u, v, kb, frame: { c } } = a, g = a.fonts.grotesk;
+    const [bg, ct, ln, ball, y0, pk, or] = a.cols([v.bg, v.court, v.line, v.ball, ...v.colours]), ink = rgb(v.ink), white = [255, 255, 255];
+    ctx.fillStyle = css(bg); ctx.fillRect(0, 0, W, H); dots(ctx, 0, 0, W, H, 36 * u, mix(bg, ink, 0.3), () => 0.13);
+    slab(ctx, c, ct, ink, u, { bw: 7, sh: 18 });
+    // the lines, outlined in ink
+    const L = [], lw = 10 * u, cx = c.x + c.w / 2, net = a.wide ? cx : kb.y + kb.h / 2;
+    if (a.wide) { const m = 46 * u, t = c.h * 0.135, sv = Math.min(c.w * 0.27, 620 * u); L.push([c.x + m, c.y + m, c.x + c.w - m, c.y + m], [c.x + m, c.y + c.h - m, c.x + c.w - m, c.y + c.h - m], [c.x + m, c.y + m, c.x + m, c.y + c.h - m], [c.x + c.w - m, c.y + m, c.x + c.w - m, c.y + c.h - m], [c.x + m, c.y + m + t, c.x + c.w - m, c.y + m + t], [c.x + m, c.y + c.h - m - t, c.x + c.w - m, c.y + c.h - m - t], [cx - sv, c.y + m + t, cx - sv, c.y + c.h - m - t], [cx + sv, c.y + m + t, cx + sv, c.y + c.h - m - t], [cx - sv, c.y + c.h / 2, cx + sv, c.y + c.h / 2]); }
+    else { const m = 40 * u, t = c.w * 0.12, sv = 330 * u; L.push([c.x + m, c.y + m, c.x + c.w - m, c.y + m], [c.x + m, c.y + c.h - m, c.x + c.w - m, c.y + c.h - m], [c.x + m, c.y + m, c.x + m, c.y + c.h - m], [c.x + c.w - m, c.y + m, c.x + c.w - m, c.y + c.h - m], [c.x + m + t, c.y + m, c.x + m + t, c.y + c.h - m], [c.x + c.w - m - t, c.y + m, c.x + c.w - m - t, c.y + c.h - m], [c.x + m + t, net - sv, c.x + c.w - m - t, net - sv], [c.x + m + t, net + sv, c.x + c.w - m - t, net + sv], [cx, net - sv, cx, net + sv]); }
+    ctx.lineCap = 'square'; for (const [w, col] of [[lw + 7 * u, ink], [lw, ln]]) { ctx.lineWidth = w; ctx.strokeStyle = css(col); L.forEach((q) => line(ctx, ...q)); }
+    // the net: a checked strip with posts
+    const nw = 54 * u, N = a.wide ? { x: net - nw / 2, y: c.y - 34 * u, w: nw, h: c.h + 68 * u } : { x: c.x - 30 * u, y: net - nw / 2, w: c.w + 60 * u, h: nw };
+    ctx.fillStyle = css(ink); ctx.fillRect(N.x + 14 * u, N.y + 14 * u, N.w, N.h); ctx.fillStyle = css(white); ctx.fillRect(N.x, N.y, N.w, N.h); checker(ctx, N.x, N.y, N.w, N.h, nw / 4, ink); ctx.lineWidth = 6 * u; ctx.strokeStyle = css(ink); ctx.strokeRect(N.x, N.y, N.w, N.h);
+    // the ball's path, dashed, then the ball
+    const hit = a.wide ? [c.x + c.w * 0.92, c.y + c.h * 0.32] : [c.x + c.w * 0.8, c.y + 300 * u], from = a.wide ? [c.x + c.w * 0.06, c.y + c.h * 0.3] : [c.x + c.w * 0.16, c.y + c.h * 0.6], R = 62 * u;
+    const mid = a.wide ? [cx, c.y - H * 0.24] : [c.x + c.w * 0.1, c.y + 120 * u];
+    ctx.setLineDash([26 * u, 20 * u]); ctx.lineCap = 'butt'; for (const [w, col] of [[15 * u, ink], [8 * u, ball]]) { ctx.lineWidth = w; ctx.strokeStyle = css(col); ctx.beginPath(); ctx.moveTo(...from); ctx.quadraticCurveTo(...mid, hit[0], hit[1]); ctx.stroke(); } ctx.setLineDash([]);
+    a.boards({ hard: { colour: ink, dx: 18 * u, dy: 18 * u }, outline: { colour: ink, width: 5 * u } });
+    ctx.fillStyle = css(ink); circle(ctx, hit[0] + 12 * u, hit[1] + 14 * u, R); ctx.fill(); ctx.fillStyle = css(ball); circle(ctx, ...hit, R); ctx.fill(); ctx.lineWidth = 6 * u; ctx.strokeStyle = css(ink); ctx.stroke();
+    ctx.save(); circle(ctx, ...hit, R - 3 * u); ctx.clip(); for (const [w, col] of [[14 * u, ink], [7 * u, white]]) { ctx.lineWidth = w; ctx.strokeStyle = css(col); for (const s of [-1, 1]) { circle(ctx, hit[0] + s * R * 1.25, hit[1] - s * R * 0.35, R * 0.95); ctx.stroke(); } } ctx.restore();
+    const call = a.t('Call', v.call); burst(ctx, a.wide ? hit[0] - 165 * u : hit[0] - 210 * u, a.wide ? hit[1] - 120 * u : hit[1] - 80 * u, 112 * u, y0, ink, u, call, g, -0.16);
+    // the scoreboard
+    const P = v.players, rh = 82 * u, sw = a.wide ? 660 * u : W - 200 * u, S = { x: a.wide ? 150 * u : 100 * u, y: a.wide ? H - 128 * u - 2 * rh - 56 * u : kb.y + kb.h + 80 * u, w: sw, h: 2 * rh + 56 * u };
+    slab(ctx, S, white, ink, u, { bw: 6, sh: 13 }); ctx.fillStyle = css(ink); ctx.fillRect(S.x, S.y, S.w, 56 * u);
+    text(ctx, upper(a.t('Event', a.sub || v.event)), S.x + 24 * u, S.y + 30 * u, { size: 24 * u, maxW: S.w - 48 * u, family: g, weight: 700, colour: y0, baseline: 'middle', spacing: 0.06 });
+    const cw = 100 * u;
+    P.forEach((row, i) => {
+      const y = S.y + 56 * u + i * rh, x1 = S.x + S.w; if (i) { ctx.fillStyle = css(ink); ctx.fillRect(S.x, y - 3 * u, S.w, 6 * u); }
+      ctx.fillStyle = css(i ? pk : y0); ctx.fillRect(x1 - cw, y + (i ? 3 * u : 0), cw - 3 * u, rh - 3 * u);
+      if (!i) { ctx.fillStyle = css(ball); circle(ctx, S.x + 36 * u, y + rh / 2, 13 * u); ctx.fill(); ctx.lineWidth = 4 * u; ctx.strokeStyle = css(ink); ctx.stroke(); }
+      text(ctx, upper(a.t(`Player ${i + 1}`, i === 0 && a.title ? a.title : row[0])), S.x + 66 * u, y + rh / 2 + 3 * u, { size: 46 * u, maxW: S.w - 3 * cw - 84 * u, family: g, weight: 700, colour: ink, baseline: 'middle' });
+      const lab = ['set 1', 'set 2', 'points']; row.slice(1, 4).forEach((n, k) => { const bx = x1 - (3 - k) * cw; ctx.fillStyle = css(ink); ctx.fillRect(bx - 3 * u, y, 6 * u, rh); text(ctx, a.t(`Player ${i + 1} ${lab[k]}`, n), bx + cw / 2, y + rh / 2 + 3 * u, { size: 50 * u, maxW: cw - 18 * u, family: g, weight: 700, colour: ink, align: 'center', baseline: 'middle' }); });
+    });
+    // the headline, each line on its own label
+    const words = a.list('Headline', v.headline).slice(0, 3), long = a.wide;
+    const hs = long ? 112 * u : 92 * u, full = words.join(' '), maxW = long ? Math.min(W - S.x - S.w - 250 * u, 900 * u) : W - 220 * u, size = Math.min(hs, fit(ctx, full, g, maxW, hs, 700, 'normal', -0.03)), fw = measure(ctx, full, size, g, 700, 'normal', -0.03);
+    const hb = { w: fw + 60 * u, h: size * 1.24 }; hb.x = long ? W - 150 * u - hb.w : (W - hb.w) / 2; hb.y = long ? H - 128 * u - hb.h : Math.min(S.y + S.h + 62 * u, c.y + c.h - hb.h - 50 * u);
+    if (!full.trim()) return;
+    slab(ctx, hb, or, ink, u, { bw: 6, sh: 13 }); text(ctx, full, hb.x + 30 * u, hb.y + hb.h / 2 + size * 0.04, { size, family: g, weight: 700, colour: ink, baseline: 'middle', spacing: -0.03 });
+  },
+};
+
 export default {
   id: 'brutal', name: 'Neo-brutalism',
   icon: '<rect width="64" height="30" fill="#fde047"/><rect x="16" y="7" width="32" height="16" fill="#111"/><rect x="13" y="4" width="32" height="16" fill="#60a5fa" stroke="#111" stroke-width="1.5"/><circle cx="53" cy="8" r="5" fill="#f472b6" stroke="#111" stroke-width="1.2"/>',
-  layouts: { product, hero, shapes, grid: gridPoster, tape },
+  layouts: { product, hero, shapes, grid: gridPoster, tape, court },
 };

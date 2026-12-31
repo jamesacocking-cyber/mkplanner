@@ -1,5 +1,5 @@
 // Neo noir micro industrial: dark, technical, cinematic; tiny type, labels, grids and hard light.
-import { TAU, css, rgb, mix, shade, pick, range, clamp, poly, rrect, linear, radial, glow, grain, noise, scanlines, vignette, text, fit, grid, hazard, barcode, line, circle, ids, upper, clockLine, wrap } from './kit.js';
+import { TAU, css, rgb, mix, shade, pick, range, clamp, poly, rrect, linear, radial, glow, grain, noise, scanlines, vignette, text, fit, grid, hazard, barcode, line, circle, ids, upper, clockLine, wrap, measure } from './kit.js';
 
 const month = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
 function brackets(ctx, b, L, col, width) {
@@ -335,8 +335,86 @@ const film = {
   },
 };
 
+// 6. Evidence: a case file shot with a hard flash, markers, scales, close-ups on red thread and a tag.
+function evidenceMarker(ctx, x, y, s, n, col, font) { // a folded number tent
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; poly(ctx, [[-s * 0.5, s * 0.42], [s * 0.5, s * 0.42], [s * 1.02, s * 0.62], [0, s * 0.7]]); ctx.fill();
+  ctx.fillStyle = css(shade(col, -0.45)); poly(ctx, [[s * 0.34, -s * 0.5], [s * 0.52, -s * 0.42], [s * 0.72, s * 0.34], [s * 0.5, s * 0.46]]); ctx.fill();
+  ctx.fillStyle = linear(ctx, 0, -s * 0.5, 0, s * 0.46, [shade(col, 0.12), shade(col, -0.12)]); poly(ctx, [[-s * 0.34, -s * 0.5], [s * 0.34, -s * 0.5], [s * 0.5, s * 0.46], [-s * 0.5, s * 0.46]]); ctx.fill();
+  text(ctx, n, 0, s * 0.04, { size: s * 0.72, maxW: s * 0.66, family: font, weight: 800, colour: [16, 16, 16], align: 'center', baseline: 'middle' }); ctx.restore();
+}
+const evidence = {
+  name: 'Case file', blurb: 'An evidence photo under a hard flash: numbered markers, scale rulers, close-ups on red thread and a case tag.',
+  defaults: { table: ['#2a2e33', '#08090b'], flash: '#e6eefb', marker: '#ffd21f', thread: '#d21f2f', tag: '#d9b27c', agency: 'DEPT. OF LOUD NOISES', caseNo: 'CASE 0127', fields: [['EXHIBIT', 'A'], ['ITEM', '1 KEYBOARD'], ['FOUND', 'DESK, 2:14 AM'], ['STATUS', 'STILL TYPING']], prints: ['fig. 1: worn keys', 'fig. 2: no dust'], stamp: 'UNSOLVED' },
+  frame(a) {
+    const { W, H, u } = a;
+    if (a.wide) {
+      const side = Math.min(W * 0.21, 470 * u), pw = side - 50 * u, ph = Math.min(pw * 0.86, H * 0.36);
+      return { pw, ph, prints: [[90 * u + pw / 2, H * 0.27], [150 * u + pw / 2, H * 0.72]], tag: { x: W - side - 40 * u, y: H * 0.3, w: side - 30 * u, h: H * 0.5 }, board: { x: side + 150 * u, y: H * 0.24, w: W - 2 * side - 280 * u, h: H * 0.48 } };
+    }
+    const pw = 390 * u, ph = 320 * u;
+    return { pw, ph, prints: [[265 * u, H * 0.71], [720 * u, H * 0.735]], tag: { x: 90 * u, y: H * 0.82, w: 820 * u, h: 250 * u }, board: { x: W * 0.12, y: H * 0.37, w: W * 0.78, h: H * 0.2 } };
+  },
+  draw(a) {
+    const { ctx, W, H, u, r, v, kb, frame: { pw, ph, prints, tag } } = a, mono = a.fonts.mono, sans = a.fonts.sans, R = Math.hypot(W, H);
+    const [t0, t1, flash, mk, thread, tagC] = a.cols([...v.table, v.flash, v.marker, v.thread, v.tag]), cx = kb.x + kb.w / 2, cy = kb.y + kb.h / 2;
+    ctx.fillStyle = css(t0); ctx.fillRect(0, 0, W, H);
+    ctx.lineCap = 'butt'; // brushed steel
+    for (let i = 0; i < 900; i++) { const y = r() * H, l = range(r, 0.08, 0.6) * W, x = range(r, -0.2, 1) * W; ctx.fillStyle = css(i % 2 ? [255, 255, 255] : [0, 0, 0], range(r, 0.01, 0.045)); ctx.fillRect(x, y, l, range(r, 0.8, 2.4) * u); }
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.translate(cx, cy); ctx.scale(1.35, 1); ctx.fillStyle = radial(ctx, 0, 0, 0, Math.max(kb.w * 0.62, H * 0.5), [[0, flash, 0.62], [0.4, flash, 0.3], [1, flash, 0]]); ctx.fillRect(-W, -H, 2 * W, 2 * H); ctx.restore();
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(1.5, 1); ctx.fillStyle = radial(ctx, 0, 0, Math.min(W, H) * 0.28, R * 0.52, [[0, t1, 0], [1, t1, 0.95]]); ctx.fillRect(-W, -H, 2 * W, 2 * H); ctx.restore();
+    // an L of photo scales: blocks of black and white
+    const bx = kb.x - 46 * u, by = kb.y + kb.h + 40 * u, sw = 34 * u, unit = 44 * u, nW = Math.floor((kb.w * 0.62) / unit), nH = Math.floor((kb.h + 40 * u) / unit);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 10 * u; ctx.shadowOffsetX = 5 * u; ctx.shadowOffsetY = 7 * u; ctx.fillStyle = '#efefea'; ctx.fillRect(bx - sw, by, sw + nW * unit + 14 * u, sw); ctx.fillRect(bx - sw, by - nH * unit - 14 * u, sw, nH * unit + 20 * u); ctx.restore();
+    ctx.fillStyle = '#131313';
+    for (let i = 0; i < nW; i++) { ctx.fillRect(bx + i * unit, by + (i % 2 ? sw * 0.36 : 0), unit, sw * 0.36); text(ctx, String(i + 1), bx + (i + 1) * unit - 4 * u, by + sw * 0.94, { size: 9 * u, family: mono, colour: [20, 20, 20], align: 'right' }); }
+    for (let i = 0; i < nH; i++) ctx.fillRect(bx - (i % 2 ? sw * 0.72 : sw * 0.36), by - (i + 1) * unit, sw * 0.36, unit);
+    // photo prints, close-ups filled in with the board
+    const spots = [[0.13, 0.42], [0.8, 0.5]], frameW = 16 * u;
+    prints.forEach(([x, y]) => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = 24 * u; ctx.shadowOffsetX = 8 * u; ctx.shadowOffsetY = 12 * u; ctx.fillStyle = '#eceae2'; ctx.fillRect(x - pw / 2, y - ph / 2, pw, ph); ctx.restore(); });
+    const cap = 48 * u, iw = pw - 2 * frameW, ih = ph - frameW - cap, zoom = clamp((iw / kb.w) * 3.4, 1.15, 2.6);
+    a.boards({ tint: { colour: flash, alpha: 0.35, blend: 'soft-light' }, shadow: { alpha: 0.78, blur: 9 * u, dx: 15 * u, dy: 21 * u },
+      detail: prints.map(([x, y], i) => ({ x, y: y - ph / 2 + frameW + ih / 2, w: iw, h: ih, zoom, fx: spots[i][0], fy: spots[i][1], bg: shade(t0, 0.12) })) });
+    const caps = a.list('Photo captions', v.prints);
+    prints.forEach(([x, y], i) => {
+      ctx.fillStyle = radial(ctx, x - iw * 0.2, y - ih * 0.3, 0, iw * 0.7, [[0, [255, 255, 255], 0.2], [1, [255, 255, 255], 0]]); ctx.fillRect(x - iw / 2, y - ph / 2 + frameW, iw, ih);
+      text(ctx, caps[i % caps.length], x, y + ph / 2 - 17 * u, { size: 23 * u, maxW: iw, family: a.fonts.serif, style: 'italic', weight: 500, colour: [32, 34, 40], align: 'center' });
+      const sx = kb.x + kb.w * spots[i][0], sy = kb.y + kb.h * spots[i][1], px = a.wide ? x + pw * 0.36 : x, py = y - ph / 2 + 10 * u; // red thread from the print to the spot it shows
+      ctx.strokeStyle = css(thread); ctx.lineWidth = 3.4 * u; ctx.lineCap = 'round'; ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 5 * u; ctx.shadowOffsetY = 8 * u; line(ctx, px, py, sx, sy); ctx.lineWidth = 4 * u; circle(ctx, sx, sy, 30 * u); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = css(shade(thread, -0.3)); circle(ctx, px + 2 * u, py + 3 * u, 12 * u); ctx.fill(); ctx.fillStyle = css(shade(thread, 0.1)); circle(ctx, px, py, 11 * u); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.6)'; circle(ctx, px - 3 * u, py - 4 * u, 3.5 * u); ctx.fill();
+    });
+    const marks = a.list('Markers', ['1', '2', '3']), ms = 92 * u, at = a.wide ? [[kb.x + kb.w * 0.27, kb.y - 58 * u], [kb.x + kb.w * 0.82, kb.y - 84 * u], [kb.x + kb.w * 0.9, kb.y + kb.h + 74 * u]] : [[kb.x + kb.w * 0.2, kb.y - 74 * u], [kb.x + kb.w * 0.84, kb.y - 92 * u], [kb.x + kb.w * 0.93, kb.y + kb.h + 62 * u]];
+    at.slice(0, Math.max(1, Math.min(3, Math.round(3 * a.dense)))).forEach(([x, y], i) => evidenceMarker(ctx, x, y, ms, marks[i % marks.length], mk, sans));
+    // the case tag, on a loop of string
+    const tg = tag, hole = a.wide ? [tg.x + tg.w / 2, tg.y + 40 * u] : [tg.x + 42 * u, tg.y + tg.h / 2], c = 34 * u;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 22 * u; ctx.shadowOffsetX = 9 * u; ctx.shadowOffsetY = 13 * u;
+    poly(ctx, a.wide ? [[tg.x + c * 1.6, tg.y], [tg.x + tg.w - c * 1.6, tg.y], [tg.x + tg.w, tg.y + c * 1.6], [tg.x + tg.w, tg.y + tg.h], [tg.x, tg.y + tg.h], [tg.x, tg.y + c * 1.6]] : [[tg.x, tg.y + c * 1.6], [tg.x + c * 1.6, tg.y], [tg.x + tg.w, tg.y], [tg.x + tg.w, tg.y + tg.h], [tg.x + c * 1.6, tg.y + tg.h], [tg.x, tg.y + tg.h - c * 1.6]]);
+    ctx.fillStyle = linear(ctx, tg.x, tg.y, tg.x + tg.w, tg.y + tg.h, [shade(tagC, 0.12), shade(tagC, -0.14)]); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = css([235, 228, 210], 0.85); ctx.lineWidth = 3 * u; ctx.beginPath(); ctx.moveTo(...hole);
+    if (a.wide) ctx.bezierCurveTo(hole[0] - 60 * u, hole[1] - 170 * u, hole[0] + 130 * u, hole[1] - 260 * u, hole[0] + 60 * u, -10 * u); else ctx.bezierCurveTo(hole[0] - 80 * u, hole[1] - 40 * u, hole[0] - 60 * u, hole[1] - 130 * u, -10 * u, hole[1] - 110 * u); ctx.stroke();
+    ctx.fillStyle = css(shade(tagC, -0.4)); circle(ctx, ...hole, 19 * u); ctx.fill(); ctx.fillStyle = css(t1); circle(ctx, ...hole, 10 * u); ctx.fill();
+    const ink = [30, 24, 18], ix = a.wide ? tg.x + 28 * u : tg.x + 96 * u, iwid = tg.x + tg.w - 28 * u - ix; let y = a.wide ? tg.y + 100 * u : tg.y + 46 * u;
+    text(ctx, upper(a.t('Agency', v.agency)), ix, y, { size: 17 * u, maxW: iwid, family: mono, weight: 700, colour: ink, spacing: 0.08 }); y += (a.wide ? 54 : 50) * u;
+    text(ctx, upper(a.t('Case number', a.title || v.caseNo)), ix, y, { size: 50 * u, maxW: iwid, family: sans, weight: 800, colour: ink, spacing: -0.01 });
+    const rows = v.fields, y1 = y + 18 * u, room = tg.y + tg.h - 20 * u - y1, cols = a.wide ? 1 : 2, rh = Math.min(66 * u, room / Math.ceil(rows.length / cols)), cw = iwid / cols;
+    rows.forEach(([k, val], i) => {
+      const x = ix + (i % cols) * cw, yy = y1 + Math.floor(i / cols) * rh, w = cw - (cols > 1 ? 18 * u : 0), base = yy + rh - 10 * u;
+      text(ctx, a.t(`Field ${i + 1}`, k), x, base, { size: 16 * u, maxW: w * 0.32, family: mono, colour: ink, alpha: 0.7, spacing: 0.06 });
+      text(ctx, a.t(`Field ${i + 1} value`, i === 1 && a.sub ? upper(a.sub) : val), x + w * 0.35, base, { size: 21 * u, maxW: w * 0.64, family: mono, weight: 700, colour: ink });
+      ctx.fillStyle = css(ink, 0.55); ctx.fillRect(x, base + 7 * u, w, 1.4 * u);
+    });
+    // a rubber stamp, half over the tag
+    const st = upper(a.t('Stamp', v.stamp)), sx = a.wide ? tg.x + tg.w * 0.42 : W * 0.72, sy = tg.y + tg.h + (a.wide ? 44 : 26) * u, ss = 52 * u, stw = Math.min(measure(ctx, st, ss, sans, 800, 'normal', 0.06), tg.w * 0.9, a.wide ? W : W * 0.5 - 44 * u);
+    if (st.trim()) { ctx.save(); ctx.translate(sx, sy); ctx.rotate(-0.12); ctx.globalAlpha = 0.92; ctx.strokeStyle = css(thread); ctx.lineWidth = 6 * u; rrect(ctx, -stw / 2 - 22 * u, -44 * u, stw + 44 * u, 88 * u, 8 * u); ctx.stroke();
+    text(ctx, st, 0, 3 * u, { size: ss, maxW: stw, family: sans, weight: 800, colour: thread, align: 'center', baseline: 'middle', spacing: 0.06 }); ctx.restore(); }
+    grain(ctx, W, H, 0.12, 'overlay', 13);
+    const o = { size: 17 * u, family: mono, colour: flash, alpha: 0.6, spacing: 0.12 };
+    text(ctx, a.t('Photo note', 'PHOTO 04 OF 11 · FLASH ON · DO NOT TOUCH'), a.phone ? W / 2 : cx, a.phone ? clockLine(a) + 30 * u : H - 46 * u, { ...o, maxW: a.phone ? W * 0.86 : kb.w, align: 'center' });
+  },
+};
+
 export default {
   id: 'noir', name: 'Neo noir micro industrial',
   icon: '<rect width="64" height="30" fill="#111419"/><path d="M0 22h64" stroke="#ff2a3d" stroke-width=".8"/><path d="M32 22L10 30M32 22l22 8M32 22v8" stroke="#ff2a3d" stroke-opacity=".4" stroke-width=".5"/><rect x="20" y="12" width="24" height="8" rx="1" fill="#555" stroke="#ff2a3d" stroke-width=".6"/><path d="M4 4h12M4 6h8" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/>',
-  layouts: { stage, blueprint, label, cctv, film },
+  layouts: { stage, blueprint, label, cctv, film, evidence },
 };

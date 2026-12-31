@@ -1,5 +1,5 @@
 // Digi-cute: kawaii, pastel, pixel and Y2K; cute UI, stickers and little friends.
-import { TAU, css, rgb, mix, shade, pick, range, clamp, shuffle, poly, rrect, star, sparkle, heart, blob, linear, radial, glow, text, fit, measure, freeSpot, scatterBoxes, overlaps, circle, sprite, PIX, clockLine, inkOn } from './kit.js';
+import { TAU, css, rgb, mix, shade, pick, range, clamp, shuffle, poly, rrect, star, sparkle, heart, blob, linear, radial, glow, text, fit, measure, freeSpot, scatterBoxes, overlaps, circle, sprite, PIX, clockLine, inkOn, line } from './kit.js';
 
 function cuteWindow(ctx, x, y, w, h, title, bar, u, pixel, ink) {
   ctx.save();
@@ -316,8 +316,87 @@ const crew = {
   },
 };
 
+// 6. Pocket pet: a jelly-plastic virtual pet toy, the board on its little screen.
+const PETS = {
+  happy: ['..#......#..', '.###....###.', '.##########.', '############', '##.##..##.##', '##.##..##.##', '############', '###.#..#.###', '####.##.####', '.##########.', '..##....##..'],
+  egg: ['...####...', '..######..', '.##.####.#', '##########', '####.#####', '#######.##', '##.#######', '.########.', '..######..'],
+  food: ['....##....', '...#..#...', '..######..', '.########.', '.########.', '..######..', '...####...'],
+  bed: ['#.........', '#..#######', '##########', '##########', '#........#'],
+  game: ['.########.', '##########', '#.#####..#', '...####.##', '#.#####..#', '##########', '.##....##.'],
+  bath: ['..#..#..#.', '...#..#...', '..........', '##########', '#.######.#', '.########.', '..######..'],
+};
+function jellyButton(ctx, x, y, R, col, ink, u) {
+  ctx.save(); ctx.shadowColor = css(shade(col, -0.7), 0.5); ctx.shadowBlur = 14 * u; ctx.shadowOffsetY = 8 * u; circle(ctx, x, y, R); ctx.fillStyle = css(shade(col, -0.2)); ctx.fill(); ctx.restore();
+  circle(ctx, x, y - R * 0.06, R * 0.92); ctx.fillStyle = radial(ctx, x, y, 0, R, [[0, shade(col, 0.5)], [0.6, col], [1, shade(col, -0.12)]], x - R * 0.2, y - R * 0.4); ctx.fill();
+  ctx.lineWidth = 4 * u; ctx.strokeStyle = css(ink); circle(ctx, x, y, R); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.beginPath(); ctx.ellipse(x - R * 0.28, y - R * 0.48, R * 0.3, R * 0.15, -0.5, 0, TAU); ctx.fill();
+}
+const pet = {
+  name: 'Pocket pet', blurb: 'A jelly-plastic virtual pet toy on a bead chain, with the board living on its little screen.',
+  defaults: { bg: ['#bfe3ff', '#ffd9ef'], check: '#ffffff', shell: '#ff8cc6', rim: '#fff0a8', lcd: ['#e6f2c4', '#c4dc9c'], pix: '#3d4f34', buttons: ['#ffe066', '#7fe3d0', '#a99bff'], ink: '#46284a', toy: 'KEEBOTCHI', says: 'feed me switches!', stats: ['HUNGRY', 'HAPPY'] },
+  frame(a) {
+    const { W, H, u } = a;
+    if (a.wide) {
+      const h = H * 0.88, w = Math.min(W * 0.9, h * 1.95), d = { x: (W - w) / 2, y: (H - h) / 2 + 8 * u, w, h }, s = { x: d.x + w * 0.165, y: d.y + h * 0.19, w: w * 0.63, h: h * 0.64 };
+      return { d, s, board: { x: s.x + s.w * 0.04, y: s.y + s.h * 0.2, w: s.w * 0.92, h: s.h * 0.52 } };
+    }
+    const y0 = clockLine(a) + 30 * u, d = { x: 45 * u, y: y0, w: W - 90 * u, h: H * 0.925 - y0 }, s = { x: d.x + d.w * 0.11, y: d.y + d.h * 0.2, w: d.w * 0.78, h: d.h * 0.48 };
+    return { d, s, board: { x: s.x + s.w * 0.03, y: s.y + s.h * 0.24, w: s.w * 0.94, h: s.h * 0.42 } };
+  },
+  draw(a) {
+    const { ctx, W, H, u, r, v, kb, frame: { d, s } } = a, pf = a.fonts.pixel;
+    const [b0, b1, ck, shell, rim, l0, l1] = a.cols([...v.bg, v.check, v.shell, v.rim, ...v.lcd]), pix = rgb(v.pix), btn = a.cols(v.buttons), ink = rgb(v.ink);
+    ctx.fillStyle = linear(ctx, 0, 0, W * 0.3, H, [b0, b1]); ctx.fillRect(0, 0, W, H);
+    const q = 125 * u; ctx.fillStyle = css(ck, 0.34); // gingham, with a heart in every other square
+    for (let y = 0; y < H; y += q * 2) ctx.fillRect(0, y, W, q); for (let x = 0; x < W; x += q * 2) ctx.fillRect(x, 0, q, H);
+    for (let y = 0, j = 0; y < H; y += q, j++) for (let x = 0, i = 0; x < W; x += q, i++) if (i % 2 && j % 2) { ctx.fillStyle = css(shell, 0.35); heart(ctx, x + q / 2, y + q * 0.55, q * 0.3); ctx.fill(); }
+    // the bead chain
+    const cx0 = d.x + d.w * (a.wide ? 0.1 : 0.5), cy0 = d.y + d.h * (a.wide ? 0.1 : 0);
+    const chain = a.wide ? Array.from({ length: 30 }, (_, i) => { const t = i / 29; return [cx0 - t * (cx0 + 40 * u) * 1.02, cy0 - Math.sin(t * Math.PI) * -70 * u - t * cy0 * 0.7]; }) : [];
+    const pal = [...btn, rim, shell]; const body = () => { ctx.beginPath(); for (let i = 0; i <= 160; i++) { const t = (i / 160) * TAU, n = a.wide ? 2.7 : 2.5, c = Math.cos(t), sn = Math.sin(t), kx = a.wide ? 1 : 1 + 0.05 * sn; ctx.lineTo(d.x + d.w / 2 + Math.sign(c) * Math.abs(c) ** (2 / n) * (d.w / 2) * kx, d.y + d.h / 2 + Math.sign(sn) * Math.abs(sn) ** (2 / n) * (d.h / 2)); } ctx.closePath(); };
+    chain.forEach(([x, y], i) => { const R = (i % 5 === 4 ? 25 : 17) * u; ctx.save(); ctx.shadowColor = css(ink, 0.3); ctx.shadowBlur = 8 * u; ctx.shadowOffsetY = 6 * u; circle(ctx, x, y, R); ctx.fillStyle = radial(ctx, x, y, 0, R, [[0, shade(pal[i % 5], 0.7)], [1, pal[i % 5]]], x - R * 0.3, y - R * 0.35); ctx.fill(); ctx.restore(); ctx.lineWidth = 3 * u; ctx.strokeStyle = css(ink); circle(ctx, x, y, R); ctx.stroke(); });
+    // see-through jelly shell, with glitter inside
+    ctx.save(); ctx.shadowColor = css(shade(shell, -0.6), 0.45); ctx.shadowBlur = 60 * u; ctx.shadowOffsetY = 34 * u; body(); ctx.fillStyle = css(shell); ctx.fill(); ctx.restore();
+    ctx.save(); body(); ctx.clip(); ctx.fillStyle = linear(ctx, d.x, d.y, d.x + d.w * 0.3, d.y + d.h, [shade(shell, 0.42), shell, shade(shell, -0.16)]); ctx.fillRect(d.x - 60 * u, d.y, d.w + 120 * u, d.h);
+    glow(ctx, d.x + d.w * 0.82, d.y + d.h * 0.95, d.w * 0.4, rim, 0.55); glow(ctx, d.x + d.w * 0.08, d.y + d.h * 0.8, d.w * 0.25, b0, 0.55);
+    for (let i = 0; i < 90 * a.dense; i++) { const x = d.x + r() * d.w, y = d.y + r() * d.h; ctx.fillStyle = css(pick(r, [[255, 255, 255], rim, btn[2]]), range(r, 0.5, 0.95)); if (i % 4) { circle(ctx, x, y, range(r, 2, 5) * u); ctx.fill(); } else { star(ctx, x, y, range(r, 8, 15) * u, 5 * u, 5, r() * TAU); ctx.fill(); } }
+    body(); ctx.lineWidth = 34 * u; ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.stroke(); ctx.restore();
+    ctx.lineWidth = 7 * u; ctx.strokeStyle = css(ink); body(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 17 * u; ctx.lineCap = 'round'; ctx.beginPath(); if (a.wide) { ctx.moveTo(d.x + d.w * 0.2, d.y + 38 * u); ctx.quadraticCurveTo(d.x + d.w * 0.09, d.y + 46 * u, d.x + d.w * 0.058, d.y + d.h * 0.2); } else { ctx.moveTo(d.x + d.w * 0.3, d.y + 40 * u); ctx.quadraticCurveTo(d.x + d.w * 0.11, d.y + 80 * u, d.x + d.w * 0.06, d.y + d.h * 0.24); } ctx.stroke();
+    // the name, puffy, on the shell
+    const name = a.t('Toy name', a.title || v.toy), ny = d.y + (s.y - d.y) * (a.wide ? 0.6 : 0.62), ns = fit(ctx, name, a.fonts.soft, d.w * (a.wide ? 0.42 : 0.62), (s.y - d.y) * (a.wide ? 0.5 : 0.4), 900, 'normal', 0.02);
+    text(ctx, name, d.x + d.w / 2, ny + ns * 0.3, { size: ns, family: a.fonts.soft, weight: 900, colour: rim, align: 'center', spacing: 0.02, stroke: ink, strokeWidth: 13 * u, strokeUnder: true });
+    // the screen
+    const bz = 26 * u; rrect(ctx, s.x - bz, s.y - bz, s.w + 2 * bz, s.h + 2 * bz, 58 * u); ctx.fillStyle = linear(ctx, 0, s.y - bz, 0, s.y + s.h + bz, [shade(rim, -0.1), shade(rim, 0.35)]); ctx.fill(); ctx.lineWidth = 6 * u; ctx.strokeStyle = css(ink); ctx.stroke();
+    ctx.save(); rrect(ctx, s.x, s.y, s.w, s.h, 34 * u); ctx.fillStyle = linear(ctx, 0, s.y, 0, s.y + s.h, [l0, l1]); ctx.fill(); ctx.clip();
+    const p = 7 * u; ctx.strokeStyle = css(pix, 0.07); ctx.lineWidth = 1.2 * u; for (let x = s.x; x < s.x + s.w; x += p) line(ctx, x, s.y, x, s.y + s.h); for (let y = s.y; y < s.y + s.h; y += p) line(ctx, s.x, y, s.x + s.w, y);
+    ctx.shadowColor = css(pix, 0.55); ctx.shadowBlur = 22 * u; ctx.shadowOffsetY = 10 * u; ctx.lineWidth = 8 * u; ctx.strokeStyle = css(pix, 0.5); rrect(ctx, s.x - 4 * u, s.y - 4 * u, s.w + 8 * u, s.h + 8 * u, 38 * u); ctx.stroke(); ctx.restore();
+    // icons along the top, one picked
+    const icons = ['food', 'bed', 'game', 'bath', 'egg'], ip = 5 * u, iy = s.y + 26 * u, step = s.w / icons.length;
+    icons.forEach((k, i) => sprite(ctx, PETS[k], s.x + step * (i + 0.5) - (PETS[k][0].length * ip) / 2, iy, ip, i === 2 ? pix : mix(pix, l0, 0.55)));
+    ctx.fillStyle = css(pix); ctx.fillRect(s.x + 22 * u, iy + 62 * u, s.w - 44 * u, p * 0.7);
+    a.boards({ outline: [{ colour: l0, width: 5 * u }, { colour: pix, width: 11 * u }], shadow: { colour: pix, alpha: 0.35, blur: 0, dx: 12 * u, dy: 16 * u } });
+    // the pet and its stats along the bottom
+    const by = s.y + s.h - 26 * u, pp = (a.wide ? 7.5 : 10) * u, stats = a.list('Stats', v.stats), hy = by - 62 * u;
+    sprite(ctx, PETS.happy, s.x + 30 * u, by - PETS.happy.length * pp, pp, pix);
+    const say = a.t('Pet says', a.sub || v.says), sx = s.x + 30 * u + 12 * pp + 26 * u, sw = a.wide ? s.w * 0.44 : s.w - (sx - s.x) - 30 * u;
+    const sz = Math.min(30 * u, fit(ctx, say, pf, sw - 40 * u, 30 * u)), bw = measure(ctx, say, sz, pf) + 40 * u;
+    if (say.trim()) { ctx.fillStyle = css(pix); ctx.fillRect(sx, hy, bw, 54 * u); ctx.fillRect(sx - p * 1.5, hy + 18 * u, p * 1.5, p * 1.5); text(ctx, say, sx + 20 * u, hy + 28 * u, { size: sz, family: pf, colour: l0, baseline: 'middle' }); }
+    stats.slice(0, 2).forEach((t, i) => { const yy = by - (a.wide ? 58 : 142) * u + i * 34 * u, x1 = s.x + s.w - 30 * u, full = 4 - i; text(ctx, t, x1 - 172 * u, yy + 12 * u, { size: 20 * u, maxW: s.w * (a.wide ? 0.16 : 0.3), family: pf, colour: pix, align: 'right', baseline: 'middle' }); for (let k = 0; k < 4; k++) sprite(ctx, PIX.heart, x1 - 160 * u + k * 42 * u, yy, 4 * u, k < full ? pix : mix(pix, l1, 0.72)); });
+    ctx.save(); rrect(ctx, s.x, s.y, s.w, s.h, 34 * u); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.13)'; poly(ctx, [[s.x + s.w * 0.62, s.y], [s.x + s.w * 0.8, s.y], [s.x + s.w * 0.62, s.y + s.h], [s.x + s.w * 0.44, s.y + s.h]]); ctx.fill(); ctx.restore();
+    // three jelly buttons
+    const lab = a.list('Button labels', ['A', 'B', 'C']);
+    const rad = a.wide ? Math.min(d.w * 0.044, d.h * 0.09) : 72 * u, places = a.wide ? [0.27, 0.5, 0.73].map((t) => [s.x + s.w + bz + (d.x + d.w - s.x - s.w - bz) * 0.47, d.y + d.h * t]) : [-1, 0, 1].map((k) => [d.x + d.w / 2 + k * 215 * u, s.y + s.h + bz + (d.y + d.h - s.y - s.h - bz) * (k ? 0.36 : 0.5)]);
+    places.forEach(([x, y], i) => { jellyButton(ctx, x, y, rad, btn[i % btn.length], ink, u); text(ctx, lab[i % lab.length], x, y + rad * 0.12, { size: rad * 0.8, maxW: rad * 1.4, family: pf, colour: ink, align: 'center', baseline: 'middle' }); });
+    if (a.wide) { // speaker holes and a heart on the left
+      const lx = d.x + (s.x - bz - d.x) * 0.53, ly = d.y + d.h * 0.5; ctx.fillStyle = css(ink); for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) if (Math.abs(i) + Math.abs(j) < 4) { circle(ctx, lx + i * 24 * u, ly + j * 24 * u, 6 * u); ctx.fill(); }
+      heart(ctx, lx, ly + 135 * u, 72 * u); ctx.fillStyle = css(btn[0]); ctx.fill(); ctx.lineWidth = 5 * u; ctx.strokeStyle = css(ink); ctx.stroke();
+    }
+    for (let i = 0; i < 8 * a.dense; i++) { const [x, y] = freeSpot(a, 24 * u, [d]); sprite(ctx, pick(r, [PIX.heart, PIX.star, PIX.spark]), x, y, range(r, 4, 8) * u, pick(r, [[255, 255, 255], shell, btn[2]])); }
+  },
+};
+
 export default {
   id: 'cute', name: 'Digi-cute',
   icon: '<rect width="64" height="30" fill="#ffd1e8"/><rect x="14" y="5" width="36" height="22" rx="3" fill="#fffafd" stroke="#3b2b36"/><rect x="14" y="5" width="36" height="5" fill="#cdb4ff" stroke="#3b2b36"/><rect x="20" y="15" width="24" height="8" rx="1.5" fill="#ccc" stroke="#fff" stroke-width="1.2"/><path d="M6 6l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#fff"/>',
-  layouts: { desktop, pixel, sheet, chrome, crew },
+  layouts: { desktop, pixel, sheet, chrome, crew, pet },
 };

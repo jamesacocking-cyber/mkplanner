@@ -586,8 +586,66 @@ const dash = {
   },
 };
 
+// 6. Home hub: a smart-home panel made only of circles and capsules, in earthy colours with one bright accent.
+const hub = {
+  name: 'Home hub', blurb: 'A smart-home panel of circles and capsules: a big temperature dial, light switches, tall sliders and the board in the widest capsule.',
+  defaults: { bg: '#d9cbb8', tile: '#f3ebdf', ink: '#2d2620', accent: '#ff5722', clay: '#b9714f', sage: '#8c9b7a', dark: '#38302a', board: '#c9b49a', room: 'The study', temp: '24°', tempLabel: 'Fan until 9 pm', time: '7:37', day: '', sliders: [['Lamp', '70%'], ['Fan', '45%'], ['Clack', '90%']], sun: '31°', sunLabel: 'Sunny' },
+  frame(a) {
+    const { W, H, u } = a, g = 26 * u;
+    if (a.wide) {
+      const M = 72 * u, I = Math.min(W - 2 * M, H * 2.75), x0 = (W - I) / 2, h1 = H * 0.52, h2 = H - 2 * M - g - h1, y2 = M + h1 + g, d = (h2 - g) / 2, sw = h2 * 0.4;
+      const cap = { x: x0, y: M, w: I - h1 - g, h: h1 }, dial = { x: x0 + I - h1, y: M, w: h1, h: h1 }; let x = x0 + I;
+      const sun = { x: (x -= h2), y: y2, w: h2, h: h2 }; x -= g; const sl = []; for (let i = 2; i >= 0; i--) { x -= sw; sl[i] = { x, y: y2, w: sw, h: h2 }; x -= g; }
+      const tg = [0, 1, 2, 3].map((i) => ({ x: x - 2 * d - g + (i % 2) * (d + g), y: y2 + Math.floor(i / 2) * (d + g), w: d, h: d })); x -= 2 * d + 2 * g;
+      return { t: { cap, dial, sun, sl, tg, clock: { x: x0, y: y2, w: x - x0, h: h2 } }, board: { x: cap.x + cap.w * 0.13, y: cap.y + cap.h * 0.21, w: cap.w * 0.74, h: cap.h * 0.66 } };
+    }
+    const M = 54 * u, y = clockLine(a) + 24 * u, w = W - 2 * M, half = (w - g) / 2, cap = { x: M, y, w, h: 410 * u }, y2 = y + cap.h + g, d = (half - g) / 2, y3 = y2 + half + g, sh = 96 * u;
+    return { t: { cap, dial: { x: M, y: y2, w: half, h: half }, tg: [0, 1, 2, 3].map((i) => ({ x: M + half + g + (i % 2) * (d + g), y: y2 + Math.floor(i / 2) * (d + g), w: d, h: d })), clock: { x: M, y: y3, w, h: 190 * u }, sl: [0, 1, 2].map((i) => ({ x: M, y: y3 + 190 * u + g + i * (sh + g * 0.7), w, h: sh })) }, board: { x: cap.x + cap.w * 0.08, y: cap.y + cap.h * 0.25, w: cap.w * 0.84, h: cap.h * 0.62 } };
+  },
+  draw(a) {
+    const { ctx, W, H, u, v, frame: { t } } = a, sans = a.fonts.sans;
+    const [bg, tl, ink, acc, clayC, sage, dark, bc] = a.cols([v.bg, v.tile, v.ink, v.accent, v.clay, v.sage, v.dark, v.board]);
+    ctx.fillStyle = linear(ctx, 0, 0, W, H, [shade(bg, 0.14), bg, shade(bg, -0.1)]); ctx.fillRect(0, 0, W, H); glow(ctx, W * 0.8, H * 0.1, Math.max(W, H) * 0.4, shade(acc, 0.55), 0.28);
+    const cap = (b, fill, o = {}) => tile(ctx, b, fill, u, { r: Math.min(b.w, b.h) / 2, shade: shade(ink, -0.4), shadowAlpha: 0.16, blur: 40, dy: 16, ...o }), mid = (b) => [b.x + b.w / 2, b.y + b.h / 2];
+    // the board's capsule
+    const c = t.cap, R = Math.min(c.w, c.h) / 2; cap(c, linear(ctx, c.x, c.y, c.x + c.w, c.y + c.h, [shade(bc, 0.3), bc]));
+    ctx.save(); rrect(ctx, c.x, c.y, c.w, c.h, R); ctx.clip(); glow(ctx, ...mid(c), c.w * 0.45, WHITE, 0.45); ctx.restore();
+    const py = c.y + (a.wide ? 34 : 30) * u, pcx = c.x + c.w / 2, room = a.t('Room', a.title || v.room); const rw = measure(ctx, room, 26 * u, sans, 600);
+    if (room.trim()) pill(ctx, pcx - (rw + 26 * 1.8 * u + 26 * 1.05 * u) / 2, py, room, 26 * u, sans, tl, ink, { dot: acc, alpha: 0.9 });
+    a.boards({ shadow: { colour: shade(bc, -0.7), alpha: 0.38, blur: 28 * u, dy: 22 * u }, contact: { alpha: 0.16, spread: 0.5, height: 0.08 } });
+    // the temperature dial: ticks and an arc that follow the number, 10° to 40°
+    const q = t.dial, [dx, dy] = mid(q), dr = q.w / 2; cap(q, dark); const temp = a.t('Temperature', v.temp), f = clamp(((parseFloat(temp) || 0) - 10) / 30, 0, 1), a0 = Math.PI * 0.75, sp = Math.PI * 1.5;
+    ctx.lineCap = 'round'; for (let i = 0; i <= 48; i++) { const s = i / 48, th = a0 + sp * s, on = s <= f; ctx.lineWidth = dr * 0.024; ctx.strokeStyle = on ? css(acc) : css(tl, 0.22); line(ctx, dx + Math.cos(th) * dr * 0.76, dy + Math.sin(th) * dr * 0.76, dx + Math.cos(th) * dr * 0.88, dy + Math.sin(th) * dr * 0.88); }
+    circle(ctx, dx, dy, dr * 0.64); ctx.fillStyle = linear(ctx, dx - dr * 0.5, dy - dr * 0.6, dx + dr * 0.4, dy + dr * 0.6, [shade(dark, 0.18), shade(dark, -0.12)]); ctx.fill();
+    { const th = a0 + sp * f; circle(ctx, dx + Math.cos(th) * dr * 0.53, dy + Math.sin(th) * dr * 0.53, dr * 0.045); ctx.fillStyle = css(acc); ctx.fill(); }
+    text(ctx, temp, dx + dr * 0.03, dy + dr * 0.12, { size: dr * 0.44, maxW: dr * 0.86, family: sans, weight: 600, colour: tl, align: 'center', spacing: -0.03 }); text(ctx, a.t('Temperature label', v.tempLabel), dx, dy + dr * 0.31, { size: dr * 0.092, maxW: dr * 0.84, family: sans, weight: 500, colour: tl, alpha: 0.7, align: 'center' });
+    // the clock
+    const k = t.clock, tall = k.h > k.w * 0.8, kp = tall ? k.w * 0.14 : k.h * 0.36; cap(k, tl); const kw = k.w - (k.w > k.h * 1.9 ? kp + k.h : 2 * kp);
+    if (k.w > k.h * 1.9) { // room for a clock face, its hands set to the time
+      const [hh, mm] = a.t('Time', v.time).split(/\D+/).map((n) => parseFloat(n) || 0), cr = k.h * 0.38, x = k.x + k.w - k.h / 2, y = k.y + k.h / 2; circle(ctx, x, y, cr); ctx.fillStyle = css(shade(bg, 0.12)); ctx.fill(); ctx.lineCap = 'round';
+      for (let i = 0; i < 12; i++) { const th = (i / 12) * TAU; ctx.lineWidth = 4 * u; ctx.strokeStyle = css(ink, i % 3 ? 0.25 : 0.7); line(ctx, x + Math.cos(th) * cr * 0.8, y + Math.sin(th) * cr * 0.8, x + Math.cos(th) * cr * 0.88, y + Math.sin(th) * cr * 0.88); }
+      for (const [f1, l, w, col] of [[((hh % 12) + mm / 60) / 12, 0.46, 11, ink], [mm / 60, 0.68, 7, acc]]) { const th = f1 * TAU - Math.PI / 2; ctx.lineWidth = w * u; ctx.strokeStyle = css(col); line(ctx, x, y, x + Math.cos(th) * cr * l, y + Math.sin(th) * cr * l); } circle(ctx, x, y, 9 * u); ctx.fillStyle = css(ink); ctx.fill();
+    }
+    text(ctx, a.t('Time', v.time), k.x + kp, k.y + k.h * 0.56, { size: k.h * 0.46, maxW: kw, family: sans, weight: 600, colour: ink, spacing: -0.04 }); text(ctx, a.t('Day', a.sub || v.day || new Date().toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '')), k.x + kp + 4 * u, k.y + k.h * 0.78, { size: Math.min(28 * u, k.h * 0.15), maxW: kw, family: sans, weight: 500, colour: ink, alpha: 0.65 });
+    // four round buttons, two of them on
+    ['bolt', 'music', 'drop', 'keyboard'].forEach((ic, i) => { const b = t.tg[i], on = i === 0 || i === 3; cap(b, i === 0 ? acc : i === 3 ? sage : tl); icon(ctx, ic, ...mid(b), b.w * 0.42, on ? WHITE : ink, b.w * 0.032); });
+    // sliders: capsules filled to their number
+    const fills = [acc, sage, clayC]; v.sliders.forEach(([n0, v0], i) => {
+      const b = t.sl[i], val = a.t(`Slider ${i + 1} value`, v0), pct = clamp((parseFloat(val) || 0) / 100, 0, 1), name = a.t(`Slider ${i + 1}`, n0), r0 = Math.min(b.w, b.h) / 2; cap(b, shade(bg, -0.14), { shadowAlpha: 0.08 });
+      ctx.save(); rrect(ctx, b.x, b.y, b.w, b.h, r0); ctx.clip(); ctx.fillStyle = css(fills[i % 3]);
+      if (a.wide) { const h = b.h * (0.2 + 0.8 * pct); ctx.fillRect(b.x, b.y + b.h - h, b.w, h); ctx.fillStyle = css(WHITE, 0.85); rrect(ctx, b.x + b.w * 0.36, b.y + b.h - h + 14 * u, b.w * 0.28, 7 * u, 4 * u); ctx.fill(); } else { const w = b.w * (0.12 + 0.88 * pct); ctx.fillRect(b.x, b.y, w, b.h); ctx.fillStyle = css(WHITE, 0.85); rrect(ctx, b.x + w - 22 * u, b.y + b.h * 0.34, 7 * u, b.h * 0.32, 4 * u); ctx.fill(); } ctx.restore();
+      if (a.wide) { const fg = WHITE; text(ctx, val, b.x + b.w / 2, b.y + b.h - b.w * 0.62, { size: 33 * u, maxW: b.w * 0.76, family: sans, weight: 700, colour: fg, align: 'center' }); text(ctx, name, b.x + b.w / 2, b.y + b.h - b.w * 0.36, { size: 21 * u, maxW: b.w * 0.64, family: sans, weight: 500, colour: fg, align: 'center' }); }
+      else { text(ctx, name, b.x + 44 * u, b.y + b.h / 2 + 2 * u, { size: 32 * u, maxW: b.w * 0.2, family: sans, weight: 600, colour: WHITE, baseline: 'middle' }); text(ctx, val, b.x + b.w * 0.36, b.y + b.h / 2 + 2 * u, { size: 32 * u, maxW: b.w * 0.2, family: sans, weight: 700, colour: WHITE, baseline: 'middle', align: 'right', alpha: 0.92 }); }
+    });
+    // the sun, low over a hill, in a circle
+    if (t.sun) { const b = t.sun, [x, y] = mid(b), sr = b.w / 2; cap(b, linear(ctx, 0, b.y, 0, b.y + b.h, [shade(acc, 0.62), shade(acc, 0.28)])); ctx.save(); circle(ctx, x, y, sr); ctx.clip(); ctx.fillStyle = css(acc); circle(ctx, x + sr * 0.3, y + sr * 0.12, sr * 0.36); ctx.fill(); ctx.fillStyle = css(clayC); circle(ctx, x - sr * 0.4, y + sr * 1.42, sr * 1.1); ctx.fill(); ctx.fillStyle = css(shade(clayC, -0.28)); circle(ctx, x + sr * 0.75, y + sr * 1.62, sr * 1.1); ctx.fill(); ctx.restore();
+      text(ctx, a.t('Outside', v.sun), x, y - sr * 0.4, { size: sr * 0.42, maxW: sr * 1.1, family: sans, weight: 600, colour: ink, align: 'center', spacing: -0.02 }); text(ctx, a.t('Weather', v.sunLabel), x, y + sr * 0.72, { size: sr * 0.15, maxW: sr * 1.1, family: sans, weight: 600, colour: WHITE, align: 'center' }); }
+    grain(ctx, W, H, 0.035, 'multiply', 7);
+  },
+};
+
 export default {
   id: 'bento', name: 'Rounded UI / bento',
   icon: '<rect width="64" height="30" fill="#ebeae5"/><rect x="3" y="3" width="34" height="16" rx="3" fill="#d9e4ef"/><rect x="39" y="3" width="22" height="8" rx="2.5" fill="#1d1d1f"/><rect x="39" y="13" width="10" height="6" rx="2" fill="#ff9f0a"/><rect x="51" y="13" width="10" height="6" rx="2" fill="#fff"/><rect x="3" y="21" width="16" height="6" rx="2" fill="#fff"/><rect x="21" y="21" width="16" height="6" rx="2" fill="#5e5ce6"/><rect x="39" y="21" width="22" height="6" rx="2" fill="#fff"/><rect x="9" y="8" width="22" height="7" rx="1.5" fill="#8a96a3"/>',
-  layouts: { light, glass, clay: clayToys, today, dash },
+  layouts: { light, glass, clay: clayToys, today, dash, hub },
 };

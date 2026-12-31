@@ -281,8 +281,111 @@ const neon = {
   },
 };
 
+// 6. Pool party: a swimming pool from above, the board on a lilo among floating flowers.
+function plumeria(ctx, x, y, R, tip, heart0, rot) { // five overlapping petals, each lit along one edge
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  for (let i = 0; i < 5; i++) {
+    ctx.save(); ctx.rotate((i / 5) * TAU);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(R * 0.62, -R * 0.2, R * 0.6, -R * 0.95, R * 0.06, -R); ctx.bezierCurveTo(-R * 0.34, -R * 0.9, -R * 0.3, -R * 0.3, 0, 0);
+    ctx.fillStyle = radial(ctx, 0, 0, 0, R, [[0, heart0], [0.28, mix(heart0, tip, 0.45)], [0.62, tip], [1, shade(tip, 0.12)]]);
+    ctx.shadowColor = css(shade(tip, -0.55), 0.35); ctx.shadowBlur = R * 0.09; ctx.shadowOffsetX = R * 0.02; ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = css(shade(tip, -0.22), 0.4); ctx.lineWidth = Math.max(1, R * 0.012); ctx.beginPath(); ctx.moveTo(R * 0.03, -R * 0.2); ctx.quadraticCurveTo(R * 0.2, -R * 0.55, R * 0.08, -R * 0.88); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function hibiscus(ctx, x, y, R, col, cen, rot) {
+  flower(ctx, x, y, R, 5, col, shade(col, -0.45), rot, cen, 'heart');
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot + 0.5); ctx.strokeStyle = css(shade(cen, 0.35)); ctx.lineWidth = R * 0.06; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(R * 0.1, -R * 0.3, R * 0.3, -R * 0.52); ctx.stroke(); ctx.fillStyle = css(cen);
+  for (let i = 0; i < 9; i++) { const t = 0.45 + i * 0.07; circle(ctx, R * (0.3 * t ** 1.4 + (i % 2 ? 0.055 : -0.055)), -R * 0.52 * t + (i % 2 ? 0.03 : -0.03) * R, R * 0.04); ctx.fill(); }
+  ctx.restore();
+}
+function frond(ctx, x, y, L, rot, col) { // a palm frond reaching out from x, y
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = css(col);
+  for (let i = 0; i < 26; i++) {
+    const t = i / 25, px = L * (0.12 + 0.86 * t), py = -Math.sin(t * 1.5) * L * 0.1, l = L * 0.42 * Math.sin(Math.PI * (0.14 + 0.8 * t)) ** 0.8;
+    for (const s of [-1, 1]) { ctx.save(); ctx.translate(px, py); ctx.rotate(s * (1.05 - t * 0.55)); ctx.beginPath(); ctx.moveTo(0, -L * 0.012); ctx.quadraticCurveTo(l * 0.5, -L * 0.03, l, 0); ctx.quadraticCurveTo(l * 0.5, L * 0.02, 0, L * 0.012); ctx.fill(); ctx.restore(); }
+  }
+  ctx.strokeStyle = css(shade(col, 0.25)); ctx.lineWidth = L * 0.014; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(L * 0.5, -L * 0.1, L * 0.98, -L * 0.1); ctx.stroke(); ctx.restore();
+}
+const pool = {
+  name: 'Pool party', blurb: 'A swimming pool from above: sun ripples on the water, the board on a lilo and tropical flowers floating by.',
+  defaults: { water: ['#0a93c4', '#22c3dc', '#8df1ea'], flowers: ['#ff2f7a', '#ffffff', '#ff7a3d', '#ffc6dc'], centre: '#ffc21f', lilo: ['#ff5f6d', '#fff4e6'], leaf: '#0f6b4c', count: 9, word: 'slow summer', text: '#ffffff', depth: '1.8 m' },
+  frame(a) {
+    const { W, H } = a;
+    return { board: a.wide ? { x: W * 0.24, y: H * 0.2, w: W * 0.52, h: H * 0.5 } : { x: W * 0.11, y: H * 0.42, w: W * 0.78, h: H * 0.24 } };
+  },
+  draw(a) {
+    const { ctx, W, H, u, r, v, kb } = a, m = Math.min(W, H);
+    const [w0, w1, w2] = a.cols(v.water), fls = a.cols(v.flowers), cen = a.cols([v.centre])[0], [l0, l1] = a.cols(v.lilo), leaf = a.cols([v.leaf])[0], ink = a.cols([v.text])[0];
+    ctx.fillStyle = linear(ctx, 0, 0, W * 0.5, H, [w1, w0]); ctx.fillRect(0, 0, W, H);
+    glow(ctx, W * 0.72, H * 0.2, Math.max(W, H) * 0.45, w2, 0.55);
+    // the tiled floor, bent by the water
+    const s = 74 * u, bend = (x, y) => [x + Math.sin(y / (70 * u) + x / (260 * u)) * 9 * u, y + Math.sin(x / (80 * u) + y / (300 * u)) * 9 * u];
+    ctx.strokeStyle = css(shade(w2, 0.4), 0.22); ctx.lineWidth = 2.5 * u;
+    const bent = (x0, y0, x1, y1) => { ctx.beginPath(); const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / (24 * u)); for (let k = 0; k <= n; k++) ctx.lineTo(...bend(x0 + ((x1 - x0) * k) / n, y0 + ((y1 - y0) * k) / n)); ctx.stroke(); };
+    for (let x = 0; x < W + s; x += s) bent(x, -s, x, H + s);
+    for (let y = 0; y < H + s; y += s) bent(-s, y, W + s, y);
+    // the shadow of the lilo and the flowers on the pool floor
+    const lilo = { x: kb.x - 70 * u, y: kb.y - 52 * u, w: kb.w + 140 * u, h: kb.h + 104 * u };
+    const words = a.phone ? { x: W * 0.05, y: H * 0.8, w: W * 0.9, h: H * 0.12 } : { x: 60 * u, y: H - 230 * u, w: Math.min(W * 0.44, 860 * u), h: 230 * u };
+    const spots = [], n = Math.round(v.count * (a.wide ? 1 : 0.8) * a.dense);
+    for (let i = 0; i < n; i++) {
+      let best = null, bd = -1; const R = m * range(r, 0.065, 0.125);
+      for (let t = 0; t < 24; t++) { // spread out, and off the lilo
+        const x = range(r, 0.02, 0.98) * W, y = range(r, a.phone ? 0.3 : 0.04, a.phone ? 0.86 : 0.96) * H;
+        const dx = Math.max(lilo.x - x, 0, x - lilo.x - lilo.w), dy = Math.max(lilo.y - y, 0, y - lilo.y - lilo.h), dl = Math.hypot(dx, dy) - R * 0.7;
+        const dt = Math.hypot(Math.max(words.x - x, 0, x - words.x - words.w), Math.max(words.y - y, 0, y - words.y - words.h)) - R;
+        const db = a.wide ? Math.hypot(Math.max(W - 330 * u - x, 0), Math.max(H - 130 * u - y, 0)) - R : dt; // clear of the depth mark
+        const d = Math.min(dl, dt, db, ...spots.map((q) => Math.hypot(q.x - x, q.y - y) - q.R - R));
+        if (d > bd) { bd = d; best = { x, y, R }; }
+      }
+      if (bd > 0) spots.push({ ...best, rot: r() * TAU, k: i });
+    }
+    a.blurLayer((c) => {
+      c.fillStyle = css(shade(w0, -0.6), 0.75); rrect(c, lilo.x + 46 * u, lilo.y + 66 * u, lilo.w, lilo.h, 60 * u); c.fill();
+      for (const q of spots) { circle(c, q.x + 26 * u, q.y + 38 * u, q.R * 0.86); c.fill(); }
+    }, 0.006, 0.6);
+    // sun ripples: a bright web left between rounded cells
+    const cell = 150 * u, nx = Math.ceil(W / cell) + 3, ny = Math.ceil(H / cell / 0.86) + 3;
+    [[1, 0.55, 0.0018], [1.7, 0.3, 0.004]].forEach(([k, alpha, blur]) => a.blurLayer((c) => {
+      c.fillStyle = css(shade(w2, 0.75)); c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000';
+      const cc = cell * k, P = Array.from({ length: ny }, (_, j) => Array.from({ length: nx }, (_, i) => [(i - 1 + (j % 2) * 0.5 + range(r, -0.3, 0.3)) * cc, (j - 1 + range(r, -0.3, 0.3)) * cc * 0.86]));
+      for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+        const q = [P[j][i], P[j][i + 1], P[j + 1][i + 1], P[j + 1][i]], mx = q.reduce((t, p) => t + p[0], 0) / 4, my = q.reduce((t, p) => t + p[1], 0) / 4;
+        const e = q.map(([x, y]) => [mx + (x - mx) * 0.93, my + (y - my) * 0.93]), mid = (p, o) => [(p[0] + o[0]) / 2, (p[1] + o[1]) / 2];
+        c.beginPath(); c.moveTo(...mid(e[3], e[0])); for (let t = 0; t < 4; t++) { const o = mid(e[t], e[(t + 1) % 4]); c.bezierCurveTo(...mid(mid(e[(t + 3) % 4], e[t]), e[t]).map((z, d) => z * 0.22 + e[t][d] * 0.78), ...mid(o, e[t]).map((z, d) => z * 0.22 + e[t][d] * 0.78), ...o); } c.closePath(); c.fill();
+      }
+    }, blur, alpha));
+    // the lilo: a pillow and long glossy air tubes
+    const tubes = Math.max(5, 2 * Math.round(lilo.h / (110 * u)) + 1), th = lilo.h / tubes;
+    ctx.save(); ctx.shadowColor = css(shade(w0, -0.6), 0.5); ctx.shadowBlur = 26 * u; ctx.shadowOffsetX = 10 * u; ctx.shadowOffsetY = 14 * u;
+    rrect(ctx, lilo.x, lilo.y, lilo.w, lilo.h, th * 0.6); ctx.fillStyle = css(l0); ctx.fill(); ctx.restore();
+    for (let i = 0; i < tubes; i++) {
+      const y = lilo.y + i * th, col = i % 2 ? l1 : l0;
+      rrect(ctx, lilo.x, y, lilo.w, th, th * 0.48); ctx.fillStyle = linear(ctx, 0, y, 0, y + th, [[0, shade(col, -0.1)], [0.28, shade(col, 0.35)], [0.55, col], [1, shade(col, -0.26)]]); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = th * 0.07; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(lilo.x + th * 0.5, y + th * 0.26); ctx.lineTo(lilo.x + th * 2.2, y + th * 0.26); ctx.stroke();
+    }
+    a.boards({ shadow: { colour: shade(l0, -0.7), alpha: 0.42, blur: 22 * u, dx: 8 * u, dy: 18 * u } });
+    for (const q of spots) { // each flower sits in its own ripple
+      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2.5 * u; circle(ctx, q.x, q.y, q.R * 1.18); ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,.16)'; circle(ctx, q.x, q.y, q.R * 1.42); ctx.stroke();
+      const col = fls[q.k % fls.length]; if (q.k % 2) plumeria(ctx, q.x, q.y, q.R, col, cen, q.rot); else hibiscus(ctx, q.x, q.y, q.R, col, cen, q.rot);
+    }
+    // painted on the edge of the pool
+    const word = a.t('Word', a.title || v.word), wx = a.phone ? W / 2 : 90 * u, wy = a.phone ? H * 0.88 : H - 102 * u, al = a.phone ? 'center' : 'left';
+    const L = a.wide ? 380 * u : 330 * u;
+    a.blurLayer((c) => { const fy = a.phone ? H * 0.27 : 0; frond(c, W + 50 * u, fy - 90 * u, L * 1.35, Math.PI * 0.86, shade(leaf, -0.2)); frond(c, W + 70 * u, fy + 60 * u, L * 1.15, Math.PI * 1.02, leaf); if (a.wide) { frond(c, -60 * u, -70 * u, L * 1.2, 0.42, leaf); frond(c, -70 * u, 40 * u, L * 0.95, 0.12, shade(leaf, -0.2)); } }, 0.0016, 0.96);
+    text(ctx, word, wx, wy, { size: 150 * u, maxW: W * (a.phone ? 0.86 : 0.42), family: a.fonts.serif, style: 'italic', weight: 500, colour: ink, align: al, shadow: { colour: shade(w0, -0.6), alpha: 0.45, blur: 24 * u, y: 6 * u } });
+    const s2 = a.t('Second line', a.sub || 'no lifeguard, no meetings');
+    text(ctx, s2, wx, wy + 62 * u, { size: 28 * u, maxW: W * (a.phone ? 0.86 : 0.42), family: a.fonts.sans, weight: 500, colour: ink, align: al, shadow: { colour: shade(w0, -0.6), alpha: 0.4, blur: 12 * u } });
+    if (a.wide) { text(ctx, a.t('Depth', v.depth), W - 80 * u, H - 58 * u, { size: 64 * u, maxW: W * 0.18, family: a.fonts.sans, weight: 700, colour: ink, align: 'right', alpha: 0.92 }); }
+    a.bloom(0.14);
+  },
+};
+
 export default {
   id: 'bloom', name: 'Hyper bloom',
   icon: '<rect width="64" height="30" fill="#ff2e88"/><g fill="#ffb31f"><circle cx="12" cy="10" r="7"/><circle cx="52" cy="22" r="9"/></g><circle cx="12" cy="10" r="2.5" fill="#fff1c2"/><circle cx="52" cy="22" r="3" fill="#fff1c2"/><rect x="20" y="11" width="24" height="9" rx="1.5" fill="#eee"/>',
-  layouts: { storm, macro, aura, field, neon },
+  layouts: { storm, macro, aura, field, neon, pool },
 };
