@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { palettes } from '../data/finishes/cerakote.js';
 import { flakeCoat } from './flake.js';
 import { chromaWeight } from './chromaWeight.js';
+import { realforceDesign } from './realforce.js';
 
 // How each board's case is built and finished.
 //
@@ -19,6 +20,7 @@ import { chromaWeight } from './chromaWeight.js';
 //   from the back and 10 mm from the sides) and four rubber feet.
 // Constellation: AEBoards' own CAD (render STEP files) converted to models/constellation.json.
 //   Semi-frosted polycarbonate case: the plate, brass weight and accents show through it.
+// Realforce R4 TKL: see realforce.js.
 //
 // Plates default to black anodised aluminium on every board.
 
@@ -439,6 +441,8 @@ export function caseDesign(board, finish = {}) {
           plate: finishMaterial(finish.plate ?? 'black', 0.45),
         },
       };
+    case 'realforce-r4-tkl':
+      return realforceDesign();
     default:
       throw new Error(`No case design for ${board.id}`);
   }

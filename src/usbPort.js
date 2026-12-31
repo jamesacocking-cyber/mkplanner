@@ -6,15 +6,17 @@ import { flakeUVs } from './flake.js';
 //
 // Deck frame (see case.js): the port faces the back, towards -z. The case's `usb` design gives
 //   fromBackMm  how far in from the case's back edge the slot is
+//   x           where it is along the back; in the middle without it
 //   y           the slot's height, from the plate's top face
 //   pocket      { widthMm, heightMm, radiusMm, material }: room for the plug's shell, centred on
-//               the slot. Without one the case's own model already has the opening.
+//               the slot, or its middle `upMm` above it. Without one the case's own model already
+//               has the opening.
 
 const SLOT = { w: 9.2, h: 3.6 };
 const SHELL = { w: 8.94, h: 3.2, wall: 0.25, depth: 6.8 }; // the socket's metal sleeve
 const GAP = 0.3; // between a plug's shell and the case
 
-const roundedRect = (w, h, r) => {
+export const roundedRect = (w, h, r) => {
   const [x, y] = [w / 2, h / 2];
   const s = new THREE.Shape();
   s.moveTo(x - r, -y);
@@ -134,6 +136,31 @@ function cutPocket(geometry, loop, floorZ) {
 }
 
 /**
+ * Cut a pocket into the parts of a case that are made of `material` (see cutPocket), and give it
+ * walls. `shape` is its outline, `at` where that shape's middle is on the case's back.
+ */
+export function cutCase(caseObj, material, shape, at, floorZ, wallMaterial) {
+  const loop = loopOf(shape).map((p) => new THREE.Vector2(p.x + at.x, p.y + at.y));
+  const meshes = [];
+  caseObj.traverse((o) => { if (o.isMesh && o.material === material && !o.position.lengthSq()) meshes.push(o); });
+  for (const m of meshes) {
+    const { rest, walls } = cutPocket(m.geometry, loop, floorZ);
+    if (!walls.attributes.position.count) continue;
+    m.geometry.dispose();
+    m.geometry = rest;
+    const w = new THREE.Mesh(wallMaterial.userData.flakes ? flakeUVs(walls) : walls, wallMaterial);
+    w.receiveShadow = true;
+    caseObj.add(w);
+  }
+}
+/** Little of the room's light reaches into a pocket, which the live view doesn't know */
+export function shadedPocket(material) {
+  const shaded = material.clone();
+  shaded.color.multiplyScalar(0.6);
+  return shaded;
+}
+
+/**
  * Add the port to a case. Returns an empty object standing where a plug's shell comes to rest,
  * its z axis along the cable, away from the keyboard.
  * @param caseObj the case, in the deck frame
@@ -143,11 +170,11 @@ function cutPocket(geometry, loop, floorZ) {
 export function addUsbPort(caseObj, spec, backZ, materials) {
   const group = new THREE.Group();
   group.name = 'usb-port';
-  group.position.set(0, spec.y, backZ + spec.fromBackMm);
+  group.position.set(spec.x ?? 0, spec.y, backZ + spec.fromBackMm);
   group.rotation.y = Math.PI; // from here on z runs out of the case
-  const add = (geometry, material, z = 0) => {
+  const add = (geometry, material, z = 0, y = 0) => {
     const m = new THREE.Mesh(geometry, material);
-    m.position.z = z;
+    m.position.set(0, y, z);
     m.receiveShadow = true;
     group.add(m);
     return m;
@@ -156,25 +183,14 @@ export function addUsbPort(caseObj, spec, backZ, materials) {
   const { pocket } = spec;
   if (pocket) {
     const material = materials[pocket.material];
-    const finish = (g) => (material.userData.flakes ? flakeUVs(g) : g);
+    const shaded = shadedPocket(material);
     const shape = roundedRect(pocket.widthMm, pocket.heightMm, pocket.radiusMm);
-    const loop = loopOf(shape).map((p) => new THREE.Vector2(p.x, p.y + spec.y));
-    // little of the room's light reaches into the pocket, which the live view doesn't know
-    const shaded = material.clone();
-    shaded.color.multiplyScalar(0.6);
-    const meshes = [];
-    caseObj.traverse((o) => { if (o.isMesh && o.material === material && !o.position.lengthSq()) meshes.push(o); });
-    for (const m of meshes) {
-      const { rest, walls } = cutPocket(m.geometry, loop, group.position.z);
-      if (!walls.attributes.position.count) continue;
-      m.geometry.dispose();
-      m.geometry = rest;
-      const w = new THREE.Mesh(finish(walls), shaded);
-      w.receiveShadow = true;
-      caseObj.add(w);
-    }
-    shape.holes.push(new THREE.Path(loopOf(roundedRect(SLOT.w, SLOT.h, SLOT.h / 2 - 0.01)).reverse()));
-    add(finish(new THREE.ShapeGeometry(shape, 8)), shaded);
+    const up = pocket.upMm ?? 0;
+    cutCase(caseObj, material, shape, { x: group.position.x, y: spec.y + up }, group.position.z, shaded);
+    const slot = loopOf(roundedRect(SLOT.w, SLOT.h, SLOT.h / 2 - 0.01)).map((p) => p.setY(p.y - up));
+    shape.holes.push(new THREE.Path(slot.reverse()));
+    const floor = new THREE.ShapeGeometry(shape, 8);
+    add(material.userData.flakes ? flakeUVs(floor) : floor, shaded, 0, up);
   }
 
   // The socket: a steel sleeve with a black tongue in it

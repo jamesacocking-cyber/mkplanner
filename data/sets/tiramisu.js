@@ -4,7 +4,7 @@
 // published code and are estimated from the official kit renders, brightened by as much as the
 // renders darken that cream. Kitting from the same renders. The novelties are the viewer's own
 // drawings of the kit's subjects (src/legendArt.js), not the designer's artwork.
-import { iconPrint } from './words.js';
+import { iconPrint, LIGHT_KEYS } from './words.js';
 
 export const COLOURS = {
   cream: '#ece0cd', // RAL 075 90 10
@@ -12,7 +12,6 @@ export const COLOURS = {
   caramel: '#d6a676',
 };
 
-const CREAM = /^([a-z0-9]|f([1-4]|9|1[0-2])|grave|minus|equal|lbracket|rbracket|backslash|semicolon|quote|comma|period|slash|space|kp[0-9]|kp_dot)$/;
 const CARAMEL = new Set(['esc', 'enter', 'kp_enter', 'up', 'down', 'left', 'right']);
 const WORDS = { pgup: 'Pg Up', pgdn: 'Pg Dn' };
 
@@ -48,7 +47,7 @@ export function tiramisuCap(key, { novelties = 'none' } = {}) {
   const art = novelties !== 'none' && novelty(key, novelties);
   if (art) return { cap: COLOURS[art[1]], legend: cream, kit: 'Novelties', print: { kind: 'art', art: art[0] } };
   const print = /^f\d+$/.test(id) ? { kind: 'text', text: key.label, face: 'bold' } : iconPrint(key, 'Super', WORDS, { face: 'bold' });
-  if (CREAM.test(id)) return { cap: cream, legend: brown, kit: 'Base', print };
+  if (LIGHT_KEYS.test(id)) return { cap: cream, legend: brown, kit: 'Base', print };
   return { cap: CARAMEL.has(id) ? COLOURS.caramel : brown, legend: cream, kit: 'Base', print };
 }
 

@@ -58,3 +58,17 @@ export function strokeUnitPath(g, d, x, y, w, h, width = 0.6) {
   g.lineJoin = 'round';
   g.stroke(p);
 }
+
+/**
+ * The raised bar on F and J, in the cap's own colour: lit along its back edge, in shadow along its
+ * front. Its middle is at (x, y); `sag` is how much lower that is than its ends.
+ */
+export function homingBar(g, x, y, wide, sag = 0) {
+  const curve = (dy) => { const p = new Path2D(); p.moveTo(x - wide / 2, y - sag + dy); p.quadraticCurveTo(x, y + sag + dy, x + wide / 2, y - sag + dy); return p; };
+  g.lineCap = 'round';
+  g.lineWidth = 0.34;
+  g.strokeStyle = 'rgba(0, 0, 0, .42)';
+  g.stroke(curve(0.16));
+  g.strokeStyle = 'rgba(255, 255, 255, .3)';
+  g.stroke(curve(-0.08));
+}

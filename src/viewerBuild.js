@@ -4,24 +4,36 @@
 // Link: board, set, scene, mat, cable, light, legends=0, then the board's finishes and the set's kits by
 // their own ids (base=H-146, alphas=cyrillic). A kit whose id is also one of the board's finishes
 // (Constellation and Analog Dreams both have an "accent") is written as kit-accent.
-// Remembered: the same, with finishes kept for each board and kits for each set, so going back to
-// a board or set finds it as it was left.
-import { boards } from '../data/boards/index.js';
-import { keycapSets } from '../data/sets/index.js';
+// Remembered: the same, with finishes kept for each board, kits for each set and the set for each
+// kind of switch, so going back to a board or set finds it as it was left.
+import { viewerBoards as boards } from '../data/boards/index.js';
+import { keycapSets, setsFor, stemOf } from '../data/sets/index.js';
 
 const KEY = 'mkplanner-viewer-build';
 
 const text = (v) => (typeof v === 'string' ? v : undefined);
 const object = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 
+/** The set to show on a board, of those that fit it: the first of `ids` that does, else the one last used on such switches */
+export function fittingSet(board, last, ...ids) {
+  const fit = setsFor(board);
+  return [...ids, last[stemOf(board)]].map((id) => fit.find((s) => s.id === id)).find(Boolean) ?? fit[0];
+}
+
 // What the link says goes first; what it leaves out comes from the remembered build. A link to a
-// scene without a light gets that scene's own lighting. Ids aren't checked here.
+// scene without a light gets that scene's own lighting, and one to a set alone opens on a board the
+// set fits. The board and the set always fit each other; the other ids aren't checked here.
 export function readBuild(params, stored) {
   const was = object(stored);
   const get = (k) => params.get(k) ?? text(was[k]);
+  let board = boards.find((b) => b.id === get('board')) ?? boards[0];
+  const linked = keycapSets.find((s) => s.id === params.get('set'));
+  if (linked && !params.has('board') && !setsFor(board).includes(linked)) board = boards.find((b) => setsFor(b).includes(linked));
+  const set = fittingSet(board, object(was.sets), params.get('set'), was.set);
   const build = {
-    board: get('board') ?? boards[0].id,
-    set: get('set') ?? keycapSets[0].id,
+    board: board.id,
+    set: set.id,
+    sets: { ...object(was.sets) },
     scene: get('scene'),
     mat: get('mat'),
     cable: get('cable'),
@@ -30,8 +42,6 @@ export function readBuild(params, stored) {
     finish: { ...object(was.finish) },
     kits: { ...object(was.kits) },
   };
-  const board = boards.find((b) => b.id === build.board) ?? boards[0];
-  const set = keycapSets.find((s) => s.id === build.set) ?? keycapSets[0];
   for (const group of Object.keys(board.finishes ?? {})) {
     if (params.has(group)) build.finish[board.id] = { ...object(build.finish[board.id]), [group]: params.get(group) };
   }
@@ -57,14 +67,15 @@ export function loadBuild(params) {
 }
 
 // Puts the build in the page link (with the link's `keep` parameters) and, with store, in the
-// browser's memory. `saved` is loadBuild's answer, which keeps up with the finishes and kits.
+// browser's memory. `saved` is loadBuild's answer, which keeps up with the finishes, kits and sets.
 export function saveBuild(state, saved, { store = false, keep = [] } = {}) {
   saved.finish[state.boardId] = { ...state.finish };
   saved.kits[state.setId] = { ...state.kits };
+  saved.sets[stemOf(keycapSets.find((s) => s.id === state.setId))] = state.setId;
   if (store) {
     const { boardId: board, setId: set, scene, deskmat: mat, cable, lighting: light, legends } = state;
     try {
-      localStorage.setItem(KEY, JSON.stringify({ board, set, scene, mat, cable, light, legends, finish: saved.finish, kits: saved.kits }));
+      localStorage.setItem(KEY, JSON.stringify({ board, set, scene, mat, cable, light, legends, finish: saved.finish, kits: saved.kits, sets: saved.sets }));
     } catch { /* storage unavailable */ }
   }
   if (window.claude) return; // the claude.ai copy's address isn't the one people see

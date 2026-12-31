@@ -19,6 +19,7 @@ import { flakeUVs } from './flake.js';
 //    distance below the case top (parallel to it) or a fixed height above the desk. That
 //    is enough to describe chamfers, inward-sloping edges, slabs and recessed bases. The
 //    Neo65's last ring is a wedge base: a flat base whose edge follows its faceted belly.
+//    A ring may also follow its own curves: see the Realforce's in realforce.js.
 //    A top frame with key windows sits inside the outline; it may be two frames, one inside
 //    the other's openings. The Pangea's bottom case, with its coved belly and wedge weight,
 //    is built by scoopedBase.js, and the switches and plate seen through its walls by
@@ -29,30 +30,31 @@ export const CAP_BOTTOM_Y = 6.8; // keycap bottom edge above the plate top (unpr
 const CORNER_PTS = 8;
 const EDGE_PTS = 6;
 
-// `sideStations(zBack, zFront)` picks the points along the sides; they are even without it
-function ringPoints(x0, z0, x1, z1, r, sideStations) {
+// `sideStations(zBack, zFront)` picks the points along the sides; they are even without it.
+// `radius` may be { back, front }.
+function ringPoints(x0, z0, x1, z1, radius, sideStations) {
   const hw = (x1 - x0) / 2, hd = (z1 - z0) / 2;
   const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-  r = Math.max(0.2, Math.min(r, hw - 0.1, hd - 0.1));
+  const [back, front] = [radius.back ?? radius, radius.front ?? radius].map((r) => Math.max(0.2, Math.min(r, hw - 0.1, hd - 0.1)));
   const corners = [
-    { x: hw - r, z: -(hd - r), a0: 0 },
-    { x: -(hw - r), z: -(hd - r), a0: Math.PI / 2 },
-    { x: -(hw - r), z: hd - r, a0: Math.PI },
-    { x: hw - r, z: hd - r, a0: (3 * Math.PI) / 2 },
+    { r: back, x: hw - back, z: -(hd - back), a0: 0 },
+    { r: back, x: -(hw - back), z: -(hd - back), a0: Math.PI / 2 },
+    { r: front, x: -(hw - front), z: hd - front, a0: Math.PI },
+    { r: front, x: hw - front, z: hd - front, a0: (3 * Math.PI) / 2 },
   ];
   const pts = [];
   for (let c = 0; c < 4; c++) {
     const k = corners[c];
     for (let i = 0; i < CORNER_PTS; i++) {
       const a = k.a0 + (i / (CORNER_PTS - 1)) * (Math.PI / 2);
-      pts.push([cx + k.x + r * Math.cos(a), cz + k.z - r * Math.sin(a)]);
+      pts.push([cx + k.x + k.r * Math.cos(a), cz + k.z - k.r * Math.sin(a)]);
     }
     const n = corners[(c + 1) % 4];
     const end = pts[pts.length - 1];
-    const start = [cx + n.x + r * Math.cos(n.a0), cz + n.z - r * Math.sin(n.a0)];
+    const start = [cx + n.x + n.r * Math.cos(n.a0), cz + n.z - n.r * Math.sin(n.a0)];
     // after corners 1 and 3 come the sides: the left one runs to the front, the right one back
     if (c % 2 && sideStations) {
-      const zs = sideStations(cz - (hd - r), cz + (hd - r));
+      const zs = sideStations(cz - (hd - back), cz + (hd - front));
       for (const z of c === 1 ? zs : zs.reverse()) pts.push([end[0], z]);
       continue;
     }
@@ -124,14 +126,24 @@ function insets(inset) {
   return { side: inset.side ?? 0, back: inset.back ?? 0, front: inset.front ?? 0 };
 }
 
+/**
+ * A ring's points, in deck mm. Its `lean(d)` brings the sides in further, by how far (mm) a point
+ * is from the case's back edge.
+ */
+export function loftRing(ring, outline, deck) {
+  if (ring.wedgeBase) return wedgeBasePoints(ring.wedgeBase, outline, deck);
+  const i = insets(ring.inset ?? 0);
+  const r = ring.radius ?? Math.max(0.3, outline.radius - Math.min(i.side, i.back, i.front));
+  const pts = ringPoints(outline.x0 + i.side, outline.z0 + i.back, outline.x1 - i.side, outline.z1 - i.front, r, deck.sideStations);
+  if (ring.lean) {
+    const cx = (outline.x0 + outline.x1) / 2, half = outline.x1 - i.side - cx;
+    for (const p of pts) p[0] = cx + (p[0] - cx) * (1 - ring.lean(p[1] - outline.z0) / half);
+  }
+  return pts.map(([x, z]) => [x, deck.ringY(ring, z), z]);
+}
+
 function loftPart(spec, outline, deck) {
-  const rings = spec.rings.map((ring) => {
-    if (ring.wedgeBase) return wedgeBasePoints(ring.wedgeBase, outline, deck);
-    const i = insets(ring.inset ?? 0);
-    const r = ring.radius ?? Math.max(0.3, outline.radius - Math.min(i.side, i.back, i.front));
-    const pts = ringPoints(outline.x0 + i.side, outline.z0 + i.back, outline.x1 - i.side, outline.z1 - i.front, r, deck.sideStations);
-    return pts.map(([x, z]) => [x, deck.ringY(ring, z), z]);
-  });
+  const rings = spec.rings.map((ring) => loftRing(ring, outline, deck));
   const N = rings[0].length;
   const pos = [];
   for (const ring of rings) for (const p of ring) pos.push(...p);
@@ -179,6 +191,7 @@ function loftPart(spec, outline, deck) {
  * @param materials named materials
  * @param deck    { ringY(ring, z) } converts a ring's height rule to deck y; with a scooped
  *                base also { angle, deskY(z), underY(z), sideStations(zBack, zFront) }
+ * A shape's `details(ctx)` adds the parts that are the board's own: see realforce.js.
  */
 export function buildLoftCase(shape, outline, { windows, openings, fillers, keyArea, keys }, materials, deck) {
   const group = new THREE.Group();
@@ -200,8 +213,9 @@ export function buildLoftCase(shape, outline, { windows, openings, fillers, keyA
   const f = shape.frame;
   const top = shape.topY - (f.drop ?? 0);
   const bottom = f.thicknessMm ? top - f.thicknessMm : 0;
-  const plan = grow(outline, -f.inset);
-  const corners = { convex: Math.max(0.5, outline.radius - f.inset), concave: f.windowRadius ?? 0.8 };
+  const i = insets(f.inset);
+  const plan = { ...outline, x0: outline.x0 + i.side, x1: outline.x1 - i.side, z0: outline.z0 + i.back, z1: outline.z1 - i.front };
+  const corners = { convex: f.radius ?? Math.max(0.5, outline.radius - f.inset), concave: f.windowRadius ?? 0.8, holes: f.windowEdge };
   const frame = add(flatPart(traceOutline([plan], f.inner ? openings : windows), { top, bottom, edge: f.edge ?? 0, ...corners }), materials[f.material]);
   if (f.mirror) frame.userData.mirrorY = top; // see mirror.js
 
@@ -229,6 +243,7 @@ export function buildLoftCase(shape, outline, { windows, openings, fillers, keyA
 
   // a clear enough case shows the plate and switches; behind any other a dark block will do
   group.add(shape.showsInside ? buildInternals(keys, keyArea, materials) : internals(windows));
+  shape.details?.({ group, add, outline, windows, deck, materials });
   return group;
 }
 
