@@ -1,14 +1,16 @@
 {
- "updatedAt": "2026-12-30T20:45:21.331Z",
+ "updatedAt": "2026-12-31T08:54:18.331Z",
  "sources": {
   "kbdnews": {
-   "ok": true
+   "ok": false,
+   "error": "HTTP 415"
   },
   "keebpedia": {
    "ok": true
   },
   "alexotos": {
-   "ok": true
+   "ok": false,
+   "error": "HTTP 202"
   },
   "theremingoat": {
    "ok": true
@@ -58,6 +60,56 @@
  },
  "items": [
   {
+   "added": "2026-12-31T08:54:18.307Z",
+   "url": "https://keebpedia.com/news/sensy-lab-spline-100-southpaw-mixed-switch-ic",
+   "title": "SENSY LAB’s Spline-100 gives the numpad its own switch platform",
+   "source": "keebpedia",
+   "at": "2026-12-30T23:21:35.000Z",
+   "summary": "The Seal successor combines a TKL and a separate numpad inside one case. SENSY is planning left- and right-side builds with MX, Alps and NMB options.",
+   "image": "https://keebpedia.com/news/sensy-spline-100-cover.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2026-12-31T08:54:18.307Z",
+   "url": "https://keebpedia.com/news/pga-disney-keyboard-charms-japan",
+   "title": "PGA’s Disney keyboard charms double as removable keycaps",
+   "source": "keebpedia",
+   "at": "2026-12-30T23:05:45.000Z",
+   "summary": "Mickey Mouse, Baymax and four other designs go on sale in Japan on January 6. Each charm has three clickable keys you can move to a mechanical keyboard.",
+   "image": "https://keebpedia.com/news/pga-disney-keyboard-charms-cover.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2026-12-31T08:54:18.307Z",
+   "url": "https://keebpedia.com/news/keychron-mkf-open-source-firmware-jis",
+   "title": "Keychron publishes MKF source code with five Japanese-layout targets",
+   "source": "keebpedia",
+   "at": "2026-12-30T22:39:29.000Z",
+   "summary": "Keychron’s GPL-licensed magnetic keyboard firmware now has public build tools and model-specific configuration. The Japanese JIS files include both HE- and TMR-branded models.",
+   "image": "https://keebpedia.com/news/keychron-mkf-q1-he-8k-cover.webp",
+   "section": "Project updates"
+  },
+  {
+   "added": "2026-12-31T08:54:18.307Z",
+   "url": "https://keebpedia.com/news/pulsar-p1-supercaliber-virtual-sensor-ces",
+   "title": "Pulsar’s P1 Supercaliber moves the sensor position in software",
+   "source": "keebpedia",
+   "at": "2026-12-30T22:39:29.000Z",
+   "summary": "Two fixed optical sensors let the CES-bound mouse track from a virtual point. The design goes back to research on how wrist rotation changes a mouse’s path.",
+   "image": "https://keebpedia.com/news/pulsar-p1-supercaliber-ces-cover.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2026-12-31T08:54:18.307Z",
+   "url": "https://keebpedia.com/news/wuque-flux80-aluminum-core-pcb",
+   "title": "Wuque’s Flux80 puts a 2 mm aluminum-core PCB inside the Zoom80",
+   "source": "keebpedia",
+   "at": "2026-12-30T22:05:19.000Z",
+   "summary": "Wuque Studio is using a metal-core circuit board to limit flex and spread heat. Here’s where it sits in the Zoom80 and what those changes could mean for Hall-effect sensing.",
+   "image": "https://keebpedia.com/news/flux80-aluminum-core-cover.webp",
+   "section": "Product announcements"
+  },
+  {
    "added": "2026-12-30T08:55:47.349Z",
    "url": "https://keebpedia.com/news/tex-ergo-split-trackpoint-prototype",
    "title": "TEX shows its Ergo split keyboard with a right-hand TrackPoint",
@@ -73,7 +125,7 @@
    "title": "AULA takes the aluminum-keycap NÉOS75 to Kickstarter",
    "source": "keebpedia",
    "at": "2026-12-29T23:07:36.000Z",
-   "summary": "Tokyo Game Show prototype photos show an earlier take on the controls. The Kickstarter version puts a 2.3-inch display at the right and starts at about US$249 before shipping.",
+   "summary": "The Kickstarter switch chart lists a 10 gf higher nominal actuation force for larger keys. Tokyo Game Show photos show how the low-profile board evolved before crowdfunding.",
    "image": "https://keebpedia.com/news/aula-neos75-cover.webp",
    "section": "Product announcements"
   },
@@ -133,7 +185,7 @@
    "title": "Anansi: Infinitely extensible web browser, keyboard+mouse-driven, hackable Lisp",
    "source": "hackernews",
    "at": "2026-12-28T23:45:55.000Z",
-   "summary": "80 points and 11 comments on Hacker News.",
+   "summary": "113 points and 13 comments on Hacker News.",
    "from": "github.com"
   },
   {
@@ -159,10 +211,10 @@
   {
    "added": "2026-12-28T20:43:17.794Z",
    "url": "https://keebpedia.com/news/swagkeys-keyreative-keycap-factory-sw-originals",
-   "title": "Swagkeys follows a doubleshot keycap through Keyreative’s factory",
+   "title": "Inside Keyreative’s factory: Eight rounds of color matching, doubleshot molding and plans for complete keyboards",
    "source": "keebpedia",
    "at": "2026-12-28T17:01:47.000Z",
-   "summary": "The first SW Originals episode visits Qingdao and follows SWG keycaps from color matching and mold making through molding and finishing.",
+   "summary": "Swagkeys visits Qingdao to see how a legend becomes a keycap. Keyreative CEO Zhao recalls a color that never won approval and outlines plans for plastic and metal keyboards.",
    "image": "https://keebpedia.com/news/swagkeys-keyreative-factory-cover.webp",
    "section": "Project updates"
   },
