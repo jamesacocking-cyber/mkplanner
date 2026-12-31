@@ -145,8 +145,50 @@ const ma = {
   },
 };
 
+// 6. Window light: late sun through a window falls across a bare surface and the board.
+const windowLight = {
+  name: 'Window light', blurb: 'Late sun through a window: slanted panes of light and leaf shadows falling across the board and a bare surface.',
+  defaults: { surface: '#e6d3bd', light: '#fff1d6', shade: '#6d5a66', ink: '#3c2f2b', panes: [3, 2], leaves: 'palm', depth: 0.62, note: 'late light, january', hour: '6:42 pm' },
+  frame(a) {
+    const { W, H } = a;
+    return { board: a.wide ? { x: W * 0.36, y: H * 0.36, w: W * 0.34, h: H * 0.32 } : { x: W * 0.14, y: H * 0.49, w: W * 0.72, h: H * 0.16 } };
+  },
+  draw(a) {
+    const { ctx, W, H, u, r, v, kb } = a;
+    const [surf, light, shd, ink] = a.cols([v.surface, v.light, v.shade, v.ink]), cx = kb.x + kb.w / 2, cy = kb.y + kb.h / 2;
+    ctx.fillStyle = linear(ctx, 0, 0, W, H, [shade(mix(surf, light, 0.45), 0.04), surf]); ctx.fillRect(0, 0, W, H);
+    grain(ctx, W, H, 0.06, 'multiply', 4);
+    a.boards({ shadow: { colour: shade(shd, -0.45), alpha: 0.5, blur: 15 * u, dx: 30 * u, dy: 24 * u }, contact: { alpha: 0.18, spread: 0.52, height: 0.08, colour: shade(shd, -0.5) } });
+    // everything outside the panes is in shade, over the board too
+    const [nc, nr] = v.panes, pw = Math.max(kb.w * 0.44, 250 * u) * (a.wide ? 1 : 0.95), ph = (a.wide ? 0.4 : 0.235) * H, bar = 26 * u, skew = -0.42, rise = 0.13;
+    const at = (x, y) => [cx + x + y * skew + 40 * u, cy + y + x * rise * -1]; // the window, slanted across the surface
+    const x0 = -(nc * pw + (nc - 1) * bar) / 2, y0 = -(nr * ph + (nr - 1) * bar) / 2 - (a.wide ? 20 * u : 30 * u);
+    const seeds = Array.from({ length: 200 }, () => r());
+    const mask = (c) => {
+      let s = 0; const q = () => seeds[s++ % seeds.length];
+      c.fillStyle = css(shd); c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000';
+      for (let j = 0; j < nr; j++) for (let i = 0; i < nc; i++) { const x = x0 + i * (pw + bar), y = y0 + j * (ph + bar); poly(c, [at(x, y), at(x + pw, y), at(x + pw, y + ph), at(x, y + ph)]); c.fill(); }
+      c.globalCompositeOperation = 'source-over'; c.fillStyle = css(shd); c.strokeStyle = css(shd); c.lineCap = 'round';
+      const n = v.leaves === 'none' ? 0 : Math.round((v.leaves === 'palm' ? 3 : 5) * a.dense);
+      for (let k = 0; k < n; k++) { // branches reach in from the right-hand top corner
+        const [ox, oy] = at(-x0 + 60 * u - k * pw * 0.2, y0 - 70 * u + k * ph * 0.34), ang = Math.PI * (0.78 + q() * 0.2), L = pw * (0.95 + q() * 0.5);
+        const pt = (t) => [ox + Math.cos(ang) * L * t, oy + Math.sin(ang) * L * t + t * t * L * 0.22];
+        c.lineWidth = 5 * u; c.beginPath(); for (let t = 0; t <= 1.001; t += 0.05) c.lineTo(...pt(t)); c.stroke();
+        const m = v.leaves === 'palm' ? 22 : 13;
+        for (let i = 2; i < m; i++) { const t = i / m, [px, py] = pt(t), l = v.leaves === 'palm' ? L * 0.4 * Math.sin(Math.PI * (0.15 + t * 0.78)) : L * (0.2 + q() * 0.14); for (const sd of [-1, 1]) { if (v.leaves !== 'palm' && (i + (sd > 0)) % 2) continue; c.save(); c.translate(px, py); c.rotate(ang + 0.3 + sd * (v.leaves === 'palm' ? 0.85 - t * 0.35 : 0.5 + q() * 0.7)); c.beginPath(); c.moveTo(0, 0); const w = l * (v.leaves === 'palm' ? 0.07 : 0.13); c.quadraticCurveTo(l * 0.45, -w, l, 0); c.quadraticCurveTo(l * 0.45, w, 0, 0); c.fill(); c.restore(); } }
+      }
+    };
+    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.translate(W / 2, H / 2); ctx.scale(1.04, 1.04); ctx.translate(-W / 2, -H / 2); // (a little bigger, so the blur's soft edge stays off screen)
+    a.blurLayer(mask, 0.0028, v.depth); ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, cx, cy, Math.max(kb.w, kb.h) * 1.1, light, 0.5); ctx.restore();
+    const y = H - (a.phone ? H * 0.075 : 70 * u);
+    text(ctx, a.t('Note', a.title || v.note), 76 * u, y, { size: 30 * u, maxW: W * 0.5, family: a.fonts.serif, style: 'italic', weight: 400, colour: shade(light, 0.3), alpha: 0.95 });
+    text(ctx, a.t('Hour', a.sub || v.hour), W - 76 * u, y, { size: 20 * u, maxW: W * 0.3, family: a.fonts.sans, weight: 500, colour: shade(light, 0.3), alpha: 0.85, align: 'right' });
+  },
+};
+
 export default {
   id: 'minimal', name: 'Minimalism',
   icon: '<rect width="64" height="30" fill="#efebe4"/><circle cx="46" cy="11" r="6" fill="#c8102e"/><rect x="12" y="16" width="20" height="7" rx="1" fill="#9a9a9a"/><path d="M10 26h26" stroke="#1d1c1a" stroke-width=".6"/>',
-  layouts: { gallery, swiss, dark, horizon, ma },
+  layouts: { gallery, swiss, dark, horizon, ma, window: windowLight },
 };

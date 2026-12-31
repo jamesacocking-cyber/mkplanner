@@ -1,5 +1,5 @@
 // Hyper individualism: loud, personal, clashing; collage, stickers, DIY type.
-import { TAU, css, rgb, mix, lum, shade, pick, range, clamp, shuffle, poly, rrect, star, heart, blob, linear, radial, glow, grain, noise, dots, stripes, checker, text, fit, measure, freeSpot, circle, line, upper, clockLine, inkOn, wrap, sparkle } from './kit.js';
+import { TAU, css, rgb, mix, lum, shade, pick, range, clamp, shuffle, poly, rrect, star, heart, blob, linear, radial, glow, grain, noise, dots, stripes, checker, text, fit, measure, freeSpot, circle, line, upper, clockLine, inkOn, wrap, sparkle, scatterBoxes } from './kit.js';
 
 function patternPanel(ctx, kind, w, h, s, c1, c2) {
   ctx.fillStyle = css(c2); ctx.fillRect(-w / 2, -h / 2, w, h); ctx.fillStyle = css(c1);
@@ -297,8 +297,103 @@ const portrait = {
   },
 };
 
+// 6. Battle jacket: denim, embroidered patches, pins and the board as the big back patch.
+function satin(ctx, path, col, width, u) { // an embroidered edge: a thick band of short stitches
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = width; ctx.strokeStyle = css(col); path(); ctx.stroke();
+  ctx.setLineDash([1.6 * u, 2.6 * u]); ctx.strokeStyle = css(shade(col, -0.28), 0.8); path(); ctx.stroke();
+  ctx.setLineDash([1.2 * u, 7 * u]); ctx.lineDashOffset = 3 * u; ctx.strokeStyle = css(shade(col, 0.45), 0.7); path(); ctx.stroke(); ctx.restore();
+}
+function embroidered(ctx, path, b, col, edge, u, bw = 11 * u) {
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 9 * u; ctx.shadowOffsetX = 2 * u; ctx.shadowOffsetY = 6 * u; path(); ctx.lineWidth = bw; ctx.lineJoin = 'round'; ctx.strokeStyle = css(edge); ctx.stroke(); ctx.fillStyle = css(col); ctx.fill(); ctx.restore();
+  ctx.save(); path(); ctx.clip(); ctx.lineWidth = 1.3 * u; ctx.strokeStyle = css(shade(col, lum(col) > 0.5 ? -0.3 : 0.4), 0.3); // twill
+  ctx.beginPath(); for (let k = b.x - b.h; k < b.x + b.w; k += 5 * u) { ctx.moveTo(k, b.y + b.h); ctx.lineTo(k + b.h, b.y); } ctx.stroke(); ctx.restore();
+  satin(ctx, path, edge, bw, u);
+}
+function stitched(ctx, x0, y0, x1, y1, col, u) { // a flat-felled seam: a ridge and two rows of thread
+  const t = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(t), ny = Math.cos(t);
+  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 5 * u; line(ctx, x0 + nx * 13 * u, y0 + ny * 13 * u, x1 + nx * 13 * u, y1 + ny * 13 * u); ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 3 * u; line(ctx, x0 - nx * 13 * u, y0 - ny * 13 * u, x1 - nx * 13 * u, y1 - ny * 13 * u);
+  for (const d of [-7, 7]) { ctx.setLineDash([13 * u, 8 * u]); ctx.lineWidth = 3.6 * u; ctx.strokeStyle = 'rgba(0,0,0,.35)'; line(ctx, x0 + nx * d * u, y0 + ny * d * u + 2 * u, x1 + nx * d * u, y1 + ny * d * u + 2 * u); ctx.strokeStyle = css(col); line(ctx, x0 + nx * d * u, y0 + ny * d * u, x1 + nx * d * u, y1 + ny * d * u); }
+  ctx.restore();
+}
+function safetyPin(ctx, x, y, s, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = s * 0.05; ctx.shadowOffsetY = s * 0.04; ctx.lineCap = 'round'; ctx.lineWidth = s * 0.05; ctx.strokeStyle = '#d6dae0';
+  ctx.beginPath(); ctx.moveTo(s * 0.42, -s * 0.09); ctx.lineTo(-s * 0.36, -s * 0.09); ctx.arc(-s * 0.4, 0, s * 0.09, -Math.PI / 2, Math.PI / 2, true); ctx.lineTo(s * 0.42, s * 0.09); ctx.stroke();
+  ctx.fillStyle = '#c3c8d0'; rrect(ctx, s * 0.32, -s * 0.15, s * 0.2, s * 0.3, s * 0.08); ctx.fill(); ctx.restore();
+}
+const jacket = {
+  name: 'Battle jacket', blurb: 'A denim jacket of hand-sewn patches, pins and safety pins, with the board as the big back patch.',
+  defaults: { denim: '#34557f', thread: '#e9a13b', felt: '#15161a', edge: '#ff4a3d', colours: ['#ffd33d', '#ff4a3d', '#2fc4b2', '#f4efe2', '#ff86c8', '#7b5cff', '#ff8a2b'], ink: '#16161a', rocker: 'LOUD KEYS CLUB', strip: 'EST. IN MY ROOM', words: ['THOCK', 'NO SILENT SWITCHES', '104', 'HAND LUBED', 'MY RULES', 'TACTILE', 'BORN CLACKY', '1/1'], patches: 12 },
+  frame(a) {
+    const { W, H } = a;
+    return { board: a.wide ? { x: W * 0.28, y: H * 0.34, w: W * 0.44, h: H * 0.38 } : { x: W * 0.1, y: H * 0.45, w: W * 0.8, h: H * 0.17 } };
+  },
+  draw(a) {
+    const { ctx, W, H, u, r, v, kb } = a, m = Math.min(W, H), sans = a.fonts.sans, g = a.fonts.grotesk;
+    const [den, thread, felt, edge] = a.cols([v.denim, v.thread, v.felt, v.edge]), cols = a.cols(v.colours), ink = rgb(v.ink);
+    ctx.fillStyle = css(den); ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 9; i++) glow(ctx, r() * W, r() * H, m * range(r, 0.25, 0.6), i % 3 ? shade(den, 0.55) : shade(den, -0.5), 0.28); // wear
+    ctx.lineWidth = 2 * u; ctx.strokeStyle = css(shade(den, 0.55), 0.24); ctx.beginPath(); for (let k = -H; k < W; k += 6 * u) { ctx.moveTo(k, H); ctx.lineTo(k + H, 0); } ctx.stroke(); // twill weave
+    ctx.strokeStyle = css(shade(den, -0.6), 0.16); ctx.beginPath(); for (let x = 0; x < W; x += 4.4 * u) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } ctx.stroke();
+    ctx.fillStyle = noise(ctx, 0.16, 5, 220); ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    const cx = kb.x + kb.w / 2, yoke = a.phone ? clockLine(a) - 40 * u : 62 * u;
+    // the jacket's seams: a yoke, two panel seams and the waistband
+    stitched(ctx, 0, yoke, W, yoke, thread, u);
+    const sx = a.wide ? Math.max(kb.w * 0.62 + 40 * u, W * 0.29) : W * 0.47; for (const s of [-1, 1]) stitched(ctx, cx + s * sx, yoke + 14 * u, cx + s * (sx - 50 * u), H, thread, u);
+    stitched(ctx, 0, H - (a.phone ? H * 0.055 : 44 * u), W, H - (a.phone ? H * 0.055 : 44 * u), thread, u);
+    // rocker above, board patch, name strip below
+    const back = { x: kb.x - 52 * u, y: kb.y - 44 * u, w: kb.w + 104 * u, h: kb.h + 88 * u }, th = 118 * u, R = Math.max(kb.w * 1.35, 700 * u), half = Math.min(back.w * 0.46, W * 0.44) / R, ry = back.y - 26 * u - (1 - Math.cos(half)) * R * 0.85 + R; // R: the rocker's inner radius; its ends rest just above the board patch
+    const rk = { x: cx - Math.sin(half) * (R + th), y: ry - R - th, w: 2 * Math.sin(half) * (R + th), h: th + (1 - Math.cos(half)) * R + 20 * u };
+    const top = rk.y, shiftY = Math.max(0, clockLine(a) + 24 * u - top); // (kept off the clock)
+    const rockerPath = () => { ctx.beginPath(); ctx.arc(cx, ry + shiftY, R + th, -Math.PI / 2 - half, -Math.PI / 2 + half); ctx.arc(cx, ry + shiftY, R, -Math.PI / 2 + half, -Math.PI / 2 - half, true); ctx.closePath(); };
+    const strip = { x: cx - Math.min(back.w * 0.34, 380 * u), y: back.y + back.h + 26 * u, w: Math.min(back.w * 0.68, 760 * u), h: 86 * u };
+    // small patches all round, each a different shape
+    const kinds = shuffle(r, ['circle', 'shield', 'word', 'bolt', 'eye', 'heart', 'word', 'key', 'smile', 'word', 'flower', 'star', 'moon', 'word']);
+    const words = a.list('Patch words', v.words), size = (i) => { const k = kinds[i % kinds.length], s = range(r, 128, 176) * u; return k === 'word' ? [s * 1.75, s * 0.62] : [s, s]; };
+    const boxes = scatterBoxes(a, Math.round(v.patches * a.dense * (a.wide ? clamp(W / H / 1.6, 1, 2) : 0.85)), size, 20 * u, [{ x: rk.x, y: rk.y + shiftY, w: rk.w, h: rk.h }, back, strip]);
+    let wi = 0;
+    boxes.forEach((b, i) => {
+      const k = b.w > b.h * 1.4 ? 'word' : kinds.filter((q) => q !== 'word')[i % (kinds.length - 4)], col = cols[i % cols.length], ed = cols[(i + 3) % cols.length], w = b.w, h = b.h, s = w / 2, fg = inkOn(col, ink, [255, 255, 255]);
+      ctx.save(); ctx.translate(b.x + w / 2, b.y + h / 2); ctx.rotate(range(r, -0.16, 0.16)); const bb = { x: -w / 2, y: -h / 2, w, h };
+      const path = () => {
+        if (k === 'word') rrect(ctx, -w / 2, -h / 2, w, h, i % 2 ? h / 2 : 10 * u);
+        else if (k === 'shield') { ctx.beginPath(); ctx.moveTo(-s * 0.85, -s * 0.9); ctx.lineTo(s * 0.85, -s * 0.9); ctx.lineTo(s * 0.85, s * 0.1); ctx.quadraticCurveTo(s * 0.8, s * 0.7, 0, s); ctx.quadraticCurveTo(-s * 0.8, s * 0.7, -s * 0.85, s * 0.1); ctx.closePath(); }
+        else if (k === 'heart') heart(ctx, 0, s * 0.12, s * 1.95);
+        else if (k === 'star') star(ctx, 0, s * 0.05, s, s * 0.5, 5);
+        else if (k === 'key') rrect(ctx, -s * 0.82, -s * 0.82, s * 1.64, s * 1.64, s * 0.3);
+        else if (k === 'eye') { ctx.beginPath(); ctx.moveTo(-s, 0); ctx.quadraticCurveTo(0, -s * 1.15, s, 0); ctx.quadraticCurveTo(0, s * 1.15, -s, 0); ctx.closePath(); }
+        else if (k === 'flower') { ctx.beginPath(); for (let j = 0; j <= 96; j++) { const t = (j / 96) * TAU, rr = s * (0.78 + 0.2 * Math.cos(t * 6)); ctx.lineTo(Math.cos(t) * rr, Math.sin(t) * rr); } ctx.closePath(); }
+        else circle(ctx, 0, 0, s * 0.92);
+      };
+      embroidered(ctx, path, bb, col, ed, u); ctx.fillStyle = css(fg); ctx.strokeStyle = css(fg); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const short = [...words].sort((p, q) => p.length - q.length).slice(0, Math.max(1, Math.ceil(words.length * 0.6))); // the longest words go on the wide patches
+      const say = (y, mw, mh) => { const t = (k === 'word' ? words : short)[wi++ % (k === 'word' ? words : short).length]; text(ctx, t, 0, y, { size: fit(ctx, t, sans, mw, mh, 900), family: sans, weight: 900, colour: fg, align: 'center', baseline: 'middle' }); };
+      if (k === 'word') say(2 * u, w - 34 * u, h * 0.52);
+      else if (k === 'shield') { say(-s * 0.42, s * 1.36, s * 0.42); star(ctx, 0, s * 0.28, s * 0.36, s * 0.16, 5); ctx.fill(); }
+      else if (k === 'circle') { ctx.lineWidth = 3 * u; ctx.setLineDash([7 * u, 5 * u]); circle(ctx, 0, 0, s * 0.72); ctx.stroke(); ctx.setLineDash([]); say(2 * u, s * 1.2, s * 0.5); }
+      else if (k === 'heart' || k === 'star') say(-s * (k === 'heart' ? 0.12 : -0.08), s * (k === 'heart' ? 1.2 : 0.86), s * 0.36);
+      else if (k === 'bolt') { poly(ctx, [[s * 0.16, -s * 0.7], [-s * 0.4, s * 0.1], [-s * 0.04, s * 0.1], [-s * 0.2, s * 0.7], [s * 0.42, -s * 0.14], [s * 0.06, -s * 0.14]]); ctx.fill(); }
+      else if (k === 'eye') { circle(ctx, 0, 0, s * 0.42); ctx.fill(); ctx.fillStyle = css(ed); circle(ctx, 0, 0, s * 0.27); ctx.fill(); ctx.fillStyle = css(ink); circle(ctx, 0, 0, s * 0.13); ctx.fill(); }
+      else if (k === 'key') { rrect(ctx, -s * 0.54, -s * 0.62, s * 1.08, s * 1.06, s * 0.2); ctx.lineWidth = 4 * u; ctx.stroke(); say(-s * 0.08, s * 0.86, s * 0.6); }
+      else if (k === 'flower' || k === 'smile') { ctx.lineWidth = s * 0.1; for (const q of [-1, 1]) { ctx.beginPath(); ctx.ellipse(q * s * 0.25, -s * 0.16, s * 0.07, s * 0.14, 0, 0, TAU); ctx.fill(); } ctx.beginPath(); ctx.arc(0, s * 0.04, s * 0.38, 0.3, Math.PI - 0.3); ctx.stroke(); }
+      else { ctx.beginPath(); ctx.arc(0, 0, s * 0.56, 0.6, TAU - 0.6); ctx.arc(s * 0.32, 0, s * 0.42, TAU - 0.95, 0.95, true); ctx.closePath(); ctx.fill(); sparkle(ctx, s * 0.34, -s * 0.05, s * 0.2); ctx.fill(); }
+      ctx.restore();
+    });
+    // the rocker
+    embroidered(ctx, rockerPath, { ...rk, y: rk.y + shiftY }, felt, edge, u, 14 * u);
+    const word = upper(a.t('Rocker', a.title || v.rocker)), RT = R + th / 2, arc = 2 * half * RT - 90 * u, ws = fit(ctx, word, g, arc, th * 0.66, 700, 'normal', 0.05), fgc = inkOn(felt, ink, [255, 250, 238]);
+    let t = -Math.PI / 2 - measure(ctx, word, ws, g, 700, 'normal', 0.05) / 2 / RT;
+    for (const ch of word) { const w = measure(ctx, ch, ws, g, 700, 'normal', 0.05), mid = t + w / 2 / RT; ctx.save(); ctx.translate(cx + Math.cos(mid) * RT, ry + shiftY + Math.sin(mid) * RT); ctx.rotate(mid + Math.PI / 2); text(ctx, ch, 0, 3 * u, { size: ws, family: g, weight: 700, colour: cols[0], align: 'center', baseline: 'middle', shadow: { colour: [0, 0, 0], alpha: 0.6, blur: 2 * u, y: 3 * u } }); ctx.restore(); t += w / RT; }
+    embroidered(ctx, () => rrect(ctx, back.x, back.y, back.w, back.h, 34 * u), back, felt, edge, u, 17 * u);
+    glow(ctx, cx, kb.y + kb.h / 2, kb.w * 0.5, shade(felt, 0.6), 0.35);
+    a.boards({ outline: { colour: fgc, width: 7 * u }, shadow: { alpha: 0.6, blur: 14 * u, dy: 10 * u } });
+    embroidered(ctx, () => rrect(ctx, strip.x, strip.y, strip.w, strip.h, 12 * u), strip, cols[3], edge, u, 12 * u);
+    text(ctx, upper(a.t('Name strip', a.sub || v.strip)), cx, strip.y + strip.h / 2 + 3 * u, { size: 44 * u, maxW: strip.w - 60 * u, family: g, weight: 700, colour: inkOn(cols[3], ink, [255, 255, 255]), align: 'center', baseline: 'middle', spacing: 0.06 });
+    safetyPin(ctx, back.x + 6 * u, back.y + back.h * 0.5, 92 * u, 1.45); safetyPin(ctx, back.x + back.w - 6 * u, back.y + back.h * 0.4, 92 * u, 1.7);
+  },
+};
+
 export default {
   id: 'individual', name: 'Hyper individualism',
   icon: '<rect width="64" height="30" fill="#ffe600"/><path d="M30 0h34v30H22z" fill="#0047ff"/><text x="32" y="15" font-size="11" font-weight="900" text-anchor="middle" fill="#111" font-family="sans-serif">ME!</text><rect x="20" y="16" width="24" height="9" rx="1.5" fill="#ddd" stroke="#fff" stroke-width="1.5"/>',
-  layouts: { clash, zine, bomb, card, portrait },
+  layouts: { clash, zine, bomb, card, portrait, jacket },
 };

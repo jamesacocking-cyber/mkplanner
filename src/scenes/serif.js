@@ -198,8 +198,68 @@ const monogram = {
   },
 };
 
+// 6. First day cover: an airmail envelope with one big engraved stamp, a postmark and an address.
+function perforated(ctx, b, rad) { // a stamp's outline: half-round bites all the way round
+  const nx = Math.round(b.w / (rad * 3.1)), ny = Math.round(b.h / (rad * 3.1)), sx = b.w / nx, sy = b.h / ny;
+  ctx.beginPath(); ctx.moveTo(b.x, b.y);
+  for (let i = 0; i < nx; i++) { const x = b.x + (i + 0.5) * sx; ctx.lineTo(x - rad, b.y); ctx.arc(x, b.y, rad, Math.PI, 0, true); } ctx.lineTo(b.x + b.w, b.y);
+  for (let i = 0; i < ny; i++) { const y = b.y + (i + 0.5) * sy; ctx.lineTo(b.x + b.w, y - rad); ctx.arc(b.x + b.w, y, rad, -Math.PI / 2, Math.PI / 2, true); } ctx.lineTo(b.x + b.w, b.y + b.h);
+  for (let i = nx - 1; i >= 0; i--) { const x = b.x + (i + 0.5) * sx; ctx.lineTo(x + rad, b.y + b.h); ctx.arc(x, b.y + b.h, rad, 0, Math.PI, true); } ctx.lineTo(b.x, b.y + b.h);
+  for (let i = ny - 1; i >= 0; i--) { const y = b.y + (i + 0.5) * sy; ctx.lineTo(b.x, y + rad); ctx.arc(b.x, y, rad, Math.PI / 2, -Math.PI / 2, true); } ctx.closePath();
+}
+function ringText(ctx, str, x, y, R, size, family, col, bottom) { // capitals round a postmark
+  const w = [...str].map((ch) => measure(ctx, ch, size, family, 700) + size * 0.16), total = w.reduce((s, q) => s + q, 0), k = Math.min(1, (Math.PI * R * 0.92) / total); let t = (bottom ? Math.PI / 2 : -Math.PI / 2) + ((bottom ? 1 : -1) * total * k) / 2 / R;
+  [...str].forEach((ch, i) => { const d = (w[i] * k) / R, q = t + ((bottom ? -1 : 1) * d) / 2; ctx.save(); ctx.translate(x + Math.cos(q) * R, y + Math.sin(q) * R); ctx.rotate(q + (bottom ? -Math.PI / 2 : Math.PI / 2)); text(ctx, ch, 0, 0, { size: size * k, family, weight: 700, colour: col, align: 'center', baseline: 'middle' }); ctx.restore(); t += bottom ? -d : d; });
+}
+const stamp = {
+  name: 'First day cover', blurb: 'An airmail envelope: the board on one big perforated stamp, with a postmark, a handwritten address and striped edges.',
+  defaults: { paper: '#efe3cb', stripes: ['#c8352b', '#22457a'], stamp: '#fbf4e4', sky: ['#f6c667', '#ef7d4f'], sea: ['#1f6f7a', '#2f98a0'], ink: '#2b1c16', mark: '#2a2a3c', country: 'AUSTRALASIA', value: '27c', issue: 'High Summer', address: ['To whoever', 'types the loudest,', '104 Tactile Terrace', 'Thockville'], mail: 'PAR AVION', mailSub: 'BY AIR MAIL', post: ['THOCKVILLE', 'FIRST DAY OF ISSUE'] },
+  frame(a) {
+    const { W, H, u } = a;
+    if (a.wide) { const h = H - 250 * u, w = Math.min(h * 1.62, W * 0.56), s = { x: W - 130 * u - w, y: 116 * u, w, h }; return { s, board: { x: s.x + w * 0.09, y: s.y + h * 0.29, w: w * 0.82, h: h * 0.42 } }; }
+    const y = clockLine(a) + 60 * u, s = { x: 90 * u, y, w: W - 180 * u, h: 700 * u }; return { s, board: { x: s.x + s.w * 0.08, y: s.y + s.h * 0.29, w: s.w * 0.84, h: s.h * 0.4 } };
+  },
+  draw(a) {
+    const { ctx, W, H, u, r, v, kb, frame: { s } } = a, serif = a.fonts.serif, sans = a.fonts.sans;
+    const [paper, s0, s1, st, k0, k1, e0, e1, ink, mark] = a.cols([v.paper, ...v.stripes, v.stamp, ...v.sky, ...v.sea, v.ink, v.mark]);
+    paperTexture(a, paper, ink, 6);
+    // airmail stripes round the edge
+    const bw = 46 * u, pitch = 74 * u; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.rect(bw, bw, W - 2 * bw, H - 2 * bw); ctx.clip('evenodd');
+    for (let k = -H, i = 0; k < W + H; k += pitch, i++) { if (i % 4 === 1 || i % 4 === 3) { ctx.fillStyle = css(i % 4 === 1 ? s0 : s1, 0.9); poly(ctx, [[k, H], [k + pitch, H], [k + pitch + H * 0.6, 0], [k + H * 0.6, 0]]); ctx.fill(); } } ctx.restore();
+    // the stamp
+    ctx.save(); ctx.shadowColor = 'rgba(50,30,10,.45)'; ctx.shadowBlur = 16 * u; ctx.shadowOffsetX = 4 * u; ctx.shadowOffsetY = 8 * u; perforated(ctx, s, 13 * u); ctx.fillStyle = css(st); ctx.fill(); ctx.restore();
+    const M = 40 * u, p = { x: s.x + M, y: s.y + M, w: s.w - 2 * M, h: s.h - 2 * M }, hz = kb.y + kb.h * 0.62, sx = p.x + p.w * 0.5;
+    ctx.save(); ctx.beginPath(); ctx.rect(p.x, p.y, p.w, p.h); ctx.clip();
+    ctx.fillStyle = linear(ctx, 0, p.y, 0, hz, [k1, k0]); ctx.fillRect(p.x, p.y, p.w, p.h);
+    ctx.fillStyle = css(shade(k0, 0.35), 0.4); for (let i = 0; i < 32; i += 2) { const t0 = Math.PI + (i / 32) * Math.PI, t1 = Math.PI + ((i + 1) / 32) * Math.PI, L = p.w; poly(ctx, [[sx, hz], [sx + Math.cos(t0) * L, hz + Math.sin(t0) * L], [sx + Math.cos(t1) * L, hz + Math.sin(t1) * L]]); ctx.fill(); }
+    const sr = p.h * 0.4; ctx.fillStyle = css(shade(k0, 0.6)); circle(ctx, sx, hz, sr); ctx.fill();
+    ctx.strokeStyle = css(k1, 0.4); ctx.lineWidth = 2 * u; for (let y = hz - sr; y < hz; y += 9 * u) { const x = Math.sqrt(Math.max(0, sr * sr - (y - hz) ** 2)); line(ctx, sx - x, y, sx + x, y); } // engraved lines
+    ctx.fillStyle = linear(ctx, 0, hz, 0, p.y + p.h, [e1, e0]); ctx.fillRect(p.x, hz, p.w, p.h);
+    for (let j = 0, y = hz + 10 * u; y < p.y + p.h; j++, y += (11 + j * 2.4) * u) { ctx.beginPath(); ctx.lineWidth = (1.6 + j * 0.35) * u; ctx.strokeStyle = css(shade(e1, 0.55), 0.5); const wl = (30 + j * 9) * u; for (let x = p.x - wl; x < p.x + p.w + wl; x += 6 * u) ctx.lineTo(x, y + Math.sin((x / wl) * TAU + j * 1.7) * (1.5 + j * 0.7) * u); ctx.stroke(); }
+    ctx.restore(); ctx.strokeStyle = css(ink); ctx.lineWidth = 3 * u; ctx.strokeRect(p.x, p.y, p.w, p.h); ctx.lineWidth = 1.2 * u; ctx.strokeRect(p.x + 9 * u, p.y + 9 * u, p.w - 18 * u, p.h - 18 * u);
+    a.boards({ shadow: { colour: shade(e0, -0.6), alpha: 0.5, blur: 18 * u, dy: 18 * u } });
+    const lh = p.h * 0.17;
+    text(ctx, upper(a.t('Country', a.title || v.country)), p.x + 34 * u, p.y + lh * 0.92, { size: lh * 0.72, maxW: p.w * 0.6, family: serif, weight: 800, colour: st, spacing: 0.04, shadow: { colour: ink, alpha: 0.4, blur: 3 * u, y: 3 * u } });
+    text(ctx, a.t('Value', v.value), p.x + p.w - 34 * u, p.y + lh * 1.16, { size: lh * 1.12, maxW: p.w * 0.27, family: serif, weight: 900, colour: st, align: 'right', shadow: { colour: ink, alpha: 0.4, blur: 3 * u, y: 3 * u } });
+    text(ctx, a.t('Issue', a.sub || v.issue), a.wide ? p.x + p.w - 34 * u : p.x + p.w / 2, p.y + p.h - 34 * u, { size: lh * 0.44, maxW: p.w * (a.wide ? 0.6 : 0.8), family: serif, style: 'italic', weight: 500, colour: st, align: a.wide ? 'right' : 'center' });
+    // the postmark: a dated ring and wavy killer lines, inked over the stamp's corner
+    const pr = 128 * u, pmx = a.wide ? s.x - 46 * u : s.x + 128 * u, pmy = a.wide ? s.y + s.h * 0.86 : s.y + s.h + 60 * u, [c0, c1] = v.post, d = new Date(), MON = MONTHS[d.getMonth()].slice(0, 3);
+    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.86; ctx.translate(pmx, pmy); ctx.rotate(-0.12); ctx.strokeStyle = css(mark); ctx.lineWidth = 5 * u; circle(ctx, 0, 0, pr); ctx.stroke(); ctx.lineWidth = 3 * u; circle(ctx, 0, 0, pr * 0.64); ctx.stroke();
+    ringText(ctx, upper(a.t('Postmark town', c0)), 0, 0, pr * 0.82, 25 * u, sans, mark); ringText(ctx, upper(a.t('Postmark note', c1)), 0, 0, pr * 0.82, 18 * u, sans, mark, true);
+    text(ctx, a.t('Postmark day', `${d.getDate()} ${MON}`), 0, -6 * u, { size: 38 * u, maxW: pr * 1.08, family: sans, weight: 700, colour: mark, align: 'center' }); text(ctx, a.t('Postmark year', String(d.getFullYear())), 0, 34 * u, { size: 32 * u, maxW: pr, family: sans, weight: 700, colour: mark, align: 'center' });
+    ctx.lineWidth = 5 * u; for (let k = -3; k <= 3; k++) { ctx.beginPath(); for (let x = 0; x <= (a.wide ? 270 : 200) * u; x += 6 * u) ctx.lineTo(pr + 14 * u + x, k * 27 * u + Math.sin(x / (22 * u)) * 7 * u); ctx.stroke(); } ctx.restore();
+    // address in ink, on ruled lines, and the airmail label
+    const ax = a.wide ? Math.max(130 * u, s.x - 1080 * u) : 130 * u, aw = a.wide ? s.x - ax - 110 * u : W - 260 * u, lines = a.list('Address', v.address).slice(0, 4), step = a.wide ? 92 * u : 78 * u, ay = a.wide ? 350 * u : s.y + s.h + 290 * u;
+    lines.forEach((t, i) => { const y = ay + i * step, ind = a.wide ? i * 16 * u : 0; text(ctx, t, ax + ind, y, { size: a.wide ? 62 * u : 54 * u, maxW: aw - ind, family: serif, style: 'italic', weight: 400, colour: s1 }); ctx.fillStyle = css(ink, 0.35); ctx.fillRect(ax, y + 16 * u, aw, 1.6 * u); });
+    const lb = a.wide ? { x: ax, y: 120 * u, w: Math.min(330 * u, aw * 0.72), h: 116 * u } : { x: W - 130 * u - 290 * u, y: s.y + s.h + 70 * u, w: 290 * u, h: 104 * u };
+    ctx.save(); ctx.translate(lb.x + lb.w / 2, lb.y + lb.h / 2); ctx.rotate(a.wide ? -0.035 : 0.03); ctx.fillStyle = css(s1); ctx.shadowColor = 'rgba(40,30,10,.3)'; ctx.shadowBlur = 6 * u; ctx.shadowOffsetY = 3 * u; ctx.fillRect(-lb.w / 2, -lb.h / 2, lb.w, lb.h); ctx.shadowColor = 'transparent'; ctx.strokeStyle = css(st); ctx.lineWidth = 2.5 * u; ctx.strokeRect(-lb.w / 2 + 8 * u, -lb.h / 2 + 8 * u, lb.w - 16 * u, lb.h - 16 * u);
+    text(ctx, a.t('Label', v.mail), 0, 8 * u, { size: 46 * u, maxW: lb.w - 44 * u, family: serif, weight: 800, style: 'italic', colour: st, align: 'center' }); text(ctx, a.t('Label small', v.mailSub), 0, 36 * u, { size: 17 * u, maxW: lb.w - 44 * u, family: sans, weight: 600, colour: st, align: 'center', spacing: 0.1 }); ctx.restore();
+    grain(ctx, W, H, 0.06, 'multiply', 3);
+  },
+};
+
 export default {
   id: 'serif', name: 'Retro serif',
   icon: '<rect width="64" height="30" fill="#e8763a"/><text x="32" y="16" font-size="15" font-weight="900" text-anchor="middle" fill="#f6efe2" font-family="Georgia, serif" font-style="italic">Aa</text><rect x="20" y="19" width="24" height="7" rx="1" fill="#2a1a12" opacity=".8"/>',
-  layouts: { magazine, groovy, ad, paperback, monogram },
+  layouts: { magazine, groovy, ad, paperback, monogram, stamp },
 };

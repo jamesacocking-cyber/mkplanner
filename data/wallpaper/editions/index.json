@@ -1,6 +1,7 @@
 {
-  "latest": "2026-12",
+  "latest": "2027-01",
   "editions": [
+    { "id": "2027-01", "title": "January 2027" },
     { "id": "2026-12", "title": "December 2026" }
   ]
 }

@@ -1,5 +1,5 @@
 // Retrofuturism: the future as the past imagined it, from 1950s atomic optimism to 1980s neon.
-import { TAU, css, mix, shade, range, clamp, poly, rrect, sparkle, linear, radial, glow, grain, scanlines, vignette, dots, text, fit, measure, circle, line, upper, clockLine, blob, grow, scatterBoxes } from './kit.js';
+import { TAU, css, mix, shade, range, clamp, poly, rrect, sparkle, linear, radial, glow, grain, scanlines, vignette, dots, text, fit, measure, circle, line, upper, clockLine, blob, grow, scatterBoxes, pick } from './kit.js';
 
 const WHITE = [255, 255, 255];
 
@@ -391,8 +391,73 @@ const pulp = {
   },
 };
 
+// 6. Glossy future: the mid-2000s idea of tomorrow; blue sky, green hills, glass bubbles and shiny buttons.
+function glassOrb(ctx, x, y, R, tint, u) { // a soap-bubble sphere: clear in the middle, bright at the rim
+  ctx.save(); circle(ctx, x, y, R); ctx.clip();
+  ctx.fillStyle = radial(ctx, x, y, R * 0.2, R, [[0, WHITE, 0.04], [0.7, tint, 0.18], [0.92, tint, 0.55], [1, WHITE, 0.9]]); ctx.fillRect(x - R, y - R, 2 * R, 2 * R);
+  ctx.fillStyle = radial(ctx, x, y + R * 0.75, 0, R * 0.8, [[0, WHITE, 0.6], [1, WHITE, 0]]); ctx.fillRect(x - R, y - R, 2 * R, 2 * R);
+  ctx.fillStyle = linear(ctx, 0, y - R, 0, y, [[0, WHITE, 0.95], [1, WHITE, 0.08]]); ctx.beginPath(); ctx.ellipse(x, y - R * 0.48, R * 0.66, R * 0.4, 0, 0, TAU); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = css(WHITE, 0.75); ctx.lineWidth = Math.max(1, 1.5 * u); circle(ctx, x, y, R); ctx.stroke();
+}
+function gloss(ctx, b, rad, col, u) { // a gel button
+  ctx.save(); ctx.shadowColor = css(shade(col, -0.75), 0.45); ctx.shadowBlur = 20 * u; ctx.shadowOffsetY = 8 * u; rrect(ctx, b.x, b.y, b.w, b.h, rad); ctx.fillStyle = linear(ctx, 0, b.y, 0, b.y + b.h, [[0, shade(col, 0.25)], [0.5, shade(col, -0.12)], [0.52, shade(col, -0.3)], [1, shade(col, 0.42)]]); ctx.fill(); ctx.restore();
+  ctx.save(); rrect(ctx, b.x, b.y, b.w, b.h, rad); ctx.clip(); ctx.fillStyle = linear(ctx, 0, b.y, 0, b.y + b.h * 0.5, [[0, WHITE, 0.85], [1, WHITE, 0.2]]); rrect(ctx, b.x + b.h * 0.07, b.y + b.h * 0.05, b.w - b.h * 0.14, b.h * 0.44, rad * 0.8); ctx.fill(); ctx.restore();
+  rrect(ctx, b.x, b.y, b.w, b.h, rad); ctx.lineWidth = 2 * u; ctx.strokeStyle = css(WHITE, 0.7); ctx.stroke();
+}
+const AERO = {
+  note(ctx, s) { circle(ctx, -s * 0.2, s * 0.26, s * 0.15); ctx.fill(); circle(ctx, s * 0.24, s * 0.18, s * 0.15); ctx.fill(); poly(ctx, [[-s * 0.11, s * 0.26], [-s * 0.11, -s * 0.32], [s * 0.39, -s * 0.42], [s * 0.39, s * 0.18], [s * 0.31, s * 0.18], [s * 0.31, -s * 0.22], [-s * 0.03, -s * 0.15], [-s * 0.03, s * 0.26]]); ctx.fill(); },
+  photo(ctx, s) { ctx.lineWidth = s * 0.07; rrect(ctx, -s * 0.4, -s * 0.3, s * 0.8, s * 0.6, s * 0.07); ctx.stroke(); circle(ctx, s * 0.18, -s * 0.11, s * 0.08); ctx.fill(); poly(ctx, [[-s * 0.34, s * 0.24], [-s * 0.1, -s * 0.08], [s * 0.07, s * 0.12], [s * 0.16, s * 0.03], [s * 0.34, s * 0.24]]); ctx.fill(); },
+  keys(ctx, s) { ctx.lineWidth = s * 0.07; rrect(ctx, -s * 0.44, -s * 0.26, s * 0.88, s * 0.52, s * 0.08); ctx.stroke(); for (let j = 0; j < 2; j++) for (let i = 0; i < 5; i++) ctx.fillRect(-s * 0.32 + i * s * 0.14, -s * 0.14 + j * s * 0.13, s * 0.08, s * 0.08); ctx.fillRect(-s * 0.18, s * 0.12, s * 0.36, s * 0.07); },
+  world(ctx, s) { ctx.lineWidth = s * 0.06; circle(ctx, 0, 0, s * 0.38); ctx.stroke(); ctx.beginPath(); ctx.ellipse(0, 0, s * 0.17, s * 0.38, 0, 0, TAU); ctx.stroke(); line(ctx, -s * 0.38, 0, s * 0.38, 0); line(ctx, -s * 0.32, -s * 0.19, s * 0.32, -s * 0.19); line(ctx, -s * 0.32, s * 0.19, s * 0.32, s * 0.19); },
+};
+const aero = {
+  name: 'Glossy future', blurb: 'The mid-2000s idea of tomorrow: a bright sky, rolling green hills, glass bubbles, light ribbons and shiny gel buttons.',
+  defaults: { sky: ['#0b63c9', '#38b3f2', '#d6f6ff'], hills: ['#c9f24b', '#4cb82c', '#0f7d3a'], glow: '#eaffb0', buttons: ['#1c8df0', '#59c12b', '#ff9417', '#12b5b0'], word: 'Tomorrow', line: 'is a clear blue sky away', menu: ['Music', 'Pictures', 'Keyboard', 'Network'], track: 'Now playing: Clear Skies', time: '2:04', orbs: 12 },
+  frame(a) {
+    const { W, H } = a, hz = H * (a.wide ? 0.68 : 0.67);
+    return { hz, board: a.wide ? { x: W * 0.3, y: H * 0.3, w: W * 0.42, h: H * 0.42 } : { x: W * 0.09, y: H * 0.46, w: W * 0.82, h: H * 0.2 } };
+  },
+  draw(a) {
+    const { ctx, W, H, u, r, v, kb, frame: { hz } } = a, sans = a.fonts.sans, cx = kb.x + kb.w / 2;
+    const [s0, s1, s2, g0, g1, g2, gl] = a.cols([...v.sky, ...v.hills, v.glow]), btn = a.cols(v.buttons);
+    ctx.fillStyle = linear(ctx, 0, 0, 0, hz, [[0, s0], [0.5, s1], [1, s2]]); ctx.fillRect(0, 0, W, H);
+    const fx = W * (a.wide ? 0.8 : 0.8), fy = H * (a.wide ? 0.16 : 0.1); glow(ctx, fx, fy, Math.max(W, H) * 0.42, WHITE, 0.85);
+    a.blurLayer((c) => { c.fillStyle = css(WHITE, 0.85); for (let i = 0; i < 6; i++) { const x = r() * W, y = hz * range(r, a.wide ? 0.42 : 0.7, 0.95), s = range(r, 60, 140) * u; for (let k = 0; k < 7; k++) { c.beginPath(); c.ellipse(x + (k - 3) * s * 0.6, y - Math.sin((k / 6) * Math.PI) * s * 0.4 + range(r, -10, 10) * u, s * 0.62, s * 0.4, 0, 0, TAU); c.fill(); } } }, 0.007, 0.8);
+    // ribbons of light sweep across the sky
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 5; i++) { const y0 = hz * range(r, 0.35, 0.95), y1 = hz * range(r, 0.05, 0.6), t = range(r, 26, 90) * u, bow = range(r, -0.35, 0.35) * H, col = i % 2 ? gl : mix(s2, WHITE, 0.4); ctx.fillStyle = linear(ctx, 0, 0, W, 0, [[0, col, 0], [0.45, col, 0.55], [1, col, 0.05]]); ctx.beginPath(); ctx.moveTo(-20, y0); ctx.bezierCurveTo(W * 0.3, y0 + bow, W * 0.65, y1 - bow, W + 20, y1); ctx.bezierCurveTo(W * 0.65, y1 - bow + t, W * 0.3, y0 + bow + t * 2, -20, y0 + t * 0.4); ctx.fill(); } ctx.restore();
+    // a glass city far off
+    const n = Math.round(W / (62 * u)); for (let i = 0; i < n; i++) { const x = (i + r() * 0.7) * 62 * u, d = Math.abs(x - W * 0.2) / W, h = range(r, 40, 230) * u * Math.max(0.12, 1 - d * 1.9), w = range(r, 26, 48) * u, y = hz + 20 * u - h; ctx.fillStyle = linear(ctx, x, 0, x + w, 0, [[0, WHITE, 0.75], [0.5, s1, 0.5], [1, WHITE, 0.35]]); ctx.beginPath(); ctx.moveTo(x, hz + 60 * u); ctx.lineTo(x, y + w * 0.6); ctx.quadraticCurveTo(x, y, x + w, y); ctx.lineTo(x + w, hz + 60 * u); ctx.fill(); }
+    const turbine = (x, y, s, t0) => { ctx.strokeStyle = css(WHITE, 0.95); ctx.lineCap = 'round'; ctx.lineWidth = s * 0.035; line(ctx, x, y, x, y - s); for (let k = 0; k < 3; k++) { const t = t0 + (k * TAU) / 3; ctx.save(); ctx.translate(x, y - s); ctx.rotate(t); ctx.fillStyle = css(WHITE, 0.97); ctx.beginPath(); ctx.moveTo(0, -s * 0.03); ctx.quadraticCurveTo(s * 0.2, -s * 0.05, s * 0.56, 0); ctx.quadraticCurveTo(s * 0.2, s * 0.03, 0, s * 0.03); ctx.fill(); ctx.restore(); } circle(ctx, x, y - s, s * 0.04); ctx.fillStyle = '#fff'; ctx.fill(); };
+    (a.wide ? [[0.86, 0.04, 330], [0.94, 0.07, 240], [0.785, 0.02, 190]] : [[0.88, 0.02, 300], [0.72, 0.01, 190]]).forEach(([x, y, s], i) => turbine(W * x, hz + H * y, s * u, i * 0.7 + 0.3));
+    // rolling hills, lit from above
+    const hill = (base, amp, ph, k, c0, c1) => { ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W + 10; x += 12 * u) ctx.lineTo(x, base + Math.sin((x / W) * k + ph) * amp); ctx.lineTo(W, H); ctx.closePath(); ctx.fillStyle = linear(ctx, 0, base - amp, 0, base + H * 0.3, [c0, c1]); ctx.fill(); ctx.strokeStyle = css(gl, 0.8); ctx.lineWidth = 3 * u; ctx.stroke(); };
+    hill(hz + 18 * u, 34 * u, 0.6, 5.2, mix(g0, s2, 0.35), g1); hill(hz + 70 * u, 52 * u, 3.4, 4.1, g0, g1); hill(hz + H * 0.13, 46 * u, 1.2, 5.6, mix(g0, g1, 0.35), g2);
+    ctx.lineCap = 'round'; for (let i = 0; i < 420 * a.dense * Math.max(1, W / H / 2); i++) { const x = r() * W, y = H + 6 * u, h = range(r, 30, 120) * u; ctx.strokeStyle = css(pick(r, [g0, g1, g2]), 0.85); ctx.lineWidth = range(r, 2, 5) * u; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x, y - h * 0.6, x + range(r, -30, 30) * u, y - h); ctx.stroke(); }
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; [[0.18, 60, 0.35], [0.36, 26, 0.5], [0.62, 100, 0.2]].forEach(([t, s, al]) => { const x = fx + (cx - fx) * t * 1.6, y = fy + (kb.y + kb.h * 0.5 - fy) * t * 1.6; circle(ctx, x, y, s * u); ctx.fillStyle = css(gl, al * 0.6); ctx.fill(); }); ctx.restore(); // lens flare
+    // the board on a glass disc
+    const dy = kb.y + kb.h * 0.98, dw = kb.w * 0.6, dh = Math.min(dw * 0.16, 95 * u);
+    ctx.save(); ctx.fillStyle = css(g2, 0.35); ctx.beginPath(); ctx.ellipse(cx, dy + dh * 0.75, dw, dh, 0, 0, TAU); ctx.fill(); ctx.fillStyle = linear(ctx, 0, dy - dh, 0, dy + dh * 1.3, [[0, WHITE, 0.95], [0.5, s1, 0.55], [1, WHITE, 0.9]]); ctx.beginPath(); ctx.ellipse(cx, dy + dh * 0.22, dw, dh, 0, 0, TAU); ctx.fill(); ctx.fillStyle = radial(ctx, cx, dy, 0, dw, [[0, WHITE, 0.95], [0.6, s2, 0.85], [1, s1, 0.75]]); ctx.beginPath(); ctx.ellipse(cx, dy, dw * 0.985, dh * 0.93, 0, 0, TAU); ctx.fill(); ctx.lineWidth = 2.5 * u; ctx.strokeStyle = css(WHITE, 0.95); ctx.stroke(); ctx.restore();
+    a.boards({ glow: { colour: WHITE, size: 44 * u, alpha: 0.75 }, shadow: { colour: shade(s0, -0.5), alpha: 0.4, blur: 26 * u, dy: 18 * u } });
+    const orbs = scatterBoxes(a, Math.round(v.orbs * a.dense), () => { const s = range(r, 40, 190) * u; return [s, s]; }, 16 * u, [{ x: cx - dw, y: dy - dh, w: 2 * dw, h: 2 * dh }, a.wide ? { x: 0, y: 0, w: W * 0.5, h: H * 0.29 } : { x: 0, y: 0, w: W, h: clockLine(a) + 250 * u }, { x: W * 0.12, y: H * 0.8, w: W * 0.76, h: H * 0.2 }]);
+    orbs.forEach((b, i) => glassOrb(ctx, b.x + b.w / 2, b.y + b.h / 2, b.w / 2, i % 3 === 1 ? gl : i % 3 ? btn[3] : s1, u));
+    // title
+    const word = a.t('Title', a.title || v.word), wide = a.wide, tx = wide ? 100 * u : W / 2, al = wide ? 'left' : 'center', ty = wide ? 176 * u : clockLine(a) + 140 * u, so = { colour: shade(s0, -0.4), alpha: 0.5, blur: 18 * u, y: 5 * u };
+    text(ctx, word, tx, ty, { size: 138 * u, maxW: wide ? W * 0.44 : W * 0.86, family: sans, weight: 300, colour: WHITE, align: al, spacing: -0.04, shadow: so });
+    text(ctx, a.t('Second line', a.sub || v.line), tx + (wide ? 6 * u : 0), ty + 58 * u, { size: 38 * u, maxW: wide ? W * 0.4 : W * 0.86, family: sans, weight: 400, colour: WHITE, align: al, shadow: so });
+    // a dock of gel buttons with a player under or beside it
+    const menu = a.list('Menu', v.menu).slice(0, 4), bs = 112 * u, gap = wide ? 46 * u : 62 * u, mw = menu.length * bs + (menu.length - 1) * gap, by = wide ? H - 196 * u : H * 0.835, pwid = wide ? 520 * u : W * 0.76, bx0 = wide ? W / 2 - (mw + 80 * u + pwid) / 2 : (W - mw) / 2, kinds = ['note', 'photo', 'keys', 'world'];
+    menu.forEach((m, i) => { const b = { x: bx0 + i * (bs + gap), y: by, w: bs, h: bs }; gloss(ctx, b, bs * 0.27, btn[i % btn.length], u); ctx.save(); ctx.translate(b.x + bs / 2, b.y + bs * 0.53); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineJoin = 'round'; ctx.shadowColor = 'rgba(0,30,80,.45)'; ctx.shadowBlur = 5 * u; ctx.shadowOffsetY = 2 * u; AERO[kinds[i]](ctx, bs * 0.78); ctx.restore(); text(ctx, m, b.x + bs / 2, by + bs + 36 * u, { size: 25 * u, maxW: bs + gap - 8 * u, family: sans, weight: 600, colour: WHITE, align: 'center', shadow: { colour: shade(g2, -0.6), alpha: 0.8, blur: 8 * u, y: 2 * u } }); });
+    const pb = { x: wide ? bx0 + mw + 80 * u : (W - pwid) / 2, y: wide ? by + 10 * u : by + bs + 68 * u, w: pwid, h: 92 * u }; gloss(ctx, pb, pb.h / 2, mix(s0, [10, 30, 60], 0.45), u);
+    { const R = 34 * u, x = pb.x + 52 * u, y = pb.y + pb.h / 2; gloss(ctx, { x: x - R, y: y - R, w: 2 * R, h: 2 * R }, R, btn[1], u); ctx.fillStyle = '#fff'; poly(ctx, [[x - R * 0.28, y - R * 0.42], [x + R * 0.48, y], [x - R * 0.28, y + R * 0.42]]); ctx.fill(); const tx0 = x + R + 24 * u, tw = pb.x + pb.w - 44 * u - tx0;
+      const so2 = { colour: [0, 20, 50], alpha: 0.85, blur: 5 * u, y: 1 * u }; text(ctx, a.t('Track', v.track), tx0, y - 4 * u, { size: 25 * u, maxW: tw - 76 * u, family: sans, weight: 600, colour: WHITE, shadow: so2 }); text(ctx, a.t('Track time', v.time), tx0 + tw, y - 4 * u, { size: 22 * u, maxW: 68 * u, family: sans, weight: 500, colour: WHITE, align: 'right', shadow: so2 });
+      rrect(ctx, tx0, y + 13 * u, tw, 11 * u, 6 * u); ctx.fillStyle = 'rgba(0,15,40,.55)'; ctx.fill(); rrect(ctx, tx0, y + 13 * u, tw * 0.56, 11 * u, 6 * u); ctx.fillStyle = linear(ctx, tx0, 0, tx0 + tw * 0.56, 0, [s1, gl]); ctx.fill(); }
+    a.bloom(0.12);
+  },
+};
+
 export default {
   id: 'retro', name: 'Retrofuturism',
   icon: '<defs><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45e"/><stop offset="1" stop-color="#ff2a6d"/></linearGradient></defs><rect width="64" height="30" fill="#1a0533"/><circle cx="32" cy="16" r="10" fill="url(#rf)"/><path d="M22 16h20M22 18.5h20M22 21h20" stroke="#1a0533" stroke-width="1.2"/><rect y="20" width="64" height="10" fill="#12022b"/><path d="M0 20h64M0 23h64M0 27h64M32 20L12 30M32 20L52 30M32 20V30M32 20L0 26M32 20L64 26" stroke="#ff3df2" stroke-width=".6"/>',
-  layouts: { synthwave, atomic, mission, crt, pulp },
+  layouts: { synthwave, atomic, mission, crt, pulp, aero },
 };
