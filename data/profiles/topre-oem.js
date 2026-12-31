@@ -25,8 +25,9 @@ export default {
     R3: { heightMm: 8.1, topTiltDeg: 8.1 },
     R4: { heightMm: 8.7, topTiltDeg: 16.2, top: { depthMm: 13.25, skewBackMm: 1.93 } },
   },
-  // the space bar's top is an arch from back to front (its curve is read off photos)
-  spaceBar: { heightMm: 8.3, topTiltDeg: 11, top: { depthMm: 13.25, skewBackMm: 1.93 }, dish: { type: 'convex', depthMm: 1.0 } },
+  // the space bar's top is an arch from back to front, and its front edge is lower than its
+  // neighbours' (both read off photos)
+  spaceBar: { heightMm: 7.8, topTiltDeg: 8.1, top: { depthMm: 14.1, skewBackMm: 1.5 }, dish: { type: 'convex', depthMm: 1.0 } },
   confidence: "Measured from FKcaps' overlay drawings of OEM caps and Topre's photos; the space bar's arch is estimated.",
   sources: [
     'https://fkcaps.com/pages/ursa-keycap-profile',

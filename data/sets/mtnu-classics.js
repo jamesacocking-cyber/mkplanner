@@ -6,6 +6,7 @@
 // (WS1) are GMK codes sampled from the kit images. The alert rows' codes and colours are from a
 // picture of the "Everything Alert" kit: no values are published for them. Kitting from the same
 // images.
+import { LIGHT_KEYS } from './words.js';
 
 const COLOURS = {
   light: '#d8d2c3', // L9
@@ -54,9 +55,6 @@ function alertCap(key, { alert = 'none' } = {}) {
   return { cap, legend, kit: ALERT_KIT, print: mtnuPrint(key) };
 }
 
-// Classic Beige's light keys; the rest is grey
-const LIGHT = /^([a-z0-9]|f([1-4]|9|1[0-2])|grave|minus|equal|lbracket|rbracket|backslash|semicolon|quote|comma|period|slash|space|kp[0-9]|kp_dot)$/;
-
 const shared = {
   designer: 'GMK Lab, profile by Matt3o',
   profile: 'mtnu',
@@ -81,7 +79,7 @@ export const mtnuClassicBeige = {
   ],
   colourNote: "Colours from GMK's codes: L9 and U9 caps, CR legends. Alert rows matched to a picture of them. Lettering drawn with the closest open font.",
   capFor: (key, choice) => alertCap(key, choice)
-    ?? { cap: LIGHT.test(key.id) ? COLOURS.light : COLOURS.grey, legend: COLOURS.ink, kit: 'Grand Base', print: mtnuPrint(key) },
+    ?? { cap: LIGHT_KEYS.test(key.id) ? COLOURS.light : COLOURS.grey, legend: COLOURS.ink, kit: 'Grand Base', print: mtnuPrint(key) },
 };
 
 export const mtnuWob = {

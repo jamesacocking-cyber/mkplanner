@@ -3,6 +3,7 @@ import { loftRing } from './case.js';
 import { flatPart, traceOutline, grow } from './flatParts.js';
 import { grainedPlastic, flakeUVs } from './flake.js';
 import { cutCase, shadedPocket, roundedRect } from './usbPort.js';
+import { TOPRE_FONT } from './topreLegends.js';
 
 // The Realforce R4 TKL's case, in black: two plastic shells that meet in a thin seam. The upper
 // one has the deck, flat at the typing angle, with straight facets round it; the lower one leans
@@ -292,7 +293,7 @@ function underside({ outline, deck, materials }, put, zAt) {
     };
     pad(1.3 + 1.2, 10.4);
     pad(123, 131.9);
-    pad(132.6, 141.2, 0.058, BASE / 2 + 0.3);
+    pad(132.6, 140.9, 0.108, BASE / 2 + 0.75);
   }
 }
 
@@ -341,8 +342,8 @@ function printing({ group, materials }) {
   const names = decal(52, 4.4, 20, (g) => {
     g.fillStyle = PRINT;
     g.textBaseline = 'alphabetic';
-    const say = (str, x, size) => { g.font = `${size}px "Helvetica Neue", Helvetica, Arial, sans-serif`; g.fillText(str, x, 2.95); };
-    [['Num', 4.4, 10.1], ['Caps', 23.5, 30.1], ['Scr', 42.8, 47.2]].forEach(([word, x, lock]) => { say(word, x, 2.5); say('Lk', lock, 1.9); });
+    const say = (str, x, size) => { g.font = `${size}px "${TOPRE_FONT}", Futura, "Helvetica Neue", Arial, sans-serif`; g.fillText(str, x, 2.95); };
+    [['Num', 4.4, 10.4], ['Caps', 23.5, 29.9], ['Scr', 42.8, 46.9]].forEach(([word, x, lock]) => { say(word, x, 2.65); say('Lk', lock, 2.2); });
   });
   names.rotation.x = -Math.PI / 2;
   names.position.set(x0 + 26, TOP_Y + 0.03, z);

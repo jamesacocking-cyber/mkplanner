@@ -1,8 +1,11 @@
-// Modifier, nav and numpad legends that several sets share. Each function takes a resolved key
-// (id, w, stepped) and returns its legend spec (see src/legends.js), or null where the key
-// keeps its plain legend.
+// What several sets share: which keys are light, and modifier, nav and numpad legends. Each
+// function takes a resolved key (id, w, stepped) and returns its legend spec (see
+// src/legends.js), or null where the key keeps its plain legend.
 //   win    the word on the Windows key ('Super', 'Code')
 //   words  words that differ from the usual ones, by key id
+
+/** The keys a two-tone set usually has in its light colour: letters, numbers, F1 to F4 and F9 to F12 */
+export const LIGHT_KEYS = /^([a-z0-9]|f([1-4]|9|1[0-2])|grave|minus|equal|lbracket|rbracket|backslash|semicolon|quote|comma|period|slash|space|kp[0-9]|kp_dot)$/;
 
 const WORDS = {
   esc: 'Esc', prtsc: 'Print', scrlk: 'Scroll', pause: 'Pause', ins: 'Insert', home: 'Home', pgup: 'PgUp',

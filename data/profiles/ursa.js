@@ -1,5 +1,5 @@
-// URSA profile (FKcaps, designed by 23Andreas): tall, with round, scooped tops, for MX and Topre
-// stems alike.
+// URSA profile (FKcaps, designed by 23Andreas): tall, with round, scooped tops, made for Topre
+// switches (their stems are nothing like MX ones, so these caps don't fit MX boards).
 //
 // Measured (2026-12-31) from FKcaps' cross-sections of the five rows, their outline drawings and
 // a straight-down photo of a real set (fkcaps.com/pages/ursa-keycap-profile), at one key pitch =

@@ -56,6 +56,7 @@ export default {
   colourway: 'Black',
   // Topre switches: keycaps for MX stems don't fit
   mount: 'topre',
+  setsNote: "GMK, MTNU and Keykobo caps don't fit this board.",
   size: { widthU: 18.5, heightU: 6.5 },
   keys,
   case: {
@@ -69,6 +70,7 @@ export default {
     dimensionsMm: { width: 366, depth: 146.5, height: 39 },
     estimated: { bezelSideMm: 6.8, bezelTopMm: 15, bezelBottomMm: 7.65 },
     weightKgBuilt: 1.1,
+    face: 'topre', // the lettering beside its lights (src/legends.js)
     materials: {
       case: { material: 'ABS plastic', finish: 'fine texture', colour: 'black' },
     },

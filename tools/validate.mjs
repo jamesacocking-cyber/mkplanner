@@ -3,12 +3,12 @@
 // - every key sits inside the board's declared size
 // - every key's row maps to a sculpt row in every profile
 // - key ids are unique per configuration
-// Then every keycap set, with every choice of its options, on every board: each key gets colours,
-// a kit the set says it shows, and only drawings that exist.
+// Then every keycap set, with every choice of its options, on every board it fits: each key gets
+// colours, a kit the set says it shows, and only drawings that exist. And every board has a set.
 // With --preview, prints an ASCII picture of each board's default layout.
-import { boards } from '../data/boards/index.js';
+import { viewerBoards as boards } from '../data/boards/index.js';
 import { profiles } from '../data/profiles/index.js';
-import { keycapSets } from '../data/sets/index.js';
+import { keycapSets, setsFor } from '../data/sets/index.js';
 import { ART } from '../src/legendArt.js';
 import { resolveKeys, allOptionCombos, defaultOptions, capSpec } from '../data/lib/layout.js';
 
@@ -86,7 +86,9 @@ for (const set of keycapSets) {
   const combos = set.options.reduce(
     (list, { id, choices }) => list.flatMap((c) => choices.map(([value]) => ({ ...c, [id]: value }))), [{}],
   );
-  for (const board of boards) {
+  const fits = boards.filter((board) => setsFor(board).includes(set));
+  if (!fits.length) fail('fits no board');
+  for (const board of fits) {
     for (const key of resolveKeys(board, defaultOptions(board)).filter((k) => !k.blocked)) {
       for (const combo of combos) {
         const { cap, legend, sub, faint, kit, print, seeThrough, row } = set.capFor(key, combo);
@@ -105,8 +107,9 @@ for (const set of keycapSets) {
       }
     }
   }
-  console.log(`  ${combos.length} option combinations checked on ${boards.length} boards`);
+  console.log(`  ${combos.length} option combinations checked on ${fits.length} board${fits.length === 1 ? '' : 's'}`);
 }
+for (const board of boards) if (!setsFor(board).length) fail(`${board.id}: no keycap set fits it`);
 
 if (errors) {
   console.error(`\n${errors} problem(s) found`);

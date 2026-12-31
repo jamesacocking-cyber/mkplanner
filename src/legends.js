@@ -1,8 +1,10 @@
 import * as THREE from 'three';
-import { line, dot, arrowHead, arrow } from './strokes.js';
+import { line, dot, arrowHead, arrow, homingBar } from './strokes.js';
 import { ART } from './legendArt.js';
 import { drawMaths } from './mathSymbols.js';
 import { drawMtnu, MTNU_FONT } from './mtnuLegends.js';
+import { drawTopre, TOPRE_FONT } from './topreLegends.js';
+import { drawUrsa } from './ursaLegends.js';
 import { drawSlots, drawPlastic } from './seeThrough.js';
 
 // Keycap legends, laid out the way GMK does it on its standard (CYL) doubleshot sets:
@@ -65,25 +67,29 @@ const FONT_FILES = {
   // only fetched for the sets that use them
   kana: [[KANA_FONT, 'NotoSansJP-Medium-kana.woff2']],
   mtnu: [[MTNU_FONT, 'NationalPark-Regular-latin.woff2']],
+  topre: [[TOPRE_FONT, 'Jost-Regular-latin.woff2']],
 };
+// Keycap makers' own lettering, by a set's legendStyle.face
+const FACES = { mtnu: drawMtnu, topre: drawTopre, ursa: drawUrsa };
 const fontsReady = new Map();
 /**
- * Load the fonts a set's legends need, each once (resolves even if one fails, so the page still
+ * Load the fonts a build needs, each once (resolves even if one fails, so the page still
  * renders).
  * @param style the set's legendStyle
+ * @param caseFace the lettering printed on the board's case, where it needs one of these fonts
  */
-export function loadLegendFont(style = {}, dir = 'fonts') {
+export function loadLegendFont(style = {}, caseFace = null) {
   const load = async ([name, file, options]) => {
     try {
-      const face = new FontFace(name, `url(${dir}/${file})`, options);
+      const face = new FontFace(name, `url(fonts/${file})`, options);
       await face.load();
       document.fonts.add(face);
     } catch (e) {
       console.warn(`Legend font ${file} failed to load; using the system's`, e);
     }
   };
-  const groups = ['base', ...(style.kana ? ['kana'] : []), ...(style.face === 'mtnu' ? ['mtnu'] : [])];
-  return Promise.all(groups.map((group) => {
+  const groups = new Set(['base', style.kana && 'kana', style.face, caseFace].filter((group) => FONT_FILES[group]));
+  return Promise.all([...groups].map((group) => {
     if (!fontsReady.has(group)) fontsReady.set(group, Promise.all(FONT_FILES[group].map(load)));
     return fontsReady.get(group);
   }));
@@ -316,8 +322,8 @@ function drawCap(g, cell, pad, pxPerMm, legend, colours, showLegends, style) {
   if (colours.slots) mm(() => drawSlots(g, wMm, depth, legend), colours.slots);
   if (!showLegends || legend.kind === 'none' || colours.slots) return;
   paint();
-  if (style.face === 'mtnu') {
-    mm(() => drawMtnu(g, legend, wMm, depth));
+  if (FACES[style.face]) {
+    mm(() => FACES[style.face](g, legend, wMm, depth));
     return;
   }
   /** Text with its capitals capMm tall and its baseline at y; x is its left (or right) edge, in mm */
@@ -471,8 +477,9 @@ function drawCap(g, cell, pad, pxPerMm, legend, colours, showLegends, style) {
  * Pack every cap top into one atlas.
  * @param caps [{ id, key, tw, td, colours }] (id: the key's, unless given; tw, td = top surface size
  *   in mm)
- * @param style the set's legendStyle: { face: 'mtnu' } for MTNU's own lettering, wordWeight (mm
- *   added to the strokes of its words), kana (where its Japanese sub-legends go, see drawKana)
+ * @param style the set's legendStyle: face ('mtnu', 'topre' or 'ursa': the maker's own lettering),
+ *   wordWeight (mm added to the strokes of its words), kana (where its Japanese sub-legends go, see
+ *   drawKana), homing (the bar on F and J: { wide, up from the front edge, sag }, in mm)
  * @returns { texture, rects: Map(id -> { u0, v0, du, dv }) }
  */
 export function buildLegendAtlas(caps, { showLegends = true, style = {}, size = 2048, maxPxPerMm = 12, minPxPerMm = 5 } = {}) {
@@ -489,6 +496,14 @@ export function buildLegendAtlas(caps, { showLegends = true, style = {}, size = 
   for (const p of placed) {
     const key = p.cap.key;
     drawCap(g, p.cell, pad, ppm, resolvePrint(p.cap.print, key), p.cap.colours, showLegends, style);
+    if (style.homing && (key.id === 'f' || key.id === 'j')) {
+      const { wide, up, sag } = style.homing;
+      g.save();
+      g.translate(p.cell.x, p.cell.y);
+      g.scale(ppm, ppm);
+      homingBar(g, p.cap.tw / 2, p.cap.td - up, wide, sag);
+      g.restore();
+    }
     rects.set(p.cap.id ?? key.id, {
       u0: p.cell.x / width,
       v0: 1 - (p.cell.y + p.cell.h) / height, // flipY: canvas top is v = 1

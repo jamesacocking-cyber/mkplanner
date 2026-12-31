@@ -6,7 +6,7 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { viewerBoards as boards } from '../data/boards/index.js';
 import { profiles } from '../data/profiles/index.js';
-import { keycapSets } from '../data/sets/index.js';
+import { keycapSets, setsFor } from '../data/sets/index.js';
 import { UNIT_MM, resolveKeys, defaultOptions, capSpec, southpawActive } from '../data/lib/layout.js';
 import { keycapGeometry, innerCapGeometry, keycapWithAtlasUV } from './keycap.js';
 import { buildLoftCase, buildModelCase, buildUnderside, CAP_BOTTOM_Y } from './case.js';
@@ -20,7 +20,7 @@ import { cables, DEFAULT_CABLE, buildCable } from './cable.js';
 import { addUsbPort } from './usbPort.js';
 import { contactShadow, lightPoolTexture } from './sceneTextures.js';
 import { palettes } from '../data/finishes/cerakote.js';
-import { loadBuild, saveBuild } from './viewerBuild.js';
+import { loadBuild, saveBuild, fittingSet } from './viewerBuild.js';
 
 const deg = (d) => (d * Math.PI) / 180;
 const PHOTO_MAX_SAMPLES = 1000;
@@ -30,11 +30,10 @@ const PHOTO_MAX_PIXELS = 2.6e6; // path-traced pixels per frame; keeps retina sc
 // The build comes from the page link, then from what this browser remembers (src/viewerBuild.js)
 const params = new URLSearchParams(location.search);
 const saved = loadBuild(params);
-const known = (list, id) => (list.some((x) => x.id === id) ? id : list[0].id);
 const state = {
-  boardId: known(boards, saved.board),
+  boardId: saved.board,
   legends: saved.legends,
-  setId: known(keycapSets, saved.set),
+  setId: saved.set,
   // the set's kit choices (set.options), e.g. { alphas: 'cyrillic' }
   kits: {},
   lighting: lightingPresets[saved.light] ? saved.light : DEFAULT_LIGHTING,
@@ -135,8 +134,8 @@ let cableGroup = null;
 let boardContact = null; // soft contact shadow under the board
 
 // ---------------------------------------------------------------- lookups
-const currentBoard = () => boards.find((b) => b.id === state.boardId) ?? boards[0];
-const currentSet = () => keycapSets.find((s) => s.id === state.setId) ?? keycapSets[0];
+const currentBoard = () => boards.find((b) => b.id === state.boardId);
+const currentSet = () => keycapSets.find((s) => s.id === state.setId);
 // the keycap shape is the set's own (GMK sets are GMK CYL, Cherry profile)
 const currentProfile = () => profiles.find((p) => p.id === currentSet().profile) ?? profiles[0];
 const currentLighting = () => lightingPresets[state.lighting] ?? lightingPresets[DEFAULT_LIGHTING];
@@ -341,7 +340,7 @@ let buildSeq = 0;
 async function build() {
   const seq = ++buildSeq;
   const set = currentSet();
-  await loadLegendFont(set.legendStyle);
+  await loadLegendFont(set.legendStyle, currentBoard().case.face);
   if (seq !== buildSeq) return; // a newer build started while the fonts loaded
   const board = currentBoard();
   const profile = currentProfile();
@@ -949,12 +948,12 @@ function splitName(name, makers) {
   return maker ? [name.slice(maker.length + 1), maker] : [name, ''];
 }
 const setCard = (s) => {
-  const [name, maker] = splitName(s.name, ['GMK CYL', 'GMK MTNU', 'Keykobo']);
+  const [name, maker] = splitName(s.name, ['GMK CYL', 'GMK MTNU', 'Keykobo', 'FKcaps URSA']);
   const colours = s.swatches.map((c) => `<span style="background:${c.cap}"></span>`).join('');
-  return { id: s.id, className: 'card set-card', html: `<i aria-hidden="true">${colours}</i><span><b>${escapeHtml(name)}</b><small>${escapeHtml(maker)}</small></span>` };
+  return { id: s.id, className: 'card set-card', html: `<i aria-hidden="true">${colours}</i><span><b>${escapeHtml(name)}</b><small>${escapeHtml(maker || s.designer)}</small></span>` };
 };
 const boardCard = (b) => {
-  const [name, maker] = splitName(b.name.replace(/ \(.*\)$/, ''), ['Bowl Keyboards', 'Qwertykeys', 'AEBoards']);
+  const [name, maker] = splitName(b.name.replace(/ \(.*\)$/, ''), ['Bowl Keyboards', 'Qwertykeys', 'AEBoards', 'Topre']);
   return { id: b.id, className: 'card', html: `<b>${escapeHtml(name)}</b><small>${escapeHtml(maker)}</small>` };
 };
 function updateCaption() {
@@ -973,6 +972,7 @@ function initTabs() {
       $(t.getAttribute('aria-controls')).hidden = !on;
     }
     if (focus) tab.focus();
+    showChosenSet();
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => show(t));
@@ -994,6 +994,18 @@ function updateSetNotes() {
     `<div><span class="swatches">${s.swatches.map(sw).join('')}</span>${escapeHtml(s.designer)}</div>` +
     `<div>${escapeHtml(s.colourNote)}</div>` +
     (links ? `<div class="set-links">${links}</div>` : '');
+}
+// The sets that fit the board
+function buildSetsUI() {
+  const board = currentBoard();
+  pickers($('sets'), setsFor(board).map(setCard), (id) => { state.setId = id; setKitUI(); build(); remember(); });
+  $('sets-note').textContent = board.setsNote ?? '';
+  $('sets-note').hidden = !board.setsNote;
+}
+// On phones the sets are a row: bring the chosen one into it
+function showChosenSet() {
+  const row = $('sets'), card = row.querySelector('[aria-pressed="true"]');
+  row.scrollLeft = card.offsetLeft - (row.clientWidth - card.offsetWidth) / 2;
 }
 // The set's kit pickers, on the remembered choices or each option's first
 function setKitUI() {
@@ -1027,7 +1039,7 @@ function updateKitNotes(caps) {
     return `<div><span>${escapeHtml(k.name)} ${k.price != null ? `<small>${set.currency}${k.price}</small>` : ''}</span><b>${escapeHtml(status)}</b></div>`;
   });
   $('kit-notes').innerHTML = kits.join('');
-  $('buy').innerHTML = '<b>To buy for this board</b>' + set.kits.filter((k) => used.has(k.name)).map((k) =>
+  $('buy').innerHTML = `<b>${set.included ? 'Nothing to buy' : 'To buy for this board'}</b>` + set.kits.filter((k) => used.has(k.name)).map((k) =>
     `<span>${escapeHtml(k.name)}${k.price != null ? ` ${set.currency}${k.price}` : ''}, ${used.get(k.name)} caps</span>`).join('');
 }
 const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1084,8 +1096,20 @@ function watchTheme() {
 
 function initUI() {
   initTabs();
-  pickers($('boards'), boards.map(boardCard), (id) => { state.boardId = id; buildBoardUI(); build(); setView('angled'); remember(); });
-  pickers($('sets'), keycapSets.map(setCard), (id) => { state.setId = id; setKitUI(); build(); remember(); });
+  pickers($('boards'), boards.map(boardCard), (id) => {
+    state.boardId = id;
+    const set = fittingSet(currentBoard(), saved.sets, state.setId);
+    if (set.id !== state.setId) {
+      state.setId = set.id;
+      buildSetsUI();
+      setKitUI();
+    }
+    buildBoardUI();
+    build();
+    setView('angled');
+    remember();
+  });
+  buildSetsUI();
   pickers($('deskmats'), Object.entries(deskmats).map(([id, m]) => ({ id, label: m.name, colour: m.colour, className: `swatch${m.colour ? '' : ' none'}` })),
     (id) => { state.deskmat = id; applyDeskmat(); remember(); });
   markPicked($('deskmats'), state.deskmat);
@@ -1108,9 +1132,7 @@ function initUI() {
   else syncTheme();
   watchTheme();
   buildBoardUI();
-  // on phones the sets are a row: bring the chosen one into it
-  const row = $('sets'), card = row.querySelector('[aria-pressed="true"]');
-  row.scrollLeft = card.offsetLeft - (row.clientWidth - card.offsetWidth) / 2;
+  showChosenSet();
 }
 
 // ---------------------------------------------------------------- rendering (on demand)
