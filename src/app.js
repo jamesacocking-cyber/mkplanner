@@ -4,7 +4,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { boards } from '../data/boards/index.js';
+import { viewerBoards as boards } from '../data/boards/index.js';
 import { profiles } from '../data/profiles/index.js';
 import { keycapSets } from '../data/sets/index.js';
 import { UNIT_MM, resolveKeys, defaultOptions, capSpec, southpawActive } from '../data/lib/layout.js';
@@ -397,13 +397,15 @@ async function build() {
     const underY = us ? slabEdge(us, topY, outline.z1, deskY) : slabMm ? () => topY - slabMm : deskY;
     const deck = {
       angle, deskY, underY,
+      height: Y0, // the deck origin's, above the desk
       // A ring sits a fixed distance below the case top (top), a fixed height above the desk
-      // (desk), or a fixed distance above the case's lower edge (under).
+      // (desk), or a fixed distance above the case's lower edge (under), or gives its own height.
       ringY: (ring, z) => {
+        if (ring.y) return ring.y(z, heightToDeckY);
         if (ring.under !== undefined) return underY(z) + ring.under;
         return ring.desk !== undefined ? heightToDeckY(ring.desk, z) : topY - ring.top;
       },
-      sideStations: us ? sideStations(us, outline.z1) : undefined,
+      sideStations: us ? sideStations(us, outline.z1) : design.shape.sideStations,
     };
     caseObj = buildLoftCase(design.shape, outline, layout, design.materials, deck);
     deckGroup.add(caseObj);
@@ -457,7 +459,7 @@ async function build() {
     const p = toDeck(k.x + k.w / 2, k.y + k.h / 2);
     const add = (geo, id, material) => {
       const mesh = new THREE.Mesh(keycapWithAtlasUV(geo, atlas.rects.get(id)), material);
-      mesh.position.set(p.x, CAP_BOTTOM_Y, p.z);
+      mesh.position.set(p.x, CAP_BOTTOM_Y + (profile.seatMm ?? 0), p.z);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       deckGroup.add(mesh);

@@ -102,15 +102,24 @@ function roundedLoop(corners, d, { convex, concave }) {
  * @param edge    radius of its rounded-over edges, top and bottom (0 for sharp ones)
  * @param convex  radius of the outline's own corners
  * @param concave radius of the corners cut into it
+ * @param holes   an `edge`, `convex` or `concave` of their own for the holes in it
  */
-export function flatPart(loops, { top, bottom, edge = 0.3, convex = 0.5, concave = 1 }) {
+export function flatPart(loops, { top, bottom, edge = 0.3, convex = 0.5, concave = 1, holes: ofHoles }) {
+  const area = (l) => l.reduce((sum, [x, z], i) => { const q = l[(i + 1) % l.length]; return sum + x * q[1] - q[0] * z; }, 0);
+  const cut = (loop) => {
+    const own = { edge, convex, concave, ...(area(loop) < 0 && ofHoles) };
+    return { ...own, convex: Math.max(own.convex, own.edge + 0.02) }; // no corner shrinks to a point
+  };
   // the section, from the top face round to the underside: how far out, how high, which way it faces
-  const section = [];
-  for (let i = edge ? 0 : EDGE; i <= EDGE; i++) {
-    const t = (i / EDGE) * (Math.PI / 2), c = Math.cos(t), s = Math.sin(t);
-    section.push({ d: edge * (s - 1), y: top + edge * (c - 1), up: c, out: s });
-  }
-  section.push(...section.map((p) => ({ ...p, y: top + bottom - p.y, up: -p.up })).reverse());
+  const sectionOf = (r) => {
+    const section = [];
+    for (let i = r ? 0 : EDGE; i <= EDGE; i++) {
+      const t = (i / EDGE) * (Math.PI / 2), c = Math.cos(t), s = Math.sin(t);
+      section.push({ d: r * (s - 1), y: top + r * (c - 1), up: c, out: s });
+    }
+    section.push(...section.map((p) => ({ ...p, y: top + bottom - p.y, up: -p.up })).reverse());
+    return section;
+  };
 
   const pos = [], nor = [], idx = [];
   const vertex = (p, y, up, out) => {
@@ -118,10 +127,10 @@ export function flatPart(loops, { top, bottom, edge = 0.3, convex = 0.5, concave
     nor.push(p.nx * out, up, p.nz * out);
     return pos.length / 3 - 1;
   };
-  const radii = { convex: Math.max(convex, edge + 0.02), concave }; // no corner shrinks to a point
   for (const loop of loops) {
+    const radii = cut(loop);
     let above = null;
-    for (const s of section) {
+    for (const s of sectionOf(radii.edge)) {
       const ring = roundedLoop(loop, s.d, radii).map((p) => vertex(p, s.y, s.up, s.out));
       if (above) {
         ring.forEach((c, i) => {
@@ -134,14 +143,13 @@ export function flatPart(loops, { top, bottom, edge = 0.3, convex = 0.5, concave
   }
 
   // the two faces: each outer outline with the holes that lie in it
-  const area = (l) => l.reduce((sum, [x, z], i) => { const q = l[(i + 1) % l.length]; return sum + x * q[1] - q[0] * z; }, 0);
   const contains = (l, [x, z]) => l.reduce((odd, [x0, z0], i) => {
     const [x1, z1] = l[(i + 1) % l.length];
     return (z0 > z) !== (z1 > z) && x < x0 + ((z - z0) / (z1 - z0)) * (x1 - x0) ? !odd : odd;
   }, false);
   const outers = loops.filter((l) => area(l) > 0), holes = loops.filter((l) => area(l) < 0);
   for (const outer of outers) {
-    const parts = [outer, ...holes.filter((h) => contains(outer, h[0]))].map((l) => roundedLoop(l, -edge, radii));
+    const parts = [outer, ...holes.filter((h) => contains(outer, h[0]))].map((l) => roundedLoop(l, -cut(l).edge, cut(l)));
     const flat = parts.map((l) => l.map((p) => new THREE.Vector2(p.x, p.z)));
     const tris = THREE.ShapeUtils.triangulateShape(flat[0], flat.slice(1));
     for (const [y, up] of [[top, 1], [bottom, -1]]) {

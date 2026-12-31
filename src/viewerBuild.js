@@ -6,7 +6,7 @@
 // (Constellation and Analog Dreams both have an "accent") is written as kit-accent.
 // Remembered: the same, with finishes kept for each board and kits for each set, so going back to
 // a board or set finds it as it was left.
-import { boards } from '../data/boards/index.js';
+import { viewerBoards as boards } from '../data/boards/index.js';
 import { keycapSets } from '../data/sets/index.js';
 
 const KEY = 'mkplanner-viewer-build';

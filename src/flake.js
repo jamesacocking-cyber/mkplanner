@@ -5,7 +5,8 @@ import * as THREE from 'three';
 //
 // Drawn as a tile of flakes in real millimetres, repeated over the case. Each flake reflects its
 // own amount (`map`) and leans its own way (`normalMap`), so it lights up at its own angle. Both
-// renderers read the two maps. Zoomed out, their mipmaps average the flakes away.
+// renderers read the two maps. Zoomed out, their mipmaps average the flakes away. The fine texture
+// of a moulded plastic case is drawn the same way.
 
 const TILE_PX = 512;
 const TEXEL_MM = 0.09; // about one flake
@@ -20,6 +21,18 @@ function random(seed) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+function tileTexture(data, colorSpace) {
+  const t = new THREE.DataTexture(data, TILE_PX, TILE_PX, THREE.RGBAFormat);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.magFilter = THREE.LinearFilter;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.generateMipmaps = true;
+  t.anisotropy = 8;
+  t.colorSpace = colorSpace;
+  t.needsUpdate = true;
+  return t;
 }
 
 let tile = null;
@@ -43,18 +56,7 @@ function flakeTile() {
     shade.set([grey, grey, grey, 255], i * 4);
     lean.set([...normal.toArray().map((c) => Math.round(127.5 * (c + 1))), 255], i * 4);
   }
-  const texture = (data, colorSpace) => {
-    const t = new THREE.DataTexture(data, TILE_PX, TILE_PX, THREE.RGBAFormat);
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.magFilter = THREE.LinearFilter;
-    t.minFilter = THREE.LinearMipmapLinearFilter;
-    t.generateMipmaps = true;
-    t.anisotropy = 8;
-    t.colorSpace = colorSpace;
-    t.needsUpdate = true;
-    return t;
-  };
-  tile = { map: texture(shade, THREE.SRGBColorSpace), normalMap: texture(lean, THREE.NoColorSpace), mean: sum / n };
+  tile = { map: tileTexture(shade, THREE.SRGBColorSpace), normalMap: tileTexture(lean, THREE.NoColorSpace), mean: sum / n };
   return tile;
 }
 
@@ -63,6 +65,38 @@ export function flakeCoat({ hex, roughness }) {
   const { map, normalMap, mean } = flakeTile();
   const color = new THREE.Color(hex).multiplyScalar(1 / mean); // may pass 1: the map brings it back
   const m = new THREE.MeshPhysicalMaterial({ color, map, normalMap, metalness: 1, roughness });
+  m.userData.flakes = true;
+  return m;
+}
+
+let grain = null;
+
+/** The same size of tile, of the fine bumps moulded into a plastic case. */
+function grainTile() {
+  if (grain) return grain;
+  const rand = random(7);
+  const n = TILE_PX;
+  const raw = Float32Array.from({ length: n * n }, rand);
+  const at = (x, y) => raw[((y + n) % n) * n + ((x + n) % n)];
+  const height = raw.map((_, i) => {
+    const x = i % n, y = (i / n) | 0;
+    return (4 * at(x, y) + 2 * (at(x - 1, y) + at(x + 1, y) + at(x, y - 1) + at(x, y + 1)) + at(x - 1, y - 1) + at(x + 1, y - 1) + at(x - 1, y + 1) + at(x + 1, y + 1)) / 16;
+  });
+  const lean = new Uint8Array(n * n * 4);
+  const h = (x, y) => height[((y + n) % n) * n + ((x + n) % n)];
+  for (let i = 0; i < n * n; i++) {
+    const x = i % n, y = (i / n) | 0;
+    const normal = new THREE.Vector3(h(x - 1, y) - h(x + 1, y), h(x, y - 1) - h(x, y + 1), 1).normalize();
+    lean.set([...normal.toArray().map((c) => Math.round(127.5 * (c + 1))), 255], i * 4);
+  }
+  grain = tileTexture(lean, THREE.NoColorSpace);
+  grain.repeat.set(3, 3); // finer than the flakes
+  return grain;
+}
+
+/** Moulded plastic with a fine texture. Its parts need flakeUVs(). */
+export function grainedPlastic({ hex, roughness, bump = 0.4 }) {
+  const m = new THREE.MeshPhysicalMaterial({ color: hex, metalness: 0, roughness, normalMap: grainTile(), normalScale: new THREE.Vector2(bump, bump) });
   m.userData.flakes = true;
   return m;
 }

@@ -19,6 +19,11 @@ import { UNIT_MM } from '../data/lib/layout.js';
 // the perimeter and up the wall, so a tiling texture (PBT grain) has the same scale on
 // every cap.
 
+//
+// A row may have its own `top` (depthMm, skewBackMm) and `dish`, and so may the profile's space
+// bar (`spaceBar`: the row's fields, for caps of 4u and wider). A profile's `wall` shapes its sides:
+// straight up for `lipMm`, then coming in slowly at first where `power` is over 1.
+
 const CORNER_PTS = 6;
 const EDGE_PTS = 8;
 const SIDE_RINGS = 6;
@@ -62,20 +67,21 @@ function roundedRectRing(hw, hd, r, cx, cz) {
  * @param wU, hU  size in units
  */
 export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
-  const rowData = profile.rows[sculptRow];
+  const longCap = wU >= 4; // space bars: cylindrical dish runs along the length
+  const rowData = (longCap && profile.spaceBar) || profile.rows[sculptRow];
+  const topData = { ...profile.top, ...rowData.top };
+  const dishData = { ...profile.dish, ...rowData.dish };
   const gapX = UNIT_MM - profile.bottom.widthMm;
   const gapZ = UNIT_MM - profile.bottom.depthMm;
   const bw = wU * UNIT_MM - gapX;
   const bd = hU * UNIT_MM - gapZ;
-  const tw = bw - (profile.bottom.widthMm - profile.top.widthMm);
-  const td = bd - (profile.bottom.depthMm - profile.top.depthMm);
+  const tw = bw - (profile.bottom.widthMm - topData.widthMm);
+  const td = bd - (profile.bottom.depthMm - topData.depthMm);
   const H = rowData.heightMm;
   const tilt = deg(rowData.topTiltDeg);
-  const skew = profile.top.skewBackMm ?? 0;
+  const skew = topData.skewBackMm ?? 0;
   const topCz = -skew; // top centre moves towards the back (-z)
-  const dishDepth = profile.dish.depthMm;
-  const spherical = profile.dish.type !== 'cylindrical';
-  const longCap = wU >= 4; // space bars: cylindrical dish runs along the length
+  const dishDepth = dishData.depthMm;
   const f = Math.min(profile.topEdgeRadiusMm ?? 0.6, tw / 4, td / 4);
 
   // Height of the top surface (before dish) at a point: plane tilted about the top centre.
@@ -84,11 +90,12 @@ export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
 
   // Dish offset (negative = lower): u and v run from -1 to 1 across the top's width and depth.
   // A spherical dish is a bowl that is level along the whole rim, on wide caps too, with no
-  // creases along the diagonals.
+  // creases along the diagonals. A convex top is an arch instead, from its back edge to its front.
   const dish = (x, z) => {
     const u = Math.max(-1, Math.min(1, x / (tw / 2)));
     const v = Math.max(-1, Math.min(1, (z - topCz) / (td / 2)));
-    if (spherical) return -dishDepth * (1 - u * u) * (1 - v * v);
+    if (dishData.type === 'convex') return dishDepth * (1 - v * v);
+    if (dishData.type !== 'cylindrical') return -dishDepth * (1 - u * u) * (1 - v * v);
     return -dishDepth * (longCap ? 1 - v * v : 1 - u * u);
   };
   const surfaceY = (x, z) => plane(z) + dish(x, z);
@@ -110,8 +117,17 @@ export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
   const E = edgeRing.map((p) => new THREE.Vector3(p.x, surfaceY(p.x, p.z), p.z));
   const B = innerRing.map((p) => new THREE.Vector3(p.x, surfaceY(p.x, p.z), p.z));
   const bottom = bottomRing.map((p) => new THREE.Vector3(p.x, 0, p.z));
+  // The wall, for a profile that shapes it: `t` of the way up from the top of its lip to the edge
+  const { lipMm = 0, power = 1 } = profile.wall ?? {};
+  const onWall = (i, t, out = new THREE.Vector3()) => out.lerpVectors(bottom[i], E[i], t ** power).setY(lipMm + (E[i].y - lipMm) * t);
   // A: on the wall, a fillet radius below the sharp edge
+  const upTo = []; // where that is on a shaped wall
   const A = E.map((e, i) => {
+    if (profile.wall) {
+      const slope = Math.hypot(power * Math.hypot(e.x - bottom[i].x, e.z - bottom[i].z), e.y - lipMm);
+      upTo[i] = 1 - f / slope;
+      return onWall(i, upTo[i]);
+    }
     const d = new THREE.Vector3().subVectors(bottom[i], e);
     return e.clone().addScaledVector(d, f / d.length());
   });
@@ -125,13 +141,16 @@ export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
   const perim = [0];
   for (let i = 1; i < N; i++) perim.push(perim[i - 1] + Math.hypot(bottomRing[i].x - bottomRing[i - 1].x, bottomRing[i].z - bottomRing[i - 1].z));
 
-  // ---- sides: bottom -> A
+  // ---- sides: bottom -> A. On a shaped wall two of the rings are the lip's, close together at
+  // its top where the wall turns in, and one more follows the curve.
   const p = new THREE.Vector3();
-  const wallLen = [];
-  for (let s = 0; s <= SIDE_RINGS; s++) {
-    const t = s / SIDE_RINGS;
+  const sideRings = profile.wall ? SIDE_RINGS + 1 : SIDE_RINGS;
+  for (let s = 0; s <= sideRings; s++) {
+    const t = s / sideRings;
     for (let i = 0; i < N; i++) {
-      p.lerpVectors(bottom[i], A[i], t);
+      if (profile.wall && s < 2) p.copy(bottom[i]).setY(s * (lipMm - 0.15));
+      else if (profile.wall) onWall(i, upTo[i] * (0.02 + (0.98 * (s - 2)) / (sideRings - 2)), p);
+      else p.lerpVectors(bottom[i], A[i], t);
       if (bulge) {
         const len = Math.hypot(bottom[i].x, bottom[i].z) || 1;
         const k = bulge * Math.sin(Math.PI * t);
@@ -139,7 +158,6 @@ export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
         p.z += (bottom[i].z / len) * k;
       }
       positions.push(p.x, p.y, p.z);
-      if (s === 0) wallLen[i] = 0;
       uvs.push(perim[i] / SIDE_UV_MM, (A[i].distanceTo(bottom[i]) * t) / SIDE_UV_MM);
     }
   }
@@ -154,7 +172,7 @@ export function buildKeycapGeometry(profile, sculptRow, wU = 1, hU = 1) {
       uvs.push(perim[i] / SIDE_UV_MM, (A[i].distanceTo(bottom[i]) + 1.4 * f * u) / SIDE_UV_MM);
     }
   }
-  const sideRingCount = SIDE_RINGS + 1 + FILLET_RINGS;
+  const sideRingCount = sideRings + 1 + FILLET_RINGS;
   for (let s = 0; s < sideRingCount - 1; s++) {
     const a = s * N, b = (s + 1) * N;
     for (let i = 0; i < N; i++) {
