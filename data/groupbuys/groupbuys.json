@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-30T21:17:42.540Z",
+ "checkedAt": "2026-12-31T06:39:14.014Z",
  "fx": {
   "perAUD": {
    "BRL": 3.6717,
@@ -83,6 +83,107 @@
  ],
  "items": [
   {
+   "id": "gh-115312",
+   "source": "geekhack",
+   "url": "https://geekhack.org/index.php?topic=115312.0",
+   "title": "[GB] GMK Relegendables+",
+   "starter": "Surostu",
+   "designer": null,
+   "postedAt": "2021-11-15",
+   "lastPostAt": "2026-12-31",
+   "start": "2021-11-16",
+   "end": "2021-12-17",
+   "kits": [],
+   "vendors": [
+    {
+     "name": "Switchkeys",
+     "region": "OCE"
+    },
+    {
+     "name": "Space",
+     "region": "US"
+    },
+    {
+     "name": "CandyKeys",
+     "region": "EU"
+    },
+    {
+     "name": "Ashkeebs",
+     "region": "CA"
+    },
+    {
+     "name": "SWAG Keys",
+     "region": "KR"
+    },
+    {
+     "name": "KBDFans",
+     "region": "CN"
+    },
+    {
+     "name": "iLumkb",
+     "region": "SEA"
+    },
+    {
+     "name": "Prototypist",
+     "region": "UK"
+    }
+   ],
+   "eta": "date is early Q1 2023.",
+   "image": "https://imgur.com/8GVhYiE.jpg",
+   "status": "live",
+   "firstSeen": "2026-12-31",
+   "update": {
+    "date": "2022-09-12",
+    "text": "https://discord.gg/WSMuUbq3RK Try this one"
+   },
+   "kind": "GB",
+   "name": "GMK Relegendables+",
+   "note": null,
+   "profile": "GMK",
+   "layout": null,
+   "category": "keycaps",
+   "viewerSet": "relegendables"
+  },
+  {
+   "id": "x-gmk-darkskel-1",
+   "source": "shop:geon",
+   "url": "https://geon.works/products/group-buy-gmk-cyl-darkskel",
+   "title": "[Group Buy] GMK CYL Darkskel",
+   "name": "GMK CYL Darkskel",
+   "category": "keycaps",
+   "profile": "GMK",
+   "layout": null,
+   "kind": "GB",
+   "status": "live",
+   "start": null,
+   "end": null,
+   "kits": [],
+   "vendors": [],
+   "eta": null,
+   "designer": null,
+   "image": "https://cdn.shopify.com/s/files/1/0477/8210/1155/files/Base_31bd402b-fc19-4dd5-927f-dae4ccc3d48b.png?v=1798693440",
+   "postedAt": "2026-12-31",
+   "firstSeen": "2026-12-31",
+   "sources": [
+    "shop:geon"
+   ],
+   "listings": [
+    {
+     "shop": "Geon Works",
+     "region": "KR",
+     "url": "https://geon.works/products/group-buy-gmk-cyl-darkskel",
+     "price": 99,
+     "currency": "USD",
+     "base": true,
+     "end": null,
+     "available": true,
+     "read": "feed",
+     "source": "shop:geon"
+    }
+   ],
+   "viewerSet": null
+  },
+  {
    "id": "x-kb-tofu-x-gurokawa-1",
    "source": "alexotos",
    "url": "https://prototypist.net/products/tofu-tkl-x-gmk-gurokawa-keyboard-kit-group-buy",
@@ -108,9 +209,6 @@
    "image": "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/1_745bf651-2a7b-4788-abf9-ed0b1943a3da.jpg?v=1798541875&width=700",
    "postedAt": "2026-12-30",
    "firstSeen": "2026-12-30",
-   "sources": [
-    "alexotos"
-   ],
    "listings": [
     {
      "shop": "Prototypist",
@@ -141,6 +239,17 @@
      "end": "2027-01-29",
      "source": "alexotos",
      "read": "page"
+    },
+    {
+     "shop": "Geon Works",
+     "region": "KR",
+     "url": "https://geon.works/products/group-buy-kbdfans-tofu-tkl-x-gmk-gurokawa-barebone-kit",
+     "price": 349,
+     "currency": "USD",
+     "end": null,
+     "available": true,
+     "read": "feed",
+     "source": "shop:geon"
     }
    ],
    "parts": [
@@ -150,6 +259,17 @@
      "price": 275.83,
      "currency": "GBP",
      "source": "kits"
+    },
+    {
+     "type": "kit",
+     "name": "KBDfans Tofu TKL x GMK Gurokawa Barebone Kit",
+     "price": 349,
+     "available": true,
+     "shop": "Geon Works",
+     "region": "KR",
+     "url": "https://geon.works/products/group-buy-kbdfans-tofu-tkl-x-gmk-gurokawa-barebone-kit",
+     "currency": "USD",
+     "source": "shop:geon"
     },
     {
      "type": "kit",
@@ -240,6 +360,10 @@
      "source": "page"
     }
    ],
+   "sources": [
+    "alexotos",
+    "shop:geon"
+   ],
    "viewerSet": null,
    "ics": "calendar/x-kb-tofu-x-gurokawa-1.ics"
   },
@@ -263,9 +387,6 @@
    "image": "https://cdn.shopify.com/s/files/1/0606/9233/2776/files/GrassValley_Battleship_d0fb2ed5-2988-4470-bd72-2711b681b9d3.jpg?v=1797670536&width=700",
    "postedAt": "2026-12-30",
    "firstSeen": "2026-12-30",
-   "sources": [
-    "alexotos"
-   ],
    "listings": [
     {
      "shop": "Delta Key Co",
@@ -297,6 +418,9 @@
      "source": "alexotos",
      "read": "page"
     }
+   ],
+   "sources": [
+    "alexotos"
    ],
    "viewerSet": null,
    "ics": "calendar/x-dcs-battleship-1.ics"
@@ -481,9 +605,6 @@
    "image": "https://cdn.shopify.com/s/files/1/0633/6151/5715/files/2-_-LightBlue.webp?v=1798093518&width=700",
    "postedAt": "2026-12-30",
    "firstSeen": "2026-12-30",
-   "sources": [
-    "alexotos"
-   ],
    "listings": [
     {
      "shop": "Toronto Keyboard Man",
@@ -494,6 +615,9 @@
      "end": "2027-01-03",
      "source": "alexotos"
     }
+   ],
+   "sources": [
+    "alexotos"
    ],
    "viewerSet": null,
    "parts": [
@@ -560,7 +684,7 @@
      "shop": "Delta Key Co",
      "region": "EU",
      "url": "https://deltakeyco.com/products/gmk-cyl-king-of-the-skies",
-     "price": 215,
+     "price": 214,
      "currency": "AUD",
      "end": null,
      "source": "alexotos",
@@ -583,7 +707,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/gmk-king-of-the-skies-keycap-set",
-     "price": 228.6,
+     "price": 227.7,
      "currency": "AUD",
      "end": "2027-02-02",
      "source": "alexotos",
@@ -953,15 +1077,15 @@
    "id": "x-gmk-materia-1",
    "source": "keyatlas",
    "url": "https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027",
-   "title": "GMK Materia | 31 Dec 2026 - 1 Feb 2027",
+   "title": "GMK Materia | GB starts 14 Jan 2027",
    "name": "GMK Materia",
    "category": "keycaps",
    "profile": "GMK",
    "layout": null,
    "kind": "GB",
    "status": "live",
-   "start": "2026-12-31",
-   "end": "2027-02-01",
+   "start": "2027-01-14",
+   "end": null,
    "kits": [],
    "vendors": [],
    "eta": null,
@@ -1710,7 +1834,7 @@
     {
      "type": "kit",
      "name": "Ko-Onibi 60% Keyboard Kit (Group-Buy)",
-     "price": 26,
+     "price": 25,
      "available": true,
      "shop": "Delta Key Co",
      "region": "EU",
@@ -1860,7 +1984,7 @@
      "shop": "Unikeys",
      "region": "CA",
      "url": "https://unikeyboards.com/products/russ-work-rin60-r2-keyboard-kit",
-     "price": 417.79,
+     "price": 416.13,
      "currency": "AUD",
      "end": "2027-01-02",
      "source": "alexotos",
@@ -1902,7 +2026,7 @@
     {
      "type": "kit",
      "name": "Russ.Works Rin60 R2 Keyboard Kit – Group Buy",
-     "price": 417.79,
+     "price": 416.13,
      "available": true,
      "shop": "Unikeys",
      "region": "CA",
@@ -2282,7 +2406,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/beacon-80-wk-f13-mechanical-keyboard-kit",
-     "price": 666,
+     "price": 663,
      "currency": "AUD",
      "end": "2026-12-20",
      "source": "alexotos",
@@ -2310,7 +2434,7 @@
     {
      "type": "kit",
      "name": "BEACON 80% - WK F13 Mechanical Keyboard Kit Pre-Order",
-     "price": 666,
+     "price": 663,
      "available": true,
      "shop": "Thocc Exchange",
      "region": "UK",
@@ -2437,7 +2561,7 @@
      "shop": "Basekeys",
      "region": "JP",
      "url": "https://basekeys.jp/products/class60v2",
-     "price": 459,
+     "price": 457,
      "currency": "AUD",
      "end": null,
      "source": "alexotos",
@@ -2447,7 +2571,7 @@
      "shop": "Delta Key Co",
      "region": "EU",
      "url": "https://deltakeyco.com/products/class60-v2",
-     "price": 401,
+     "price": 400,
      "currency": "AUD",
      "end": "2027-01-08",
      "source": "alexotos",
@@ -2498,7 +2622,7 @@
     {
      "type": "kit",
      "name": "Class60 v2 Keyboard Kit",
-     "price": 459,
+     "price": 457,
      "available": true,
      "shop": "Basekeys",
      "region": "JP",
@@ -2509,7 +2633,7 @@
     {
      "type": "kit",
      "name": "Class60 V2 Barebone Kit",
-     "price": 401,
+     "price": 400,
      "available": true,
      "shop": "Delta Key Co",
      "region": "EU",
@@ -4246,7 +4370,7 @@
      "shop": "Thocc Exchange",
      "region": "UK",
      "url": "https://thoccexchange.com/products/gmk-cyl-salamander-group-buy",
-     "price": 206,
+     "price": 205,
      "currency": "AUD",
      "end": "2026-11-09",
      "source": "alexotos",

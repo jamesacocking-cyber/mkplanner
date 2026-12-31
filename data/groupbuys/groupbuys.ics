@@ -187,11 +187,12 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Tofu TKL x GMK Gurokawa opens
-DESCRIPTION:Group buy 29 Dec 2026 to 29 Jan 2027\nFrom A$542 at Prototypist
- \, may leave out parts (£275.83)\nWhere to buy: Prototypist (UK)\, iLumKB
-  (SG)\, NovelKeys (US)\nhttps://prototypist.net/products/tofu-tkl-x-gmk-gu
- rokawa-keyboard-kit-group-buy\nOn the tracker: https://jamesacocking-cyber
- .github.io/mkplanner/groupbuys.html?q=Tofu%20TKL%20x%20GMK%20Gurokawa
+DESCRIPTION:Group buy 29 Dec 2026 to 29 Jan 2027\nFrom A$537 at Geon Works\
+ , may leave out parts (US$349)\nWhere to buy: Prototypist (UK)\, iLumKB (S
+ G)\, NovelKeys (US)\, Geon Works (KR)\nhttps://prototypist.net/products/to
+ fu-tkl-x-gmk-gurokawa-keyboard-kit-group-buy\nOn the tracker: https://jame
+ sacocking-cyber.github.io/mkplanner/groupbuys.html?q=Tofu%20TKL%20x%20GMK%
+ 20Gurokawa
 URL:https://prototypist.net/products/tofu-tkl-x-gmk-gurokawa-keyboard-kit-g
  roup-buy
 TRANSP:TRANSPARENT
@@ -216,24 +217,6 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Tofu TKL x GMK Gurokawa opens today
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:x-gmk-materia-1-opens@mkplanner
-DTSTAMP:20261222T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:GMK Materia opens
-DESCRIPTION:Group buy 31 Dec 2026 to 1 Feb 2027\nWhere to buy: Bowl Keyboar
- ds (US)\nhttps://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027\n
- On the tracker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.
- html?q=GMK%20Materia
-URL:https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:GMK Materia opens today
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
@@ -350,6 +333,24 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:DCS AT opens today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:x-gmk-materia-1-opens@mkplanner
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:GMK Materia opens
+DESCRIPTION:Group buy opens 14 Jan 2027\nWhere to buy: Bowl Keyboards (US)\
+ nhttps://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027\nOn the t
+ racker: https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=G
+ MK%20Materia
+URL:https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GMK Materia opens today
 TRIGGER:PT9H
 END:VALARM
 END:VEVENT
@@ -507,12 +508,13 @@ UID:x-kb-tofu-x-gurokawa-1-closes@mkplanner
 DTSTAMP:20261230T000000Z
 DTSTART:20270130T000000Z
 SUMMARY:Tofu TKL x GMK Gurokawa closes (est.)
-DESCRIPTION:Group buy 29 Dec 2026 to 29 Jan 2027\nFrom A$542 at Prototypist
- \, may leave out parts (£275.83)\nEstimated closing times in Sydney:\niLu
- mKB (SG): 3 am Sat 30 Jan\nPrototypist (UK): 11 am Sat 30 Jan\nNovelKeys (
- US): 4 pm Sat 30 Jan\nhttps://prototypist.net/products/tofu-tkl-x-gmk-guro
- kawa-keyboard-kit-group-buy\nOn the tracker: https://jamesacocking-cyber.g
- ithub.io/mkplanner/groupbuys.html?q=Tofu%20TKL%20x%20GMK%20Gurokawa
+DESCRIPTION:Group buy 29 Dec 2026 to 29 Jan 2027\nFrom A$537 at Geon Works\
+ , may leave out parts (US$349)\nEstimated closing times in Sydney:\nGeon W
+ orks (KR): 2 am Sat 30 Jan\niLumKB (SG): 3 am Sat 30 Jan\nPrototypist (UK)
+ : 11 am Sat 30 Jan\nNovelKeys (US): 4 pm Sat 30 Jan\nhttps://prototypist.n
+ et/products/tofu-tkl-x-gmk-gurokawa-keyboard-kit-group-buy\nOn the tracker
+ : https://jamesacocking-cyber.github.io/mkplanner/groupbuys.html?q=Tofu%20
+ TKL%20x%20GMK%20Gurokawa
 URL:https://prototypist.net/products/tofu-tkl-x-gmk-gurokawa-keyboard-kit-g
  roup-buy
 TRANSP:TRANSPARENT
@@ -555,23 +557,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:DCS Battleship closes tomorrow\, about 10 am
 TRIGGER:-PT25H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:x-gmk-materia-1-closes@mkplanner
-DTSTAMP:20261222T000000Z
-DTSTART:20270202T050000Z
-SUMMARY:GMK Materia closes (est.)
-DESCRIPTION:Group buy 31 Dec 2026 to 1 Feb 2027\nEstimated closing times in
-  Sydney:\nBowl Keyboards (US): 4 pm Tue 2 Feb\nhttps://keyatlas.io/project
- s/gmk-materia-31-dec-2026-1-feb-2027\nOn the tracker: https://jamesacockin
- g-cyber.github.io/mkplanner/groupbuys.html?q=GMK%20Materia
-URL:https://keyatlas.io/projects/gmk-materia-31-dec-2026-1-feb-2027
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:GMK Materia closes tomorrow\, about 4 pm
-TRIGGER:-PT31H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
