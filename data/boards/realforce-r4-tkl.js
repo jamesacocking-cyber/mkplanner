@@ -59,6 +59,16 @@ export default {
   setsNote: "GMK, MTNU and Keykobo caps don't fit this board.",
   size: { widthU: 18.5, heightU: 6.5 },
   keys,
+  // what the case would look like spray painted
+  finishes: {
+    case: {
+      label: 'Case colour',
+      palette: 'montanaGold',
+      stock: { label: 'Stock black', swatch: '#2a2b2d', plastic: true },
+      default: 'stock',
+      note: 'It covers the printed lettering too.',
+    },
+  },
   case: {
     windows: [
       { clusters: ['main'], fromX: 0, toX: 15 },

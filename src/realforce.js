@@ -5,9 +5,9 @@ import { grainedPlastic, flakeUVs } from './flake.js';
 import { cutCase, shadedPocket, roundedRect } from './usbPort.js';
 import { TOPRE_FONT } from './topreLegends.js';
 
-// The Realforce R4 TKL's case, in black: two plastic shells that meet in a thin seam. The upper
-// one has the deck, flat at the typing angle, with straight facets round it; the lower one leans
-// in under it, with a scoop along each side to lift the keyboard by.
+// The Realforce R4 TKL's case, in its black plastic or spray painted: two shells that meet in a
+// thin seam. The upper one has the deck, flat at the typing angle, with straight facets round it;
+// the lower one leans in under it, with a scoop along each side to lift the keyboard by.
 //
 // Measured (2026-12-31) from Topre's straight-on photos (top, side, back and underside, which the
 // owner sent), scaled to the published 366 x 146.5 x 39 mm. How far the side facets lean in is an
@@ -17,6 +17,7 @@ import { TOPRE_FONT } from './topreLegends.js';
 // from the back edge, all in mm (see `onDesk`).
 
 const BLACK = '#2a2b2d';
+const shade = (hex, k) => `rgb(${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * k)).join(', ')})`; // `k` as bright
 const KEYS = { w: 18.5 * 19.05, d: 6.5 * 19.05 };
 const BEZEL = { side: 6.79, back: 14.15, front: 8.7 }; // along the deck
 const TOP_Y = 8.1; // the deck, above the switch plate
@@ -163,9 +164,9 @@ function reliefMap([canvas, g], mm, ppm, grain = 0) {
 const UNDER = { w: 2 * HALF, d: 146.5, ppm: 6 };
 const DOOR = [[47, 0], [53, 24], [54.2, 25.2], [200.4, 25.2], [201.6, 24], [207.6, 0]]; // of the battery box
 const LABEL = { x: 110.7, y: 109, w: 144.6, h: 22 };
-let undersideArt = null; // the canvases are the same for every build
-function drawUnderside() {
-  if (undersideArt) return undersideArt;
+let undersideRelief = null; // the same for every build
+/** The underside's print, on plastic of this colour, and its relief */
+function drawUnderside(hex) {
   const { w, d, ppm } = UNDER;
   const colour = canvasMm(w, d, ppm), height = canvasMm(w, d, ppm);
   const both = (style, tone, draw) => {
@@ -176,13 +177,13 @@ function drawUnderside() {
     }
   };
   const path = (points) => { const p = new Path2D(); points.forEach(([x, y], i) => p[i ? 'lineTo' : 'moveTo'](x, y)); return p; };
-  both(BLACK, '#ffffff', (g) => g.fillRect(0, 0, w, d));
+  both(hex, '#ffffff', (g) => g.fillRect(0, 0, w, d));
   // the battery box's lid: a groove round it, and three grooves near each end to push it by
-  both('#0b0b0c', '#404040', (g) => { g.lineWidth = 0.5; g.stroke(path(DOOR)); });
+  both(shade(hex, 0.26), '#404040', (g) => { g.lineWidth = 0.5; g.stroke(path(DOOR)); });
   for (const x of [55.1, 179]) {
-    for (const y of [15.2, 18.3, 21.3]) both('#17181a', '#808080', (g) => g.fillRect(x, y, 20.6, 0.75));
+    for (const y of [15.2, 18.3, 21.3]) both(shade(hex, 0.55), '#808080', (g) => g.fillRect(x, y, 20.6, 0.75));
   }
-  both('#232426', '#606060', (g) => wordmark(g, w / 2 - 65.25, 79.6, 130.5));
+  both(shade(hex, 0.84), '#606060', (g) => wordmark(g, w / 2 - 65.25, 79.6, 130.5));
   // the label, in a shallow recess
   both('#0d0e0f', '#707070', (g) => g.fillRect(LABEL.x - 1.4, LABEL.y - 1, LABEL.w + 2.2, LABEL.h + 1.6));
   both('#50595c', '#a0a0a0', (g) => { const p = new Path2D(); p.roundRect(LABEL.x, LABEL.y, LABEL.w, LABEL.h, 0.8); g.fill(p); });
@@ -192,8 +193,8 @@ function drawUnderside() {
   ['M/N :', 'S/N :', 'REGULATORY MODEL :', 'DATE :'].forEach((str, i) => text(str, LABEL.x + 2.2, LABEL.y + 4.1 + i * 3.45, 2.6));
   text('Topre Corporation', LABEL.x + 2.2, LABEL.y + 18.2, 3, 'italic bold');
   text('MADE IN JAPAN', LABEL.x + 38, LABEL.y + 18.2, 2.6);
-  undersideArt = { colour: colour[0], normal: reliefMap(height, 0.35, ppm, 0.12) };
-  return undersideArt;
+  undersideRelief ??= reliefMap(height, 0.35, ppm, 0.12);
+  return { colour: colour[0], normal: undersideRelief };
 }
 
 let knurlArt = null;
@@ -318,9 +319,9 @@ function backDetails({ group, materials }, put, zAt, deckAt) {
   // the power switch: a slider with a ridged middle, in a dark slot
   const { x, h, w, height, depth } = SWITCH;
   const floor = deckAt(h, depth);
-  cutCase(group, materials.lowerShell, roundedRect(w, height, 0.9), { x, y: floor.y }, floor.z, materials.gap);
+  cutCase(group, materials.lowerShell, roundedRect(w, height, 0.9), { x, y: floor.y }, floor.z, materials.slot);
   const face = (geometry, material, dx, sink) => put(geometry, material, [x + dx, h, zAt(sink)]);
-  face(new THREE.PlaneGeometry(w, height).rotateY(Math.PI), materials.gap, 0, depth);
+  face(new THREE.PlaneGeometry(w, height).rotateY(Math.PI), materials.slot, 0, depth);
   face(new THREE.BoxGeometry(13, height - 0.9, 2), materials.slider, 0.8, depth - 0.6);
   for (let i = -2; i <= 2; i++) face(new THREE.BoxGeometry(0.45, height - 1.1, 0.7), materials.slider, 0.8 + i * 1.1, depth - 1.8);
 }
@@ -336,9 +337,19 @@ function decal(w, h, ppm, draw, finish) {
 }
 const PRINT = '#8d8f92';
 
-function printing({ group, materials }) {
-  // the three lock lights beside their names, between the two groups of keys at the back right
-  const z = -37.9, x0 = 119;
+const LIGHTS_Z = -37.9; // the three lock lights, between the two groups of keys at the back right
+function lights({ group, materials }) {
+  const light = new THREE.CylinderGeometry(0.85, 0.85, 0.12, 20);
+  for (const x of [121.3, 139.8, 156.6]) {
+    const m = new THREE.Mesh(light, materials.light);
+    m.position.set(x, TOP_Y + 0.02, LIGHTS_Z);
+    group.add(m);
+  }
+}
+
+function printing({ group }) {
+  // the lights' names
+  const x0 = 119;
   const names = decal(52, 4.4, 20, (g) => {
     g.fillStyle = PRINT;
     g.textBaseline = 'alphabetic';
@@ -346,14 +357,8 @@ function printing({ group, materials }) {
     [['Num', 4.4, 10.4], ['Caps', 23.5, 29.9], ['Scr', 42.8, 46.9]].forEach(([word, x, lock]) => { say(word, x, 2.65); say('Lk', lock, 2.2); });
   });
   names.rotation.x = -Math.PI / 2;
-  names.position.set(x0 + 26, TOP_Y + 0.03, z);
+  names.position.set(x0 + 26, TOP_Y + 0.03, LIGHTS_Z);
   group.add(names);
-  const light = new THREE.CylinderGeometry(0.85, 0.85, 0.12, 20);
-  for (const x of [121.3, 139.8, 156.6]) {
-    const m = new THREE.Mesh(light, materials.light);
-    m.position.set(x, TOP_Y + 0.02, z);
-    group.add(m);
-  }
 
   // REALFORCE on the front facet, at its left end
   const w = 27.5, tall = 5.2;
@@ -366,9 +371,9 @@ function printing({ group, materials }) {
   group.add(name);
 }
 
-function details(ctx) {
+function details(ctx, painted) {
   const { group, add, deck, outline, windows, materials } = ctx;
-  // Down in the wells it is black: hardly any light gets past the caps, which the live view
+  // Down in the wells it is dark: hardly any light gets past the caps, which the live view
   // doesn't know
   const lining = { top: TOP_Y - 0.6, bottom: 0, edge: 0, convex: 2, holes: { convex: 0.4, concave: 1.9 } };
   add(flatPart(traceOutline(windows, windows.map((w) => grow(w, -0.12))), lining), materials.gap);
@@ -391,14 +396,22 @@ function details(ctx) {
   const deckAt = (h, b) => ({ y: (h - height) * cos + zAt(b) * sin, z: zAt(b) * cos - (h - height) * sin });
   underside(ctx, put, zAt);
   backDetails(ctx, put, zAt, deckAt);
-  printing(ctx);
+  lights(ctx);
+  if (!painted) printing(ctx);
 }
 
-export function realforceDesign() {
-  const shell = grainedPlastic({ hex: BLACK, roughness: 0.5 });
+/**
+ * @param paint { hex } of spray paint over the whole case, or nothing for the black plastic it is
+ *   made of. Paint fills in some of the plastic's fine texture and covers what is printed on it.
+ *   The feet, the rubber, the switch, the lights and the label stay as they are.
+ */
+export function realforceDesign(paint) {
+  const hex = paint?.hex ?? BLACK;
+  const plastic = (roughness) => grainedPlastic(paint ? { hex, roughness: 0.5, bump: 0.2 } : { hex, roughness });
   const smoothBlack = (color, roughness) => new THREE.MeshPhysicalMaterial({ color, roughness, metalness: 0 });
-  const lowerPlastic = grainedPlastic({ hex: BLACK, roughness: 0.55 });
-  const art = drawUnderside();
+  const shell = plastic(0.5);
+  const lowerPlastic = plastic(0.55);
+  const art = drawUnderside(hex);
   return {
     kind: 'loft',
     frontHeightMm: 18.6,
@@ -416,7 +429,7 @@ export function realforceDesign() {
         windowRadius: 2,
         windowEdge: { edge: 0.35, convex: 0.4 },
       },
-      details,
+      details: (ctx) => details(ctx, Boolean(paint)),
     },
     windows: [
       { x: 0, y: 0, w: 1, h: 1 }, { x: 2, y: 0, w: 4, h: 1 }, { x: 6.5, y: 0, w: 4, h: 1 }, { x: 11, y: 0, w: 4, h: 1 },
@@ -431,7 +444,8 @@ export function realforceDesign() {
       lowerShell: lowerPlastic,
       well: shadedPocket(lowerPlastic),
       under: new THREE.MeshPhysicalMaterial({ map: textureOf(art.colour), normalMap: textureOf(art.normal, false), roughness: 0.55, metalness: 0 }),
-      gap: smoothBlack(0x070708, 0.9),
+      gap: smoothBlack(paint ? shade(hex, 0.3) : 0x070708, 0.9), // hardly any light gets in
+      slot: smoothBlack(0x070708, 0.9),
       foot: smoothBlack(0x17181a, 0.45),
       slider: smoothBlack(0x1d1e20, 0.45),
       pin: new THREE.MeshPhysicalMaterial({ color: 0x8e9094, metalness: 1, roughness: 0.35 }),

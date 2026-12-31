@@ -66,7 +66,7 @@ label.check { display: flex; align-items: center; gap: 6px; font-weight: 400; fo
 }
 .set-links a { margin-right: 10px; }
 
-/* Coating palette (Pangea base colour): stock chip and readout, then a 10 x 10 swatch grid */
+/* Coating palette (Pangea base, Realforce case): stock chip and readout, then swatches ten to a row */
 .palette { margin: 12px 0 2px; }
 .palette-head { font-weight: 600; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
 .palette-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
@@ -78,6 +78,7 @@ label.check { display: flex; align-items: center; gap: 6px; font-weight: 400; fo
 }
 .swatch.metallic { background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, 0.22)); }
 .swatch.stock { flex: none; aspect-ratio: auto; height: 26px; padding: 0 10px; font-size: 12px; font-weight: 600; color: #1d1d20; }
+.swatch.stock.dark { color: #fff; }
 .swatch[aria-checked="true"] { outline: 2px solid var(--text); outline-offset: 1px; }
 .swatch:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
 
