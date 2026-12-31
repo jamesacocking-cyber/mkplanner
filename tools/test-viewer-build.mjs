@@ -39,6 +39,7 @@ assert.deepEqual(setsFor(realforce).map((s) => s.id), ['realforce-stock', 'ursa-
 for (const board of boards) assert.ok(setsFor(board).every((s) => /^(gmk|keykobo|mtnu)/.test(s.profile)), board.id);
 const pick = (q, was) => { const b = read(q, was); return [b.board, b.set]; };
 assert.deepEqual(pick('board=realforce-r4-tkl'), ['realforce-r4-tkl', 'realforce-stock']);
+assert.deepEqual(read('board=realforce-r4-tkl&case=G5020').finish['realforce-r4-tkl'], { case: 'G5020' });
 assert.deepEqual(pick('board=realforce-r4-tkl&set=ohm'), ['realforce-r4-tkl', 'realforce-stock']);
 assert.deepEqual(pick('board=neo65&set=ursa-black'), ['neo65', 'prussian-alert']);
 // a link to a set alone goes to a board it fits

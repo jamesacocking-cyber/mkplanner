@@ -5,10 +5,12 @@
 // - key ids are unique per configuration
 // Then every keycap set, with every choice of its options, on every board it fits: each key gets
 // colours, a kit the set says it shows, and only drawings that exist. And every board has a set.
+// And the finish pickers: whole coating palettes, and defaults that can be picked.
 // With --preview, prints an ASCII picture of each board's default layout.
 import { viewerBoards as boards } from '../data/boards/index.js';
 import { profiles } from '../data/profiles/index.js';
 import { keycapSets, setsFor } from '../data/sets/index.js';
+import { palettes } from '../data/finishes/index.js';
 import { ART } from '../src/legendArt.js';
 import { resolveKeys, allOptionCombos, defaultOptions, capSpec } from '../data/lib/layout.js';
 
@@ -111,8 +113,22 @@ for (const set of keycapSets) {
 }
 for (const board of boards) if (!setsFor(board).length) fail(`${board.id}: no keycap set fits it`);
 
+for (const [id, { note, colours }] of Object.entries(palettes)) {
+  console.log(`${id}: ${colours.length} colours`);
+  if (!note) fail('no note for under the picker');
+  if (colours.length % 10) fail("doesn't fill the picker's rows of ten");
+  if (new Set(colours.map((c) => c.code)).size !== colours.length) fail('a code is there twice');
+  for (const { code, name, hex } of colours) if (!code || !name || !HEX.test(hex)) fail(`${code} ${name}: colour ${hex}`);
+}
+for (const board of boards) {
+  for (const [group, f] of Object.entries(board.finishes ?? {})) {
+    if (f.palette && !(palettes[f.palette] && HEX.test(f.stock.swatch))) fail(`${board.id} ${group}: palette ${f.palette}, stock ${f.stock.swatch}`);
+    if (f.palette ? f.default !== 'stock' : !f.choices[f.default]) fail(`${board.id} ${group}: default ${f.default}`);
+  }
+}
+
 if (errors) {
   console.error(`\n${errors} problem(s) found`);
   process.exit(1);
 }
-console.log('\nAll layouts and keycap sets valid.');
+console.log('\nAll layouts, keycap sets and finishes valid.');

@@ -19,7 +19,7 @@ import { scenes, DEFAULT_SCENE, deskmats, buildScene, buildDeskmat, DESKMAT, fix
 import { cables, DEFAULT_CABLE, buildCable } from './cable.js';
 import { addUsbPort } from './usbPort.js';
 import { contactShadow, lightPoolTexture } from './sceneTextures.js';
-import { palettes } from '../data/finishes/cerakote.js';
+import { palettes } from '../data/finishes/index.js';
 import { loadBuild, saveBuild, fittingSet } from './viewerBuild.js';
 
 const deg = (d) => (d * Math.PI) / 180;
@@ -840,13 +840,14 @@ function paletteUI(f, values, group, onChange) {
   grid.setAttribute('role', 'radiogroup');
   grid.setAttribute('aria-labelledby', head.id);
   const items = [
-    { id: 'stock', label: f.stock.label, hex: f.stock.swatch, metallic: true, stock: true },
+    { id: 'stock', label: f.stock.label, hex: f.stock.swatch, metallic: !f.stock.plastic, stock: true },
     ...p.colours.map((c) => ({ id: c.code, label: `${c.code} ${c.name}`, hex: c.hex, metallic: c.metallic })),
   ];
+  const isDark = (hex) => parseInt(hex.slice(3, 5), 16) < 0x80; // green counts most towards how bright it looks
   const buttons = items.map((it) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = `swatch${it.metallic ? ' metallic' : ''}${it.stock ? ' stock' : ''}`;
+    b.className = ['swatch', it.metallic && 'metallic', it.stock && 'stock', it.stock && isDark(it.hex) && 'dark'].filter(Boolean).join(' ');
     b.style.setProperty('--c', it.hex);
     b.setAttribute('role', 'radio');
     b.setAttribute('aria-label', it.label);
@@ -886,7 +887,7 @@ function paletteUI(f, values, group, onChange) {
   pick(values[group], false);
   const note = document.createElement('p');
   note.className = 'note';
-  note.textContent = `${p.name} ceramic coating, satin.${p.estimated ? ' Colours are close estimates.' : ''}`;
+  note.textContent = [p.note, f.note].filter(Boolean).join(' ');
   wrap.append(head, grid, note);
   return wrap;
 }

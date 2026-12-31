@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { palettes } from '../data/finishes/cerakote.js';
+import { paletteColour } from '../data/finishes/index.js';
 import { flakeCoat } from './flake.js';
 import { chromaWeight } from './chromaWeight.js';
 import { realforceDesign } from './realforce.js';
@@ -134,11 +134,6 @@ export const cerakoteCoat = ({ hex, metallic, gloss }) => new THREE.MeshPhysical
   metalness: metallic ? 0.55 : 0,
   roughness: gloss ? 0.18 : metallic ? 0.42 : 0.55,
 });
-// A board finish picked from a coating palette, or the board's stock finish
-function paletteFinish(paletteId, choice, stock) {
-  const c = palettes[paletteId]?.colours.find((p) => p.code === choice);
-  return c ? cerakoteCoat(c) : stock();
-}
 
 export const anodisedColours = {
   black: 0x1b1c1f,
@@ -258,7 +253,8 @@ function pangeaWeight(spec) {
 
 function pangeaMaterials(finish) {
   const silver = () => anodised(anodisedColours.silver, 0.4);
-  const base = () => paletteFinish('cerakote', finish.base, silver); // silver, or Cerakote coated
+  const coat = paletteColour('cerakote', finish.base);
+  const base = () => (coat ? cerakoteCoat(coat) : silver());
   const dark = { share: 0.4, glow: 0.12 };
   return {
     // clear enough that the switches and the plate show through it as a soft dark band, as on
@@ -442,7 +438,7 @@ export function caseDesign(board, finish = {}) {
         },
       };
     case 'realforce-r4-tkl':
-      return realforceDesign();
+      return realforceDesign(paletteColour('montanaGold', finish.case));
     default:
       throw new Error(`No case design for ${board.id}`);
   }

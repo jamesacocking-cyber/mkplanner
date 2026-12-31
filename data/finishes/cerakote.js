@@ -13,8 +13,7 @@
 // published matches; H-8000 is RAL 8000.
 
 export const cerakote = {
-  name: 'Cerakote H-Series',
-  estimated: true,
+  note: 'Cerakote H-Series ceramic coating, satin. Colours are close estimates.',
   colours: [
     // neutrals, white to black
     { code: 'H-140', name: 'Bright White', hex: '#f1f2f0' },
@@ -124,6 +123,3 @@ export const cerakote = {
     { code: 'H-258', name: 'Chocolate Brown', hex: '#4a3629' },
   ],
 };
-
-export const palettes = { cerakote };
-export default palettes;
