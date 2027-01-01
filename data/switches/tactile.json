@@ -1,7 +1,7 @@
 {
- "checkedAt": "2027-01-01T07:29:16.488Z",
+ "checkedAt": "2027-01-01T13:09:44.728Z",
  "seededOn": "2026-12-16",
- "count": 213,
+ "count": 214,
  "fx": {
   "AUD": 1.5448,
   "rates": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-01T07:29:16.488Z",
+   "checkedAt": "2027-01-01T13:09:44.728Z",
    "count": 41
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-01T07:29:16.488Z",
+   "checkedAt": "2027-01-01T13:09:44.728Z",
    "count": 12
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-01T07:29:16.488Z",
+   "checkedAt": "2027-01-01T13:09:44.728Z",
    "count": 3
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-01T07:29:16.488Z",
+   "checkedAt": "2027-01-01T13:09:44.728Z",
    "count": 8
   },
   "ktechs": {
@@ -65,8 +65,8 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-01T07:29:16.488Z",
-   "count": 49
+   "checkedAt": "2027-01-01T13:09:44.728Z",
+   "count": 50
   },
   "milktooth": {
    "name": "Milktooth",
@@ -899,6 +899,41 @@
   ]
  },
  "items": [
+  {
+   "id": "ktechs:15647761694950",
+   "shop": "ktechs",
+   "name": "Wingtree Nezuko Light",
+   "title": "Wingtree Nezuko Light Tactile Switches",
+   "vendor": "Wingtree",
+   "url": "https://ktechs.store/products/wingtree-nezuko-light-tactile",
+   "image": "https://cdn.shopify.com/s/files/1/0549/9142/1670/files/ktechs-wingtree-nezuko_light_tactile.webp?v=1798802913",
+   "price": 4.5,
+   "currency": "SGD",
+   "pack": 10,
+   "available": true,
+   "preorder": false,
+   "publishedAt": "2027-01-01T19:28:50+08:00",
+   "specs": {
+    "tactileForce": "with"
+   },
+   "overview": "With tactile peak.",
+   "videos": [],
+   "pageVideos": [],
+   "rating": null,
+   "writeup": null,
+   "stock": {
+    "level": "in",
+    "qty": null
+   },
+   "stockLog": [
+    {
+     "at": "2027-01-01T13",
+     "level": "in",
+     "qty": null
+    }
+   ],
+   "firstSeen": "2027-01-01"
+  },
   {
    "id": "unikeys:12854990635326",
    "shop": "unikeys",
