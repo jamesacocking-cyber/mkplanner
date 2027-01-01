@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T20:41:35.743Z",
+ "updatedAt": "2027-01-01T08:53:03.856Z",
  "sources": {
   "kbdnews": {
    "ok": true
@@ -57,6 +57,46 @@
   }
  },
  "items": [
+  {
+   "added": "2027-01-01T08:53:03.832Z",
+   "url": "https://keebpedia.com/news/cherry-taiwan-mkii-switch-promotion",
+   "title": "CHERRY bundles 40 sound-focused MKII switches with two TMR keyboards in Taiwan",
+   "source": "keebpedia",
+   "at": "2026-12-31T23:26:22.000Z",
+   "summary": "The January offer makes it easier to mix CHERRY’s two existing magnetic switch variants on the same board. Both share the same published force and travel figures.",
+   "image": "https://keebpedia.com/news/cherry-tmr-cover.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2027-01-01T08:53:03.832Z",
+   "url": "https://keebpedia.com/news/oblotzky-seven-projects",
+   "title": "Oblotzky says seven delayed projects have cleared German customs",
+   "source": "keebpedia",
+   "at": "2026-12-31T23:26:22.000Z",
+   "summary": "The retailer expects a January 4 warehouse delivery for orders that include is0GR2, Matrix Carnival and Keycult No.3/TKL. Individual tracking is the next milestone.",
+   "image": "https://keebpedia.com/news/oblotzky-seven-projects-shipping-update.webp",
+   "section": "Project updates"
+  },
+  {
+   "added": "2027-01-01T08:53:03.832Z",
+   "url": "https://keebpedia.com/news/chilkey-sf60-diamond-edition-he-japan",
+   "title": "Chilkey’s SF60 Diamond Edition brings prism keycaps to Japan",
+   "source": "keebpedia",
+   "at": "2026-12-31T22:25:04.000Z",
+   "summary": "Japan’s Ark lists three colors of the wired 60% Hall-effect keyboard. The Diamond swaps the original SF60’s aluminum caps and WS Poseidon switches for transparent polycarbonate caps and WS Flux…",
+   "image": "https://keebpedia.com/news/chilkey-sf60-diamond-cover.webp",
+   "section": "Product announcements"
+  },
+  {
+   "added": "2027-01-01T08:53:03.832Z",
+   "url": "https://keebpedia.com/news/prototypist-agar-micro-gmk-cyl-noire-stock",
+   "title": "Proto[Typist] stocks the Agar Micro 40% Alice and both GMK Noire kits",
+   "source": "keebpedia",
+   "at": "2026-12-31T22:25:04.000Z",
+   "summary": "The white polycarbonate Agar Micro was low in stock and the dark-purple kit was sold out. Both Noire kits were available, with a sticker identifying the contents of each box.",
+   "image": "https://keebpedia.com/news/prototypist-agar-micro-noire-cover.webp",
+   "section": "Product announcements"
+  },
   {
    "added": "2026-12-31T08:54:18.307Z",
    "url": "https://keebpedia.com/news/sensy-lab-spline-100-southpaw-mixed-switch-ic",
