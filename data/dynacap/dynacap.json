@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-02T01:38:09.697Z",
+ "checkedAt": "2027-01-02T07:33:59.435Z",
  "fx": {
   "perAUD": {
    "CAD": 0.93482,
@@ -17,7 +17,7 @@
  "plateMaker": {
   "source": "https://github.com/Cipulot/cipulot_ec-plate-maker",
   "dxfBase": "https://raw.githubusercontent.com/Cipulot",
-  "checkedAt": "2027-01-02T01:36:51.125Z",
+  "checkedAt": "2027-01-02T07:33:05.363Z",
   "pcbs": [
    {
     "id": "ec60x-se",
@@ -854,7 +854,7 @@
    "ok": true,
    "products": 267,
    "listings": 31,
-   "checkedAt": "2027-01-02T01:36:52.344Z"
+   "checkedAt": "2027-01-02T07:33:06.301Z"
   },
   {
    "id": "dailyclack",
@@ -865,7 +865,7 @@
    "ok": true,
    "products": 1038,
    "listings": 10,
-   "checkedAt": "2027-01-02T01:36:57.960Z"
+   "checkedAt": "2027-01-02T07:33:10.574Z"
   },
   {
    "id": "dynacap",
@@ -876,7 +876,7 @@
    "ok": true,
    "products": 199,
    "listings": 114,
-   "checkedAt": "2027-01-02T01:36:58.652Z"
+   "checkedAt": "2027-01-02T07:33:11.085Z"
   },
   {
    "id": "cleverkeebs",
@@ -887,7 +887,7 @@
    "ok": true,
    "products": 12,
    "listings": 6,
-   "checkedAt": "2027-01-02T01:36:59.062Z"
+   "checkedAt": "2027-01-02T07:33:11.419Z"
   },
   {
    "id": "cannonkeys",
@@ -898,7 +898,7 @@
    "ok": true,
    "products": 1188,
    "listings": 34,
-   "checkedAt": "2027-01-02T01:37:05.789Z"
+   "checkedAt": "2027-01-02T07:33:15.666Z"
   },
   {
    "id": "ktechs",
@@ -907,9 +907,9 @@
    "country": "SG",
    "currency": "SGD",
    "ok": true,
-   "products": 1431,
+   "products": 1435,
    "listings": 202,
-   "checkedAt": "2027-01-02T01:37:16.388Z"
+   "checkedAt": "2027-01-02T07:33:20.557Z"
   },
   {
    "id": "prototypist",
@@ -920,7 +920,7 @@
    "ok": true,
    "products": 4335,
    "listings": 80,
-   "checkedAt": "2027-01-02T01:37:35.507Z"
+   "checkedAt": "2027-01-02T07:33:36.301Z"
   },
   {
    "id": "oblotzky",
@@ -931,7 +931,7 @@
    "ok": true,
    "products": 416,
    "listings": 9,
-   "checkedAt": "2027-01-02T01:37:38.445Z"
+   "checkedAt": "2027-01-02T07:33:38.090Z"
   },
   {
    "id": "geon",
@@ -942,7 +942,7 @@
    "ok": true,
    "products": 144,
    "listings": 0,
-   "checkedAt": "2027-01-02T01:37:39.219Z"
+   "checkedAt": "2027-01-02T07:33:38.797Z"
   },
   {
    "id": "deskhero",
@@ -953,7 +953,7 @@
    "ok": true,
    "products": 1340,
    "listings": 35,
-   "checkedAt": "2027-01-02T01:37:47.812Z"
+   "checkedAt": "2027-01-02T07:33:44.406Z"
   },
   {
    "id": "kbdfans",
@@ -964,7 +964,7 @@
    "ok": true,
    "products": 445,
    "listings": 25,
-   "checkedAt": "2027-01-02T01:37:50.067Z"
+   "checkedAt": "2027-01-02T07:33:46.320Z"
   },
   {
    "id": "metakeebs",
@@ -975,7 +975,7 @@
    "ok": true,
    "products": 56,
    "listings": 197,
-   "checkedAt": "2027-01-02T01:37:51.307Z"
+   "checkedAt": "2027-01-02T07:33:46.955Z"
   },
   {
    "id": "divinikey",
@@ -986,7 +986,7 @@
    "ok": true,
    "products": 1554,
    "listings": 158,
-   "checkedAt": "2027-01-02T01:38:03.466Z"
+   "checkedAt": "2027-01-02T07:33:54.736Z"
   },
   {
    "id": "unikeys",
@@ -997,7 +997,7 @@
    "ok": true,
    "products": 584,
    "listings": 114,
-   "checkedAt": "2027-01-02T01:38:07.540Z"
+   "checkedAt": "2027-01-02T07:33:56.906Z"
   },
   {
    "id": "monacokeys",
@@ -1008,7 +1008,7 @@
    "ok": true,
    "products": 433,
    "listings": 35,
-   "checkedAt": "2027-01-02T01:38:09.697Z"
+   "checkedAt": "2027-01-02T07:33:59.435Z"
   }
  ],
  "items": [
@@ -15137,7 +15137,7 @@
    "product": "Vida Do.25 & Doo Extra Accessories",
    "variant": "PCB / Do.25 - EC",
    "url": "https://unikeyboards.com/products/vida-do-25-doo-extra-accessories?variant=54901626962238",
-   "price": 78.75,
+   "price": 78.76,
    "currency": "AUD",
    "available": false,
    "type": "pcb",
@@ -16531,7 +16531,7 @@
    "product": "MetaPulse Bundle Pre-Order",
    "variant": "Full Size / RS / 25g",
    "url": "https://unikeyboards.com/products/metapulse-bundle-pre-order?variant=53277245407550",
-   "price": 165.38,
+   "price": 165.39,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16548,7 +16548,7 @@
    "product": "MetaPulse Bundle Pre-Order",
    "variant": "Full Size / RS / 30g",
    "url": "https://unikeyboards.com/products/metapulse-bundle-pre-order?variant=53277245440318",
-   "price": 165.38,
+   "price": 165.39,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16565,7 +16565,7 @@
    "product": "MetaPulse Bundle Pre-Order",
    "variant": "Full Size / RS / 35g",
    "url": "https://unikeyboards.com/products/metapulse-bundle-pre-order?variant=53277245473086",
-   "price": 165.38,
+   "price": 165.39,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16582,7 +16582,7 @@
    "product": "MetaPulse Bundle Pre-Order",
    "variant": "Full Size / RS / 40g",
    "url": "https://unikeyboards.com/products/metapulse-bundle-pre-order?variant=53277245505854",
-   "price": 165.38,
+   "price": 165.39,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16599,7 +16599,7 @@
    "product": "MetaPulse Bundle Pre-Order",
    "variant": "Full Size / RS / 45g",
    "url": "https://unikeyboards.com/products/metapulse-bundle-pre-order?variant=53277245538622",
-   "price": 165.38,
+   "price": 165.39,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16616,7 +16616,7 @@
    "product": "MetaPulse Bundle Pre-Order",
    "variant": "Full Size / RS / 50g",
    "url": "https://unikeyboards.com/products/metapulse-bundle-pre-order?variant=53277245571390",
-   "price": 165.38,
+   "price": 165.39,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16633,7 +16633,7 @@
    "product": "MetaPulse Bundle Pre-Order",
    "variant": "Full Size / RS / 55g A",
    "url": "https://unikeyboards.com/products/metapulse-bundle-pre-order?variant=53277245604158",
-   "price": 165.38,
+   "price": 165.39,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
@@ -16650,7 +16650,7 @@
    "product": "MetaPulse Bundle Pre-Order",
    "variant": "Full Size / RS / 55g B",
    "url": "https://unikeyboards.com/products/metapulse-bundle-pre-order?variant=53277245636926",
-   "price": 165.38,
+   "price": 165.39,
    "currency": "AUD",
    "available": false,
    "brand": "metapulse",
