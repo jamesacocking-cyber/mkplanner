@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-01T13:09:44.728Z",
+ "checkedAt": "2027-01-02T01:15:05.521Z",
  "seededOn": "2026-12-16",
  "count": 214,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-01T13:09:44.728Z",
+   "checkedAt": "2027-01-02T01:15:05.521Z",
    "count": 41
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-01T13:09:44.728Z",
+   "checkedAt": "2027-01-02T01:15:05.521Z",
    "count": 12
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-01T13:09:44.728Z",
+   "checkedAt": "2027-01-02T01:15:05.521Z",
    "count": 3
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-01T13:09:44.728Z",
+   "checkedAt": "2027-01-02T01:15:05.521Z",
    "count": 8
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-01T13:09:44.728Z",
+   "checkedAt": "2027-01-02T01:15:05.521Z",
    "count": 50
   },
   "milktooth": {
@@ -5939,7 +5939,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-white-meteor-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/hmx-white-meteor-dsc_1020.jpg?v=1794254959",
-   "price": 6.61,
+   "price": 6.62,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -6727,7 +6727,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-cream-tea-light-tactile-switch-factory-lubed-edition-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/hmx-cream-tea-light-tactile-1.jpg?v=1786991179",
-   "price": 6.61,
+   "price": 6.62,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -7271,7 +7271,7 @@
    "vendor": "WingTree",
    "url": "https://unikeyboards.com/products/wingtree-x-lichicx-taro-silent-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/539-7.png?v=1783922600",
-   "price": 6.61,
+   "price": 6.62,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -7581,7 +7581,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-reze-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/519_..png?v=1781115613",
-   "price": 6.61,
+   "price": 6.62,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -7641,7 +7641,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-moonlight-silent-tactile-switch-factory-lubed-35pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/515-516.png?v=1780860408",
-   "price": 6.61,
+   "price": 6.62,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -8515,7 +8515,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-moksae-silent-tactile-switch-factory-lubed-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt00000_8d49019b-d7e6-44ab-b102-75558f945d6f.jpg?v=1765096366",
-   "price": 6.61,
+   "price": 6.62,
    "currency": "AUD",
    "pack": 10,
    "available": true,
@@ -8706,7 +8706,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-hydra-tactile-switch-factory-lubed-edition-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt000_cec0dc25-bebd-4011-a8ea-44dc68a20d02.jpg?v=1762581221",
-   "price": 6.61,
+   "price": 6.62,
    "currency": "AUD",
    "pack": 10,
    "available": false,
@@ -9122,7 +9122,7 @@
    "vendor": "HMX",
    "url": "https://unikeyboards.com/products/hmx-retro-j-tactile-switch-factory-lubed-edition-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/zt00372.jpg?v=1755325137",
-   "price": 6.61,
+   "price": 6.62,
    "currency": "AUD",
    "pack": 10,
    "available": false,
@@ -10430,7 +10430,7 @@
    "vendor": "MMD",
    "url": "https://unikeyboards.com/products/mdd-princess-tactile-switch-factory-lubed-edition-10pcs",
    "image": "https://cdn.shopify.com/s/files/1/0693/2899/4622/files/1_958a2f55-adae-42c2-9838-6eaea27c3136.jpg?v=1683440533",
-   "price": 4.09,
+   "price": 4.1,
    "currency": "AUD",
    "pack": 10,
    "available": true,
