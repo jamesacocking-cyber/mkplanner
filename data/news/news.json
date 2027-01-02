@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T20:40:39.043Z",
+ "updatedAt": "2027-01-02T08:45:20.500Z",
  "sources": {
   "kbdnews": {
    "ok": true
@@ -8,7 +8,8 @@
    "ok": true
   },
   "alexotos": {
-   "ok": true
+   "ok": false,
+   "error": "HTTP 202"
   },
   "theremingoat": {
    "ok": true
@@ -57,6 +58,16 @@
   }
  },
  "items": [
+  {
+   "added": "2027-01-02T08:45:20.470Z",
+   "url": "https://green-keys.info/en/mode-2027-community-survey/",
+   "title": "Mode Designs launches its 2027 user survey; responses to the previous survey led to the development of the 98% keyboard Prologue",
+   "source": "greenkeys",
+   "at": "2027-01-01T22:03:20.000Z",
+   "summary": "Mode Designs has launched its 2027 user survey, Mode 2027 Community Survey”.” The survey takes about 5 minutes to complete and asks about your everyday keyboard, desk setup, preferences, and what you…",
+   "image": "https://green-keys.info/wp-content/uploads/2027/01/cover-5.jpg",
+   "author": "河村 亮介"
+  },
   {
    "added": "2027-01-01T08:53:03.832Z",
    "url": "https://keebpedia.com/news/cherry-taiwan-mkii-switch-promotion",
@@ -1405,15 +1416,6 @@
    "summary": "Razer makes the Huntsman magnetic — but does it result in performance gains?",
    "image": "https://cdn.mos.cms.futurecdn.net/iBmEJa59tRkTap4W4wVoYY-970-80.jpg",
    "author": "Lewis Maddison"
-  },
-  {
-   "added": "2026-12-22T08:00:40.721Z",
-   "url": "https://prototypist.net/blogs/jaes_ramblings/i-am-a-hypocrite",
-   "title": "I am a hypocrite; and thats ok.",
-   "source": "prototypist",
-   "at": "2026-09-04T08:39:32.000Z",
-   "summary": "Y’know, over the years I’ve often felt like giving people a piece of my mind in quite a strong way. But, because I’m an actual adult, I don’t. I refrain. I believe in doing better; trying to be…",
-   "author": "Jae Flynn"
   }
  ]
 }
