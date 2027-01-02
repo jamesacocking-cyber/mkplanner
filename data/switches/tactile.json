@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-02T01:15:05.521Z",
+ "checkedAt": "2027-01-02T07:12:31.199Z",
  "seededOn": "2026-12-16",
  "count": 214,
  "fx": {
@@ -21,7 +21,7 @@
    "seededOn": "2026-12-16",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-02T01:15:05.521Z",
+   "checkedAt": "2027-01-02T07:12:31.199Z",
    "count": 41
   },
   "knc": {
@@ -32,7 +32,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-02T01:15:05.521Z",
+   "checkedAt": "2027-01-02T07:12:31.199Z",
    "count": 12
   },
   "cafege": {
@@ -43,7 +43,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-02T01:15:05.521Z",
+   "checkedAt": "2027-01-02T07:12:31.199Z",
    "count": 3
   },
   "switchkeys": {
@@ -54,7 +54,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-02T01:15:05.521Z",
+   "checkedAt": "2027-01-02T07:12:31.199Z",
    "count": 8
   },
   "ktechs": {
@@ -65,7 +65,7 @@
    "seededOn": "2026-12-18",
    "ok": true,
    "error": null,
-   "checkedAt": "2027-01-02T01:15:05.521Z",
+   "checkedAt": "2027-01-02T07:12:31.199Z",
    "count": 50
   },
   "milktooth": {
@@ -5694,8 +5694,20 @@
     "lube": "Yes"
    },
    "overview": "37 gf actuation, 42 gf bottom-out, 2.3 ± 0.2 mm pre-travel, 3.3 ± 0.2 mm total travel. LY stem, PC top / PA66 nylon bottom housing. Factory lubed. Designed by Bust Down and manufactured by WingTree, Amiya is a factory-lubed tactile switch with a clear bump early in the keystroke. It combines light 37 gf actuation with a 48 gf tactile peak and a 42 gf bottom-out, making it a good starting point for…",
-   "videos": [],
-   "pageVideos": [],
+   "videos": [
+    {
+     "id": "SqpOalTtoPY",
+     "label": "● Unfoamed Switch Sound Test (Neo65 Core Plus / No Foam)",
+     "kind": "sound"
+    }
+   ],
+   "pageVideos": [
+    {
+     "id": "SqpOalTtoPY",
+     "label": "● Unfoamed Switch Sound Test (Neo65 Core Plus / No Foam)",
+     "kind": "sound"
+    }
+   ],
    "rating": null,
    "writeup": null,
    "stock": {
